@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import Markdown from 'react-markdown';
 import { paycheckGuideDescription, paycheckGuides, type PaycheckGuide } from '@/lib/paycheck-guides';
@@ -9,20 +8,14 @@ type GuideContent = {
   title: string;
   metaDescription?: string;
   heading: string;
-  featuredImage?: { src: string; width: number; height: number; alt: string; source: string; credit: string };
   parts: ({ markdown: string } | { caption: string; columns: string[]; rows: string[][] })[];
 };
 
 export function createStatePaystubGuidePage(guide: PaycheckGuide, content: GuideContent) {
   const description = paycheckGuideDescription(guide);
-  const metadata = calculatorArticleMetadata(guide.slug, content.title, content.metaDescription ?? description);
-  if (content.featuredImage) {
-    const { src, width, height, alt } = content.featuredImage;
-    metadata.openGraph = { ...metadata.openGraph, images: [{ url: `https://microfinancepost.com${src}`, width, height, alt }] };
-  }
   return {
     category: 'taxes',
-    metadata,
+    metadata: calculatorArticleMetadata(guide.slug, content.title, content.metaDescription ?? description),
     Component: function StatePaystubGuidePage() {
       return <CalculatorArticlePage
         slug={guide.slug}
@@ -43,15 +36,7 @@ export function StatePaystubGuideArticle({ content, guide }: { content: GuideCon
     guide.relatedStates?.includes(other.slug) || other.relatedStates?.includes(guide.slug),
   ).sort((first, second) => first.state.localeCompare(second.state)) : [];
 
-  const featured = content.featuredImage;
   return <>
-    {featured && <figure style={{ margin: '0 0 1.75rem' }}>
-      <Image src={featured.src} alt={featured.alt} width={featured.width} height={featured.height}
-        sizes="(max-width: 900px) 100vw, 850px" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '1rem' }} />
-      <figcaption style={{ marginTop: '.5rem', fontSize: '.8rem' }}>
-        <a href={featured.source}>{featured.credit}</a>
-      </figcaption>
-    </figure>}
     {content.parts.map((part, index) => 'markdown' in part ? (
       <Markdown key={index} skipHtml>{part.markdown}</Markdown>
     ) : (

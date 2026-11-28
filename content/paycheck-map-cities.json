@@ -1,0 +1,402 @@
+{
+  "alabama-paycheck-calculator": {
+    "state": "Alabama",
+    "cities": [
+      "Birmingham",
+      "Montgomery",
+      "Mobile"
+    ]
+  },
+  "alaska-paycheck-calculator": {
+    "state": "Alaska",
+    "cities": [
+      "Anchorage",
+      "Fairbanks",
+      "Juneau"
+    ]
+  },
+  "arizona-paycheck-calculator": {
+    "state": "Arizona",
+    "cities": [
+      "Phoenix",
+      "Tucson",
+      "Flagstaff"
+    ]
+  },
+  "arkansas-paycheck-calculator": {
+    "state": "Arkansas",
+    "cities": [
+      "Little Rock",
+      "Fayetteville",
+      "Fort Smith"
+    ]
+  },
+  "california-paycheck-calculator": {
+    "state": "California",
+    "cities": [
+      "Los Angeles",
+      "San Francisco",
+      "Sacramento"
+    ]
+  },
+  "colorado-paycheck-calculator": {
+    "state": "Colorado",
+    "cities": [
+      "Denver",
+      "Colorado Springs",
+      "Grand Junction"
+    ]
+  },
+  "connecticut-paycheck-calculator": {
+    "state": "Connecticut",
+    "cities": [
+      "Hartford",
+      "New Haven",
+      "Stamford"
+    ]
+  },
+  "delaware-paycheck-calculator": {
+    "state": "Delaware",
+    "cities": [
+      "Wilmington",
+      "Dover",
+      "Lewes"
+    ]
+  },
+  "florida-paycheck-calculator": {
+    "state": "Florida",
+    "cities": [
+      "Miami",
+      "Tampa",
+      "Jacksonville"
+    ]
+  },
+  "georgia-paycheck-calculator": {
+    "state": "Georgia",
+    "cities": [
+      "Atlanta",
+      "Savannah",
+      "Augusta"
+    ]
+  },
+  "hawaii-paycheck-calculator": {
+    "state": "Hawaii",
+    "cities": [
+      "Honolulu",
+      "Hilo",
+      "Kahului"
+    ]
+  },
+  "idaho-paycheck-calculator": {
+    "state": "Idaho",
+    "cities": [
+      "Boise",
+      "Coeur d'Alene",
+      "Idaho Falls"
+    ]
+  },
+  "illinois-paycheck-calculator": {
+    "state": "Illinois",
+    "cities": [
+      "Chicago",
+      "Springfield",
+      "Peoria"
+    ]
+  },
+  "indiana-paycheck-calculator": {
+    "state": "Indiana",
+    "cities": [
+      "Indianapolis",
+      "Fort Wayne",
+      "Evansville"
+    ]
+  },
+  "iowa-paycheck-calculator": {
+    "state": "Iowa",
+    "cities": [
+      "Des Moines",
+      "Cedar Rapids",
+      "Sioux City"
+    ]
+  },
+  "kansas-paycheck-calculator": {
+    "state": "Kansas",
+    "cities": [
+      "Topeka",
+      "Wichita",
+      "Dodge City"
+    ]
+  },
+  "kentucky-paycheck-calculator": {
+    "state": "Kentucky",
+    "cities": [
+      "Louisville",
+      "Lexington",
+      "Bowling Green"
+    ]
+  },
+  "louisiana-paycheck-calculator": {
+    "state": "Louisiana",
+    "cities": [
+      "New Orleans",
+      "Baton Rouge",
+      "Shreveport"
+    ]
+  },
+  "maine-paycheck-calculator": {
+    "state": "Maine",
+    "cities": [
+      "Portland",
+      "Augusta",
+      "Bangor"
+    ]
+  },
+  "maryland-paycheck-calculator": {
+    "state": "Maryland",
+    "cities": [
+      "Baltimore",
+      "Annapolis",
+      "Salisbury"
+    ]
+  },
+  "massachusetts-paycheck-calculator": {
+    "state": "Massachusetts",
+    "cities": [
+      "Boston",
+      "Worcester",
+      "Springfield"
+    ]
+  },
+  "michigan-paycheck-calculator": {
+    "state": "Michigan",
+    "cities": [
+      "Detroit",
+      "Lansing",
+      "Marquette"
+    ]
+  },
+  "minnesota-paycheck-calculator": {
+    "state": "Minnesota",
+    "cities": [
+      "Minneapolis",
+      "Duluth",
+      "Rochester"
+    ]
+  },
+  "mississippi-paycheck-calculator": {
+    "state": "Mississippi",
+    "cities": [
+      "Jackson",
+      "Gulfport",
+      "Tupelo"
+    ]
+  },
+  "missouri-paycheck-calculator": {
+    "state": "Missouri",
+    "cities": [
+      "St. Louis",
+      "Kansas City",
+      "Springfield"
+    ]
+  },
+  "montana-paycheck-calculator": {
+    "state": "Montana",
+    "cities": [
+      "Billings",
+      "Helena",
+      "Missoula"
+    ]
+  },
+  "nebraska-paycheck-calculator": {
+    "state": "Nebraska",
+    "cities": [
+      "Omaha",
+      "Lincoln",
+      "Scottsbluff"
+    ]
+  },
+  "nevada-paycheck-calculator": {
+    "state": "Nevada",
+    "cities": [
+      "Las Vegas",
+      "Reno",
+      "Elko"
+    ]
+  },
+  "new-hampshire-paycheck-calculator": {
+    "state": "New Hampshire",
+    "cities": [
+      "Concord",
+      "Portsmouth",
+      "Lebanon"
+    ]
+  },
+  "new-jersey-paycheck-calculator": {
+    "state": "New Jersey",
+    "cities": [
+      "Newark",
+      "Trenton",
+      "Atlantic City"
+    ]
+  },
+  "new-mexico-paycheck-calculator": {
+    "state": "New Mexico",
+    "cities": [
+      "Albuquerque",
+      "Santa Fe",
+      "Las Cruces"
+    ]
+  },
+  "new-york-paycheck-calculator": {
+    "state": "New York",
+    "cities": [
+      "New York City",
+      "Buffalo",
+      "Albany"
+    ]
+  },
+  "north-carolina-paycheck-calculator": {
+    "state": "North Carolina",
+    "cities": [
+      "Charlotte",
+      "Raleigh",
+      "Wilmington"
+    ]
+  },
+  "north-dakota-paycheck-calculator": {
+    "state": "North Dakota",
+    "cities": [
+      "Fargo",
+      "Bismarck",
+      "Minot"
+    ]
+  },
+  "ohio-paycheck-calculator": {
+    "state": "Ohio",
+    "cities": [
+      "Cleveland",
+      "Columbus",
+      "Cincinnati"
+    ]
+  },
+  "oklahoma-paycheck-calculator": {
+    "state": "Oklahoma",
+    "cities": [
+      "Oklahoma City",
+      "Tulsa",
+      "Lawton"
+    ]
+  },
+  "oregon-paycheck-calculator": {
+    "state": "Oregon",
+    "cities": [
+      "Portland",
+      "Salem",
+      "Bend"
+    ]
+  },
+  "pennsylvania-paycheck-calculator": {
+    "state": "Pennsylvania",
+    "cities": [
+      "Philadelphia",
+      "Pittsburgh",
+      "Harrisburg"
+    ]
+  },
+  "rhode-island-paycheck-calculator": {
+    "state": "Rhode Island",
+    "cities": [
+      "Providence",
+      "Warwick",
+      "Newport"
+    ]
+  },
+  "south-carolina-paycheck-calculator": {
+    "state": "South Carolina",
+    "cities": [
+      "Columbia",
+      "Charleston",
+      "Greenville"
+    ]
+  },
+  "south-dakota-paycheck-calculator": {
+    "state": "South Dakota",
+    "cities": [
+      "Sioux Falls",
+      "Rapid City",
+      "Pierre"
+    ]
+  },
+  "tennessee-paycheck-calculator": {
+    "state": "Tennessee",
+    "cities": [
+      "Nashville",
+      "Memphis",
+      "Knoxville"
+    ]
+  },
+  "texas-paycheck-calculator": {
+    "state": "Texas",
+    "cities": [
+      "Austin",
+      "Dallas",
+      "Houston"
+    ]
+  },
+  "utah-paycheck-calculator": {
+    "state": "Utah",
+    "cities": [
+      "Salt Lake City",
+      "St. George",
+      "Moab"
+    ]
+  },
+  "vermont-paycheck-calculator": {
+    "state": "Vermont",
+    "cities": [
+      "Montpelier",
+      "Burlington",
+      "Rutland"
+    ]
+  },
+  "virginia-paycheck-calculator": {
+    "state": "Virginia",
+    "cities": [
+      "Richmond",
+      "Norfolk",
+      "Roanoke"
+    ]
+  },
+  "washington-paycheck-calculator": {
+    "state": "Washington",
+    "cities": [
+      "Seattle",
+      "Olympia",
+      "Spokane"
+    ]
+  },
+  "west-virginia-paycheck-calculator": {
+    "state": "West Virginia",
+    "cities": [
+      "Charleston",
+      "Morgantown",
+      "Huntington"
+    ]
+  },
+  "wisconsin-paycheck-calculator": {
+    "state": "Wisconsin",
+    "cities": [
+      "Madison",
+      "Milwaukee",
+      "Green Bay"
+    ]
+  },
+  "wyoming-paycheck-calculator": {
+    "state": "Wyoming",
+    "cities": [
+      "Cheyenne",
+      "Casper",
+      "Jackson"
+    ]
+  }
+}

@@ -1650,3 +1650,7 @@ body > main :is(p, li) { font-size: 1.125rem; line-height: 1.8; }
   list-style: none;
   padding-left: 0;
 }
+
+.finance-state-map { margin: 0 0 1.75rem; }
+.finance-state-map img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.finance-state-map figcaption { margin-top: .5rem; font-size: .8rem; }
