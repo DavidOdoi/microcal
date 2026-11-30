@@ -1,0 +1,36 @@
+Arizona retirement guide locator maps by MicroFinancePost
+
+State and county outlines are adapted from the U.S. Census Bureau's 2017
+cartographic boundary data, redistributed by us-atlas 3.0.1. The boundaries
+were projected and redrawn for a statewide view. This is a locator map.
+The marked points represent place coordinates, rather than city limits.
+
+Census boundary data
+https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html
+us-atlas source and dataset
+https://github.com/topojson/us-atlas
+https://registry.npmjs.org/us-atlas/-/us-atlas-3.0.1.tgz
+
+Place coordinates come from GeoNames via cities.json 1.1.66.
+Arizona records were selected by place name and plotted in the same projection.
+https://www.geonames.org/
+https://github.com/lutangar/cities.json
+https://creativecommons.org/licenses/by/4.0/
+
+The rendered maps are available under CC BY 4.0. Credit MicroFinancePost
+and the data sources listed above. Indicate changes if you adapt the maps.
+
+us-atlas ISC license
+Copyright 2013-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.

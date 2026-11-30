@@ -28,6 +28,16 @@ const planningNotes: Record<string, string> = {
 
 const destinations: RetirementDestination[] = places.map(([id, name, geography, summary, priority, care, living]) => ({
   id, name, geography, summary, figures: {}, priorities: [priority],
+  image: {
+    src: `/images/retirement/arizona/${id}-arizona-locator-map.webp`,
+    alt: `Locator map marking ${name} on an outline of Arizona with county boundaries.`,
+    width: 1000,
+    height: 660,
+    creator: 'Map by MicroFinancePost',
+    sourceUrl: '/images/retirement/arizona/map-sources.txt',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+  },
   profile: [
     { title: 'Housing and daily living', paragraphs: [living], sources: [] },
     { title: 'Healthcare access', paragraphs: [care], sources: ['care-compare'] },
