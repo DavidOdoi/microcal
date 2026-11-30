@@ -6,6 +6,7 @@ import { PageHero } from '@/components/site/PageHero';
 import { articleLabels, categoryArticlePath, categoryArticles } from '@/lib/category-articles';
 import { calculatorsIn, categories, getCategory } from '@/lib/site-data';
 import type { Metadata } from 'next';
+import { RetirementGuideDirectory } from '@/components/retirement/RetirementGuideDirectory';
 import { RetirementGuide, retirementMetadata } from '@/components/retirement/RetirementGuide';
 import { getRetirementGuide, publishedRetirementGuides, retirementGuidePath } from '@/lib/retirement-guides';
 
@@ -69,14 +70,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           )}
 
           {category === 'retirement' && publishedRetirementGuides.length > 0 && (
-            <section>
+            <section id="retirement-guides">
               <h2 className="section-title extra-space">Retirement destination guides</h2>
-              <div className="card-grid">
-                {publishedRetirementGuides.map(guide => <Link key={guide.slug} href={retirementGuidePath(guide)} className="card-interactive">
-                  <h3 className="text-foreground">{guide.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{guide.description}</p>
-                </Link>)}
-              </div>
+              <RetirementGuideDirectory guides={publishedRetirementGuides.map(guide => ({
+                state: guide.state, title: guide.title, description: guide.description, href: retirementGuidePath(guide),
+              }))} />
             </section>
           )}
           <h2 className="section-title extra-space">Key topics</h2>

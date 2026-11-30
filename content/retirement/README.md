@@ -20,7 +20,9 @@ The Arizona guide is published as an unranked planning guide. Run `npm run dev` 
 | `GuideSource` | Organization, publication, URL, period, verification date and notes |
 | `BudgetScenario` | Housing status and itemized illustrative monthly expenses |
 
-The definitive types live in `lib/retirement-guide-types.ts`. The calculator sums the monthly amounts entered and annualizes by multiplying by 12. A mortgage-free scenario excludes mortgage payments while retaining all other expenses. The results show budget cash flow.
+The definitive types live in `lib/retirement-guide-types.ts`. The calculator sums the monthly amounts entered and annualizes by multiplying by 12. The simple view groups the same amounts used by the advanced view. Editing a grouped amount distributes it across its existing line items so the two views stay in sync. The mortgage escrow checkbox excludes separately entered taxes and homeowners insurance when the loan payment already includes them. A mortgage-free scenario excludes mortgage payments while retaining all other expenses. The results show budget cash flow.
+
+The optional `map` stores a state outline and destination points keyed by the same IDs used in the profiles. The map uses a 320 × 320 view box. Alabama and Arizona points come from GeoNames and the state outlines come from the Census Bureau. See the attribution at `/images/retirement/interactive-map-sources.txt`.
 
 ## Alabama research for a future data edition
 

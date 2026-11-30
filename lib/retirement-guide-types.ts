@@ -21,6 +21,7 @@ export type GuideFigure = {
 };
 
 export type GuideImage = {
+  kind?: 'photo' | 'map';
   src: string;
   alt: string;
   width: number;
@@ -50,11 +51,17 @@ export type RetirementDestination = {
   sources: string[];
 };
 
+export type DestinationMapData = {
+  outline: string;
+  points: Record<string, readonly [number, number]>;
+};
+
 export type BudgetScenario = {
   id: string;
   label: string;
   housingStatus: HousingStatus;
   expenses: BudgetExpenses;
+  monthlyIncome?: number;
 };
 
 type GuideEditorial =
@@ -69,6 +76,7 @@ export type RetirementGuide = GuideEditorial & {
   description: string;
   intro: string[];
   hero?: GuideImage;
+  map?: DestinationMapData;
   highlights: { destination: string; label: string; reason: string }[];
   figures: { label: string; figure?: GuideFigure; text?: { value: string; geography: string; period: string; source: string; verifiedOn: string } }[];
   selection: 'shortlist' | 'ranked';

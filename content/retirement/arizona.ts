@@ -1,3 +1,4 @@
+import map from './arizona-map.json';
 import type { GuideSource, RetirementDestination, RetirementGuide } from '@/lib/retirement-guide-types';
 
 const places = [
@@ -42,6 +43,7 @@ const planningNotes: Record<string, string> = {
 const destinations: RetirementDestination[] = places.map(([id, name, geography, summary, priority, care, living]) => ({
   id, name, geography, summary, figures: {}, priorities: [priority],
   image: {
+    kind: 'map',
     src: `/images/retirement/arizona/${id}-arizona-locator-map.webp`,
     alt: `Locator map marking ${name} on an outline of Arizona with county boundaries.`,
     width: 1000,
@@ -77,6 +79,7 @@ export const arizonaRetirementGuide: RetirementGuide = {
   highlights: [],
   figures: [],
   selection: 'shortlist',
+  map: { outline: map.outline, points: Object.fromEntries(Object.entries(map.points).map(([id, point]) => [id, [point[0], point[1]] as const])) },
   destinations,
   budgets: [
     { id: 'single-renter', label: 'Single retiree renting', housingStatus: 'renting', expenses: { housing: 1300, propertyTax: 0, insurance: 25, hoa: 0, healthcare: 400, utilities: 170, groceries: 350, transportation: 250, entertainment: 150, otherExpenses: 150 } },

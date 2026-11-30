@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { ArrowRight, Calculator } from 'lucide-react';
 import { calculatorPath } from '@/lib/calculator-path';
 import { calculateRetirementBudget, expenseFields } from '@/lib/retirement-budget';
 import { formatGuideFigure, guideCurrency } from '@/lib/retirement-destinations';
@@ -10,6 +11,7 @@ import { publishedRetirementGuides, retirementGuidePath } from '@/lib/retirement
 import { getCalculator } from '@/lib/site-data';
 import { DestinationComparison } from './DestinationComparison';
 import { RetirementBudgetCalculator } from './RetirementBudgetCalculator';
+import { LoadBudgetPreset, RetirementBudgetPresets } from './RetirementBudgetPresets';
 import { RetirementGuideNavigation, RetirementShare } from './RetirementGuideNavigation';
 import './retirement-guide.css';
 
@@ -33,8 +35,8 @@ export function retirementMetadata(guide: Guide): Metadata {
 
 function sectionLinks(guide: Guide) {
   return [
+    ...(guide.figures.some(item => item.figure || item.text) ? [['at-a-glance', 'At a glance'] as const] : []),
     ...(guide.highlights.length > 0 ? [['quick-answer', 'Quick answer'] as const] : []),
-    ...(guide.figures.length > 0 ? [['at-a-glance', 'At a glance'] as const] : []),
     ['compare', 'Compare destinations'], ['affordability', 'Budget calculator'],
     ['destinations', 'Destination profiles'], ['cost', 'Cost scenarios'], ['taxes', 'Retirement taxes'],
     ['healthcare', 'Healthcare'], ['tradeoffs', 'Pros and cons'], ['methodology', 'Methodology'],
@@ -48,14 +50,14 @@ function sourceLinks(ids: string[], guide: Guide) {
   const sources = ids.flatMap(id => guide.sources.find(source => source.id === id) ?? []);
   if (sources.length === 0) return null;
   return <p className="retirement-caption">{sources.map((source, index) => <span key={source.id}>
-    {index > 0 && ' · '}<a href={source.url}>{source.title}</a>
+    {index > 0 && ' · '}<a href={source.url}>{source.title}</a>{source.period && ` (${source.period})`}
   </span>)}</p>;
 }
 
 function GuidePhoto({ image, hero }: { image: GuideImage; hero?: boolean }) {
-  return <figure className="retirement-photo">
+  return <figure className={`retirement-photo${image.kind === "map" ? " retirement-photo-map" : ""}${hero ? " retirement-hero-photo" : ""}`}>
     <Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority={hero}
-      sizes={hero ? '(max-width: 1200px) 100vw, 1200px' : '(max-width: 840px) 100vw, 450px'} />
+      sizes={hero ? '(max-width: 850px) 100vw, 620px' : '(max-width: 700px) 100vw, 450px'} />
     <figcaption><a href={image.sourceUrl}>{image.creator}</a> · <a href={image.licenseUrl}>{image.license}</a></figcaption>
   </figure>;
 }
@@ -102,15 +104,17 @@ const destinationFigures = [
 ] as const;
 
 function DestinationProfile({ destination, rank, guide }: { destination: RetirementDestination; rank: number; guide: Guide }) {
-  const mortgage = guide.tools.find(slug => slug !== 'mortgage-calculator' && slug.endsWith('-mortgage-calculator'));
+  const stateMortgage = guide.tools.find(slug => slug !== 'mortgage-calculator' && slug.endsWith('-mortgage-calculator'));
+  const mortgage = relatedTool(stateMortgage ?? 'mortgage-calculator', stateMortgage ? `Estimate a mortgage payment in ${guide.state}` : 'Estimate a mortgage payment');
   return <section id={destination.id} className={`retirement-destination${destination.image ? ' retirement-destination-with-image' : ''}`}>
     {destination.image && <GuidePhoto image={destination.image} />}
     <div>
-      <p className="retirement-label">{destination.geography}{destination.distinction && ` · ${destination.distinction}`}</p>
+      <p className="retirement-label">{guide.state} · {destination.geography}{destination.distinction && ` · ${destination.distinction}`}</p>
       <h3>{guide.selection === 'ranked' && `${rank}. `}{destination.name}</h3>
       <p>{destination.summary}</p>
+      <p className="retirement-suitability"><strong>{guide.selection === 'shortlist' ? 'Consider for' : 'Best suited for'}</strong> {destination.bestFor}</p>
       {Object.keys(destination.figures).length > 0 && <dl className="retirement-stat-grid retirement-profile-grid">
-        {destinationFigures.map(([key, label]) => <div key={key}><dt>{label}</dt><dd><GuideFigureValue figure={destination.figures[key]} guide={guide} /></dd></div>)}
+        {destinationFigures.filter(([key]) => destination.figures[key]).map(([key, label]) => <div key={key}><dt>{label}</dt><dd><GuideFigureValue figure={destination.figures[key]} guide={guide} /></dd></div>)}
       </dl>}
       <div className="retirement-profile-sections">
         {destination.profile.map(section => <div key={section.title}>
@@ -119,22 +123,30 @@ function DestinationProfile({ destination, rank, guide }: { destination: Retirem
         </div>)}
       </div>
       <Tradeoffs advantages={destination.advantages} drawbacks={destination.drawbacks} />
-      <p className="retirement-best-for"><strong>{guide.selection === 'shortlist' ? 'Compare for' : 'Best suited for'}</strong> {destination.bestFor}</p>
       {sourceLinks(destination.sources, guide)}
-      {mortgage && <p>{relatedTool(mortgage, `Estimate a mortgage payment in ${guide.state}`)}</p>}
+      {mortgage && <div className="retirement-housing-action"><Calculator size={20} aria-hidden="true" /><span>{mortgage}</span></div>}
     </div>
   </section>;
 }
 
 function BudgetComparison({ guide }: { guide: Guide }) {
-  return <div className="retirement-budget-comparison">{guide.budgets.map(scenario => {
-    const totals = calculateRetirementBudget({ housingStatus: scenario.housingStatus, ...scenario.expenses, socialSecurity: 0, pension: 0, withdrawals: 0, otherIncome: 0 });
-    return <section key={scenario.id}>
+  const budgets = guide.budgets.map(scenario => ({
+    scenario,
+    totals: calculateRetirementBudget({ housingStatus: scenario.housingStatus, ...scenario.expenses, socialSecurity: 0, pension: 0, withdrawals: 0, otherIncome: 0 }),
+  }));
+  const largest = Math.max(1, ...budgets.map(item => item.totals.monthlyExpenses));
+  return <div className="retirement-budget-comparison">{budgets.map(({ scenario, totals }) => (
+    <section key={scenario.id}>
       <h3>{scenario.label}</h3>
       <p className="retirement-scenario-total">{guideCurrency.format(totals.monthlyExpenses)} <span>per month</span></p>
-      <dl>{expenseFields.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{guideCurrency.format(scenario.expenses[key])}</dd></div>)}</dl>
-    </section>;
-  })}</div>;
+      <span className="retirement-expense-track" aria-hidden="true"><span style={{ width: `${totals.monthlyExpenses / largest * 100}%` }} /></span>
+      <p>{guideCurrency.format(totals.annualExpenses)} per year</p>
+      <LoadBudgetPreset id={scenario.id} label={scenario.label} />
+      <details><summary>View expenses</summary>
+        <dl>{expenseFields.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{guideCurrency.format(scenario.expenses[key])}</dd></div>)}</dl>
+      </details>
+    </section>
+  ))}</div>;
 }
 
 function GuideSchema({ guide }: { guide: Guide }) {
@@ -164,6 +176,7 @@ function GuideSchema({ guide }: { guide: Guide }) {
 export function RetirementGuide({ guide }: { guide: Guide }) {
   const draft = guide.status === 'draft';
   const otherGuides = publishedRetirementGuides.filter(item => item.slug !== guide.slug);
+  const figures = guide.figures.filter(item => item.figure || item.text);
   const paycheck = guide.tools.find(slug => slug !== 'paycheck-calculator' && slug.endsWith('-paycheck-calculator'));
   const words = [
     ...guide.intro, ...guide.destinations.flatMap(place => [place.summary, ...place.profile.flatMap(section => section.paragraphs), ...place.advantages, ...place.drawbacks]),
@@ -175,6 +188,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
     <GuideSchema guide={guide} />
     <header className="retirement-editorial">
       <nav aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/retirement/">Retirement Planning</Link><span aria-hidden="true">/</span><span aria-current="page">{guide.state}</span></nav>
+      <div className={`retirement-hero-layout${guide.hero ? " retirement-hero-has-photo" : ""}`}>
       <div className="retirement-editorial-copy">
         <p className="retirement-label">Retirement planning</p>
         <h1>{guide.title}</h1>
@@ -186,25 +200,42 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
             <p>Published <time dateTime={guide.editorial.publishedOn}>{date.format(new Date(guide.editorial.publishedOn))}</time>{guide.editorial.verifiedOn && <> · Verified <time dateTime={guide.editorial.verifiedOn}>{date.format(new Date(guide.editorial.verifiedOn))}</time></>}</p>
           </div>}
         <div className="retirement-editorial-actions"><span>{Math.max(1, Math.ceil(words / 220))} min read</span><RetirementShare title={guide.title} /></div>
+        <div className="retirement-hero-actions">
+          <a href="#compare" className="retirement-action retirement-action-secondary">Explore destinations <ArrowRight size={18} aria-hidden="true" /></a>
+          <a href="#affordability" className="retirement-action retirement-action-primary">Calculate your budget</a>
+        </div>
+      </div>
+      {guide.hero && <GuidePhoto image={guide.hero} hero />}
       </div>
     </header>
-    {guide.hero && <GuidePhoto image={guide.hero} hero />}
+    {figures.length > 0 && <Section id="at-a-glance" title={`${guide.state} retirement at a glance`}>
+      <dl className="retirement-stat-grid">{figures.map(({ label, figure, text }) => <div key={label}><dt>{label}</dt><dd>
+        {text ? <><strong className="retirement-stat-value">{text.value}</strong><span>{text.geography} · {text.period}</span>{sourceLinks([text.source], guide)}</> : <GuideFigureValue figure={figure} guide={guide} />}
+      </dd></div>)}</dl>
+    </Section>}
+    <RetirementBudgetPresets>
     <div className="retirement-layout">
       <aside className="retirement-sidebar"><RetirementGuideNavigation sections={sectionLinks(guide)} /></aside>
       <div className="retirement-main">
         <div className="retirement-intro">{guide.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
         {guide.highlights.length > 0 && <Section id="quick-answer" title="Where to start">
-          <dl className="retirement-stat-grid">{guide.highlights.map(pick => <div key={pick.label}><dt>{pick.label}</dt>
-            <dd><a href={`#${pick.destination}`}>{guide.destinations.find(place => place.id === pick.destination)?.name ?? pick.destination}</a><p>{pick.reason}</p></dd></div>)}</dl>
-        </Section>}
-        {guide.figures.length > 0 && <Section id="at-a-glance" title={`${guide.state} retirement at a glance`}>
-          <dl className="retirement-stat-grid">{guide.figures.map(({ label, figure, text }) => <div key={label}><dt>{label}</dt><dd>
-            {text ? <><strong className="retirement-stat-value">{text.value}</strong><span>{text.geography} · {text.period}</span>{sourceLinks([text.source], guide)}</> : <GuideFigureValue figure={figure} guide={guide} />}
-          </dd></div>)}</dl>
+          <div className="retirement-highlight-grid">{guide.highlights.map(pick => {
+            const place = guide.destinations.find(item => item.id === pick.destination);
+            if (!place) return null;
+            return <article className="retirement-highlight" key={pick.destination}>
+              {place.image && <GuidePhoto image={place.image} />}
+              <div className="retirement-highlight-copy">
+                <p className="retirement-label">{pick.label}</p>
+                <h3>{place.name}</h3>
+                <p>{pick.reason}</p>
+                <a className="retirement-action retirement-action-secondary" href={`#${place.id}`}>Explore {place.name}</a>
+              </div>
+            </article>;
+          })}</div>
         </Section>}
         <Section id="compare" title="Compare retirement destinations">
           {guide.selection === 'shortlist' && <p>Use this shortlist to compare cities and communities by what you want to research.</p>}
-          <DestinationComparison destinations={guide.destinations} ranked={guide.selection === 'ranked'} />
+          <DestinationComparison destinations={guide.destinations} ranked={guide.selection === 'ranked'} map={guide.map} />
         </Section>
         <Section id="affordability" title={`Can you afford to retire in ${guide.state}?`}>
           <p>Compare the income you expect to receive with your monthly expenses. Replace each illustrative amount with your own estimate. For a longer view, use the {relatedTool('retirement-calculator')} or estimate your housing payment with the {relatedTool('mortgage-calculator')}.</p>
@@ -214,11 +245,18 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
           {guide.destinations.map((destination, index) => <DestinationProfile key={destination.id} destination={destination} rank={index + 1} guide={guide} />)}
         </Section>
         <Section id="cost" title={`Cost of retiring in ${guide.state}`}>
-          <p>These hypothetical budgets show how housing arrangements could affect monthly spending. Each total adds the expenses shown. Select any scenario in the <a href="#affordability">budget calculator</a> to edit its amounts.</p>
+          <p>These hypothetical budgets show how housing arrangements could affect monthly spending. Each total adds the expenses shown. Load a scenario into the budget calculator to edit its amounts.</p>
           <BudgetComparison guide={guide} />
         </Section>
         <Section id="taxes" title={`${guide.state} retirement taxes`}>
-          <ReadSections sections={guide.tax} guide={guide} />
+          <table className="retirement-tax-table">
+            <caption>Use the official guidance for your tax year.</caption>
+            <thead><tr><th scope="col">Topic</th><th scope="col">What to check</th></tr></thead>
+            <tbody>{guide.tax.map(item => <tr key={item.title}>
+              <th scope="row">{item.title}</th>
+              <td>{item.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{sourceLinks(item.sources, guide)}</td>
+            </tr>)}</tbody>
+          </table>
           {paycheck && <p>Still working part time? Estimate what you’ll take home with the {relatedTool(paycheck)}.</p>}
         </Section>
         <Section id="healthcare" title="Healthcare and retirement"><ReadSections sections={guide.healthcare} guide={guide} /></Section>
@@ -231,12 +269,16 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
         </Section>
         <Section id="related-tools" title="Related financial calculators">
           <ul className="retirement-tool-links">{guide.tools.map(slug => {
-            const link = relatedTool(slug);
-            return link && <li key={slug}>{link}</li>;
+            const tool = getCalculator(slug);
+            if (!tool || tool.status !== 'live') return null;
+            return <li key={slug}><Link href={calculatorPath(tool)}><Calculator size={20} aria-hidden="true" />
+              <span><strong>{tool.name}</strong><span>{tool.description}</span></span>
+            </Link></li>;
           })}</ul>
         </Section>
         {otherGuides.length > 0 && <Section id="related-guides" title="Compare other states">
-          <ul className="retirement-tool-links">{otherGuides.map(item => <li key={item.slug}><Link href={retirementGuidePath(item)}>{item.state}</Link></li>)}</ul>
+          <ul className="retirement-state-links">{otherGuides.map(item => <li key={item.slug}><Link href={retirementGuidePath(item)}>{item.state}</Link></li>)}</ul>
+          <p><Link href="/retirement/#retirement-guides">Browse all state retirement guides</Link></p>
         </Section>}
         <Section id="faq" title="Frequently asked questions">
           {guide.faqs.map(faq => <details className="retirement-faq" key={faq.question}>
@@ -255,5 +297,6 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
         </Section>
       </div>
     </div>
+    </RetirementBudgetPresets>
   </article>;
 }

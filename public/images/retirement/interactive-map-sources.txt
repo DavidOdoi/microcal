@@ -1,0 +1,30 @@
+MicroFinancePost retirement guide interactive map data
+
+State outlines adapt the U.S. Census Bureau's 2017 cartographic boundary
+data, redistributed by us-atlas 3.0.1. Boundaries were projected and fitted
+to each state reference view. Points indicate estimated place centers.
+
+https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html
+https://github.com/topojson/us-atlas
+
+Place coordinates are adapted from the GeoNames Gazetteer via cities.json
+1.1.66. Records were selected by state and name, then projected and rounded.
+This data is licensed under CC BY 4.0.
+https://www.geonames.org/
+https://github.com/lutangar/cities.json
+https://creativecommons.org/licenses/by/4.0/
+
+us-atlas ISC license
+Copyright 2013-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.

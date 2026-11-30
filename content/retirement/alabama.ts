@@ -1,3 +1,4 @@
+import map from './alabama-map.json';
 import type { RetirementDestination, RetirementGuide } from '@/lib/retirement-guide-types';
 
 const destinations: RetirementDestination[] = [
@@ -167,6 +168,7 @@ export const alabamaRetirementGuide: RetirementGuide = {
     "This guide explores ten Alabama retirement destinations and the financial considerations associated with each.",
   ],
   selection: 'shortlist',
+  map: { outline: map.outline, points: Object.fromEntries(Object.entries(map.points).map(([id, point]) => [id, [point[0], point[1]] as const])) },
   destinations,
   highlights: [
     { destination: 'huntsville', label: 'Urban amenities', reason: 'Consider Huntsville if you want to live near shopping, healthcare and everyday services.' },
@@ -177,12 +179,20 @@ export const alabamaRetirementGuide: RetirementGuide = {
   figures: [],
   budgets: [
     {
-      id: 'single-renter', label: 'Single retiree renting', housingStatus: 'renting',
+      id: 'single-renter', label: 'Single retiree renting', housingStatus: 'renting', monthlyIncome: 3000,
       expenses: { housing: 1000, propertyTax: 0, insurance: 50, hoa: 0, healthcare: 350, utilities: 200, groceries: 350, transportation: 300, entertainment: 0, otherExpenses: 300 },
     },
     {
-      id: 'couple-renting', label: 'Retired couple renting', housingStatus: 'renting',
+      id: 'couple-renting', label: 'Retired couple renting', housingStatus: 'renting', monthlyIncome: 4200,
       expenses: { housing: 1300, propertyTax: 0, insurance: 75, hoa: 0, healthcare: 700, utilities: 250, groceries: 600, transportation: 450, entertainment: 0, otherExpenses: 450 },
+    },
+    {
+      id: 'mortgaged-home', label: 'Single homeowner with a mortgage', housingStatus: 'mortgage', monthlyIncome: 3000,
+      expenses: { housing: 1000, propertyTax: 100, insurance: 150, hoa: 0, healthcare: 350, utilities: 225, groceries: 350, transportation: 300, entertainment: 125, otherExpenses: 300 },
+    },
+    {
+      id: 'paid-off-home', label: 'Single mortgage-free homeowner', housingStatus: 'mortgage-free', monthlyIncome: 3000,
+      expenses: { housing: 0, propertyTax: 100, insurance: 150, hoa: 0, healthcare: 350, utilities: 225, groceries: 350, transportation: 300, entertainment: 125, otherExpenses: 300 },
     },
   ],
   tax: [
