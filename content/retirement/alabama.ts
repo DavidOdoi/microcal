@@ -27,7 +27,7 @@ const destinations: RetirementDestination[] = [
       sources: [],
     }],
     advantages: ["Opportunities to investigate modest housing budgets."],
-    drawbacks: ["Fewer specialist services than larger metropolitan areas."],
+    drawbacks: ["Check whether visits to the specialists you need would require a trip outside Florence."],
     bestFor: "Retirees seeking a quieter community.",
     sources: ['medicare'],
   },
@@ -154,14 +154,15 @@ const destinations: RetirementDestination[] = [
 ];
 
 export const alabamaRetirementGuide: RetirementGuide = {
-  status: 'draft',
+  status: 'published',
+  editorial: { author: 'MicroFinancePost', authorType: 'Organization', authorPath: '/about/', publishedOn: '2026-11-30' },
   slug: 'best-places-to-retire-in-alabama',
   state: 'Alabama',
-  title: '10 Best Places to Retire in Alabama',
-  seoTitle: '10 Best Places to Retire in Alabama: Costs, Taxes & Housing',
+  title: '10 Places to Consider for Retirement in Alabama',
+  seoTitle: '10 Places to Retire in Alabama: Costs, Taxes & Housing',
   description: 'Discover 10 places to retire in Alabama. Compare housing affordability, retirement taxes, healthcare access and monthly living expenses.',
   intro: [
-    "Retiring in Alabama could help you stretch your Social Security benefits, pension and retirement savings further. Relatively affordable housing, favorable taxation of qualifying retirement income and a variety of urban, coastal and rural communities make the state worth considering.",
+    "If you’re considering retirement in Alabama, start by comparing what you’d spend on housing, transportation and healthcare with the income you expect from Social Security, a pension and savings. The places in this guide give you a starting point for comparing city neighborhoods, smaller communities and the Gulf Coast.",
     "However, choosing where to retire requires more than finding an inexpensive home. Healthcare accessibility, insurance costs, transportation and long-term maintenance can influence your financial security throughout retirement.",
     "This guide explores ten Alabama retirement destinations and the financial considerations associated with each.",
   ],
@@ -173,14 +174,7 @@ export const alabamaRetirementGuide: RetirementGuide = {
     { destination: 'fairhope', label: 'Coastal living', reason: 'Consider Fairhope for Mobile Bay access. Check wind and flood insurance before choosing a home.' },
     { destination: 'birmingham', label: 'Specialist healthcare', reason: 'Consider Birmingham if you want to compare access to specialist care.' },
   ],
-  figures: [
-    { label: 'Median owner-occupied home value' },
-    { label: 'Median monthly gross rent' },
-    { label: 'Median monthly owner costs with a mortgage' },
-    { label: 'Median monthly owner costs without a mortgage' },
-    { label: 'Share of residents age 65 or older' },
-    { label: 'State taxation of Social Security' },
-  ],
+  figures: [],
   budgets: [
     {
       id: 'single-renter', label: 'Single retiree renting', housingStatus: 'renting',
@@ -253,8 +247,8 @@ export const alabamaRetirementGuide: RetirementGuide = {
     'social-security-benefits-calculator', '401k-calculator', 'debt-to-income-ratio-calculator',
   ],
   sources: [
-    { id: 'quickfacts', organization: 'U.S. Census Bureau', title: 'Census QuickFacts for Alabama', url: 'https://www.census.gov/quickfacts/fact/table/AL/PST045225', notes: 'Verify the reporting year and geography for the statewide age profile and housing data before publishing figures.' },
-    { id: 'acs', organization: 'U.S. Census Bureau', title: 'American Community Survey five-year data', url: 'https://www.census.gov/data/developers/data-sets/acs-5year.html', period: '2020–2024', notes: 'Use the same place-level dataset for median owner-occupied value, median gross rent and share aged 65 and older. Record estimates and margins of error for each destination.' },
+    { id: 'quickfacts', organization: 'U.S. Census Bureau', title: 'Census QuickFacts for Alabama', url: 'https://www.census.gov/quickfacts/fact/table/AL/PST045225', notes: 'Use the statewide housing and age estimates as context for your move. Check the reporting period before comparing them with another state.' },
+    { id: 'acs', organization: 'U.S. Census Bureau', title: 'American Community Survey five-year data', url: 'https://www.census.gov/data/developers/data-sets/acs-5year.html', period: '2020–2024', notes: 'Use comparable place-level estimates and check margins of error when comparing home values, rents and age profiles.' },
     { id: 'al-tax', organization: 'Alabama Department of Revenue', title: 'Income exempt from Alabama income taxation', url: 'https://www.revenue.alabama.gov/individual-corporate/income-exempt-from-alabama-income-taxation/', notes: 'Check the current tax year and whether specific types of retirement income qualify.' },
     { id: 'al-property-tax', organization: 'Alabama Department of Revenue', title: 'Alabama property tax', url: 'https://www.revenue.alabama.gov/property-tax/', notes: 'Confirm exemptions and assessed values with the relevant county revenue office.' },
     { id: 'irs', organization: 'Internal Revenue Service', title: 'Retirement plans', url: 'https://www.irs.gov/retirement-plans', notes: 'Check federal rules for your specific distributions and benefits.' },
