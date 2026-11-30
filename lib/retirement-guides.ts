@@ -1,7 +1,8 @@
+import { alabamaRetirementGuide } from '@/content/retirement/alabama';
 import { arizonaRetirementGuide } from '@/content/retirement/arizona';
 import type { RetirementGuide } from './retirement-guide-types';
 
-const guides: RetirementGuide[] = [arizonaRetirementGuide];
+const guides: RetirementGuide[] = [alabamaRetirementGuide, arizonaRetirementGuide];
 
 export const retirementGuidePath = (guide: Pick<RetirementGuide, 'slug'>) => `/${guide.slug}/`;
 

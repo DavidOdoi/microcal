@@ -22,6 +22,12 @@ The Arizona guide is published as an unranked planning guide. Run `npm run dev` 
 
 The definitive types live in `lib/retirement-guide-types.ts`. The calculator sums the monthly amounts entered and annualizes by multiplying by 12. A mortgage-free scenario excludes mortgage payments while retaining all other expenses. The results show budget cash flow.
 
+## Alabama draft
+
+Preview `/best-places-to-retire-in-alabama/` with `npm run dev`. The draft uses the first state's content from the supplied batch, including both editable rental scenarios.
+
+The batch gives statewide candidates of $209,900 for median owner-occupied home value, $1,007 for median gross rent, $1,433 for median monthly owner costs with a mortgage, $447 for owner costs without a mortgage, and 19.4% for the share aged 65 or older. Check each against Census QuickFacts or the corresponding ACS table and record its reporting period. Verify comparable city-level housing and age data, Alabama's tax treatment by income type, and photo reuse rights before publication. Use actual destination photographs for the hero and ten profiles.
+
 ## Arizona research for a future data edition
 
 - Retrieve comparable ACS estimates and margins of error for Arizona and the exact places in the shortlist. Document missing values and use a defensible approach for property taxes and any estimated retirement budget.
