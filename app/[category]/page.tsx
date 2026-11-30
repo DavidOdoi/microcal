@@ -6,9 +6,13 @@ import { PageHero } from '@/components/site/PageHero';
 import { articleLabels, categoryArticlePath, categoryArticles } from '@/lib/category-articles';
 import { calculatorsIn, categories, getCategory } from '@/lib/site-data';
 import type { Metadata } from 'next';
+import { RetirementGuide, retirementMetadata } from '@/components/retirement/RetirementGuide';
+import { getRetirementGuide, publishedRetirementGuides, retirementGuidePath } from '@/lib/retirement-guides';
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const { category } = await params;
+  const guide = getRetirementGuide(category);
+  if (guide) return retirementMetadata(guide);
   const found = getCategory(category);
   if (!found) return { title: 'Topic not found — MicroFinancePost', robots: { index: false } };
   const title = `${found.name} Calculators & Guides — MicroFinancePost`;
@@ -17,6 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
+  const guide = getRetirementGuide(category);
+  if (guide) return <RetirementGuide guide={guide} />;
   const found = getCategory(category);
 
   if (!found) {
@@ -62,6 +68,17 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             </section>
           )}
 
+          {category === 'retirement' && publishedRetirementGuides.length > 0 && (
+            <section>
+              <h2 className="section-title extra-space">Retirement destination guides</h2>
+              <div className="card-grid">
+                {publishedRetirementGuides.map(guide => <Link key={guide.slug} href={retirementGuidePath(guide)} className="card-interactive">
+                  <h3 className="text-xl font-semibold text-foreground">{guide.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{guide.description}</p>
+                </Link>)}
+              </div>
+            </section>
+          )}
           <h2 className="section-title extra-space">Key topics</h2>
           <div className="topics-grid">
             {found.topics.map((topic, index) => (

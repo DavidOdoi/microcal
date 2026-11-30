@@ -1,0 +1,30 @@
+# Retirement destination guides
+
+The Arizona guide is an editorial draft. Run `npm run dev` and open `/best-places-to-retire-in-arizona/` to preview it. The draft route returns 404 in the production build and has no entries in the sitemap or public guide directories. Development sends `noindex, nofollow` for the preview.
+
+## Adding a state
+
+1. Copy `arizona.ts` to a new state data file and register it in `lib/retirement-guides.ts`. Use `best-places-to-retire-in-<state>` as its unique root slug. Keep the guide in draft while checking sources and previewing the layout.
+2. Add destination records with stable fragment IDs, geographic definitions, evidence-backed descriptions, and three state-specific FAQ entries. Use `shortlist` unless comparable evidence supports ranking. For a ranking, store the destinations in published order and describe the measures, weights and missing-data treatment in the methodology.
+3. Record each figure with a value, unit, place, reporting period, source ID, verification date and any calculation assumptions. Leave unavailable fields undefined. Add the underlying dataset or publication to `sources` and reference its ID wherever the guide uses it.
+4. Store licensed destination photography locally and provide the intrinsic size, descriptive alt text, creator, source URL and license. Supply a hero photo for the article and its share card. Make each hypothetical budget editable through the calculator presets. Use existing calculator slugs in `tools`.
+5. After editorial approval, set the status to `published` and supply the actual author, publication and verification dates. Include a reviewer only if qualified and genuinely involved. The root URL, canonical, Article and breadcrumb markup, share metadata, sitemap and retirement directory all use the same record.
+
+## Content schema
+
+| Type | Data |
+| --- | --- |
+| `RetirementGuide` | Status and editorial metadata, state and slug, SEO copy, hero, highlights, statewide figures, destination list, budget scenarios, tax and health sections, methodology, related calculators, FAQs and sources |
+| `RetirementDestination` | Stable ID, name and geography, picture credit, priority filters, comparable figures, healthcare access, profile sections, tradeoffs and source references |
+| `GuideFigure` | Value, unit, geography, reporting period, source ID, date verified and assumptions |
+| `GuideSource` | Organization, publication, URL, period, verification date and notes |
+| `BudgetScenario` | Housing status and itemized illustrative monthly expenses |
+
+The definitive types live in `lib/retirement-guide-types.ts`. The calculator sums the monthly amounts entered and annualizes by multiplying by 12. A mortgage-free scenario excludes mortgage payments while retaining all other expenses. The results show budget cash flow.
+
+## Arizona research before publication
+
+- Retrieve comparable ACS estimates and margins of error for Arizona and the exact places in the shortlist. Document missing values and use a defensible approach for property taxes and any estimated retirement budget.
+- Verify the applicable Arizona tax-year instructions and official guidance on retirement income, gains, property tax and transaction privilege tax.
+- Verify healthcare access for each destination using Medicare or other official provider data, with dates, coverage caveats and a documented access method. Add relevant city-level transportation, climate and housing information.
+- License and credit the hero and destination photos. Complete the 1,800–2,500 word editorial guide and verify each recommendation. Record the real byline, publication and verification dates at editorial approval.
