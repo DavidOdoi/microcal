@@ -13,11 +13,25 @@ const places = [
   ['yuma', 'Yuma', 'city', 'Check a year of property operating costs and how your planned activities change between seasons.', 'Climate research', 'Confirm that recurring services are available year-round under your coverage.', 'Ask for recent utility bills and consider how you would get around during the hottest part of the day.'],
 ] as const;
 
+const planningNotes: Record<string, string> = {
+  tucson: 'On a scouting trip, try the route from each candidate home to the pharmacy or doctor you would use most. Repeat the trip at your usual appointment time. If you expect to stop driving, run that same trip using the alternatives you would have.',
+  prescott: 'Before budgeting for a purchase, ask who maintains the road and whether exterior upkeep falls to you. A lower asking price can be offset by repairs. Compare your home inspection estimates and annual insurance quotes alongside the purchase price.',
+  scottsdale: 'For any property with an association fee, list the expenses it covers and compare those with the expenses you would pay directly in another home. A low quoted payment can leave you underbudgeted if the monthly fee or an upcoming assessment is excluded.',
+  'green-valley': 'If you’re comparing communities with shared facilities, ask to see the current fee schedule and whether payment is mandatory. Make a second budget for the same home without paid activities so you can see which costs you actually control.',
+  mesa: 'Start by picking the errands that you expect to do every week. Map those trips from a few addresses rather than applying one transportation budget across the city. Include parking, rideshare costs or a second vehicle only when your routine calls for it.',
+  peoria: 'Compare at least two addresses using the same list of errands and appointments. A home that fits the housing budget may leave fewer options when a family member needs the car. Include what a backup trip would cost and how readily you could arrange it.',
+  'sun-city': 'Ask which features of the individual home you can change if mobility needs shift. List the improvements you’d want, such as a level entrance or a zero-threshold shower, and ask for quotes before counting on a renovation to fit your budget.',
+  flagstaff: 'Compare how much you would spend over a full year. Request past heating and utility bills for the specific home, and ask how snow removal or winter access is handled. Include a repair reserve if those responsibilities come with the property.',
+  sedona: 'Think through an ordinary week as well as the activities you hope to do after moving. Price routine trips to appointments and grocery stores, then compare the cost of living close to recreation with the cost of driving there occasionally.',
+  yuma: 'Ask for utility bills from both summer and winter and build the annual total into your monthly budget. If you plan to spend part of the year elsewhere, include overlapping housing costs and check how you would keep up with prescriptions and appointments.',
+};
+
 const destinations: RetirementDestination[] = places.map(([id, name, geography, summary, priority, care, living]) => ({
   id, name, geography, summary, figures: {}, priorities: [priority],
   profile: [
     { title: 'Housing and daily living', paragraphs: [living], sources: [] },
-    { title: 'Healthcare access', paragraphs: [care], sources: [] },
+    { title: 'Healthcare access', paragraphs: [care], sources: ['care-compare'] },
+    { title: 'What to check on a visit', paragraphs: [planningNotes[id]], sources: [] },
   ],
   advantages: [], drawbacks: [],
   bestFor: priority,
@@ -25,21 +39,20 @@ const destinations: RetirementDestination[] = places.map(([id, name, geography, 
 }));
 
 export const arizonaRetirementGuide: RetirementGuide = {
-  status: 'draft',
+  status: 'published',
+  editorial: { author: 'MicroFinancePost', authorType: 'Organization', authorPath: '/about/', publishedOn: '2026-11-30' },
   slug: 'best-places-to-retire-in-arizona',
   state: 'Arizona',
-  title: '10 Best Places to Retire in Arizona',
-  seoTitle: '10 Best Places to Retire in Arizona | MicroFinancePost',
+  title: '10 Places to Consider for Retirement in Arizona',
+  seoTitle: '10 Places to Retire in Arizona and How to Compare Them | MicroFinancePost',
   description: 'Compare housing, healthcare, taxes and day-to-day expenses for retirement in Arizona and build your own retirement budget.',
   intro: [
     'What would your retirement income actually cover in Arizona? Start with the housing you can afford, the care you need and the trips you would make every week. Then use the budget calculator to see how those choices fit together.',
+    'The ten places below are starting points for a shortlist. Use the same assumptions for each place so your decision reflects the home you would choose and the services you would use.',
     'Start with a realistic housing quote and build outward. A home with a smaller payment could require a larger transportation budget. A more expensive rental could be cheaper overall if it places you close to clinicians and everyday services. Compare the full monthly cost for each address you’re considering.',
   ],
   highlights: [],
-  figures: [
-    { label: 'Median home value' }, { label: 'Median gross rent' }, { label: 'State income tax rate' },
-    { label: 'Social Security tax treatment' }, { label: 'Median monthly housing costs' }, { label: 'Residents age 65 and older' },
-  ],
+  figures: [],
   selection: 'shortlist',
   destinations,
   budgets: [
@@ -65,9 +78,9 @@ export const arizonaRetirementGuide: RetirementGuide = {
       { label: 'Transportation and accessibility', weight: 10 }, { label: 'Lifestyle considerations', weight: 5 },
     ],
     paragraphs: [
-      'Arizona is currently an unranked research shortlist. The priorities are prompts for comparing places. Evidence-based picks require verified figures for the exact places shown.',
-      'Before ranking, use comparable measures from the same reporting period and geographic level. Clearly identify incorporated cities and Census-designated places. A county or metro figure can provide context when labeled separately. Keep missing measures visible and leave a destination unscored when comparable evidence is insufficient.',
-      'For a future ranked edition, normalize comparable measures on a common scale, with direction set consistently so that a higher normalized value is better. Explain how each factor is measured and publish any changes to the weights shown here. Use documented access measures, with the ability to reach routine care distinguished from the presence of a hospital.',
+      'The destinations are presented as an unranked shortlist. The research focus identifies a question to ask about each place. It does not say that a city outperforms another on housing, transportation, healthcare or any other measure.',
+      'When you compare Census estimates, use the same reporting period and check the geographic definition. Green Valley and Sun City are Census-designated places. A countywide or metro-area median covers a broader housing market. Use it as context for the region and get current quotes for the address you are considering.',
+      'The weights below are a suggested starting point for your own decision. You can give healthcare a higher weight if you need regular specialist visits, for example. Rate actual locations using the same criteria, leave unknowns blank, and revisit your comparison after you have housing quotes and have tested the trips you would make regularly.',
     ],
   },
   faqs: [
@@ -80,11 +93,11 @@ export const arizonaRetirementGuide: RetirementGuide = {
     'social-security-benefits-calculator', 'compound-interest-calculator', 'debt-to-income-ratio-calculator', 'mortgage-calculator',
   ],
   sources: [
-    { id: 'acs', organization: 'U.S. Census Bureau', title: 'American Community Survey five-year data', url: 'https://www.census.gov/data/developers/data-sets/acs-5year.html', notes: 'Verify housing estimates and age counts at state and place levels. Record margins of error and whether an estimate describes all households, owners or renters.' },
-    { id: 'azdor', organization: 'Arizona Department of Revenue', title: 'Individual income tax forms', url: 'https://azdor.gov/forms/individual', notes: 'Check instructions, eligibility and applicable tax year for every retirement income claim.' },
+    { id: 'acs', organization: 'U.S. Census Bureau', title: 'American Community Survey five-year data', url: 'https://www.census.gov/data/developers/data-sets/acs-5year.html', notes: 'Look up state and place estimates separately. Margins of error and the population covered by a measure matter when comparing places.' },
+    { id: 'azdor', organization: 'Arizona Department of Revenue', title: 'Individual income tax forms', url: 'https://azdor.gov/forms/individual', notes: 'Use the instructions for the relevant tax year to check how each kind of retirement income is treated.' },
     { id: 'az-tax-rates', organization: 'Arizona Department of Revenue', title: 'Transaction privilege tax rates', url: 'https://azdor.gov/business/transaction-privilege-tax/tax-rate-table', notes: 'Use the appropriate jurisdiction and transaction category when documenting taxes on purchases.' },
     { id: 'irs', organization: 'Internal Revenue Service', title: 'Retirement plans', url: 'https://www.irs.gov/retirement-plans', notes: 'Check applicable rules for retirement distributions and benefits.' },
-    { id: 'care-compare', organization: 'Centers for Medicare & Medicaid Services', title: 'Medicare Care Compare', url: 'https://www.medicare.gov/care-compare/', notes: 'Record the provider type, geography and reporting date. Confirm plan network and availability separately.' },
+    { id: 'care-compare', organization: 'Centers for Medicare & Medicaid Services', title: 'Medicare Care Compare', url: 'https://www.medicare.gov/care-compare/', notes: 'Look up providers and facilities near a specific address. Confirm the plan network and whether a provider is accepting patients.' },
     { id: 'medicare-costs', organization: 'Centers for Medicare & Medicaid Services', title: 'What does Medicare cost?', url: 'https://www.medicare.gov/basics/costs/medicare-costs', notes: 'Separate premiums, deductibles, copayments and location-specific plan details.' },
   ],
 };

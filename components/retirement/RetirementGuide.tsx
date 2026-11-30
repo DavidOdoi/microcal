@@ -24,7 +24,8 @@ export function retirementMetadata(guide: Guide): Metadata {
     title, description, alternates: { canonical: url },
     openGraph: {
       title, description, url, type: 'article', publishedTime: guide.editorial.publishedOn,
-      modifiedTime: guide.editorial.verifiedOn > guide.editorial.publishedOn ? guide.editorial.verifiedOn : guide.editorial.publishedOn, authors: [guide.editorial.author],
+      ...(guide.editorial.verifiedOn && { modifiedTime: guide.editorial.verifiedOn > guide.editorial.publishedOn ? guide.editorial.verifiedOn : guide.editorial.publishedOn }),
+      authors: [guide.editorial.author],
       ...(hero && { images: [{ url: hero.src, width: hero.width, height: hero.height, alt: hero.alt }] }),
     },
   };
@@ -33,7 +34,8 @@ export function retirementMetadata(guide: Guide): Metadata {
 function sectionLinks(guide: Guide) {
   return [
     ...(guide.highlights.length > 0 ? [['quick-answer', 'Quick answer'] as const] : []),
-    ['at-a-glance', 'At a glance'], ['compare', 'Compare destinations'], ['affordability', 'Budget calculator'],
+    ...(guide.figures.length > 0 ? [['at-a-glance', 'At a glance'] as const] : []),
+    ['compare', 'Compare destinations'], ['affordability', 'Budget calculator'],
     ['destinations', 'Destination profiles'], ['cost', 'Cost scenarios'], ['taxes', 'Retirement taxes'],
     ['healthcare', 'Healthcare'], ['tradeoffs', 'Pros and cons'], ['methodology', 'Methodology'],
     ['related-tools', 'Related calculators'],
@@ -117,7 +119,7 @@ function DestinationProfile({ destination, rank, guide }: { destination: Retirem
         </div>)}
       </div>
       <Tradeoffs advantages={destination.advantages} drawbacks={destination.drawbacks} />
-      <p className="retirement-best-for"><strong>{guide.status === 'draft' ? 'Compare for' : 'Best suited for'}</strong> {destination.bestFor}</p>
+      <p className="retirement-best-for"><strong>{guide.selection === 'shortlist' ? 'Compare for' : 'Best suited for'}</strong> {destination.bestFor}</p>
       {sourceLinks(destination.sources, guide)}
       {mortgage && <p>{relatedTool(mortgage, `Estimate a mortgage payment in ${guide.state}`)}</p>}
     </div>
@@ -143,7 +145,7 @@ function GuideSchema({ guide }: { guide: Guide }) {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Article', headline: guide.title, description: guide.description, mainEntityOfPage: url, datePublished: publishedOn,
-        dateModified: verifiedOn > publishedOn ? verifiedOn : publishedOn, author: { '@type': authorType ?? 'Person', name: author, ...(authorPath && { url: new URL(authorPath, root).href }) },
+        ...(verifiedOn && { dateModified: verifiedOn > publishedOn ? verifiedOn : publishedOn }), author: { '@type': authorType ?? 'Person', name: author, ...(authorPath && { url: new URL(authorPath, root).href }) },
         publisher: { '@type': 'Organization', name: 'MicroFinancePost', url: root },
         ...(guide.hero && { image: new URL(guide.hero.src, root).href }) },
       { '@type': 'BreadcrumbList', itemListElement: [
@@ -181,7 +183,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
           <div className="retirement-byline">
             <p>By {guide.editorial.authorPath ? <Link href={guide.editorial.authorPath}>{guide.editorial.author}</Link> : guide.editorial.author}</p>
             {guide.editorial.reviewer && <p>Reviewed by {guide.editorial.reviewer.url ? <a href={guide.editorial.reviewer.url}>{guide.editorial.reviewer.name}</a> : guide.editorial.reviewer.name}, {guide.editorial.reviewer.credential}</p>}
-            <p>Published <time dateTime={guide.editorial.publishedOn}>{date.format(new Date(guide.editorial.publishedOn))}</time> · Verified <time dateTime={guide.editorial.verifiedOn}>{date.format(new Date(guide.editorial.verifiedOn))}</time></p>
+            <p>Published <time dateTime={guide.editorial.publishedOn}>{date.format(new Date(guide.editorial.publishedOn))}</time>{guide.editorial.verifiedOn && <> · Verified <time dateTime={guide.editorial.verifiedOn}>{date.format(new Date(guide.editorial.verifiedOn))}</time></>}</p>
           </div>}
         <div className="retirement-editorial-actions"><span>{Math.max(1, Math.ceil(words / 220))} min read</span><RetirementShare title={guide.title} /></div>
       </div>
@@ -195,11 +197,11 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
           <dl className="retirement-stat-grid">{guide.highlights.map(pick => <div key={pick.label}><dt>{pick.label}</dt>
             <dd><a href={`#${pick.destination}`}>{guide.destinations.find(place => place.id === pick.destination)?.name ?? pick.destination}</a><p>{pick.reason}</p></dd></div>)}</dl>
         </Section>}
-        <Section id="at-a-glance" title={`${guide.state} retirement at a glance`}>
+        {guide.figures.length > 0 && <Section id="at-a-glance" title={`${guide.state} retirement at a glance`}>
           <dl className="retirement-stat-grid">{guide.figures.map(({ label, figure, text }) => <div key={label}><dt>{label}</dt><dd>
             {text ? <><strong className="retirement-stat-value">{text.value}</strong><span>{text.geography} · {text.period}</span>{sourceLinks([text.source], guide)}</> : <GuideFigureValue figure={figure} guide={guide} />}
           </dd></div>)}</dl>
-        </Section>
+        </Section>}
         <Section id="compare" title="Compare retirement destinations">
           {guide.selection === 'shortlist' && <p>Use this shortlist to compare cities and communities by what you want to research.</p>}
           <DestinationComparison destinations={guide.destinations} ranked={guide.selection === 'ranked'} />
@@ -241,10 +243,12 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
             <summary>{faq.question}</summary><p>{faq.answer}</p>{sourceLinks(faq.sources, guide)}
           </details>)}
         </Section>
-        <Section id="sources" title="Sources and editorial notes">
+        <Section id="sources" title="Sources and planning resources">
           <ul className="retirement-source-list">{guide.sources.map(source => <li key={source.id} id={`source-${source.id}`}>
             <strong>{source.organization}</strong><p><a href={source.url}>{source.title}</a></p>
-            <p className="retirement-caption">{source.period && `${source.period} · `}{source.verifiedOn ? `Verified ${date.format(new Date(source.verifiedOn))}` : 'Verification pending'}</p>
+            {(source.period || source.verifiedOn) && <p className="retirement-caption">
+              {[source.period, source.verifiedOn && `Verified ${date.format(new Date(source.verifiedOn))}`].filter(Boolean).join(' · ')}
+            </p>}
             <p>{source.notes}</p>
           </li>)}</ul>
           <p className="retirement-caption">This guide and calculator are for education. Check costs, tax treatment and coverage for your situation before making retirement decisions.</p>

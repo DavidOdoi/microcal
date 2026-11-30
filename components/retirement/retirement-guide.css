@@ -59,6 +59,7 @@
 .retirement-comparison th, .retirement-comparison td { padding: .7rem .45rem; border-bottom: 1px solid var(--guide-rule); vertical-align: top; overflow-wrap: anywhere; }
 .retirement-cell-label { display: none; }
 .retirement-comparison thead { background: var(--guide-tint); }
+.retirement-comparison-planning thead th:last-child { width: 54%; }
 .retirement-comparison tbody tr:nth-child(even) { background: #f8faf7; }
 .retirement-calculator { margin-top: 1rem; }
 .retirement-calculator .finance-input-panel, .retirement-calculator .finance-results-panel { min-width: 0; }
@@ -106,6 +107,7 @@
   .retirement-comparison tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .55rem .7rem; margin-bottom: .65rem; border: 1px solid var(--guide-rule); }
   .retirement-comparison tbody th { display: block; grid-column: 1 / -1; font-size: 1rem; grid-row: 1; }
   .retirement-comparison tbody td { display: block; border-bottom: 0; }
+  .retirement-comparison-planning tbody td:last-child { grid-column: 1 / -1; }
   .retirement-cell-label { display: block; color: var(--guide-muted); font-size: .77rem; font-weight: 700; }
   .retirement-destination-with-image, .retirement-budget-comparison { grid-template-columns: minmax(0, 1fr); }
   .retirement-destination-with-image:nth-of-type(even) .retirement-photo { order: 0; }

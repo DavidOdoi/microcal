@@ -194,3 +194,20 @@ test('homepage exposes the new icon formats and working calculator labels', asyn
     assert.ok((await response.arrayBuffer()).byteLength > 100, path);
   }
 });
+
+test('Arizona retirement guide publishes at one canonical URL from the retirement directory', async () => {
+  const path = '/best-places-to-retire-in-arizona/';
+  const [page, retirement, sitemap] = await Promise.all([
+    fetch(new URL(path, baseUrl), { redirect: 'manual' }),
+    fetch(new URL('/retirement/', baseUrl)),
+    fetch(new URL('/sitemap.xml', baseUrl)),
+  ]);
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.ok(html.includes(`<link rel="canonical" href="${origin}${path}"`));
+  assert.match(html, /<h1>10 Places to Consider for Retirement in Arizona<\/h1>/);
+  assert.doesNotMatch(html, /noindex|Editorial preview|Verification pending/);
+  assert.match(html, /"@type":"ItemList"[^<]*"itemListOrder":"https:\/\/schema.org\/ItemListUnordered"/);
+  assert.ok((await retirement.text()).includes(`href="${path}"`));
+  assert.equal((await sitemap.text()).split(`<loc>${origin}${path}</loc>`).length, 2);
+});

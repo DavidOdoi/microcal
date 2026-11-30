@@ -1,6 +1,6 @@
 # Retirement destination guides
 
-The Arizona guide is an editorial draft. Run `npm run dev` and open `/best-places-to-retire-in-arizona/` to preview it. The draft route returns 404 in the production build and has no entries in the sitemap or public guide directories. Development sends `noindex, nofollow` for the preview.
+The Arizona guide is published as an unranked planning guide. Run `npm run dev` and open `/best-places-to-retire-in-arizona/` to preview it. New draft guides return 404 in the production build and are excluded from the sitemap and public guide directories. Development sends `noindex, nofollow` for drafts.
 
 ## Adding a state
 
@@ -8,7 +8,7 @@ The Arizona guide is an editorial draft. Run `npm run dev` and open `/best-place
 2. Add destination records with stable fragment IDs, geographic definitions, evidence-backed descriptions, and three state-specific FAQ entries. Use `shortlist` unless comparable evidence supports ranking. For a ranking, store the destinations in published order and describe the measures, weights and missing-data treatment in the methodology.
 3. Record each figure with a value, unit, place, reporting period, source ID, verification date and any calculation assumptions. Leave unavailable fields undefined. Add the underlying dataset or publication to `sources` and reference its ID wherever the guide uses it.
 4. Store licensed destination photography locally and provide the intrinsic size, descriptive alt text, creator, source URL and license. Supply a hero photo for the article and its share card. Make each hypothetical budget editable through the calculator presets. Use existing calculator slugs in `tools`.
-5. After editorial approval, set the status to `published` and supply the actual author, publication and verification dates. Include a reviewer only if qualified and genuinely involved. The root URL, canonical, Article and breadcrumb markup, share metadata, sitemap and retirement directory all use the same record.
+5. After editorial approval, set the status to `published` and supply the actual author, publication date. Include a verification date when recorded. Include a reviewer only if qualified and genuinely involved. The root URL, canonical, Article and breadcrumb markup, share metadata, sitemap and retirement directory all use the same record.
 
 ## Content schema
 
@@ -22,9 +22,9 @@ The Arizona guide is an editorial draft. Run `npm run dev` and open `/best-place
 
 The definitive types live in `lib/retirement-guide-types.ts`. The calculator sums the monthly amounts entered and annualizes by multiplying by 12. A mortgage-free scenario excludes mortgage payments while retaining all other expenses. The results show budget cash flow.
 
-## Arizona research before publication
+## Arizona research for a future data edition
 
 - Retrieve comparable ACS estimates and margins of error for Arizona and the exact places in the shortlist. Document missing values and use a defensible approach for property taxes and any estimated retirement budget.
 - Verify the applicable Arizona tax-year instructions and official guidance on retirement income, gains, property tax and transaction privilege tax.
 - Verify healthcare access for each destination using Medicare or other official provider data, with dates, coverage caveats and a documented access method. Add relevant city-level transportation, climate and housing information.
-- License and credit the hero and destination photos. Complete the 1,800–2,500 word editorial guide and verify each recommendation. Record the real byline, publication and verification dates at editorial approval.
+- License and credit the hero and destination photos. Verify any evidence-based recommendations and record their verification dates before adding them.

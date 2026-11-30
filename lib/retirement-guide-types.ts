@@ -59,7 +59,7 @@ export type BudgetScenario = {
 
 type GuideEditorial =
   | { status: 'draft'; editorial?: never }
-  | { status: 'published'; editorial: { author: string; authorType?: 'Person' | 'Organization'; authorPath?: string; publishedOn: string; verifiedOn: string; reviewer?: { name: string; credential: string; url?: string } } };
+  | { status: 'published'; editorial: { author: string; authorType?: 'Person' | 'Organization'; authorPath?: string; publishedOn: string; verifiedOn?: string; reviewer?: { name: string; credential: string; url?: string } } };
 
 export type RetirementGuide = GuideEditorial & {
   slug: string;
