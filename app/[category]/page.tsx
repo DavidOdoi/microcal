@@ -59,9 +59,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               <div className="card-grid">
                 {articles.map((article) => (
                   <Link key={article.slug} href={categoryArticlePath(article)} className="card-interactive">
-                    <span className="text-xs text-muted-foreground">{articleLabels[article.kind]}</span>
-                    <h3 className="mt-4 text-xl font-semibold text-foreground">{article.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{article.description}</p>
+                    <span className="type-small text-muted-foreground">{articleLabels[article.kind]}</span>
+                    <h3 className="mt-4 text-foreground">{article.title}</h3>
+                    <p className="mt-2 text-muted-foreground">{article.description}</p>
                   </Link>
                 ))}
               </div>
@@ -73,8 +73,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               <h2 className="section-title extra-space">Retirement destination guides</h2>
               <div className="card-grid">
                 {publishedRetirementGuides.map(guide => <Link key={guide.slug} href={retirementGuidePath(guide)} className="card-interactive">
-                  <h3 className="text-xl font-semibold text-foreground">{guide.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{guide.description}</p>
+                  <h3 className="text-foreground">{guide.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{guide.description}</p>
                 </Link>)}
               </div>
             </section>

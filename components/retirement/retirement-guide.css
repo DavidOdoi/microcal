@@ -10,36 +10,30 @@
 .retirement-guide a { color: var(--guide-accent); text-decoration: underline; text-underline-offset: .2em; }
 .retirement-guide :focus-visible { outline: 2px solid var(--guide-accent); outline-offset: 3px; }
 .retirement-editorial { padding: clamp(1.5rem, 4vw, 3.5rem) 0 2rem; border-bottom: 1px solid var(--guide-rule); }
-.retirement-editorial nav { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; color: var(--guide-muted); font-size: .875rem; }
+.retirement-editorial nav { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; color: var(--guide-muted); font-size: var(--type-ui); }
 .retirement-editorial-copy { max-width: 57rem; padding-top: 2.4rem; }
 .retirement-guide h1, .retirement-guide h2, .retirement-guide h3 {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
   margin: 0;
-  line-height: 1.15;
-  letter-spacing: -.026em;
 }
-.retirement-guide h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; max-width: 18ch; text-wrap: balance; }
-.retirement-guide h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 750; }
-.retirement-guide h3 { font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 700; }
-.retirement-guide h4 { font-weight: 700; line-height: 1.35; }
-.retirement-guide p, .retirement-guide li { font-size: 1rem; line-height: 1.7; }
+.retirement-guide h1 { font-size: var(--type-title); max-width: 18ch; text-wrap: balance; }
+.retirement-guide p, .retirement-guide li { font-size: var(--type-body); }
 .retirement-guide p { margin: .8rem 0; }
-.retirement-guide .retirement-label { color: var(--guide-accent); font-size: .78rem; line-height: 1.45; font-weight: 700; letter-spacing: .105em; text-transform: uppercase; }
-.retirement-guide .retirement-deck { color: var(--guide-muted); font-size: clamp(1rem, 2vw, 1.26rem); max-width: 58ch; }
-.retirement-guide .retirement-preview { display: inline-block; background: var(--guide-tint); border-left: 3px solid var(--guide-accent); padding: .65rem .9rem; font-size: .875rem; }
-.retirement-editorial-actions, .retirement-byline { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; color: var(--guide-muted); font-size: .875rem; }
+.retirement-guide .retirement-label { color: var(--guide-accent); font-size: var(--type-small); line-height: 1.45; font-weight: 700; letter-spacing: .105em; text-transform: uppercase; }
+.retirement-guide .retirement-deck { color: var(--guide-muted); font-size: var(--type-body); max-width: 58ch; }
+.retirement-guide .retirement-preview { display: inline-block; background: var(--guide-tint); border-left: 3px solid var(--guide-accent); padding: .65rem .9rem; font-size: var(--type-small); }
+.retirement-editorial-actions, .retirement-byline { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; color: var(--guide-muted); font-size: var(--type-small); }
 .retirement-byline p { font-size: inherit; }
 .retirement-share { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .retirement-share button { background: white; color: var(--guide-accent); border: 1px solid var(--guide-rule); padding: .55rem .8rem; min-height: 44px; border-radius: .35rem; font-weight: 700; }
 .retirement-photo { margin: 1.5rem 0 0; }
 .retirement-photo img { display: block; width: 100%; height: auto; }
-.retirement-photo figcaption, .retirement-guide .retirement-caption { color: var(--guide-muted); font-size: .85rem; line-height: 1.55; }
+.retirement-photo figcaption, .retirement-guide .retirement-caption { color: var(--guide-muted); font-size: var(--type-small); line-height: 1.55; }
 .retirement-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 25%); align-items: start; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 2.4rem; }
 .retirement-main { grid-column: 1; grid-row: 1; min-width: 0; }
 .retirement-sidebar { grid-column: 2; grid-row: 1; position: sticky; top: 6rem; max-height: calc(100vh - 7rem); overflow-y: auto; padding: .8rem .35rem .8rem 1rem; border-left: 1px solid var(--guide-rule); }
-.retirement-toc-desktop h2 { font-size: 1.1rem; }
+.retirement-toc-desktop h2 { font-size: var(--type-ui); }
 .retirement-toc-desktop ol, .retirement-toc-mobile ol { padding: .4rem 0 0; list-style: none; margin: 0; }
-.retirement-sidebar a { display: block; padding: .35rem .55rem; line-height: 1.4; text-decoration: none; font-size: .9rem; }
+.retirement-sidebar a { display: block; padding: .35rem .55rem; line-height: 1.4; text-decoration: none; font-size: var(--type-ui); }
 .retirement-sidebar a[aria-current] { background: var(--guide-tint); font-weight: 700; }
 .retirement-toc-mobile { display: none; }
 .retirement-intro { max-width: 72ch; }
@@ -48,14 +42,14 @@
 .retirement-section h2 + p, .retirement-subsection { margin-top: 1rem; }
 .retirement-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--guide-rule); margin-top: 1rem; background: var(--guide-tint); gap: 1px; }
 .retirement-stat-grid > div { padding: .8rem .9rem; background: white; min-width: 0; }
-.retirement-stat-grid dt { color: var(--guide-muted); font-size: .84rem; }
+.retirement-stat-grid dt { color: var(--guide-muted); font-size: var(--type-ui); }
 .retirement-stat-grid dd { margin: .35rem 0 0; }
-.retirement-stat-value { display: block; margin-bottom: .25rem; font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
-.retirement-stat-grid dd > span { display: block; font-size: .85rem; }
+.retirement-stat-value { display: block; margin-bottom: .25rem; font-size: var(--type-ui); line-height: 1.25; overflow-wrap: anywhere; }
+.retirement-stat-grid dd > span { display: block; font-size: var(--type-ui); }
 .retirement-compare-controls { display: grid; grid-template-columns: 1.5fr 1.25fr 1fr 1fr; gap: .6rem; margin-top: 1rem; }
-.retirement-compare-controls label { display: grid; gap: .2rem; font-size: .875rem; font-weight: 700; min-width: 0; }
-.retirement-compare-controls input, .retirement-compare-controls select { width: 100%; min-width: 0; min-height: 44px; background: white; border: 1px solid #819686; border-radius: .3rem; padding: .4rem .5rem; color: var(--guide-ink); font-size: .9rem; }
-.retirement-comparison { border-collapse: collapse; table-layout: fixed; width: 100%; text-align: left; font-size: .84rem; }
+.retirement-compare-controls label { display: grid; gap: .2rem; font-size: var(--type-ui); font-weight: 700; min-width: 0; }
+.retirement-compare-controls input, .retirement-compare-controls select { width: 100%; min-width: 0; min-height: 44px; background: white; border: 1px solid #819686; border-radius: .3rem; padding: .4rem .5rem; color: var(--guide-ink); font-size: var(--type-ui); }
+.retirement-comparison { border-collapse: collapse; table-layout: fixed; width: 100%; text-align: left; font-size: var(--type-ui); }
 .retirement-comparison th, .retirement-comparison td { padding: .7rem .45rem; border-bottom: 1px solid var(--guide-rule); vertical-align: top; overflow-wrap: anywhere; }
 .retirement-cell-label { display: none; }
 .retirement-comparison thead { background: var(--guide-tint); }
@@ -65,11 +59,11 @@
 .retirement-calculator .finance-input-panel, .retirement-calculator .finance-results-panel { min-width: 0; }
 .retirement-calculator .finance-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .retirement-budget-fields { min-width: 0; margin: .75rem 0; padding: .3rem 0 0; border: 0; }
-.retirement-budget-fields legend { font-size: 1.15rem; font-weight: 700; }
+.retirement-budget-fields legend { font-size: var(--type-ui); font-weight: 700; }
 .retirement-budget-fields > .finance-field { margin-bottom: .6rem; }
 .retirement-expense-chart { list-style: none; padding: 0; margin: .6rem 0; }
 .retirement-expense-chart li { margin-top: .7rem; }
-.retirement-expense-chart li > div { display: flex; justify-content: space-between; gap: .4rem; font-size: .85rem; }
+.retirement-expense-chart li > div { display: flex; justify-content: space-between; gap: .4rem; font-size: var(--type-ui); }
 .retirement-expense-track { display: block; background: #dce8d7; height: .48rem; overflow: hidden; border-radius: 2rem; }
 .retirement-expense-track > span { display: block; background: var(--guide-accent); height: 100%; }
 .retirement-destination { border-bottom: 1px solid var(--guide-rule); padding: 1.2rem 0; }
@@ -80,8 +74,8 @@
 .retirement-guide .retirement-best-for { background: var(--guide-tint); padding: .3rem .65rem; }
 .retirement-tradeoffs ul, .retirement-tool-links { padding-left: 1.25rem; }
 .retirement-budget-comparison section { border: 1px solid var(--guide-rule); padding: 1rem; }
-.retirement-guide .retirement-scenario-total { font-weight: 750; font-size: 1.55rem; }
-.retirement-scenario-total span { font-weight: 400; font-size: .85rem; color: var(--guide-muted); }
+.retirement-guide .retirement-scenario-total { font-weight: 750; font-size: var(--type-result); }
+.retirement-scenario-total span { font-weight: 400; font-size: var(--type-ui); color: var(--guide-muted); }
 .retirement-budget-comparison dl > div, .retirement-methodology > div { display: flex; justify-content: space-between; gap: .8rem; padding: .4rem 0; border-bottom: 1px solid var(--guide-rule); font-variant-numeric: tabular-nums; }
 .retirement-budget-comparison dd, .retirement-methodology dd { margin-left: 0; }
 .retirement-faq { border-bottom: 1px solid var(--guide-rule); }
@@ -105,10 +99,10 @@
   .retirement-comparison, .retirement-comparison tbody { display: block; }
   .retirement-comparison thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .retirement-comparison tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .55rem .7rem; margin-bottom: .65rem; border: 1px solid var(--guide-rule); }
-  .retirement-comparison tbody th { display: block; grid-column: 1 / -1; font-size: 1rem; grid-row: 1; }
+  .retirement-comparison tbody th { display: block; grid-column: 1 / -1; font-size: var(--type-ui); grid-row: 1; }
   .retirement-comparison tbody td { display: block; border-bottom: 0; }
   .retirement-comparison-planning tbody td:last-child { grid-column: 1 / -1; }
-  .retirement-cell-label { display: block; color: var(--guide-muted); font-size: .77rem; font-weight: 700; }
+  .retirement-cell-label { display: block; color: var(--guide-muted); font-size: var(--type-small); font-weight: 700; }
   .retirement-destination-with-image, .retirement-budget-comparison { grid-template-columns: minmax(0, 1fr); }
   .retirement-destination-with-image:nth-of-type(even) .retirement-photo { order: 0; }
 }
