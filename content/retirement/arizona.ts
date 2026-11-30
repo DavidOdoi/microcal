@@ -1,4 +1,4 @@
-import type { RetirementDestination, RetirementGuide } from '@/lib/retirement-guide-types';
+import type { GuideSource, RetirementDestination, RetirementGuide } from '@/lib/retirement-guide-types';
 
 const places = [
   ['tucson', 'Tucson', 'city', 'Compare a city neighborhood close to the care you expect to use with one where housing costs less.', 'Healthcare research', 'Check covered specialists and how far you would travel for recurring appointments.', 'Compare door-to-door trips for groceries, pharmacies and appointments at the times you would usually go.'],
@@ -12,6 +12,19 @@ const places = [
   ['sedona', 'Sedona', 'city', 'Compare the trade-off between proximity to recreation and the full cost of housing and travel.', 'Climate research', 'Price the cost of getting to regular appointments if the providers you need are outside the city.', 'Visit a candidate neighborhood at more than one time of day to understand your likely errands and traffic.'],
   ['yuma', 'Yuma', 'city', 'Check a year of property operating costs and how your planned activities change between seasons.', 'Climate research', 'Confirm that recurring services are available year-round under your coverage.', 'Ask for recent utility bills and consider how you would get around during the hottest part of the day.'],
 ] as const;
+
+const localResources: Record<typeof places[number][0], Omit<GuideSource, 'id'>> = {
+  tucson: { organization: 'City of Tucson', title: 'Tucson city services and transportation', url: 'https://www.tucsonaz.gov/', notes: 'Start with the city’s transportation resources when planning trips from a prospective home.' },
+  prescott: { organization: 'City of Prescott', title: 'Prescott city services and utilities', url: 'https://prescott-az.gov/', notes: 'Use the city’s utility and public works contacts to check services for a candidate property.' },
+  scottsdale: { organization: 'City of Scottsdale', title: 'Scottsdale resident services', url: 'https://www.scottsdaleaz.gov/', notes: 'Check city services and local transportation, then request association fees and disclosures separately for an individual property.' },
+  'green-valley': { organization: 'Pima County', title: 'Pima County services for Green Valley', url: 'https://www.pima.gov/', notes: 'Check county services for the address you are considering, including transportation and property resources.' },
+  mesa: { organization: 'City of Mesa', title: 'Mesa city services and transportation', url: 'https://www.mesaaz.gov/', notes: 'Use the city’s transportation resources to see which routes might serve a candidate property.' },
+  peoria: { organization: 'City of Peoria', title: 'Peoria city services and transportation', url: 'https://www.peoriaaz.gov/', notes: 'Check travel options and public services near the addresses on your shortlist.' },
+  'sun-city': { organization: 'Recreation Centers of Sun City', title: 'Sun City recreation membership and fees', url: 'https://suncityaz.org/', notes: 'Review the operator’s membership information and confirm which requirements apply to an individual property.' },
+  flagstaff: { organization: 'City of Flagstaff', title: 'Flagstaff public works and winter services', url: 'https://www.flagstaff.az.gov/', notes: 'Use city public works information to check how local streets are serviced in winter.' },
+  sedona: { organization: 'City of Sedona', title: 'Sedona city services and transportation', url: 'https://www.sedonaaz.gov/', notes: 'Check the city’s transportation resources for trips you would make regularly.' },
+  yuma: { organization: 'City of Yuma', title: 'Yuma city services and utilities', url: 'https://www.yumaaz.gov/', notes: 'Use local utility and public service information alongside the property’s past bills.' },
+};
 
 const planningNotes: Record<string, string> = {
   tucson: 'On a scouting trip, try the route from each candidate home to the pharmacy or doctor you would use most. Repeat the trip at your usual appointment time. If you expect to stop driving, run that same trip using the alternatives you would have.',
@@ -39,7 +52,7 @@ const destinations: RetirementDestination[] = places.map(([id, name, geography, 
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
   },
   profile: [
-    { title: 'Housing and daily living', paragraphs: [living], sources: [] },
+    { title: 'Housing and daily living', paragraphs: [living], sources: [`local-${id}`] },
     { title: 'Healthcare access', paragraphs: [care], sources: ['care-compare'] },
     { title: 'What to check on a visit', paragraphs: [planningNotes[id]], sources: [] },
   ],
@@ -103,6 +116,7 @@ export const arizonaRetirementGuide: RetirementGuide = {
     'social-security-benefits-calculator', 'compound-interest-calculator', 'debt-to-income-ratio-calculator', 'mortgage-calculator',
   ],
   sources: [
+    ...places.map(([id]) => ({ id: `local-${id}`, ...localResources[id] })),
     { id: 'acs', organization: 'U.S. Census Bureau', title: 'American Community Survey five-year data', url: 'https://www.census.gov/data/developers/data-sets/acs-5year.html', notes: 'Look up state and place estimates separately. Margins of error and the population covered by a measure matter when comparing places.' },
     { id: 'azdor', organization: 'Arizona Department of Revenue', title: 'Individual income tax forms', url: 'https://azdor.gov/forms/individual', notes: 'Use the instructions for the relevant tax year to check how each kind of retirement income is treated.' },
     { id: 'az-tax-rates', organization: 'Arizona Department of Revenue', title: 'Transaction privilege tax rates', url: 'https://azdor.gov/business/transaction-privilege-tax/tax-rate-table', notes: 'Use the appropriate jurisdiction and transaction category when documenting taxes on purchases.' },

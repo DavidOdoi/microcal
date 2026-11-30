@@ -48,7 +48,7 @@ function sourceLinks(ids: string[], guide: Guide) {
   const sources = ids.flatMap(id => guide.sources.find(source => source.id === id) ?? []);
   if (sources.length === 0) return null;
   return <p className="retirement-caption">{sources.map((source, index) => <span key={source.id}>
-    {index > 0 && ' · '}<a href={`#source-${source.id}`}>{source.title}</a>
+    {index > 0 && ' · '}<a href={source.url}>{source.title}</a>
   </span>)}</p>;
 }
 
