@@ -78,6 +78,7 @@ export type RetirementGuide = GuideEditorial & {
   description: string;
   intro: string[];
   hero?: GuideImage;
+  colorScheme?: 'monochrome';
   destinationPhotoLayout?: 'full-width';
   map?: DestinationMapData;
   highlights: { destination: string; label: string; reason: string }[];

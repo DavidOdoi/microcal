@@ -165,6 +165,7 @@
 }
 .retirement-highlight { border-top: 3px solid var(--guide-accent); }
 .retirement-highlight-copy, .retirement-selected-card { padding: 1rem; }
+.retirement-highlight > h3 { padding: .85rem 1rem 0; }
 .retirement-highlight .retirement-photo { margin: .65rem .65rem 0; }
 .retirement-highlight .retirement-label { margin-top: 0; }
 .retirement-highlight p { max-width: 42ch; }
@@ -266,8 +267,9 @@
 .retirement-destination:last-child { border-bottom: 1px solid var(--guide-rule); }
 .retirement-destination .retirement-photo img { border-radius: .45rem; }
 .retirement-destination-full-photo { padding: 0; }
+.retirement-destination-full-photo > h3 { padding: .8rem var(--destination-padding); font-size: var(--type-subsection); }
 .retirement-destination-full-photo > .retirement-photo { margin: 0; }
-.retirement-guide .retirement-destination-full-photo > .retirement-photo img { border-radius: calc(.65rem - 1px) calc(.65rem - 1px) 0 0; }
+.retirement-guide .retirement-destination-full-photo > .retirement-photo img { border-radius: 0; }
 .retirement-destination-full-photo figcaption { padding: .45rem var(--destination-padding) 0; }
 .retirement-destination-full-photo .retirement-destination-content { padding: var(--destination-padding); }
 .retirement-destination-full-photo .retirement-profile-sections > :only-child { grid-column: 1 / -1; }
@@ -310,6 +312,71 @@
 .retirement-faq { margin-top: .6rem; border: 1px solid var(--guide-rule); border-radius: .5rem; }
 .retirement-faq summary { min-height: 48px; padding: .8rem; }
 .retirement-source-list > li > p { font-size: var(--type-ui); }
+
+.retirement-guide.retirement-guide-monochrome {
+  --guide-ink: #000;
+  --guide-muted: #000;
+  --guide-rule: #dedede;
+  --guide-accent: #000;
+  --guide-tint: #fff;
+  --calculator-green: #000;
+  --calculator-green-soft: #fff;
+  --calculator-border: #dedede;
+  background: #fff;
+}
+.retirement-guide-monochrome :is(
+  .retirement-action-primary, .retirement-action-primary:hover,
+  .retirement-budget-modes button[aria-pressed="true"],
+  .retirement-tool-links a:hover, .retirement-comparison tbody tr:nth-child(even),
+  .retirement-comparison tr[data-active="true"] > :is(th, td),
+  .retirement-map-area, .retirement-budget-comparison section,
+  .retirement-destination .retirement-tradeoffs > div, .retirement-destination .retirement-tradeoffs > div:last-child,
+  .retirement-calculator :is(.finance-input-panel, .finance-results-panel, .calculator-input-group, .calculator-period, .calculator-reset:hover),
+  .retirement-calculator .finance-field select
+) { background: #fff; color: #000; }
+.retirement-guide-monochrome :is(.retirement-action-primary:hover, .retirement-tool-links a:hover) { text-decoration: underline; }
+.retirement-guide-monochrome :is(.retirement-sidebar a[aria-current], .retirement-budget-modes button[aria-pressed="true"]) {
+  text-decoration: underline;
+  font-weight: 700;
+}
+.retirement-guide-monochrome :is(.retirement-tool-links a, .retirement-tool-links a span span, .retirement-cell-label) { color: #000; }
+.retirement-guide-monochrome :is(.retirement-suitability, .retirement-tradeoffs > div, .calculator-payment-summary, .retirement-expense-track) {
+  border: 1px solid var(--guide-rule);
+}
+.retirement-guide-monochrome .retirement-expense-track { background: #fff; }
+.retirement-guide-monochrome .retirement-comparison tr[data-active="true"] { outline: 1px solid #000; outline-offset: -1px; }
+.retirement-guide-monochrome .retirement-map-outline { fill: #fff; stroke: #000; }
+.retirement-guide-monochrome .retirement-map-dot { fill: #000; stroke: #fff; }
+.retirement-guide-monochrome .retirement-map-pin:is([aria-pressed="true"], :hover, :focus-visible) .retirement-map-dot { fill: #fff; stroke: #000; }
+
+body:has(> main .retirement-guide-monochrome) {
+  --background: #fff;
+  --foreground: #000;
+  --card: #fff;
+  --muted: #fff;
+  --muted-foreground: #000;
+  --ink: #fff;
+  --ink-foreground: #000;
+  --ink-muted: #000;
+  --primary: #000;
+  --accent: #fff;
+  --accent-foreground: #000;
+  --gold: #000;
+  --border: #dedede;
+}
+body:has(> main .retirement-guide-monochrome) :is(.site-header, .main-nav, .header-search, .mobile-menu-button, .brand-mark) {
+  background: #fff;
+  border-color: var(--border);
+  color: #000;
+}
+body:has(> main .retirement-guide-monochrome) .brand-mark { border: 1px solid #000; }
+body:has(> main .retirement-guide-monochrome) :is(.brand-logo, .brand-name span, .footer-grid a, .footer-meta, .footer-disclaimer) { color: #000; }
+body:has(> main .retirement-guide-monochrome) :is(.header-search, .mobile-search) input::placeholder { color: #000; }
+body:has(> main .retirement-guide-monochrome) :is(.footer-bottom, .site-footer) { border-top: 1px solid var(--border); }
+body:has(> main .retirement-guide-monochrome) .category-nav-control:is(:hover, .nav-link-active) > a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 
 @media (max-width: 820px) {
   .retirement-hero-has-photo { grid-template-columns: minmax(0, 1fr); }

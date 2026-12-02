@@ -113,11 +113,13 @@ function DestinationProfile({ destination, rank, guide }: { destination: Retirem
   const mortgage = relatedTool(stateMortgage ?? 'mortgage-calculator', stateMortgage ? `Estimate a mortgage payment in ${guide.state}` : 'Estimate a mortgage payment');
   const fullWidthPhoto = destination.image && guide.destinationPhotoLayout === 'full-width';
   const photoClass = fullWidthPhoto ? ' retirement-destination-full-photo' : destination.image ? ' retirement-destination-with-image' : '';
+  const title = <h3>{guide.selection === 'ranked' && `${rank}. `}{destination.name}</h3>;
   return <section id={destination.id} className={`retirement-destination${photoClass}`}>
+    {fullWidthPhoto && title}
     {destination.image && <GuidePhoto image={destination.image} sizes={fullWidthPhoto ? '(max-width: 960px) 100vw, 960px' : undefined} />}
     <div className="retirement-destination-content">
       <p className="retirement-label">{guide.state} · {destination.geography}{destination.distinction && ` · ${destination.distinction}`}</p>
-      <h3>{guide.selection === 'ranked' && `${rank}. `}{destination.name}</h3>
+      {!fullWidthPhoto && title}
       <p>{destination.summary}</p>
       <p className="retirement-suitability"><strong>{guide.selection === 'shortlist' ? 'Consider for' : 'Best suited for'}</strong> {destination.bestFor}</p>
       {Object.keys(destination.figures).length > 0 && <dl className="retirement-stat-grid retirement-profile-grid">
@@ -182,6 +184,7 @@ function GuideSchema({ guide }: { guide: Guide }) {
 
 export function RetirementGuide({ guide }: { guide: Guide }) {
   const draft = guide.status === 'draft';
+  const monochrome = guide.colorScheme === 'monochrome';
   const otherGuides = publishedRetirementGuides.filter(item => item.slug !== guide.slug);
   const figures = guide.figures.filter(item => item.figure || item.text);
   const paycheck = guide.tools.find(slug => slug !== 'paycheck-calculator' && slug.endsWith('-paycheck-calculator'));
@@ -191,7 +194,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
     ...guide.advantages, ...guide.drawbacks, ...guide.methodology.paragraphs, ...guide.faqs.map(faq => faq.answer),
   ].join(' ').trim().split(/\s+/).length;
 
-  return <article className="retirement-guide container-site">
+  return <article className={`retirement-guide container-site${monochrome ? ' retirement-guide-monochrome' : ''}`}>
     <GuideSchema guide={guide} />
     <header className="retirement-editorial">
       <nav aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/retirement/">Retirement Planning</Link><span aria-hidden="true">/</span><span aria-current="page">{guide.state}</span></nav>
@@ -229,11 +232,13 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
           <div className="retirement-highlight-grid">{guide.highlights.map(pick => {
             const place = guide.destinations.find(item => item.id === pick.destination);
             if (!place) return null;
+            const titleAbovePhoto = guide.destinationPhotoLayout === 'full-width' && place.image;
             return <article className="retirement-highlight" key={pick.destination}>
+              {titleAbovePhoto && <h3>{place.name}</h3>}
               {place.image && <GuidePhoto image={place.image} />}
               <div className="retirement-highlight-copy">
                 <p className="retirement-label">{pick.label}</p>
-                <h3>{place.name}</h3>
+                {!titleAbovePhoto && <h3>{place.name}</h3>}
                 <p>{pick.reason}</p>
                 <a className="retirement-action retirement-action-secondary" href={`#${place.id}`}>Explore {place.name}</a>
               </div>
