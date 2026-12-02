@@ -42,7 +42,8 @@ function sectionLinks(guide: Guide) {
     ['healthcare', 'Healthcare'], ['tradeoffs', 'Pros and cons'], ['methodology', 'Methodology'],
     ['related-tools', 'Related calculators'],
     ...(publishedRetirementGuides.some(other => other.slug !== guide.slug) ? [['related-guides', 'Other state guides'] as const] : []),
-    ['faq', 'Common questions'], ['sources', 'Sources'],
+    ['faq', 'Common questions'],
+    ...(guide.showSourcesSection !== false ? [['sources', 'Sources'] as const] : []),
   ] as const;
 }
 
@@ -291,7 +292,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
             <summary>{faq.question}</summary><p>{faq.answer}</p>{sourceLinks(faq.sources, guide)}
           </details>)}
         </Section>
-        <Section id="sources" title="Sources and planning resources">
+        {guide.showSourcesSection !== false && <Section id="sources" title="Sources and planning resources">
           <ul className="retirement-source-list">{guide.sources.map(source => <li key={source.id} id={`source-${source.id}`}>
             <strong>{source.organization}</strong><p><a href={source.url}>{source.title}</a></p>
             {(source.period || source.verifiedOn) && <p className="retirement-caption">
@@ -300,7 +301,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
             <p>{source.notes}</p>
           </li>)}</ul>
           <p className="retirement-caption">This guide and calculator are for education. Check costs, tax treatment and coverage for your situation before making retirement decisions.</p>
-        </Section>
+        </Section>}
       </div>
     </div>
     </RetirementBudgetPresets>

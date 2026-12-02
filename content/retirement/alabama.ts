@@ -302,6 +302,7 @@ export const alabamaRetirementGuide: RetirementGuide = {
   },
   selection: 'shortlist',
   destinationPhotoLayout: 'full-width',
+  showSourcesSection: false,
   map: { outline: map.outline, points: Object.fromEntries(Object.entries(map.points).map(([id, point]) => [id, [point[0], point[1]] as const])) },
   destinations,
   highlights: [
