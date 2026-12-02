@@ -256,14 +256,23 @@
 .retirement-budget-comparison summary { display: list-item; padding: .55rem 0; min-height: 48px; margin-top: .35rem; cursor: pointer; }
 
 .retirement-destination {
+  --destination-padding: clamp(1rem, 3vw, 1.65rem);
   margin-top: 1rem;
-  padding: clamp(1rem, 3vw, 1.65rem);
+  padding: var(--destination-padding);
   border: 1px solid var(--guide-rule);
   border-radius: .65rem;
   background: #fff;
 }
 .retirement-destination:last-child { border-bottom: 1px solid var(--guide-rule); }
 .retirement-destination .retirement-photo img { border-radius: .45rem; }
+.retirement-destination-full-photo { padding: 0; }
+.retirement-destination-full-photo > .retirement-photo { margin: 0; }
+.retirement-guide .retirement-destination-full-photo > .retirement-photo img { border-radius: calc(.65rem - 1px) calc(.65rem - 1px) 0 0; }
+.retirement-destination-full-photo figcaption { padding: .45rem var(--destination-padding) 0; }
+.retirement-destination-full-photo .retirement-destination-content { padding: var(--destination-padding); }
+.retirement-destination-full-photo .retirement-profile-sections > :only-child { grid-column: 1 / -1; }
+.retirement-destination-full-photo .retirement-destination-content > p,
+.retirement-destination-full-photo .retirement-profile-sections p { max-width: 72ch; }
 .retirement-destination .retirement-label { margin-top: 0; }
 .retirement-destination .retirement-suitability { background: var(--guide-tint); padding: .45rem .75rem; border-radius: .35rem; }
 .retirement-destination .retirement-tradeoffs > div { padding: .5rem .75rem; background: #f4f7f1; border-radius: .35rem; }

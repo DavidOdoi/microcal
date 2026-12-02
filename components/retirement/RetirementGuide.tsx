@@ -54,10 +54,10 @@ function sourceLinks(ids: string[], guide: Guide) {
   </span>)}</p>;
 }
 
-function GuidePhoto({ image, hero }: { image: GuideImage; hero?: boolean }) {
+function GuidePhoto({ image, hero, sizes }: { image: GuideImage; hero?: boolean; sizes?: string }) {
   return <figure className={`retirement-photo${image.kind === "map" ? " retirement-photo-map" : ""}${hero ? " retirement-hero-photo" : ""}`}>
     <Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority={hero}
-      sizes={hero ? '(max-width: 850px) 100vw, 620px' : '(max-width: 700px) 100vw, 450px'} />
+      sizes={sizes ?? (hero ? '(max-width: 850px) 100vw, 620px' : '(max-width: 700px) 100vw, 450px')} />
     <figcaption>
       <a href={image.sourceUrl}>{image.title ? `“${image.title}” by ${image.creator}` : image.creator}</a>
       {' · '}<a href={image.licenseUrl}>{image.license}</a>
@@ -110,9 +110,11 @@ const destinationFigures = [
 function DestinationProfile({ destination, rank, guide }: { destination: RetirementDestination; rank: number; guide: Guide }) {
   const stateMortgage = guide.tools.find(slug => slug !== 'mortgage-calculator' && slug.endsWith('-mortgage-calculator'));
   const mortgage = relatedTool(stateMortgage ?? 'mortgage-calculator', stateMortgage ? `Estimate a mortgage payment in ${guide.state}` : 'Estimate a mortgage payment');
-  return <section id={destination.id} className={`retirement-destination${destination.image ? ' retirement-destination-with-image' : ''}`}>
-    {destination.image && <GuidePhoto image={destination.image} />}
-    <div>
+  const fullWidthPhoto = destination.image && guide.destinationPhotoLayout === 'full-width';
+  const photoClass = fullWidthPhoto ? ' retirement-destination-full-photo' : destination.image ? ' retirement-destination-with-image' : '';
+  return <section id={destination.id} className={`retirement-destination${photoClass}`}>
+    {destination.image && <GuidePhoto image={destination.image} sizes={fullWidthPhoto ? '(max-width: 960px) 100vw, 960px' : undefined} />}
+    <div className="retirement-destination-content">
       <p className="retirement-label">{guide.state} · {destination.geography}{destination.distinction && ` · ${destination.distinction}`}</p>
       <h3>{guide.selection === 'ranked' && `${rank}. `}{destination.name}</h3>
       <p>{destination.summary}</p>

@@ -301,6 +301,7 @@ export const alabamaRetirementGuide: RetirementGuide = {
     modifications: "Cropped, resized, and converted to WebP",
   },
   selection: 'shortlist',
+  destinationPhotoLayout: 'full-width',
   map: { outline: map.outline, points: Object.fromEntries(Object.entries(map.points).map(([id, point]) => [id, [point[0], point[1]] as const])) },
   destinations,
   highlights: [
