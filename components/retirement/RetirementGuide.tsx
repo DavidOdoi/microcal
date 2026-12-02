@@ -37,7 +37,8 @@ function sectionLinks(guide: Guide) {
   return [
     ...(guide.figures.some(item => item.figure || item.text) ? [['at-a-glance', 'At a glance'] as const] : []),
     ...(guide.highlights.length > 0 ? [['quick-answer', 'Quick answer'] as const] : []),
-    ['compare', 'Compare destinations'], ['affordability', 'Budget calculator'],
+    ...(guide.showDestinationComparison !== false ? [['compare', 'Compare destinations'] as const] : []),
+    ['affordability', 'Budget calculator'],
     ['destinations', 'Destination profiles'], ['cost', 'Cost scenarios'], ['taxes', 'Retirement taxes'],
     ['healthcare', 'Healthcare'], ['tradeoffs', 'Pros and cons'], ['methodology', 'Methodology'],
     ['related-tools', 'Related calculators'],
@@ -185,6 +186,7 @@ function GuideSchema({ guide }: { guide: Guide }) {
 export function RetirementGuide({ guide }: { guide: Guide }) {
   const draft = guide.status === 'draft';
   const monochrome = guide.colorScheme === 'monochrome';
+  const showComparison = guide.showDestinationComparison !== false;
   const otherGuides = publishedRetirementGuides.filter(item => item.slug !== guide.slug);
   const figures = guide.figures.filter(item => item.figure || item.text);
   const paycheck = guide.tools.find(slug => slug !== 'paycheck-calculator' && slug.endsWith('-paycheck-calculator'));
@@ -211,7 +213,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
           </div>}
         <div className="retirement-editorial-actions"><span>{Math.max(1, Math.ceil(words / 220))} min read</span><RetirementShare title={guide.title} /></div>
         <div className="retirement-hero-actions">
-          <a href="#compare" className="retirement-action retirement-action-secondary">Explore destinations <ArrowRight size={18} aria-hidden="true" /></a>
+          <a href={showComparison ? '#compare' : '#destinations'} className="retirement-action retirement-action-secondary">Explore destinations <ArrowRight size={18} aria-hidden="true" /></a>
           <a href="#affordability" className="retirement-action retirement-action-primary">Calculate your budget</a>
         </div>
       </div>
@@ -245,10 +247,10 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
             </article>;
           })}</div>
         </Section>}
-        <Section id="compare" title="Compare retirement destinations">
+        {showComparison && <Section id="compare" title="Compare retirement destinations">
           {guide.selection === 'shortlist' && <p>Use this shortlist to compare cities and communities by what you want to research.</p>}
           <DestinationComparison destinations={guide.destinations} ranked={guide.selection === 'ranked'} map={guide.map} />
-        </Section>
+        </Section>}
         <Section id="affordability" title={`Can you afford to retire in ${guide.state}?`}>
           <p>Compare the income you expect to receive with your monthly expenses. Replace each illustrative amount with your own estimate. For a longer view, use the {relatedTool('retirement-calculator')} or estimate your housing payment with the {relatedTool('mortgage-calculator')}.</p>
           <RetirementBudgetCalculator scenarios={guide.budgets} />

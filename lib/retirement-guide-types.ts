@@ -80,6 +80,7 @@ export type RetirementGuide = GuideEditorial & {
   hero?: GuideImage;
   colorScheme?: 'monochrome';
   destinationPhotoLayout?: 'full-width';
+  showDestinationComparison?: boolean;
   map?: DestinationMapData;
   highlights: { destination: string; label: string; reason: string }[];
   figures: { label: string; figure?: GuideFigure; text?: { value: string; geography: string; period: string; source: string; verifiedOn: string } }[];
