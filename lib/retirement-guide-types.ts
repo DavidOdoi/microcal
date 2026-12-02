@@ -26,10 +26,12 @@ export type GuideImage = {
   alt: string;
   width: number;
   height: number;
+  title?: string;
   creator: string;
   sourceUrl: string;
   license: string;
   licenseUrl: string;
+  modifications?: string;
 };
 
 export type EditorialSection = { title: string; paragraphs: string[]; sources: string[] };

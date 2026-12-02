@@ -58,7 +58,11 @@ function GuidePhoto({ image, hero }: { image: GuideImage; hero?: boolean }) {
   return <figure className={`retirement-photo${image.kind === "map" ? " retirement-photo-map" : ""}${hero ? " retirement-hero-photo" : ""}`}>
     <Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority={hero}
       sizes={hero ? '(max-width: 850px) 100vw, 620px' : '(max-width: 700px) 100vw, 450px'} />
-    <figcaption><a href={image.sourceUrl}>{image.creator}</a> · <a href={image.licenseUrl}>{image.license}</a></figcaption>
+    <figcaption>
+      <a href={image.sourceUrl}>{image.title ? `“${image.title}” by ${image.creator}` : image.creator}</a>
+      {' · '}<a href={image.licenseUrl}>{image.license}</a>
+      {image.modifications && ` · ${image.modifications}`}
+    </figcaption>
   </figure>;
 }
 
