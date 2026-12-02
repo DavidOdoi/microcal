@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { CalculatorRenderer } from '@/components/calculators/CalculatorRenderer';
+import { coreCalculatorGuide } from '@/components/calculators/CoreCalculatorSupportingContent';
 import { CalculatorCard } from '@/components/site/CalculatorCard';
 import { CalculatorTemplate } from '@/components/site/CalculatorTemplate';
 import { calculatorPath } from '@/lib/calculator-path';
@@ -75,7 +76,7 @@ export default async function CalculatorDetailPage({ params }: { params: Promise
         {calc.description}
       </PageHero>
 
-      <CalculatorTemplate inputs={<CalculatorRenderer slug={slug} />} />
+      <CalculatorTemplate inputs={<CalculatorRenderer slug={slug} />} guide={coreCalculatorGuide(slug)} />
 
       <section className="container-site section-block">
         <h2 className="section-title">More {category.name.toLowerCase()} tools</h2>
