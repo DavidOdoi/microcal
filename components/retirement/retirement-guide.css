@@ -313,6 +313,12 @@
 .retirement-faq summary { min-height: 48px; padding: .8rem; }
 .retirement-source-list > li > p { font-size: var(--type-ui); }
 
+.retirement-guide-uniform-text {
+  --type-small: var(--type-body);
+  --type-ui: var(--type-body);
+  --type-result: var(--type-body);
+}
+
 .retirement-guide.retirement-guide-monochrome {
   --guide-ink: #000;
   --guide-muted: #000;

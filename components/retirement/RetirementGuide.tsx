@@ -196,7 +196,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
     ...guide.advantages, ...guide.drawbacks, ...guide.methodology.paragraphs, ...guide.faqs.map(faq => faq.answer),
   ].join(' ').trim().split(/\s+/).length;
 
-  return <article className={`retirement-guide container-site${monochrome ? ' retirement-guide-monochrome' : ''}`}>
+  return <article className={`retirement-guide container-site${monochrome ? ' retirement-guide-monochrome' : ''}${guide.uniformBodyText ? ' retirement-guide-uniform-text' : ''}`}>
     <GuideSchema guide={guide} />
     <header className="retirement-editorial">
       <nav aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/retirement/">Retirement Planning</Link><span aria-hidden="true">/</span><span aria-current="page">{guide.state}</span></nav>

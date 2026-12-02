@@ -302,6 +302,7 @@ export const alabamaRetirementGuide: RetirementGuide = {
   },
   selection: 'shortlist',
   colorScheme: 'monochrome',
+  uniformBodyText: true,
   destinationPhotoLayout: 'full-width',
   showDestinationComparison: false,
   showSourcesSection: false,
