@@ -10,6 +10,11 @@ export const expenseFields = [
   ['otherExpenses', 'Other expenses'],
 ] as const;
 
+export const householdExpenseFields = [
+  ...expenseFields.slice(0, -1),
+  ['childcare', 'Childcare'], ['debtPayments', 'Debt payments'], ['otherExpenses', 'Other expenses'],
+] as const;
+
 type IncomeKey = typeof incomeFields[number][0];
 type ExpenseKey = typeof expenseFields[number][0];
 export type BudgetField = IncomeKey | ExpenseKey;
@@ -17,22 +22,31 @@ export type HousingStatus = 'renting' | 'mortgage' | 'mortgage-free';
 export type BudgetExpenses = Record<ExpenseKey, number>;
 export type RetirementBudget = Record<BudgetField, number> & { housingStatus: HousingStatus; includesEscrow?: boolean };
 
+export type HouseholdBudgetExpenses = BudgetExpenses & { childcare: number; debtPayments: number };
+export type HouseholdBudget = HouseholdBudgetExpenses & {
+  monthlyIncome: number;
+  housingStatus: HousingStatus;
+  includesEscrow?: boolean;
+};
+
 export const maxMonthlyAmount = 1_000_000;
 
-export function calculateRetirementBudget(budget: RetirementBudget) {
-  function cents(key: BudgetField) {
-    const amount = budget[key];
-    if (!Number.isFinite(amount) || amount < 0 || amount > maxMonthlyAmount) {
-      throw new RangeError('Enter monthly amounts between $0 and $1,000,000.');
-    }
-    return Math.round(amount * 100);
+function monthlyCents(amount: number) {
+  if (!Number.isFinite(amount) || amount < 0 || amount > maxMonthlyAmount) {
+    throw new RangeError('Enter monthly amounts between $0 and $1,000,000.');
   }
+  return Math.round(amount * 100);
+}
 
-  const income = incomeFields.reduce((total, [key]) => total + cents(key), 0);
-  const breakdown = expenseFields.map(([key, label]) => {
+function summarizeBudget<Key extends string>(
+  income: number,
+  fields: readonly (readonly [Key, string])[],
+  budget: Record<Key, number> & { housingStatus: HousingStatus; includesEscrow?: boolean },
+) {
+  const breakdown = fields.map(([key, label]) => {
     const coveredByEscrow = budget.housingStatus === 'mortgage' && budget.includesEscrow && (key === 'propertyTax' || key === 'insurance');
     const hasNoMortgagePayment = key === 'housing' && budget.housingStatus === 'mortgage-free';
-    const amount = coveredByEscrow || hasNoMortgagePayment ? 0 : cents(key);
+    const amount = coveredByEscrow || hasNoMortgagePayment ? 0 : monthlyCents(budget[key]);
     return { label, amount };
   });
   const expenses = breakdown.reduce((total, row) => total + row.amount, 0);
@@ -45,6 +59,16 @@ export function calculateRetirementBudget(budget: RetirementBudget) {
     annualBalance: balance * 12 / 100,
     breakdown: breakdown.map(({ label, amount }) => ({ label, amount: amount / 100 })),
   };
+}
+
+export function calculateRetirementBudget(budget: RetirementBudget) {
+  const income = incomeFields.reduce((total, [key]) => total + monthlyCents(budget[key]), 0);
+  return summarizeBudget(income, expenseFields, budget);
+}
+
+export function calculateHouseholdBudget(budget: HouseholdBudget) {
+  const result = summarizeBudget(monthlyCents(budget.monthlyIncome), householdExpenseFields, budget);
+  return { ...result, savingsRate: result.monthlyIncome > 0 ? result.monthlyBalance / result.monthlyIncome * 100 : null };
 }
 
 export function redistributeBudgetAmount<T extends string>(amount: string, keys: readonly T[], values: Record<T, string>) {

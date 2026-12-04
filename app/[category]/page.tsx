@@ -8,11 +8,12 @@ import { calculatorsIn, categories, getCategory } from '@/lib/site-data';
 import type { Metadata } from 'next';
 import { RetirementGuideDirectory } from '@/components/retirement/RetirementGuideDirectory';
 import { RetirementGuide, retirementMetadata } from '@/components/retirement/RetirementGuide';
+import { getRelocationGuide, publishedRelocationGuides, relocationDirectoryPath } from '@/lib/relocation-guides';
 import { getRetirementGuide, publishedRetirementGuides, retirementGuidePath } from '@/lib/retirement-guides';
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const { category } = await params;
-  const guide = getRetirementGuide(category);
+  const guide = getRetirementGuide(category) ?? getRelocationGuide(category);
   if (guide) return retirementMetadata(guide);
   const found = getCategory(category);
   if (!found) return { title: 'Topic not found — MicroFinancePost', robots: { index: false } };
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
-  const guide = getRetirementGuide(category);
+  const guide = getRetirementGuide(category) ?? getRelocationGuide(category);
   if (guide) return <RetirementGuide guide={guide} />;
   const found = getCategory(category);
 
@@ -76,6 +77,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                 state: guide.state, title: guide.title, description: guide.description, href: retirementGuidePath(guide),
               }))} />
             </section>
+          )}
+          {category === 'budgeting' && publishedRelocationGuides.length > 0 && (
+            <p className="extra-space"><Link href={relocationDirectoryPath}>Relocation and Cost of Living</Link></p>
           )}
           <h2 className="section-title extra-space">Key topics</h2>
           <div className="topics-grid">

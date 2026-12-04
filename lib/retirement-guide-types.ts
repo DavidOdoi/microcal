@@ -12,7 +12,7 @@ export type GuideSource = {
 
 export type GuideFigure = {
   value: number;
-  unit: 'usd' | 'usd/month' | 'percent' | 'count';
+  unit: 'usd' | 'usd/month' | 'percent' | 'count' | 'minutes';
   geography: string;
   period: string;
   source: string;
@@ -41,8 +41,9 @@ export type RetirementDestination = {
   name: string;
   geography: string;
   summary: string;
+  additionalOverview?: string[];
   image?: GuideImage;
-  figures: { home?: GuideFigure; rent?: GuideFigure; propertyTax?: GuideFigure; seniorShare?: GuideFigure; budget?: GuideFigure };
+  figures: { home?: GuideFigure; rent?: GuideFigure; propertyTax?: GuideFigure; seniorShare?: GuideFigure; budget?: GuideFigure; householdIncome?: GuideFigure; commute?: GuideFigure; population?: GuideFigure };
   healthcareAccess?: string;
   distinction?: string;
   priorities: string[];
@@ -71,6 +72,7 @@ type GuideEditorial =
   | { status: 'published'; editorial: { author: string; authorType?: 'Person' | 'Organization'; authorPath?: string; publishedOn: string; verifiedOn?: string; reviewer?: { name: string; credential: string; url?: string } } };
 
 export type RetirementGuide = GuideEditorial & {
+  kind?: 'retirement';
   slug: string;
   state: string;
   title: string;

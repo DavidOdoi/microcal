@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { publishedRetirementGuides, retirementGuidePath } from '@/lib/retirement-guides';
+import { publishedRelocationGuides, relocationDirectoryPath, relocationGuidePath } from '@/lib/relocation-guides';
 import { categories, calculators } from '@/lib/site-data';
 import { calculatorPath } from '@/lib/calculator-path';
 import { categoryArticlePath, categoryArticles } from '@/lib/category-articles';
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${root}/calculators/`, changeFrequency: 'monthly', priority: 0.8 },
     ...categories.map((category) => ({ url: `${root}/${category.slug}/`, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...publishedRetirementGuides.map(guide => ({ url: root + retirementGuidePath(guide) })),
+    ...publishedRelocationGuides.map(guide => ({ url: root + relocationGuidePath(guide) })),
+    ...(publishedRelocationGuides.length ? [{ url: root + relocationDirectoryPath }] : []),
     ...categoryArticles.map((article) => ({ url: `${root}${categoryArticlePath(article)}` })),
     ...calculators.filter((calculator) => calculator.status === 'live').map((calculator) => ({
       url: `${root}${calculatorPath(calculator)}`,

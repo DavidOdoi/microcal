@@ -26,6 +26,7 @@ export function formatGuideFigure(figure?: GuideFigure) {
   if (!figure) return 'Data unavailable';
   if (figure.unit === 'usd/month') return `${guideCurrency.format(figure.value)}/mo`;
   if (figure.unit === 'usd') return guideCurrency.format(figure.value);
+  if (figure.unit === 'minutes') return `${guideCount.format(figure.value)} min`;
   if (figure.unit === 'percent') return `${guideCount.format(figure.value)}%`;
   return guideCount.format(figure.value);
 }
