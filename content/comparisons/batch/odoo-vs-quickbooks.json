@@ -307,7 +307,57 @@
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "The answer depends on the number of employees requiring software access and the additional applications your business needs.\n\nOdoo Standard regular rateMinimum eligible paid QuickBooks plan\n\n$0$250$500$750$1K135101525\n\nMonthly subscription costs at regular rates. QuickBooks plans are selected by user capacity alone, not feature requirements. Additional software and implementation costs are excluded.\n\nFor businesses requiring accounting alone, QuickBooks can offer attractive subscription costs, particularly when several employees share one company subscription.\n\nOdoo may become more economical when it replaces multiple independently purchased applications.\n\nFor example, a company using separate accounting, CRM, inventory and project management subscriptions may benefit from consolidating these tools.\n\nHowever, businesses should also consider migration, training, customization and ongoing maintenance expenses."
+          "markdown": "The answer depends on the number of employees requiring software access and the additional applications your business needs."
+        },
+        {
+          "caption": "Monthly subscription costs by number of users",
+          "rows": [
+            [
+              "Users",
+              "Odoo Standard",
+              "Lowest-priced eligible paid QuickBooks Online plan",
+              "QuickBooks Online cost"
+            ],
+            [
+              "1",
+              "$31.10",
+              "Simple Start",
+              "$38.00"
+            ],
+            [
+              "3",
+              "$93.30",
+              "Essentials",
+              "$85.00"
+            ],
+            [
+              "5",
+              "$155.50",
+              "Plus",
+              "$140.00"
+            ],
+            [
+              "10",
+              "$311.00",
+              "Advanced",
+              "$340.00"
+            ],
+            [
+              "15",
+              "$466.50",
+              "Advanced",
+              "$340.00"
+            ],
+            [
+              "25",
+              "$777.50",
+              "Advanced",
+              "$340.00"
+            ]
+          ]
+        },
+        {
+          "markdown": "Monthly subscription costs at regular rates. QuickBooks plans are selected by user capacity alone, not feature requirements. Additional software and implementation costs are excluded.\n\nFor businesses requiring accounting alone, QuickBooks can offer attractive subscription costs, particularly when several employees share one company subscription.\n\nOdoo may become more economical when it replaces multiple independently purchased applications.\n\nFor example, a company using separate accounting, CRM, inventory and project management subscriptions may benefit from consolidating these tools.\n\nHowever, businesses should also consider migration, training, customization and ongoing maintenance expenses."
         }
       ]
     },
@@ -337,7 +387,7 @@
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "Managing customer relationships is essential for businesses with sales teams, recurring customers or lengthy sales processes.\n\nOdoo provides a dedicated CRM application that allows businesses to manage leads, sales opportunities and customer interactions.\n\nIts CRM and sales applications can connect to quotations, orders, invoicing and other operational activities.\n\nQuickBooks provides customer management and invoicing tools alongside selected customer-focused features. Businesses requiring more extensive sales pipeline management can connect specialized CRM applications.\n\n### **How an integrated sales workflow works**\n\n### **Odoo integrated workflow**\n\nIllustrative workflow connecting sales, inventory and accounting applications.\n\nOdoo's integrated approach may reduce the need to transfer information manually between separate systems.\n\nQuickBooks remains suitable for businesses that primarily need to create invoices and maintain customer financial records.\n\n**Category winner: Odoo for dedicated CRM and sales pipeline management.**"
+          "markdown": "Managing customer relationships is essential for businesses with sales teams, recurring customers or lengthy sales processes.\n\nOdoo provides a dedicated CRM application that allows businesses to manage leads, sales opportunities and customer interactions.\n\nIts CRM and sales applications can connect to quotations, orders, invoicing and other operational activities.\n\nQuickBooks provides customer management and invoicing tools alongside selected customer-focused features. Businesses requiring more extensive sales pipeline management can connect specialized CRM applications.\n\n### How an integrated Odoo sales workflow works\n\n1. Record the sales opportunity in CRM.\n2. Create a quotation and confirm the sales order.\n3. Fulfill the order through inventory.\n4. Create the invoice and record it in accounting.\n\nOdoo's integrated approach may reduce the need to transfer information manually between separate systems.\n\nQuickBooks remains suitable for businesses that primarily need to create invoices and maintain customer financial records.\n\n**Category winner: Odoo for dedicated CRM and sales pipeline management.**"
         }
       ]
     },

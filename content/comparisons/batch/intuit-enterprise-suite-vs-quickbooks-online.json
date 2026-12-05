@@ -365,7 +365,39 @@
           ]
         },
         {
-          "markdown": "Assuming a one-time implementation expense of $5,000, this organization would recover its estimated implementation cost in approximately 4.7 months.\n\nIts estimated three-year net economic benefit would be $33,520.\n\nYear 2\n\nCumulative net economic benefit$20.7K\n\n$0$20K$40K$60K$80KYear 1Year 2Year 3Year 4Year 5\n\nThese figures are illustrative, not official Intuit pricing or guaranteed savings.\n\nBusinesses should use their actual proposals and realistic productivity estimates in the calculator above."
+          "markdown": "Assuming a one-time implementation expense of $5,000, this organization would recover its estimated implementation cost in approximately 4.7 months.\n\nIts estimated three-year net economic benefit would be $33,520."
+        },
+        {
+          "caption": "Illustrative cumulative net benefit after implementation costs",
+          "rows": [
+            [
+              "Year",
+              "Cumulative net benefit"
+            ],
+            [
+              "1",
+              "$7,840"
+            ],
+            [
+              "2",
+              "$20,680"
+            ],
+            [
+              "3",
+              "$33,520"
+            ],
+            [
+              "4",
+              "$46,360"
+            ],
+            [
+              "5",
+              "$59,200"
+            ]
+          ]
+        },
+        {
+          "markdown": "These figures are illustrative, not official Intuit pricing or guaranteed savings.\n\nBusinesses should use their actual proposals and realistic productivity estimates in the calculator above."
         },
         {
           "estimateId": "standard"
