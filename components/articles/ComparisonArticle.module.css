@@ -263,3 +263,33 @@
   .table tbody td:last-child { border-bottom: 0; }
   .cellLabel { display: inline; font-weight: 600; }
 }
+
+.checkingCalculator { margin-block: 1rem; }
+.checkingFields { grid-column: auto; }
+.checkingActions { margin-block-start: 1rem; }
+.checkingResults { margin: 0; }
+.checkingResults dd { margin: 0; }
+.checkingResults > :global(.primary) { margin: 0; }
+.checkingAccounts { display: grid; gap: 1.25rem; }
+.checkingAccounts + :global(.finance-results-panel) { margin-block-start: 1rem; position: static; }
+
+@media (min-width: 50rem) {
+  .checkingAccounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .checkingAccounts .checkingActions { grid-column: 1 / -1; margin-block-start: 0; }
+}
+
+.atmReimbursement {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  font-size: var(--type-ui);
+}
+
+.atmReimbursement input { flex: none; margin-top: .3em; accent-color: var(--calculator-green); }
+.onlineBankingResults { margin-block: 1rem; }
+.onlineBankingResults > div { position: static; }
+
+.moneyMarketFilters { margin-block: 1rem; }
+.moneyMarketCheckbox { display: flex; align-items: center; gap: .5rem; }
+.moneyMarketCheckbox input { flex: none; accent-color: var(--calculator-green); }

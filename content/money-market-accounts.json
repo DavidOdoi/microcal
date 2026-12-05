@@ -1,0 +1,395 @@
+{
+  "title": "5 Best High-Interest Money Market Accounts",
+  "description": "Compare five high-interest money market accounts by APY, minimum deposit, monthly fees, withdrawal options and FDIC insurance.",
+  "category": {
+    "name": "Savings",
+    "slug": "savings"
+  },
+  "intro": "A high-interest money market account can help you earn interest on your savings while maintaining access to your money. Unlike a traditional certificate of deposit, a money market account generally does not require you to lock away your savings for a fixed term.\n\nSome accounts also provide debit cards, ATM withdrawals and check-writing privileges. Others operate more like high-yield savings accounts, with access primarily through electronic transfers.\n\nThe best money market account depends on your available savings, the interest rate you qualify for, potential fees and how frequently you need to withdraw money.\n\nBelow, we compare five accounts for different savings needs using published bank product information and rate disclosures.\n\nThis guide covers bank deposit accounts. Money market mutual funds are investments and do not receive FDIC deposit insurance.",
+  "editorial": {
+    "updatedOn": "2026-12-05"
+  },
+  "editorialNote": "Rates are variable. The APYs shown are dated bank disclosures from September through November 2026. Confirm current rates and terms directly with the bank.",
+  "picks": [
+    {
+      "id": "brilliant",
+      "institutionName": "Brilliant Bank",
+      "accountName": "Brilliant Bank Spotlight Money Market",
+      "depositHoldingInstitution": "Equity Bank",
+      "distinction": "Best for rate-focused savers",
+      "historicalApy": 4.2,
+      "rateEffectiveDate": "2026-11-04",
+      "currentApy": null,
+      "interestRate": null,
+      "actualVerificationDate": null,
+      "apyBalanceTiers": null,
+      "openingDeposit": null,
+      "minimumBalanceToEarnApy": 1000,
+      "minimumBalanceToAvoidFees": null,
+      "monthlyMaintenanceFee": null,
+      "geographicRestrictions": [
+        "NE",
+        "KS",
+        "MO",
+        "OK",
+        "AR"
+      ],
+      "newCustomerRestrictions": "New depositors only",
+      "debitCardAvailable": true,
+      "checkWritingAvailable": true,
+      "feeNote": "Advertised rate is for new depositors and unavailable in Nebraska, Kansas, Missouri, Oklahoma, and Arkansas.",
+      "withdrawalLimit": "Six free per month",
+      "excessiveWithdrawalFee": 1,
+      "atmReimbursement": null,
+      "externalTransferLimits": null,
+      "fdicCertificate": null,
+      "officialProductUrl": "https://www.brilliant.bank/",
+      "officialRateUrl": "https://www.brilliant.bank/saving/",
+      "officialDisclosureUrl": "https://www.brilliant.bank/deposit-agreement/",
+      "officialRegulatoryUrl": null,
+      "verificationStatus": "Historical disclosure. Current APY and details pending review.",
+      "overview": "Brilliant Bank's Spotlight Money Market is worth comparing if earning interest is your primary savings objective.",
+      "why": "Its published rate is attractive among the accounts included in this comparison. The account also provides access to checks and a debit card on request, allowing customers to access money without relying entirely on external transfers.\n\nThe advertised initial rate is available to new depositors and requires a qualifying balance.",
+      "audience": "Brilliant Bank is particularly relevant to eligible consumers with established savings who prioritize interest earnings and make relatively few monthly withdrawals.",
+      "pros": [
+        "Competitive published APY.",
+        "Check-writing and debit card options.",
+        "Online account management.",
+        "Interest accrues daily."
+      ],
+      "cons": [
+        "Advertised rates have geographic restrictions.",
+        "At least $1,000 is required to earn the published APY.",
+        "Additional withdrawals can incur charges.",
+        "The advertised initial rate is limited to new depositors."
+      ],
+      "terms": "### Important geographic restrictions\n\nBrilliant Bank states that its advertised rates are unavailable in Nebraska, Kansas, Missouri, Oklahoma and Arkansas.\n\nCustomers in these states should not assume they qualify for the same offer.\n\nThe account also provides six withdrawals without an additional withdrawal charge each month. Subsequent withdrawals incur a $1 fee.\n\nSomeone who makes ten withdrawals monthly would therefore incur $4 in additional monthly withdrawal charges, assuming all ten transactions count toward the bank's limit.\n\n### Understand your deposit insurance\n\nBrilliant Bank operates as a division of Equity Bank rather than as an independently insured banking institution.\n\nEligible deposits held through Brilliant Bank and Equity Bank are combined when determining federal deposit-insurance coverage within the same ownership category.\n\nIf you already hold substantial deposits at Equity Bank, consider those balances before transferring additional money."
+    },
+    {
+      "id": "cfg",
+      "institutionName": "CFG Bank",
+      "accountName": "CFG Bank High Yield Money Market",
+      "depositHoldingInstitution": "CFG Bank",
+      "distinction": "Best for dedicated savings",
+      "historicalApy": 4.05,
+      "rateEffectiveDate": "2026-10-27",
+      "currentApy": null,
+      "interestRate": null,
+      "actualVerificationDate": null,
+      "apyBalanceTiers": null,
+      "openingDeposit": 1000,
+      "minimumBalanceToEarnApy": 1000,
+      "minimumBalanceToAvoidFees": 1000,
+      "monthlyMaintenanceFee": 10,
+      "geographicRestrictions": [],
+      "newCustomerRestrictions": null,
+      "debitCardAvailable": false,
+      "checkWritingAvailable": false,
+      "feeNote": "Maintain the required daily balance to avoid the fee. The online account has no debit card or check writing.",
+      "withdrawalLimit": null,
+      "excessiveWithdrawalFee": null,
+      "atmReimbursement": null,
+      "externalTransferLimits": "$5,000 daily outgoing and $30,000 combined over a rolling 30 days",
+      "fdicCertificate": null,
+      "officialProductUrl": "https://www.cfg.bank/personal-banking/deposit-accounts/",
+      "officialRateUrl": "https://www.cfg.bank/personal-banking/personal-deposit-rates/",
+      "officialDisclosureUrl": "https://www.cfg.bank/personal-banking/consumer-fee-schedule/",
+      "officialRegulatoryUrl": null,
+      "verificationStatus": "Historical disclosure. Current APY and details pending review.",
+      "overview": "CFG Bank's online High Yield Money Market account is designed primarily for accumulating savings rather than managing everyday transactions.",
+      "why": "Its published interest rate is competitive, but customers must maintain at least $1,000 to earn the advertised yield and avoid the monthly maintenance charge.\n\nThat requirement makes the account more suitable for consumers with an established cash reserve than someone just beginning to save.",
+      "audience": "CFG Bank is worth considering for consumers who want a separate savings account, maintain at least $1,000 and do not require debit card access to their savings.",
+      "pros": [
+        "Competitive published interest rate.",
+        "Suitable for dedicated savings.",
+        "Additional deposits are permitted.",
+        "Online account management."
+      ],
+      "cons": [
+        "$1,000 opening deposit.",
+        "Daily balance requirement to avoid fees.",
+        "No check-writing or debit card privileges for the online account.",
+        "External transfer restrictions."
+      ],
+      "terms": "### Withdrawal and transfer restrictions\n\nCFG Bank's online money market account does not provide check-writing or debit card privileges.\n\nAccess is primarily through electronic transfers.\n\nThe bank publishes external transfer limits of $5,000 per day for outgoing transfers and $30,000 within a rolling 30-day period for combined external transfers.\n\nAdditional restrictions apply during initial account funding.\n\nThese limitations are important if you anticipate needing a large amount of money at short notice.\n\n### Why the minimum balance matters\n\nA $10 monthly fee can total $120 over a year.\n\nFor someone holding a relatively small balance, maintenance charges could eliminate much of the benefit of earning a competitive interest rate.\n\nCustomers should therefore assess whether they can consistently maintain the required daily balance before opening the account."
+    },
+    {
+      "id": "quontic",
+      "institutionName": "Quontic",
+      "accountName": "Quontic Bank Money Market Account",
+      "depositHoldingInstitution": "Quontic Bank",
+      "distinction": "Best for low opening deposits",
+      "historicalApy": 3.9,
+      "rateEffectiveDate": "2026-09-01",
+      "currentApy": null,
+      "interestRate": null,
+      "actualVerificationDate": null,
+      "apyBalanceTiers": [
+        "$0.01–$4,999.99",
+        "$5,000–$149,999.99",
+        "$150,000+"
+      ],
+      "openingDeposit": 100,
+      "minimumBalanceToEarnApy": 0.01,
+      "minimumBalanceToAvoidFees": null,
+      "monthlyMaintenanceFee": 0,
+      "geographicRestrictions": [],
+      "newCustomerRestrictions": null,
+      "debitCardAvailable": true,
+      "checkWritingAvailable": true,
+      "feeNote": "Confirm current account, debit card, and check-writing terms before applying.",
+      "withdrawalLimit": null,
+      "excessiveWithdrawalFee": null,
+      "atmReimbursement": null,
+      "externalTransferLimits": null,
+      "fdicCertificate": null,
+      "officialProductUrl": "https://www.quontic.com/banking/checking/money-market-account/",
+      "officialRateUrl": "https://www.quontic.com/resources/rate-sheet/",
+      "officialDisclosureUrl": null,
+      "officialRegulatoryUrl": null,
+      "verificationStatus": "Historical disclosure. Current APY and details pending review.",
+      "overview": "Quontic's Money Market Account combines a relatively accessible opening deposit with features traditionally associated with checking accounts.",
+      "why": "You can begin with $100 rather than the $1,000 required by some competing institutions.\n\nThe rate disclosure listed the same APY across three balance tiers.",
+      "audience": "Quontic is particularly relevant to consumers who have enough money to meet a $100 opening requirement but cannot comfortably maintain a $1,000 balance.\n\nIt may also suit customers who prefer access through checks and debit cards rather than relying entirely on electronic transfers.",
+      "pros": [
+        "Relatively low opening deposit.",
+        "No monthly maintenance fee.",
+        "Competitive published interest rate.",
+        "Debit card and check-writing access."
+      ],
+      "cons": [
+        "Requires an initial $100 deposit.",
+        "Variable interest rate.",
+        "The retrieved rate disclosure is older than those of several competing accounts.",
+        "Specialized banking fees may apply."
+      ],
+      "terms": "### How the account works\n\nQuontic provides debit card access and check-writing functionality, giving customers additional ways to use their savings.\n\nThis makes the account worth comparing for consumers who want to earn interest while retaining convenient access to their money.\n\nThe bank does not impose a monthly maintenance charge for the account.\n\nOther fees and transaction restrictions may apply. Customers should review the applicable account agreement and fee schedule rather than assuming every service is free."
+    },
+    {
+      "id": "ally",
+      "institutionName": "Ally",
+      "accountName": "Ally Bank Money Market Account",
+      "depositHoldingInstitution": "Ally Bank",
+      "distinction": "Best for flexible withdrawals",
+      "historicalApy": 3.2,
+      "rateEffectiveDate": "2026-11-30",
+      "currentApy": null,
+      "interestRate": null,
+      "actualVerificationDate": null,
+      "apyBalanceTiers": null,
+      "openingDeposit": 0,
+      "minimumBalanceToEarnApy": null,
+      "minimumBalanceToAvoidFees": null,
+      "monthlyMaintenanceFee": 0,
+      "geographicRestrictions": [],
+      "newCustomerRestrictions": null,
+      "debitCardAvailable": true,
+      "checkWritingAvailable": true,
+      "feeNote": "Certain withdrawals are limited to ten per statement cycle.",
+      "withdrawalLimit": "Ten certain withdrawals per statement cycle",
+      "excessiveWithdrawalFee": 0,
+      "atmReimbursement": "Up to $10 per statement cycle",
+      "externalTransferLimits": null,
+      "fdicCertificate": null,
+      "officialProductUrl": "https://www.ally.com/bank/money-market-account",
+      "officialRateUrl": "https://www.ally.com/bank/money-market-account",
+      "officialDisclosureUrl": "https://www.ally.com/content/dam/pdf/bank/ally-bank-deposit-agreement.pdf",
+      "officialRegulatoryUrl": null,
+      "verificationStatus": "Historical disclosure. Current APY and details pending review.",
+      "overview": "Ally's Money Market Account offers a practical combination of interest earnings and access to your savings.",
+      "why": "Unlike accounts that require a substantial opening deposit or daily minimum balance, Ally allows customers to start saving without those conditions.\n\nThe account provides access to eligible Allpoint and MoneyPass ATMs, checks and a debit card.\n\nInterest is compounded daily, and customers can manage their savings through online banking or the mobile application.",
+      "audience": "Ally is particularly suitable for consumers who want to establish an emergency fund or other savings reserve without giving up ATM access.\n\nIts absence of monthly maintenance charges is useful for customers whose savings balance may fluctuate.",
+      "pros": [
+        "No required opening deposit.",
+        "No monthly maintenance fees.",
+        "Extensive fee-free ATM access.",
+        "Limited domestic ATM reimbursement.",
+        "Check-writing and debit card access."
+      ],
+      "cons": [
+        "Certain withdrawals are restricted.",
+        "Repeated excessive withdrawals may result in account closure.",
+        "Published APY may be lower than more restrictive alternatives.",
+        "No conventional retail branch network."
+      ],
+      "terms": "### Withdrawal limits\n\nAlly permits unlimited ATM withdrawals but limits certain other withdrawal and transfer types to ten per statement cycle.\n\nTransactions subject to this combined limit can include electronic transfers, checks and debit card purchases.\n\nAlly does not impose a fee for exceeding the limit, but it may close the account if customers repeatedly exceed it.\n\nThis distinction matters for someone who intends to use a money market account for frequent bill payments."
+    },
+    {
+      "id": "nbkc",
+      "institutionName": "nbkc",
+      "accountName": "nbkc Personal Money Market",
+      "depositHoldingInstitution": "nbkc bank",
+      "distinction": "Best for starting with a small balance",
+      "historicalApy": 3,
+      "rateEffectiveDate": "2026-11-19",
+      "currentApy": null,
+      "interestRate": null,
+      "actualVerificationDate": null,
+      "apyBalanceTiers": null,
+      "openingDeposit": 0,
+      "minimumBalanceToEarnApy": 0.01,
+      "minimumBalanceToAvoidFees": null,
+      "monthlyMaintenanceFee": null,
+      "geographicRestrictions": [],
+      "newCustomerRestrictions": null,
+      "debitCardAvailable": null,
+      "checkWritingAvailable": null,
+      "feeNote": "Confirm any applicable fees and withdrawal limits.",
+      "withdrawalLimit": null,
+      "excessiveWithdrawalFee": null,
+      "atmReimbursement": "Up to $12 monthly for eligible fees",
+      "externalTransferLimits": null,
+      "fdicCertificate": 35014,
+      "officialProductUrl": "https://www.nbkc.com/personal/savings/money-market",
+      "officialRateUrl": "https://www.nbkc.com/personal/checking-savings-rates",
+      "officialDisclosureUrl": null,
+      "officialRegulatoryUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=35014",
+      "verificationStatus": "Historical disclosure. Current APY and details pending review.",
+      "overview": "The nbkc Personal Money Market account provides an accessible starting point for consumers who want to begin earning interest without making a large initial deposit.",
+      "why": "Its published rate table indicates that customers can begin earning the advertised APY with a balance of one cent.\n\nThe account also offers extensive ATM access and a reimbursement allowance for eligible out-of-network fees.\n\nThese features can make it useful for consumers who are building their savings gradually while retaining access to their money.",
+      "audience": "The nbkc Personal Money Market account is worth comparing if you have a small initial savings balance or expect to build your savings through regular deposits.\n\nCustomers primarily seeking the highest available interest rate should also compare its yield with other accounts and high-yield savings products.",
+      "pros": [
+        "No minimum opening deposit.",
+        "Interest can be earned on very small balances.",
+        "Extensive ATM accessibility.",
+        "Eligible ATM fee reimbursements.",
+        "Online and mobile account management."
+      ],
+      "cons": [
+        "Published APY is lower than several alternatives in this comparison.",
+        "ATM reimbursements have a monthly limit.",
+        "Specialized banking fees and transaction conditions should be checked before applying."
+      ],
+      "terms": "### Additional account features\n\nCustomers can manage balances and transactions through mobile and online banking.\n\nThe account also advertises early access to eligible direct deposits. Actual availability depends on when the payer submits the relevant payment information.\n\nThis may be useful for customers who want to direct part of their earnings into savings automatically."
+    }
+  ],
+  "sections": [
+    {
+      "id": "earnings-example",
+      "title": "How Much Interest Can a Money Market Account Earn?",
+      "body": "The amount you earn depends on your balance, annual percentage yield, applicable fees and whether interest rates change.\n\nConsider three hypothetical accounts paying 3%, 4% and 5% APY.",
+      "table": {
+        "rowHeader": "Initial deposit",
+        "columns": [
+          "At 3% APY",
+          "At 4% APY",
+          "At 5% APY"
+        ],
+        "rows": [
+          {
+            "name": "$1,000",
+            "values": [
+              "$30",
+              "$40",
+              "$50"
+            ]
+          },
+          {
+            "name": "$5,000",
+            "values": [
+              "$150",
+              "$200",
+              "$250"
+            ]
+          },
+          {
+            "name": "$10,000",
+            "values": [
+              "$300",
+              "$400",
+              "$500"
+            ]
+          },
+          {
+            "name": "$25,000",
+            "values": [
+              "$750",
+              "$1,000",
+              "$1,250"
+            ]
+          },
+          {
+            "name": "$50,000",
+            "values": [
+              "$1,500",
+              "$2,000",
+              "$2,500"
+            ]
+          }
+        ]
+      },
+      "afterTable": "These examples assume an unchanged APY for one year, no withdrawals, no additional deposits and no fees or taxes.\n\nNotice that the difference between 3% and 4% APY on $1,000 is only $10 annually. On $50,000, the difference increases to $500.\n\nFor smaller balances, avoiding maintenance fees may be more important than obtaining the highest advertised rate."
+    },
+    {
+      "id": "account-types",
+      "title": "Money Market Accounts vs. Savings Accounts and CDs",
+      "body": "",
+      "table": {
+        "rowHeader": "Feature",
+        "columns": [
+          "Money market account",
+          "Savings account",
+          "Certificate of deposit"
+        ],
+        "rows": [
+          {
+            "name": "Interest rate",
+            "values": [
+              "Usually variable",
+              "Usually variable",
+              "Often fixed for the term"
+            ]
+          },
+          {
+            "name": "Access to money",
+            "values": [
+              "Subject to account terms",
+              "Subject to account terms",
+              "Early withdrawal may incur penalties"
+            ]
+          },
+          {
+            "name": "Debit card",
+            "values": [
+              "Sometimes",
+              "Less common",
+              "Generally unavailable"
+            ]
+          },
+          {
+            "name": "Check writing",
+            "values": [
+              "Sometimes",
+              "Less common",
+              "Generally unavailable"
+            ]
+          },
+          {
+            "name": "Federal deposit insurance",
+            "values": [
+              "Eligible insured-bank deposits",
+              "Eligible insured-bank deposits",
+              "Eligible insured-bank deposits"
+            ]
+          }
+        ]
+      },
+      "afterTable": "A money market account may be useful when you want to earn interest while retaining additional ways to access your savings.\n\nHowever, a high-yield savings account may offer an equally competitive or higher rate. A CD may be more suitable when you want a fixed rate and do not expect to withdraw your money before maturity.\n\nUse the [savings calculator](/calculators/savings-calculator/) to model regular deposits, or estimate fixed-term earnings with our [CD interest calculator](/savings/cd-interest-calculator/)."
+    },
+    {
+      "id": "buying-guide",
+      "title": "How to Choose a High-Interest Money Market Account",
+      "body": "### Compare APY rather than interest rate alone\n\nAPY incorporates the effect of compounding over a year. It provides a more useful starting point for comparing deposit accounts than the nominal interest rate.\n\nHowever, APY assumes particular conditions and does not necessarily reflect your actual earnings after fees and withdrawals.\n\n### Check balance requirements\n\nDistinguish the minimum opening deposit from the balance needed to earn interest or avoid maintenance fees.\n\nThese requirements can differ substantially. If you are setting money aside for unexpected expenses, use our [emergency fund calculator](/savings/emergency-fund-calculator/) to estimate a target balance.\n\n### Evaluate withdrawal flexibility\n\nCheck whether you can withdraw through ATMs, write checks or transfer money electronically.\n\nReview transaction limits, transfer processing times and potential restrictions on newly deposited funds.\n\n### Calculate the impact of fees\n\nA higher APY is not automatically the better option.\n\nFor example, a $10 monthly fee equals $120 annually. On a $1,000 average balance, that represents a substantial cost relative to ordinary savings interest.\n\n### Confirm deposit insurance\n\nEligible money market deposit accounts held at FDIC-insured banks are protected against bank failure, subject to statutory limits.\n\nThe standard limit is $250,000 per depositor, per insured institution, per ownership category.\n\nDeposits held through different brands of the same bank may be combined for coverage purposes.\n\nVerify the institution using [FDIC BankFind](https://banks.data.fdic.gov/bankfind-suite/bankfind/).\n\nMoney market mutual funds are investment products and do not receive FDIC deposit insurance."
+    },
+    {
+      "id": "methodology",
+      "title": "How We Selected These Money Market Accounts",
+      "body": "This comparison considers personal money market deposit products advertised to U.S. consumers.\n\nThe editorial criteria include published APYs, opening deposits, balance requirements, account maintenance charges, withdrawal methods, geographic restrictions and deposit-insurance arrangements.\n\nAccounts were selected for distinct savings needs rather than ranked solely by interest rate.\n\nThe comparison relies on official product information and published disclosures, not hands-on account testing or customer testimonials."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently Asked Questions",
+      "body": "### Can I lose money in a money market deposit account?\n\nEligible deposits at an insured bank are protected against bank failure within applicable coverage limits. However, fees may reduce your account balance, variable interest rates can fall, and inflation can reduce the purchasing power of your savings.\n\n### How much will $10,000 earn in a money market account?\n\nAt a hypothetical 4% APY that remains unchanged throughout the year, $10,000 would earn approximately $400 before taxes and fees, assuming no additional deposits or withdrawals.\n\n### Are money market account interest rates fixed?\n\nMost money market deposit accounts have variable rates. Banks can increase or reduce those rates after you open an account. If you require a fixed interest rate for a defined period, compare certificate of deposit options."
+    }
+  ]
+}

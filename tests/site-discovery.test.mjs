@@ -57,10 +57,15 @@ test('checking-account comparison has one published URL linked from Savings', as
   const page = await fetch(new URL(path, baseUrl));
   assert.equal(page.status, 200);
   const html = await page.text();
-  assert.match(html, /<h1[^>]*>5 Best Banks for Checking Accounts in 2026<\/h1>/);
-  assert.match(html, /<caption[^>]*>Monthly fees, checking APYs, and best uses by account<\/caption>/);
-  assert.match(html, /<th scope="col"[^>]*>Checking APY<\/th>/);
-  assert.match(html, /<td[^>]*><span[^>]*aria-hidden="true">Checking APY<\/span><span[^>]*>0\.10%–0\.25%<\/span><\/td>/);
+  assert.match(html, /<h1[^>]*>Best Banks for Checking Accounts<\/h1>/);
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  assert.match(html, /<caption[^>]*>Best Banks for Checking Accounts: Side-by-Side Comparison<\/caption>/);
+  assert.match(html, /<th scope="col"[^>]*>Ally<\/th>/);
+  assert.match(html, /<th scope="row"[^>]*>Fee waiver<\/th>/);
+  assert.match(html, /Estimated annual banking cost/);
+  assert.match(html, /\$162\.00/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/microfinancepost\.com\/best-banks-for-checking-accounts\/"/);
+  assert.doesNotMatch(html, /Editor-only handoff|AggregateRating/);
 
   const sitemap = await fetch(new URL('/sitemap.xml', baseUrl));
   const xml = await sitemap.text();

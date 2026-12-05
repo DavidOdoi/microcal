@@ -54,10 +54,11 @@ export function ReviewTradeoffs({ pros, cons }: Pick<RoundupPick, 'pros' | 'cons
   );
 }
 
-export function RoundupTopPicks({ picks, compareLabel, compact }: {
+export function RoundupTopPicks({ picks, compareLabel, compact, grid }: {
   picks: readonly RoundupPick[];
   compareLabel: string;
   compact?: boolean;
+  grid?: boolean;
 }) {
   return (
     <section aria-labelledby="top-picks" className={reviewStyles.picks}>
@@ -65,7 +66,7 @@ export function RoundupTopPicks({ picks, compareLabel, compact }: {
         <h2 id="top-picks">Our top picks</h2>
         <a href="#compare">{compareLabel} <ArrowDown size={16} aria-hidden="true" /></a>
       </div>
-      <ul className={reviewStyles.picksList} role="list">
+      <ul className={grid ? `${reviewStyles.picksList} ${reviewStyles.picksGrid}` : reviewStyles.picksList} role="list">
         {picks.map(({ id, name, distinction, product, image, shortName, pros, cons, offer }) => (
           <li key={id} className={reviewStyles.pick}>
             <div className={compact ? `${reviewStyles.pickRow} ${reviewStyles.compactPickRow}` : reviewStyles.pickRow}>

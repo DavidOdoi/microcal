@@ -351,3 +351,32 @@
   margin-block: .9rem .75rem;
   border-radius: .65rem;
 }
+
+@media (min-width: 72rem) {
+  .picks ul.picksGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .85rem;
+    margin-block-start: 1rem;
+  }
+
+  .picksGrid .pick {
+    min-width: 0;
+    padding-inline: .85rem;
+    border: 1px solid #d5dfd5;
+    border-radius: .65rem;
+  }
+
+  .picksGrid .pickRow {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: .65rem;
+  }
+
+  .picksGrid :is(.logo, .pickInfo, .pickOffer) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .picksGrid .logo { justify-self: start; }
+}

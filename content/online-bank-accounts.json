@@ -1,0 +1,323 @@
+{
+  "title": "5 Best Online Bank Accounts in the USA",
+  "description": "Compare five online bank accounts for everyday spending, saving, budgeting and international travel. Explore fees, ATM access and account requirements.",
+  "category": {
+    "name": "Savings",
+    "slug": "savings"
+  },
+  "intro": "The best online bank account should make it easy to manage your money without unnecessary fees, complicated balance requirements or inconvenient restrictions. Whether you want to receive your paycheck, automate your savings, withdraw cash while traveling or organize your monthly expenses, different online banks offer different advantages.\n\nSome provide excellent digital budgeting tools, while others offer extensive ATM networks, international banking benefits or convenient ways to deposit physical cash.\n\nWe compared five online banking options based on their published account conditions, banking fees, digital features, accessibility and practical suitability for U.S. consumers.",
+  "editorialNote": "All five accounts have no monthly maintenance fees. Additional services and third-party transactions may incur charges.",
+  "editorial": {
+    "updatedOn": "2026-12-05"
+  },
+  "picks": [
+    {
+      "id": "capital-one",
+      "accountName": "Capital One 360 Checking",
+      "institutionName": "Capital One, National Association",
+      "shortName": "Capital One",
+      "distinction": "Best for everyday digital banking",
+      "advantage": "Retail cash deposits and selected physical locations.",
+      "restriction": "Branch access varies by location.",
+      "officialProductUrl": "https://www.capitalone.com/bank/checking-accounts/online-checking-account/",
+      "officialDisclosureUrl": "https://www.capitalone.com/bank/disclosures/checking-accounts/online-checking-account/",
+      "officialHelpUrl": "https://www.capitalone.com/bank/add-cash-in-store/",
+      "regulatorySourceUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=4297",
+      "fdicCertificate": 4297,
+      "verificationDate": "2026-12-05",
+      "verificationStatus": "Supported in supplied research",
+      "outstanding": [],
+      "monthlyFee": "$0",
+      "minimumOpeningDeposit": "No stated minimum. Fund with at least $0.01 to open the account.",
+      "minimumOngoingBalance": "None",
+      "feeWaiverRequirements": "None required",
+      "atmNetworkSize": "70,000+ fee-free ATMs",
+      "atmReimbursementPolicy": null,
+      "cashDepositMethods": "Supported ATMs, branches, and participating retailers",
+      "cashDepositFee": null,
+      "overdraftFee": "$0",
+      "overdraftEligibility": "Eligible savings transfers or discretionary coverage. Deposit-history requirements apply.",
+      "linkedAccountRequirement": null,
+      "applicantEligibility": null,
+      "depositInsurance": "Eligible bank deposits are FDIC insured",
+      "overview": "Capital One 360 Checking is particularly useful for consumers who want the convenience of online banking without completely losing access to physical banking services.",
+      "why": "Customers can manage transactions digitally, withdraw money through supported ATM networks and deposit cash at participating retail locations.\n\nThe account does not require recurring payroll deposits or a particular balance to avoid maintenance charges. This makes everyday banking more predictable for consumers with irregular income.\n\nCapital One also operates branches and Cafés in selected locations. Cafés provide access to in-person assistance, although available services differ from those offered by conventional bank branches.",
+      "audience": "Capital One suits customers who prefer digital banking but occasionally need to deposit cash or receive face-to-face assistance.",
+      "pros": [
+        "No monthly maintenance charge.",
+        "No ongoing minimum balance.",
+        "Extensive ATM network.",
+        "Retail cash deposits.",
+        "No overdraft fees.",
+        "Selected physical banking locations."
+      ],
+      "cons": [
+        "Branch availability varies by region.",
+        "Independent ATM operators may impose charges.",
+        "Discretionary overdraft coverage has eligibility conditions.",
+        "Optional banking services can carry fees."
+      ],
+      "terms": "### Digital banking experience\n\nThe Capital One mobile application provides access to balances, payments, electronic transfers, mobile check deposits and account-management features.\n\nCustomers can also use supported digital payment services and receive transaction notifications.\n\nIts combination of online functionality and physical access makes it a practical option for people moving away from traditional banking.\n\n### Overdraft policy\n\nCapital One offers no-fee overdraft options, including automatic transaction declines, eligible savings transfers and discretionary overdraft coverage.\n\nDiscretionary coverage requires customers to satisfy the bank's deposit-history requirements. Transactions may still be declined when sufficient funds are unavailable.\n\n[Read the official account disclosures](https://www.capitalone.com/bank/disclosures/checking-accounts/online-checking-account/)"
+    },
+    {
+      "id": "ally",
+      "accountName": "Ally Bank Spending Account",
+      "institutionName": "Ally Bank",
+      "shortName": "Ally",
+      "distinction": "Best for budgeting",
+      "advantage": "Spending buckets and around-the-clock support.",
+      "restriction": "Five retail cash deposits per calendar month.",
+      "officialProductUrl": "https://www.ally.com/bank/interest-checking-account/",
+      "officialDisclosureUrl": "https://www.ally.com/content/dam/pdf/bank/ally-bank-deposit-agreement.pdf",
+      "officialHelpUrl": "https://www.ally.com/help/bank/deposits/",
+      "regulatorySourceUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=57803",
+      "fdicCertificate": 57803,
+      "verificationDate": "2026-12-05",
+      "verificationStatus": "Outstanding checks",
+      "outstanding": [
+        "Independent current FDIC status",
+        "Account-specific opening deposit and eligibility"
+      ],
+      "monthlyFee": "$0",
+      "minimumOpeningDeposit": null,
+      "minimumOngoingBalance": "None",
+      "feeWaiverRequirements": "None required",
+      "atmNetworkSize": "75,000+ fee-free ATMs",
+      "atmReimbursementPolicy": "Up to $10 per statement cycle for eligible domestic fees",
+      "cashDepositMethods": "Participating Walmart Money Centers and customer service desks",
+      "cashDepositFee": null,
+      "overdraftFee": "$0",
+      "overdraftEligibility": "CoverDraft eligibility and transaction rules apply.",
+      "linkedAccountRequirement": null,
+      "applicantEligibility": null,
+      "depositInsurance": "Member FDIC according to the bank",
+      "overview": "Ally Bank provides a digital-first banking experience for customers who want to organize their finances without maintaining numerous separate checking accounts.",
+      "why": "Its Spending Account includes spending buckets that allow customers to allocate money toward different expenses.\n\nFor example, someone receiving $3,000 monthly could organize their available money into rent, groceries, transportation, utilities and discretionary spending.\n\nThese categories are organizational tools within the account, rather than separately insured deposits.\n\nAlly also advertises access to customer support around the clock, which can be useful for people who need assistance outside traditional banking hours.",
+      "audience": "Ally is particularly suitable for consumers who receive most of their income electronically, value budgeting features and rarely need traditional branch services.",
+      "pros": [
+        "No monthly maintenance fees.",
+        "No minimum balance requirements.",
+        "Built-in budgeting tools.",
+        "Eligible domestic ATM fee reimbursement.",
+        "No overdraft fees.",
+        "Cash deposits available through Walmart."
+      ],
+      "cons": [
+        "No conventional retail bank branches.",
+        "Cash-deposit frequency restrictions.",
+        "Limited ATM fee reimbursement allowance.",
+        "Some international and specialized transactions carry charges."
+      ],
+      "terms": "### Cash deposits and ATM access\n\nAlly customers can deposit cash at participating Walmart Money Centers and customer service desks through a barcode generated in the mobile application.\n\nDeposits are subject to the following restrictions:\n\n- $20–$999 per transaction.\n- A maximum of $1,000 daily.\n- Five transactions per calendar month.\n\nAlly does not accept physical cash through its ATMs or by mail.\n\nThe bank reimburses eligible domestic ATM charges up to $10 per statement cycle. Frequent out-of-network withdrawals could therefore exceed the reimbursement allowance.\n\n### Overdraft policy\n\nAlly does not charge overdraft fees. Its CoverDraft feature provides discretionary coverage for eligible customers and transactions.\n\nCustomers can also arrange transfers from eligible linked accounts to help cover insufficient funds.\n\n[Read Ally's official deposit agreement](https://www.ally.com/content/dam/pdf/bank/ally-bank-deposit-agreement.pdf)"
+    },
+    {
+      "id": "sofi",
+      "accountName": "SoFi Checking and Savings",
+      "institutionName": "SoFi Bank, N.A.",
+      "shortName": "SoFi",
+      "distinction": "Best for combining spending and saving",
+      "advantage": "Automated money management across checking and savings.",
+      "restriction": "Checking and savings are opened together.",
+      "officialProductUrl": "https://www.sofi.com/banking/",
+      "officialDisclosureUrl": "https://www.sofi.com/legal/banking-fees/",
+      "officialHelpUrl": "https://www.sofi.com/banking/checking-account/",
+      "regulatorySourceUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=26881",
+      "fdicCertificate": 26881,
+      "verificationDate": "2026-12-05",
+      "verificationStatus": "Outstanding checks",
+      "outstanding": [
+        "Independent current FDIC status",
+        "Overdraft qualification period"
+      ],
+      "monthlyFee": "$0",
+      "minimumOpeningDeposit": "$0",
+      "minimumOngoingBalance": "None",
+      "feeWaiverRequirements": "None required",
+      "atmNetworkSize": "55,000+ Allpoint locations",
+      "atmReimbursementPolicy": null,
+      "cashDepositMethods": "Participating Green Dot retailers",
+      "cashDepositFee": "Up to $4.95",
+      "overdraftFee": "$0",
+      "overdraftEligibility": "Up to $50 for eligible debit card purchases with qualifying direct deposits. Check the current qualification period.",
+      "linkedAccountRequirement": "Savings account automatically included",
+      "applicantEligibility": "Adults meeting U.S. residency or citizenship, address, and taxpayer identification requirements",
+      "depositInsurance": "Member FDIC according to the bank",
+      "overview": "SoFi Checking and Savings combines everyday spending and savings management within a single banking relationship.",
+      "why": "When you open its checking account, SoFi automatically establishes an associated savings account.\n\nThis arrangement can be helpful for consumers who want to receive income, pay expenses and regularly allocate money toward savings goals without managing multiple financial institutions.\n\nSoFi provides savings organization features and automated transfers that can help customers separate money intended for emergencies, upcoming purchases or other financial goals.",
+      "audience": "SoFi is suitable for customers who receive income electronically and want to automate saving while managing their everyday spending through the same platform.",
+      "pros": [
+        "No monthly maintenance fee.",
+        "Integrated checking and savings accounts.",
+        "Automated money management features.",
+        "No overdraft fees.",
+        "Extensive Allpoint ATM access."
+      ],
+      "cons": [
+        "Checking and savings accounts are opened together.",
+        "Some benefits require qualifying deposit activity.",
+        "Retail cash deposits may incur third-party charges.",
+        "Limited suitability for consumers who primarily bank in person."
+      ],
+      "terms": "### Important account conditions\n\nAlthough SoFi does not require a minimum opening deposit, it reserves the right to close accounts that remain unfunded for 30 days.\n\nSome additional benefits depend on qualifying direct deposits or other account activity.\n\nThese conditions should be evaluated separately from the absence of monthly maintenance charges.\n\n### Cash deposits and ATM access\n\nCustomers can withdraw money through participating Allpoint ATMs without paying SoFi ATM charges.\n\nIndependent out-of-network operators may impose their own fees.\n\nPhysical cash can be deposited using the SoFi debit card at participating Green Dot retailers. Retailers may charge as much as $4.95 per deposit.\n\nFor someone depositing cash once every week, those charges could reach $257.40 annually if every deposit incurred the maximum fee.\n\n### Overdraft policy\n\nSoFi offers eligible customers discretionary overdraft coverage of up to $50 for qualifying debit card purchases.\n\nEligibility generally requires at least $1,000 in qualifying recurring direct deposits.\n\nCustomers should not assume that every transaction creating a negative balance will be approved.\n\n[Read the SoFi Bank fee schedule](https://www.sofi.com/legal/banking-fees/)"
+    },
+    {
+      "id": "schwab",
+      "accountName": "Schwab Bank Investor Checking",
+      "institutionName": "Charles Schwab Bank, SSB",
+      "shortName": "Schwab",
+      "distinction": "Best for international travel",
+      "advantage": "No foreign transaction fees on eligible debit card purchases.",
+      "restriction": "A linked Schwab One brokerage account is required.",
+      "officialProductUrl": "https://www.schwab.com/checking",
+      "officialDisclosureUrl": "https://www.schwab.com/public/file/P-10028037/SLS77378-11.pdf",
+      "officialHelpUrl": "https://www.schwab.com/checking/faqs",
+      "regulatorySourceUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=57450",
+      "fdicCertificate": 57450,
+      "verificationDate": "2026-12-05",
+      "verificationStatus": "Outstanding checks",
+      "outstanding": [
+        "Application eligibility",
+        "Physical cash-deposit policy"
+      ],
+      "monthlyFee": "$0",
+      "minimumOpeningDeposit": "None",
+      "minimumOngoingBalance": "None",
+      "feeWaiverRequirements": "None required",
+      "atmNetworkSize": null,
+      "atmReimbursementPolicy": "Unlimited eligible worldwide ATM withdrawal fees",
+      "cashDepositMethods": null,
+      "cashDepositFee": null,
+      "overdraftFee": "$0",
+      "overdraftEligibility": null,
+      "linkedAccountRequirement": "Linked Schwab One brokerage account required",
+      "applicantEligibility": null,
+      "depositInsurance": "Eligible bank deposits are FDIC insured",
+      "overview": "Schwab Bank Investor Checking stands out because of its international ATM reimbursement policy.",
+      "why": "Customers traveling outside the United States may encounter ATM operator charges in addition to fees charged by their own bank.\n\nSchwab reimburses eligible cash-withdrawal ATM fees worldwide when customers use the associated Schwab Bank debit card.\n\nThe account also eliminates foreign transaction fees on eligible debit card purchases.",
+      "audience": "Schwab is particularly suitable for frequent international travelers and existing Schwab brokerage customers.\n\nIt is less suitable for consumers who want a standalone checking account without an associated investment account or who regularly handle physical cash.",
+      "pros": [
+        "Unlimited eligible worldwide ATM fee rebates.",
+        "No foreign transaction fees.",
+        "No monthly maintenance charges.",
+        "No ongoing minimum balance.",
+        "Convenient integration with a brokerage account."
+      ],
+      "cons": [
+        "Requires a linked Schwab One brokerage account.",
+        "Currency conversion charges are excluded from ATM rebates.",
+        "Traditional cash-deposit convenience should be checked before applying.",
+        "Investment and banking account protections differ."
+      ],
+      "terms": "### Important reimbursement restrictions\n\nNot every charge imposed during an international transaction qualifies for reimbursement.\n\nSchwab excludes dynamic currency conversion charges, balance-inquiry fees and charges associated with transactions other than eligible cash withdrawals.\n\nWhen an overseas ATM offers to convert a withdrawal into U.S. dollars, compare the exchange-rate terms carefully. Selecting the local currency can help avoid unnecessary dynamic currency conversion charges.\n\n### Brokerage account requirement\n\nInvestor Checking must be linked to a Schwab One brokerage account.\n\nThere is no minimum ongoing balance requirement for either account under the linked arrangement. However, funding is necessary before receiving certain banking features, such as a debit card and bill payment access.\n\nChecking account deposits and brokerage investments have different protections. Investments can lose value and are not automatically covered by FDIC insurance.\n\n[Read the official account FAQs](https://www.schwab.com/checking/faqs)"
+    },
+    {
+      "id": "axos",
+      "accountName": "Axos Checking",
+      "institutionName": "Axos Bank",
+      "shortName": "Axos",
+      "distinction": "Best for domestic ATM access",
+      "advantage": "A large nationwide ATM network.",
+      "restriction": "Retail cash deposits may incur charges.",
+      "officialProductUrl": "https://www.axosbank.com/personal/bank/checking-accounts/axos-checking",
+      "officialDisclosureUrl": null,
+      "officialHelpUrl": "https://www.axosbank.com/personal/support/faqs",
+      "regulatorySourceUrl": "https://banks.data.fdic.gov/bankfind-suite/bankfind?cert=35546",
+      "fdicCertificate": 35546,
+      "verificationDate": "2026-12-05",
+      "verificationStatus": "Outstanding checks",
+      "outstanding": [
+        "Current account-specific fee schedule",
+        "Opening deposit and application eligibility"
+      ],
+      "monthlyFee": "$0",
+      "minimumOpeningDeposit": null,
+      "minimumOngoingBalance": "None",
+      "feeWaiverRequirements": "None required",
+      "atmNetworkSize": "95,000+ nationwide",
+      "atmReimbursementPolicy": "Unlimited eligible domestic ATM fees",
+      "cashDepositMethods": "Participating ATMs and Green Dot retailers",
+      "cashDepositFee": "Up to $4.95 at participating retailers",
+      "overdraftFee": "$0",
+      "overdraftEligibility": null,
+      "linkedAccountRequirement": null,
+      "applicantEligibility": null,
+      "depositInsurance": "Eligible bank deposits are FDIC insured",
+      "overview": "Axos Checking is designed for consumers who want digital banking without being limited to a relatively small ATM network.",
+      "why": "The account advertises access to more than 95,000 ATMs nationwide and unlimited domestic ATM fee reimbursements.\n\nThis is particularly useful for people whose work or daily routines regularly take them to different locations.\n\nAxos also provides online money management and customer support around the clock.",
+      "audience": "Axos is suitable for U.S. consumers who frequently withdraw cash from different domestic ATMs and prefer managing their finances digitally.\n\nIt is less attractive for frequent international travelers seeking worldwide ATM rebates or customers who need traditional teller services.",
+      "pros": [
+        "No monthly maintenance fees.",
+        "No minimum ongoing balance.",
+        "Extensive domestic ATM access.",
+        "Unlimited eligible domestic ATM fee reimbursements.",
+        "No overdraft fees.",
+        "Multiple cash-deposit methods."
+      ],
+      "cons": [
+        "Retail cash deposits may incur fees.",
+        "Domestic ATM rebates should not be interpreted as worldwide coverage.",
+        "Some additional benefits require qualifying deposits.",
+        "Traditional branch banking is not its main strength."
+      ],
+      "terms": "### Cash-deposit arrangements\n\nAxos provides cash-deposit options through participating ATMs and its Green Dot retail partnership.\n\nParticipating retailers can charge up to $4.95 per deposit.\n\nDeposit limits and fund availability depend on the selected location and deposit method.\n\nCustomers should use the bank's ATM locator to identify nearby machines that accept deposits, rather than assuming every withdrawal ATM supports cash deposits.\n\n### Additional banking benefits\n\nAxos advertises interest-related benefits and early access to eligible direct deposits. However, these features may have separate qualification requirements.\n\nConsumers do not need to qualify for interest benefits to avoid monthly maintenance charges.\n\n[Read Axos personal banking FAQs](https://www.axosbank.com/personal/support/faqs)"
+    }
+  ],
+  "sections": [
+    {
+      "id": "online-banking-calculator",
+      "title": "Compare Annual Online Banking Costs",
+      "body": "Compare two accounts using your ATM withdrawals, cash deposits, and other banking costs."
+    },
+    {
+      "id": "savings-example",
+      "title": "How Much Could Online Banking Save You?",
+      "body": "Consider a hypothetical consumer whose existing bank charges $12 monthly in maintenance fees and $3 for each of four monthly out-of-network ATM withdrawals.",
+      "table": {
+        "rowHeader": "Annual expense",
+        "columns": [
+          "Existing account",
+          "No-fee account with eligible ATM reimbursement"
+        ],
+        "rows": [
+          {
+            "name": "Maintenance fees",
+            "values": [
+              "$144",
+              "$0"
+            ]
+          },
+          {
+            "name": "ATM charges",
+            "values": [
+              "$144",
+              "$0"
+            ]
+          },
+          {
+            "name": "Total",
+            "values": [
+              "$288",
+              "$0"
+            ]
+          }
+        ]
+      },
+      "afterTable": "The potential saving is $288 annually, or $1,440 over five years, assuming unchanged banking habits and charges.\n\nHowever, someone who frequently deposits cash at retailers may experience additional expenses. Choosing an account solely because it advertises no monthly fee can therefore overlook meaningful costs."
+    },
+    {
+      "id": "how-to-choose",
+      "title": "How to Choose the Best Online Bank Account",
+      "body": "### Compare the complete cost\n\nCheck monthly fees, ATM charges, international transaction costs, wire transfers and cash-deposit fees.\n\nA bank with a free checking account can still charge for particular services. If eliminating maintenance charges is your main priority, see our [no-monthly-fee checking account roundup](/best-banks-for-checking-accounts-with-no-fees/).\n\n### Evaluate cash access\n\nUse the bank's ATM locator to identify nearby withdrawal and deposit locations. Check whether reimbursement benefits apply domestically or internationally.\n\n### Understand account requirements\n\nReview initial funding deadlines, identification requirements, linked-account conditions and eligibility for optional benefits.\n\nReview interest qualifications separately from the account’s maintenance requirements. Use the [savings calculator](/calculators/savings-calculator/) to estimate how regular deposits can help build your balance.\n\n### Consider customer support\n\nOnline banking removes the need to visit branches for many transactions, but access to assistance remains important.\n\nCheck the availability of telephone support, secure messaging and procedures for resolving account restrictions or unauthorized transactions. For more choices that include traditional branches, see our [general checking account comparison](/best-banks-for-checking-accounts/).\n\n### Review deposit insurance\n\nUse [FDIC BankFind](https://banks.data.fdic.gov/bankfind-suite/bankfind/) to verify the institution that legally holds your deposits.\n\nStandard FDIC coverage is generally $250,000 per depositor, per insured bank, per ownership category.\n\nMultiple accounts at the same institution do not automatically provide separate insurance limits."
+    },
+    {
+      "id": "methodology",
+      "title": "How We Selected These Online Bank Accounts",
+      "body": "This comparison considers personal checking accounts offered directly by banks to eligible U.S. consumers.\n\nWe evaluated published monthly costs, balance requirements, ATM access, overdraft conditions, digital features, cash-deposit arrangements and relevant account restrictions.\n\nEach selection addresses a distinct banking need. The comparison is based on published documentation rather than hands-on testing, customer reviews or paid rankings.\n\nTemporary promotional bonuses and variable APYs were excluded because they can change and may distract from the long-term suitability of an account."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently Asked Questions",
+      "body": "### Can I open an online bank account without an opening deposit?\n\nYes. Several online banks permit applications without a minimum initial deposit. However, funding may be required within a specified period to activate features or prevent account closure.\n\n### How do I deposit cash into an online bank account?\n\nDepending on the institution, you can use deposit-enabled ATMs, participating retailers or supported physical bank locations. Check transaction limits and third-party fees before depositing money.\n\n### Is it safe to keep money in an online bank?\n\nEligible deposits held directly at FDIC-insured online banks receive statutory deposit-insurance protection against bank failure. Verify the institution, use strong account security and review its fraud-reporting procedures. Deposit insurance does not cover every type of financial loss."
+    }
+  ]
+}

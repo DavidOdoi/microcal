@@ -4,14 +4,16 @@ import type { ReactNode } from 'react';
 import styles from './ComparisonArticle.module.css';
 
 const site = 'https://microfinancepost.com';
+const editorialDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
-export function ComparisonArticlePage({ title, description, path, category, contents, layout, children }: {
+export function ComparisonArticlePage({ title, description, path, category, contents, layout, editorial, children }: {
   title: string;
   description: string;
   path: string;
   category: { name: string; slug: string };
   contents: readonly { id: string; label: string }[];
   layout?: 'roundup';
+  editorial?: { updatedOn: string };
   children: ReactNode;
 }) {
   const canonical = `${site}${path}`;
@@ -25,6 +27,10 @@ export function ComparisonArticlePage({ title, description, path, category, cont
         description,
         mainEntityOfPage: canonical,
         publisher: { '@type': 'Organization', name: 'MicroFinancePost', url: `${site}/` },
+        ...(editorial && {
+          author: { '@type': 'Organization', name: 'MicroFinancePost', url: `${site}/about/` },
+          dateModified: editorial.updatedOn,
+        }),
       },
       {
         '@type': 'BreadcrumbList',
@@ -59,6 +65,7 @@ export function ComparisonArticlePage({ title, description, path, category, cont
               <Link href={categoryPath}>{category.name}</Link>
             </nav>
             <h1 id="comparison-title">{title}</h1>
+            {editorial && <p>By <Link href="/about/">MicroFinancePost</Link> · Updated <time dateTime={editorial.updatedOn}>{editorialDate.format(new Date(editorial.updatedOn))}</time></p>}
           </div>
         </header>
         <div className={layout === 'roundup' ? styles.roundupLayout : undefined}>
