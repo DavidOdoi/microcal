@@ -1,0 +1,745 @@
+{
+  "number": 13,
+  "slug": "hr-block-vs-turbotax",
+  "status": "published",
+  "comparisonName": "H&R Block vs TurboTax",
+  "title": "H&R Block vs TurboTax: Which Tax Software Is Better?",
+  "seoTitle": "H&R Block vs TurboTax: Pricing & Tax Filing Compared",
+  "description": "Compare H&R Block vs TurboTax on tax filing costs, free returns, self-employment taxes, investment income and professional tax assistance.",
+  "category": {
+    "name": "Taxes",
+    "slug": "taxes"
+  },
+  "categoryLabel": "Taxes comparison",
+  "intro": "H&R Block and TurboTax help individuals prepare federal and state tax returns, identify applicable deductions and report different types of income.",
+  "introDetails": [
+    {
+      "text": "Both offer free filing for qualifying taxpayers, paid online preparation and access to professional tax assistance. However, their pricing structures, free filing requirements and expert support arrangements differ."
+    },
+    {
+      "text": "This H&R Block vs TurboTax comparison examines preparation costs, investment income reporting, self-employment taxes and professional assistance to help you choose a suitable filing option for your 2026 tax return."
+    }
+  ],
+  "author": {
+    "name": "MicroFinancePost",
+    "path": "/about/"
+  },
+  "rateReviewDays": 7,
+  "economicNotice": "Prices and terms reflect the December 5, 2026 research snapshot and have not been independently rechecked. Confirm current terms with each provider. Calculator results are estimates.",
+  "providers": [
+    {
+      "id": "h-r-block",
+      "name": "H&R Block",
+      "website": "https://hrblock.com",
+      "summary": "",
+      "metrics": [
+        {
+          "label": "State filing fees",
+          "display": "Plan-dependent",
+          "source": "source-18"
+        }
+      ],
+      "limitation": {
+        "text": "",
+        "sources": []
+      }
+    },
+    {
+      "id": "turbotax",
+      "name": "TurboTax",
+      "website": "https://turbotax.intuit.com",
+      "summary": "",
+      "metrics": [
+        {
+          "label": "State filing fees",
+          "display": "Plan-dependent",
+          "source": "source-12"
+        }
+      ],
+      "limitation": {
+        "text": "",
+        "sources": []
+      }
+    }
+  ],
+  "sources": {
+    "source-1": {
+      "provider": "hrblock.com",
+      "title": "H&R Block online filing",
+      "url": "https://www.hrblock.com/online-tax-filing/",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-2": {
+      "provider": "turbotax.intuit.com",
+      "title": "TurboTax online filing",
+      "url": "https://turbotax.intuit.com/personal-taxes/online/",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-3": {
+      "provider": "turbotax.intuit.com",
+      "title": "Premium product page",
+      "url": "https://turbotax.intuit.com/personal-taxes/online/premium/",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-4": {
+      "provider": "hrblock.com",
+      "title": "H&R Block Free Online eligibility requirements",
+      "url": "https://www.hrblock.com/online-tax-filing/free-online-tax-filing/",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-5": {
+      "provider": "ttlc.intuit.com",
+      "title": "TurboTax's official offer disclosures",
+      "url": "https://ttlc.intuit.com/turbotax-support/en-us/help-article/intuit-refunds/important-offer-details-disclosures/L6iFT0rty_US_en_US",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-6": {
+      "provider": "irs.gov",
+      "title": "individual filing information page",
+      "url": "https://www.irs.gov/filing/individuals/how-to-file",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-7": {
+      "provider": "irs.gov",
+      "title": "IRS free filing resources",
+      "url": "https://www.irs.gov/file-your-taxes-for-free",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-8": {
+      "provider": "irs.gov",
+      "title": "IRS Self-Employed Individuals Tax Center",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-9": {
+      "provider": "irs.gov",
+      "title": "IRS digital assets information",
+      "url": "https://www.irs.gov/filing/digital-assets",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-10": {
+      "provider": "irs.gov",
+      "title": "IRS Publication 527",
+      "url": "https://www.irs.gov/publications/p527",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-11": {
+      "provider": "hrblock.com",
+      "title": "H&R Block Tax Pro Review",
+      "url": "https://www.hrblock.com/online-tax-filing/tax-pro-review/",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-12": {
+      "provider": "turbotax.intuit.com",
+      "title": "TurboTax Full Service pricing",
+      "url": "https://turbotax.intuit.com/personal-taxes/online/live/full-service/flat-pricing/",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-13": {
+      "provider": "irs.gov",
+      "title": "IRS explanation of tax refunds",
+      "url": "https://www.irs.gov/refunds/about-refunds",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-14": {
+      "provider": "irs.gov",
+      "title": "IRS refund guidance",
+      "url": "https://www.irs.gov/refunds",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-15": {
+      "provider": "turbotax.intuit.com",
+      "title": "official guarantee terms",
+      "url": "https://turbotax.intuit.com/corp/guarantees/",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-16": {
+      "provider": "hrblock.com",
+      "title": "hrblock.com documentation",
+      "url": "https://www.hrblock.com/online-tax-filing/deluxe-online-tax-filing/",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-17": {
+      "provider": "hrblock.com",
+      "title": "hrblock.com documentation",
+      "url": "https://www.hrblock.com/online-tax-filing/premium-online-tax-filing/",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-18": {
+      "provider": "H&R Block",
+      "title": "H&R Block official site",
+      "url": "https://hrblock.com",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-19": {
+      "provider": "TurboTax",
+      "title": "TurboTax official site",
+      "url": "https://turbotax.intuit.com",
+      "product": "H&R Block vs TurboTax",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    }
+  },
+  "quickAnswer": [
+    {
+      "text": "H&R Block is particularly attractive if you want clearly presented online preparation fees and access to expert help with a paid filing plan."
+    },
+    {
+      "text": "TurboTax is worth considering if you prefer guided tax preparation with the option to upgrade to professional assistance or full-service filing."
+    },
+    {
+      "text": "Both provide free federal and state filing for eligible simple returns. However, their free editions have different eligibility rules."
+    },
+    {
+      "text": "H&R Block's published paid online preparation fees range from $65 to $130 for federal returns. TurboTax's advertised prices vary according to your tax circumstances, service level and filing date."
+    },
+    {
+      "text": "Before paying either provider, check whether you qualify for an IRS-supported free filing option."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Eligible free federal filing",
+      "cells": [
+        {
+          "text": "Available",
+          "sources": []
+        },
+        {
+          "text": "Available",
+          "sources": []
+        }
+      ],
+      "equivalent": true
+    },
+    {
+      "label": "Eligible free state filing",
+      "cells": [
+        {
+          "text": "Available",
+          "sources": []
+        },
+        {
+          "text": "Available",
+          "sources": []
+        }
+      ],
+      "equivalent": true
+    },
+    {
+      "label": "Paid online preparation",
+      "cells": [
+        {
+          "text": "Deluxe, Premium, Self-Employed",
+          "sources": []
+        },
+        {
+          "text": "Do It Yourself paid options",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Investment income reporting",
+      "cells": [
+        {
+          "text": "Premium",
+          "sources": []
+        },
+        {
+          "text": "Premium",
+          "sources": []
+        }
+      ],
+      "equivalent": true
+    },
+    {
+      "label": "Rental property reporting",
+      "cells": [
+        {
+          "text": "Premium",
+          "sources": []
+        },
+        {
+          "text": "Premium",
+          "sources": []
+        }
+      ],
+      "equivalent": true
+    },
+    {
+      "label": "Self-employment expenses",
+      "cells": [
+        {
+          "text": "Self-Employed",
+          "sources": []
+        },
+        {
+          "text": "Premium",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Expert tax guidance",
+      "cells": [
+        {
+          "text": "Included in paid online plans",
+          "sources": []
+        },
+        {
+          "text": "Expert Assist or applicable upgrade",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Professional return review",
+      "cells": [
+        {
+          "text": "Paid Tax Pro Review",
+          "sources": []
+        },
+        {
+          "text": "Expert Assist",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Full-service preparation",
+      "cells": [
+        {
+          "text": "Available",
+          "sources": []
+        },
+        {
+          "text": "Expert Full Service",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Audit assistance",
+      "cells": [
+        {
+          "text": "Subject to guarantee terms",
+          "sources": []
+        },
+        {
+          "text": "Subject to guarantee terms",
+          "sources": []
+        }
+      ],
+      "equivalent": true
+    },
+    {
+      "label": "State filing fees",
+      "cells": [
+        {
+          "text": "Plan-dependent",
+          "sources": [
+            "source-18"
+          ]
+        },
+        {
+          "text": "Plan-dependent",
+          "sources": [
+            "source-12"
+          ]
+        }
+      ],
+      "equivalent": true
+    }
+  ],
+  "matrixNote": {
+    "text": "",
+    "sources": [
+      "source-18",
+      "source-12"
+    ]
+  },
+  "useCases": [],
+  "sections": [
+    {
+      "id": "what-is-h-r-block",
+      "title": "What Is H&R Block?",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "H&R Block provides tax preparation services through online applications, downloadable software and professional tax preparers.\n\nIts online products accommodate different levels of tax complexity, from eligible straightforward employee returns to investment and self-employment reporting.\n\nCustomers can prepare their own returns, request expert guidance or purchase a formal professional review.\n\nH&R Block also offers professional preparation for people who prefer to have someone else complete their tax returns.\n\nThe company separates its online preparation products from its downloadable desktop software, which can have different pricing and state filing arrangements."
+        }
+      ]
+    },
+    {
+      "id": "what-is-turbotax",
+      "title": "What Is TurboTax?",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "TurboTax is Intuit's tax preparation platform.\n\nIt provides guided filing tools that help taxpayers enter financial information, identify applicable tax provisions and prepare returns.\n\nTurboTax organizes its online services into three main categories:\n\n- Do It Yourself for independent tax preparation.\n- Expert Assist for guided preparation with professional help.\n- Expert Full Service for preparation handled by a tax professional.\n\nIts pricing depends on the complexity of the return and selected services.\n\nTurboTax also offers downloadable desktop products and professional preparation services."
+        }
+      ]
+    },
+    {
+      "id": "h-r-block-vs-turbotax-pricing",
+      "title": "H&R Block vs TurboTax Pricing",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Tax preparation pricing depends on the forms required, number of state returns and level of professional assistance.\n\nUnlike ordinary monthly software subscriptions, online tax preparation fees generally apply to a particular return and tax year.\n\n### H&R Block pricing"
+        },
+        {
+          "caption": "H&R Block vs TurboTax Pricing",
+          "rows": [
+            [
+              "Online plan",
+              "Federal return",
+              "Each state return",
+              "Federal + one state"
+            ],
+            [
+              "Free, if eligible",
+              "$0",
+              "$0",
+              "$0"
+            ],
+            [
+              "Deluxe",
+              "$65",
+              "$49",
+              "$114"
+            ],
+            [
+              "Premium",
+              "$105",
+              "$49",
+              "$154"
+            ],
+            [
+              "Self-Employed",
+              "$130",
+              "$49",
+              "$179"
+            ]
+          ]
+        },
+        {
+          "markdown": "These are published pricing references rather than guaranteed future checkout totals.\n\nDeluxe is positioned toward taxpayers with additional deductions and household circumstances. Premium accommodates investment and rental property income, while Self-Employed addresses business income and expenses.\n\nSee [H&R Block's filing options](https://www.hrblock.com/online-tax-filing/) for current charges.\n\n### TurboTax pricing"
+        },
+        {
+          "caption": "H&R Block vs TurboTax Pricing (2)",
+          "rows": [
+            [
+              "Service category",
+              "Published federal pricing reference"
+            ],
+            [
+              "Free Edition",
+              "$0 for eligible returns"
+            ],
+            [
+              "Do It Yourself",
+              "Up to $139"
+            ],
+            [
+              "Expert Assist",
+              "$59–$209 reference range"
+            ],
+            [
+              "Expert Full Service",
+              "Starting reference of $129"
+            ]
+          ]
+        },
+        {
+          "markdown": "TurboTax's early-season promotions can reduce these amounts.\n\nFor example, its [Premium product page](https://turbotax.intuit.com/personal-taxes/online/premium/) displayed a $99 promotional federal charge alongside a $139 reference price during our December 2026 research.\n\nPaid state returns introduce additional charges.\n\nActual prices may change before filing. Always confirm the total cost for your particular return rather than relying exclusively on the advertised starting price."
+        }
+      ]
+    },
+    {
+      "id": "interactive-tax-preparation-cost-estimator",
+      "title": "Interactive Tax Preparation Cost Estimator",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "estimateId": "standard"
+        },
+        {
+          "markdown": "Our calculator compares federal preparation, state return charges and additional professional services.\n\nSelect your H&R Block filing plan and enter the corresponding TurboTax quote.\n\nThe calculator estimates the complete preparation expense rather than comparing federal headline prices alone.\n\nFor example, an investor requiring one state return could pay:"
+        },
+        {
+          "caption": "Interactive Tax Preparation Cost Estimator",
+          "rows": [
+            [
+              "Expense",
+              "H&R Block Premium",
+              "Illustrative TurboTax quote"
+            ],
+            [
+              "Federal preparation",
+              "$105",
+              "$139"
+            ],
+            [
+              "State preparation",
+              "$49",
+              "$64"
+            ],
+            [
+              "Total",
+              "$154",
+              "$203"
+            ]
+          ]
+        },
+        {
+          "markdown": "The modeled difference is $49.\n\nHowever, a different promotional offer or state filing charge could change the result.\n\nThese calculations compare preparation expenses only. They do not estimate your actual tax liability, deductions or refund."
+        }
+      ]
+    },
+    {
+      "id": "h-r-block-vs-turbotax-free-filing",
+      "title": "H&R Block vs TurboTax Free Filing",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Both providers offer free commercial tax preparation products for qualifying taxpayers.\n\nHowever, a free edition is not necessarily suitable for everyone who has a relatively low income.\n\nEligibility also depends on the forms and schedules required.\n\n### H&R Block Free Online\n\nH&R Block's free edition supports specified employee income, unemployment compensation, standard deductions and selected tax credits.\n\nIts documented eligibility also includes certain retirement distributions and limited interest and dividend income.\n\nCapital gains, rental income, itemized deductions and business reporting generally require an applicable paid product.\n\nReview the [H&R Block Free Online eligibility requirements](https://www.hrblock.com/online-tax-filing/free-online-tax-filing/) before beginning a return.\n\n### TurboTax Free Edition\n\nTurboTax Free Edition supports qualifying simple Form 1040 returns.\n\nIts updated disclosures also identify specified deductions associated with Schedule 1-A, including qualifying tips, overtime compensation, vehicle loan interest and senior deductions.\n\nThese provisions have their own eligibility conditions.\n\nThe free product does not support every possible tax situation involving Form 1040.\n\nSee [TurboTax's official offer disclosures](https://ttlc.intuit.com/turbotax-support/en-us/help-article/intuit-refunds/important-offer-details-disclosures/L6iFT0rty_US_en_US) for supported circumstances."
+        }
+      ]
+    },
+    {
+      "id": "check-irs-free-file-before-paying",
+      "title": "Check IRS Free File Before Paying",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Commercial free editions should not be confused with the IRS Free File program.\n\nIRS Free File provides access to guided tax preparation software for qualifying individuals through participating providers.\n\nThe available income thresholds, participating companies and eligibility requirements can change each filing season.\n\nThe IRS currently identifies $95,000 as its guided filing income threshold for 2026 tax returns on its [individual filing information page](https://www.irs.gov/filing/individuals/how-to-file).\n\nSeparate pages relating to the previous filing season still reference a lower threshold.\n\nAlways confirm the applicable year's program requirements before starting.\n\nTaxpayers can also explore IRS Free File Fillable Forms and qualifying volunteer preparation services through the [IRS free filing resources](https://www.irs.gov/file-your-taxes-for-free).\n\nThis may provide a suitable alternative without commercial preparation charges."
+        }
+      ]
+    },
+    {
+      "id": "h-r-block-vs-turbotax-for-self-employed-workers",
+      "title": "H&R Block vs TurboTax for Self-Employed Workers",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Independent contractors, freelancers and sole proprietors may need to report business income and eligible expenses.\n\nH&R Block offers a dedicated Self-Employed online product.\n\nTurboTax includes self-employment reporting within its Premium preparation category.\n\nBoth help taxpayers organize business-related financial information.\n\nConsider a freelancer earning $50,000 in business revenue and recording $8,000 in potentially deductible business expenses.\n\nThe simplified difference between revenue and those expenses is $42,000.\n\nHowever, the tax treatment of each expense must be established separately. This calculation is not a determination of taxable income or final tax liability.\n\nSoftware can help organize business expenses, but users remain responsible for providing accurate information and maintaining appropriate documentation.\n\nReview the [IRS Self-Employed Individuals Tax Center](https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center) for applicable filing responsibilities.\n\nBusinesses structured as partnerships, S corporations or C corporations may require separate business return preparation services."
+        }
+      ]
+    },
+    {
+      "id": "investment-income-and-cryptocurrency-reporting",
+      "title": "Investment Income and Cryptocurrency Reporting",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Investors should compare the tax preparation products that support their specific transactions.\n\nH&R Block Premium provides functionality for stock sales, bond investments, rental property income and cryptocurrency transactions.\n\nTurboTax Premium also accommodates investment reporting and self-employment income.\n\nInvestment-related filing requirements can become more complex when taxpayers have numerous transactions, missing cost basis information or several investment accounts.\n\nBoth providers advertise document import and guided preparation capabilities, but compatibility with individual financial institutions and cryptocurrency platforms may vary.\n\nBefore choosing a product, confirm whether it supports your brokerage statements and required transaction records.\n\nThe [IRS digital assets information](https://www.irs.gov/filing/digital-assets) provides additional guidance on reporting applicable digital asset transactions.\n\nNeither application eliminates the need to verify imported information."
+        }
+      ]
+    },
+    {
+      "id": "rental-property-income",
+      "title": "Rental Property Income",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Rental property owners may need to report rental revenue, property-related expenses and depreciation.\n\nH&R Block includes rental property reporting in Premium Online.\n\nTurboTax provides rental property preparation through its Premium product.\n\nThese features can help property owners organize relevant information, but depreciation and property sales can introduce additional accounting complexity.\n\nTaxpayers should maintain records of acquisition costs, improvements and previous depreciation.\n\nReview [IRS Publication 527](https://www.irs.gov/publications/p527) for residential rental property guidance.\n\nFor more complex circumstances, professional tax assistance may be appropriate."
+        }
+      ]
+    },
+    {
+      "id": "professional-tax-help-compared",
+      "title": "Professional Tax Help Compared",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Both companies provide access to tax professionals, but the services are structured differently.\n\n### H&R Block professional assistance\n\nH&R Block includes expert guidance with Deluxe, Premium and Self-Employed Online.\n\nCustomers can also purchase a formal Tax Pro Review.\n\nThe documented review charges are:"
+        },
+        {
+          "caption": "Professional Tax Help Compared",
+          "rows": [
+            [
+              "Online plan",
+              "Additional review fee"
+            ],
+            [
+              "Free",
+              "$75"
+            ],
+            [
+              "Deluxe",
+              "$65"
+            ],
+            [
+              "Premium",
+              "$95"
+            ],
+            [
+              "Self-Employed",
+              "$95"
+            ]
+          ]
+        },
+        {
+          "markdown": "The review fee is added to the applicable preparation and state filing expenses.\n\nSee [H&R Block Tax Pro Review](https://www.hrblock.com/online-tax-filing/tax-pro-review/) for available arrangements.\n\n### TurboTax professional assistance\n\nTurboTax Expert Assist allows users to prepare their returns with professional guidance and review.\n\nExpert Full Service assigns preparation to a tax professional.\n\nThe final charge depends on the return's circumstances and required services.\n\nSee [TurboTax Full Service pricing](https://turbotax.intuit.com/personal-taxes/online/live/full-service/flat-pricing/) for its pricing process.\n\nExpert guidance, professional review and full-service preparation are distinct services. Compare equivalent levels of assistance before drawing conclusions about affordability."
+        }
+      ]
+    },
+    {
+      "id": "state-tax-filing-costs",
+      "title": "State Tax Filing Costs",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "State preparation fees can substantially increase the total cost of filing.\n\nFor example, H&R Block Deluxe's published $65 federal charge becomes $114 when one $49 state return is added.\n\nWith two state returns, the modeled expense increases to $163.\n\nTurboTax also charges separately for state preparation on applicable paid products.\n\nPeople who moved between states, earned income in several jurisdictions or maintained different residency arrangements may require additional returns.\n\nThe number of state returns should be established using the applicable tax rules, not simply the number of states where someone traveled or worked temporarily.\n\nOur calculator accepts the required state return count as a user-provided input."
+        }
+      ]
+    },
+    {
+      "id": "which-platform-gives-a-bigger-tax-refund",
+      "title": "Which Platform Gives a Bigger Tax Refund?",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Neither platform can legitimately guarantee a larger refund than another accurately prepared return using the same financial information and applicable tax rules.\n\nDifferences can arise from incomplete information, overlooked provisions, incorrect entries or different interpretations of complex circumstances.\n\nA refund generally reflects the relationship between tax payments, tax liability and eligible refundable credits.\n\nSee the [IRS explanation of tax refunds](https://www.irs.gov/refunds/about-refunds).\n\nBoth providers advertise accuracy and maximum-refund guarantees, subject to their service agreements.\n\nThese guarantees should not be interpreted as promises that every taxpayer will receive a refund.\n\nCompare preparation quality, available assistance and actual costs rather than choosing software based on an unsupported refund promise."
+        }
+      ]
+    },
+    {
+      "id": "refund-timing-and-payment-methods",
+      "title": "Refund Timing and Payment Methods",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Tax preparation providers submit returns, but the IRS determines federal refund processing and approval.\n\nAccording to [IRS refund guidance](https://www.irs.gov/refunds), electronically filed returns generally receive refunds faster than paper returns.\n\nAdditional review, corrections and certain tax credit claims may delay processing.\n\nDo not assume one preparation platform automatically delivers a faster IRS refund.\n\nSome providers also offer refund-related payment arrangements, including the option to deduct preparation charges from a refund.\n\nAdditional service fees may apply.\n\nPay attention to the total cost of these arrangements rather than assuming that paying through a refund is free."
+        }
+      ]
+    },
+    {
+      "id": "audit-support-and-accuracy-guarantees",
+      "title": "Audit Support and Accuracy Guarantees",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Both H&R Block and TurboTax advertise guarantees relating to eligible preparation errors and refund accuracy.\n\nHowever, audit assistance is not necessarily the same as formal representation before tax authorities.\n\nTurboTax's [official guarantee terms](https://turbotax.intuit.com/corp/guarantees/) distinguish informational audit guidance from separate paid representation services.\n\nH&R Block also provides several tax notice and protection services with different terms.\n\nReview eligibility, exclusions, required documentation and coverage limits before assuming that a particular service covers every tax-related problem."
+        }
+      ]
+    },
+    {
+      "id": "h-r-block-pros-and-cons",
+      "title": "H&R Block Pros and Cons",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "### Advantages\n\n- Free filing for qualifying returns.\n- Published federal and state preparation prices.\n- Expert guidance included with paid online plans.\n- Dedicated investment and self-employment products.\n- Optional professional return review.\n\n### Limitations\n\n- State returns increase paid filing costs.\n- Complex circumstances can require more expensive products.\n- Formal professional review introduces additional charges.\n- Promotional prices may differ between landing pages."
+        }
+      ]
+    },
+    {
+      "id": "turbotax-pros-and-cons",
+      "title": "TurboTax Pros and Cons",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "### Advantages\n\n- Free filing for qualifying simple returns.\n- Guided tax preparation.\n- Dedicated investment and self-employment functionality.\n- Professional assistance and full-service options.\n- Document import functionality.\n\n### Limitations\n\n- Final prices depend on tax complexity and filing date.\n- Paid state returns increase preparation expenses.\n- Professional assistance can require a higher service level.\n- Optional audit representation and payment services can introduce additional fees."
+        }
+      ]
+    },
+    {
+      "id": "how-we-compared-h-r-block-and-turbotax",
+      "title": "How We Compared H&R Block and TurboTax",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "We examined official provider pricing information, filing eligibility disclosures, professional review arrangements and IRS guidance.\n\nOur cost examples use independently calculated preparation fees.\n\nWe distinguish published reference prices from actual personalized quotes and temporary promotions.\n\nWe did not independently file identical tax returns through both platforms or measure refund outcomes, preparation speed or error rates.\n\nThis comparison provides educational information rather than personalized tax preparation advice."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is H&R Block cheaper than TurboTax?",
+      "answer": {
+        "text": "H&R Block can have lower preparation expenses in some filing scenarios. However, TurboTax pricing varies by service level, promotion and return complexity. Compare the complete federal, state and additional service charges for your particular return."
+      }
+    },
+    {
+      "question": "Is TurboTax or H&R Block better for self-employed workers?",
+      "answer": {
+        "text": "Both provide self-employment reporting functionality through applicable paid products. H&R Block offers Self-Employed Online, while TurboTax includes business income reporting in Premium. Compare supported tax forms, professional assistance and total filing costs."
+      }
+    },
+    {
+      "question": "Can I file my taxes for free with H&R Block or TurboTax?",
+      "answer": {
+        "text": "Yes, if your return meets the applicable free edition requirements. Taxpayers should also check IRS Free File, which may provide additional free preparation options."
+      }
+    }
+  ],
+  "verdictTitle": "Final Verdict: H&R Block vs TurboTax",
+  "verdict": [
+    {
+      "text": "H&R Block offers published preparation prices and expert guidance with paid online filing plans."
+    },
+    {
+      "text": "TurboTax provides flexible service categories ranging from independent preparation to professional full-service filing."
+    },
+    {
+      "text": "Neither platform is universally cheaper or guaranteed to produce a larger refund."
+    },
+    {
+      "text": "Start by checking free filing eligibility. Then identify the forms, state returns and professional assistance you need."
+    },
+    {
+      "text": "Use our preparation cost estimator to compare actual expenses before committing to either service."
+    }
+  ],
+  "tools": [
+    "capital-gains-tax-calculator",
+    "federal-income-tax-calculator"
+  ],
+  "related": [],
+  "publishedOn": "2026-12-05"
+}

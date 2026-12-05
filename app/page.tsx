@@ -15,6 +15,7 @@ const popular = [
   ['Paycheck', '/calculators/paycheck-calculator/'],
   ['Credit card payoff', '/calculators/credit-card-payoff-calculator/'],
   ['Compound interest', '/calculators/compound-interest-calculator/'],
+  ['Compare platforms', '/comparisons/'],
 ];
 
 export default function HomePage() {

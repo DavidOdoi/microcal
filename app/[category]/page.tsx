@@ -9,12 +9,17 @@ import type { Metadata } from 'next';
 import { RetirementGuideDirectory } from '@/components/retirement/RetirementGuideDirectory';
 import { RetirementGuide, retirementMetadata } from '@/components/retirement/RetirementGuide';
 import { getRelocationGuide, publishedRelocationGuides, relocationDirectoryPath } from '@/lib/relocation-guides';
+import { comparisonsPath, publishedComparisons } from '@/content/comparisons/registry';
+import { getBatchComparison } from '@/content/comparisons/batch/articles';
+import { comparisonMetadata, FinancialComparisonTemplate } from '@/components/articles/FinancialComparisonTemplate';
 import { getRetirementGuide, publishedRetirementGuides, retirementGuidePath } from '@/lib/retirement-guides';
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const { category } = await params;
   const guide = getRetirementGuide(category) ?? getRelocationGuide(category);
   if (guide) return retirementMetadata(guide);
+  const comparison = getBatchComparison(category);
+  if (comparison) return comparisonMetadata(comparison);
   const found = getCategory(category);
   if (!found) return { title: 'Topic not found — MicroFinancePost', robots: { index: false } };
   const title = `${found.name} Calculators & Guides — MicroFinancePost`;
@@ -25,6 +30,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const { category } = await params;
   const guide = getRetirementGuide(category) ?? getRelocationGuide(category);
   if (guide) return <RetirementGuide guide={guide} />;
+  const comparison = getBatchComparison(category);
+  if (comparison) return <FinancialComparisonTemplate guide={comparison} />;
   const found = getCategory(category);
 
   if (!found) {
@@ -32,6 +39,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   }
 
   const items = calculatorsIn(category);
+  const comparisons = publishedComparisons.filter(item => item.category?.slug === category);
   const articles = categoryArticles.filter((article) => article.category === category);
 
   return (
@@ -55,6 +63,18 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             ))}
           </div>
 
+          {comparisons.length > 0 && (
+            <section>
+              <h2 className="section-title extra-space">{found.name} comparisons</h2>
+              <p><Link href={comparisonsPath} className="text-link">Browse all comparisons</Link></p>
+              <div className="card-grid">
+                {comparisons.map(article => <Link key={article.slug} href={`/${article.slug}/`} className="card-interactive">
+                  <h3>{article.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{article.description}</p>
+                </Link>)}
+              </div>
+            </section>
+          )}
           {articles.length > 0 && (
             <section>
               <h2 className="section-title extra-space">{found.name} articles</h2>

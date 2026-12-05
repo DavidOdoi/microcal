@@ -1,0 +1,724 @@
+{
+  "number": 11,
+  "slug": "wave-vs-xero",
+  "status": "published",
+  "comparisonName": "Wave vs Xero",
+  "title": "Wave vs Xero: Which Accounting Software Is Better?",
+  "seoTitle": "Wave vs Xero: Pricing, Accounting & Features Compared",
+  "description": "Compare Wave vs Xero on pricing, invoicing, inventory, bank reconciliation, payroll and accounting features for small businesses.",
+  "category": {
+    "name": "Business",
+    "slug": "business"
+  },
+  "categoryLabel": "Business comparison",
+  "intro": "Wave and Xero help small businesses manage invoices, expenses, financial records and accounting reports. However, their pricing structures and operational capabilities differ.",
+  "introDetails": [
+    {
+      "text": "Wave offers free basic accounting with an affordable paid subscription for automation and collaboration. Xero provides subscription-based accounting with more extensive inventory, financial reporting and business management functionality."
+    },
+    {
+      "text": "The right platform depends on your budget, accounting requirements, transaction volume and plans for business growth."
+    },
+    {
+      "text": "This Wave vs Xero comparison examines their pricing, invoicing, bookkeeping, inventory, payment processing and total software ownership costs."
+    }
+  ],
+  "author": {
+    "name": "MicroFinancePost",
+    "path": "/about/"
+  },
+  "rateReviewDays": 7,
+  "economicNotice": "Prices and terms reflect the December 5, 2026 research snapshot and have not been independently rechecked. Confirm current terms with each provider. Calculator results are estimates.",
+  "providers": [
+    {
+      "id": "wave",
+      "name": "Wave",
+      "website": "https://waveapps.com",
+      "summary": "",
+      "metrics": [
+        {
+          "label": "Starting paid subscription",
+          "display": "$19/month",
+          "source": "source-1"
+        }
+      ],
+      "limitation": {
+        "text": "",
+        "sources": []
+      }
+    },
+    {
+      "id": "xero",
+      "name": "Xero",
+      "website": "https://xero.com/us/",
+      "summary": "",
+      "metrics": [
+        {
+          "label": "Starting paid subscription",
+          "display": "$27/month",
+          "source": "source-2"
+        }
+      ],
+      "limitation": {
+        "text": "",
+        "sources": []
+      }
+    }
+  ],
+  "sources": {
+    "source-1": {
+      "provider": "waveapps.com",
+      "title": "Wave pricing",
+      "url": "https://www.waveapps.com/pricing",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-2": {
+      "provider": "xero.com",
+      "title": "Xero US pricing",
+      "url": "https://www.xero.com/us/pricing-plans/",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-3": {
+      "provider": "waveapps.com",
+      "title": "official Wave website",
+      "url": "https://www.waveapps.com/",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-4": {
+      "provider": "xero.com",
+      "title": "Xero's US accounting software website",
+      "url": "https://www.xero.com/us/",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-5": {
+      "provider": "support.waveapps.com",
+      "title": "subscription fee documentation",
+      "url": "https://support.waveapps.com/hc/en-us/articles/15601519996436-Receipts-and-Pro-Plan-subscription-fees",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-6": {
+      "provider": "xero.com",
+      "title": "Early plan documentation",
+      "url": "https://www.xero.com/us/pricing-plans/early/",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-7": {
+      "provider": "support.waveapps.com",
+      "title": "legacy subscription documentation",
+      "url": "https://support.waveapps.com/hc/en-us/articles/26449863006612-FAQ-Plans-for-legacy-businesses",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-8": {
+      "provider": "support.waveapps.com",
+      "title": "Wave payment processing documentation",
+      "url": "https://support.waveapps.com/hc/en-us/articles/218323823-Online-payments-processing-fees-and-timelines",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-9": {
+      "provider": "central.xero.com",
+      "title": "Stripe ACH documentation",
+      "url": "https://central.xero.com/0/article/Accept-payments-with-ACH-Debit-by-Stripe",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-10": {
+      "provider": "support.waveapps.com",
+      "title": "official inventory documentation",
+      "url": "https://support.waveapps.com/hc/en-us/articles/208623546-Track-inventory-in-Wave",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-11": {
+      "provider": "xero.com",
+      "title": "Inventory Plus documentation",
+      "url": "https://www.xero.com/us/accounting-software/manage-inventory/inventory-plus/",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-12": {
+      "provider": "support.waveapps.com",
+      "title": "collaborator permission guide",
+      "url": "https://support.waveapps.com/hc/en-us/articles/115000077186-Understanding-user-types-and-permission-levels-for-collaborators",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-13": {
+      "provider": "support.waveapps.com",
+      "title": "foreign-currency documentation",
+      "url": "https://support.waveapps.com/hc/en-us/articles/360035158192-Create-a-foreign-currency-invoice-or-bill",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-14": {
+      "provider": "Wave",
+      "title": "Wave official site",
+      "url": "https://waveapps.com",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    },
+    "source-15": {
+      "provider": "Xero",
+      "title": "Xero official site",
+      "url": "https://xero.com/us/",
+      "product": "Wave vs Xero",
+      "claim": "Supplied comparison reference",
+      "researchedOn": "2026-12-05"
+    }
+  },
+  "quickAnswer": [
+    {
+      "text": "Wave is particularly attractive for freelancers and small businesses seeking basic accounting without a mandatory monthly subscription."
+    },
+    {
+      "text": "Xero is worth considering for growing businesses that require inventory tracking, broader financial analysis, multiple accounting users and advanced operational functionality."
+    },
+    {
+      "text": "Wave Pro costs $190 annually, while Xero Early costs $27 monthly, equivalent to $324 over twelve months."
+    },
+    {
+      "text": "However, Xero Early limits ordinary invoicing and bill entry. Businesses exceeding these limits should consider Growing or Established."
+    },
+    {
+      "text": "The better choice depends on whether your business needs inexpensive bookkeeping or a more extensive accounting environment."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Permanent free plan",
+      "cells": [
+        {
+          "text": "Available",
+          "sources": []
+        },
+        {
+          "text": "No",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Starting paid subscription",
+      "cells": [
+        {
+          "text": "$19/month",
+          "sources": [
+            "source-1"
+          ]
+        },
+        {
+          "text": "$27/month",
+          "sources": [
+            "source-2"
+          ]
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Unlimited invoices",
+      "cells": [
+        {
+          "text": "Starter and Pro",
+          "sources": []
+        },
+        {
+          "text": "Growing and Established",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Unlimited bills",
+      "cells": [
+        {
+          "text": "Starter and Pro",
+          "sources": []
+        },
+        {
+          "text": "Growing and Established",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Automatic bank imports",
+      "cells": [
+        {
+          "text": "Pro",
+          "sources": []
+        },
+        {
+          "text": "Available",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Financial reporting",
+      "cells": [
+        {
+          "text": "Available",
+          "sources": []
+        },
+        {
+          "text": "Available",
+          "sources": []
+        }
+      ],
+      "equivalent": true
+    },
+    {
+      "label": "Inventory tracking",
+      "cells": [
+        {
+          "text": "Manual accounting",
+          "sources": []
+        },
+        {
+          "text": "Dedicated inventory functionality",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Accounting collaborators",
+      "cells": [
+        {
+          "text": "Generally Pro",
+          "sources": []
+        },
+        {
+          "text": "No per-user license fees",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Foreign-currency invoices",
+      "cells": [
+        {
+          "text": "Available",
+          "sources": []
+        },
+        {
+          "text": "Established for multi-currency accounting",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Project tracking",
+      "cells": [
+        {
+          "text": "Equivalent native feature unconfirmed",
+          "sources": []
+        },
+        {
+          "text": "Established",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Employee expense claims",
+      "cells": [
+        {
+          "text": "Equivalent feature unconfirmed",
+          "sources": []
+        },
+        {
+          "text": "Established",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    },
+    {
+      "label": "Payroll",
+      "cells": [
+        {
+          "text": "Optional paid service",
+          "sources": []
+        },
+        {
+          "text": "Optional Gusto-powered service",
+          "sources": []
+        }
+      ],
+      "equivalent": false
+    }
+  ],
+  "matrixNote": {
+    "text": "",
+    "sources": [
+      "source-1",
+      "source-2"
+    ]
+  },
+  "useCases": [],
+  "sections": [
+    {
+      "id": "what-is-wave-accounting",
+      "title": "What Is Wave Accounting?",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Wave is a financial management platform designed to help small businesses organize bookkeeping, prepare invoices and monitor business finances.\n\nIts Starter subscription provides basic accounting functionality without requiring a paid software subscription.\n\nUsers can create invoices, estimates and bills, maintain financial records and generate accounting reports.\n\nWave Pro introduces additional automation, including supported bank transaction imports, receipt scanning and transaction categorization.\n\nBusinesses can also use separate paid services for payment processing and payroll.\n\nWave's pricing model can be particularly attractive to independent professionals and businesses that want to minimize recurring software expenses.\n\nExplore the [official Wave website](https://www.waveapps.com/) for available accounting services."
+        }
+      ]
+    },
+    {
+      "id": "what-is-xero",
+      "title": "What Is Xero?",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Xero is a cloud-based accounting platform designed for businesses that require organized financial records, accounting collaboration and operational reporting.\n\nIts functionality includes invoicing, bank reconciliation, bill management, financial reports and integrations with other business applications.\n\nHigher subscription tiers provide additional financial forecasting, project management and multi-currency capabilities.\n\nXero also provides inventory functionality and optional services for more complex business requirements.\n\nUnlike software that charges separately for every accounting user, Xero advertises no per-user licensing charges on its standard accounting plans.\n\nThis may be relevant for businesses that need to provide accounting access to several employees or external professionals.\n\nVisit [Xero's US accounting software website](https://www.xero.com/us/) for its current product offerings."
+        }
+      ]
+    },
+    {
+      "id": "wave-vs-xero-pricing",
+      "title": "Wave vs Xero Pricing",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Subscription pricing is one of the most noticeable differences between these platforms.\n\n### Wave pricing"
+        },
+        {
+          "caption": "Wave vs Xero Pricing",
+          "rows": [
+            [
+              "Plan",
+              "Monthly billing",
+              "Annual billing"
+            ],
+            [
+              "Starter",
+              "$0",
+              "$0"
+            ],
+            [
+              "Pro",
+              "$19",
+              "$190"
+            ]
+          ]
+        },
+        {
+          "markdown": "Wave Starter includes basic manual accounting functionality.\n\nPro provides additional automation and administrative tools.\n\nAt standard pricing, maintaining Wave Pro through monthly billing costs $228 over twelve months. Annual billing reduces that expense by $38.\n\nWave also provides a separate receipt scanning subscription for businesses that do not require the full Pro feature set.\n\nAccording to its [subscription fee documentation](https://support.waveapps.com/hc/en-us/articles/15601519996436-Receipts-and-Pro-Plan-subscription-fees), the US Receipts plan costs $8 monthly or $72 annually.\n\nThese subscriptions apply to individual business profiles rather than automatically covering every business associated with an account.\n\n### Xero pricing"
+        },
+        {
+          "caption": "Wave vs Xero Pricing (2)",
+          "rows": [
+            [
+              "Plan",
+              "Standard monthly price",
+              "Annualized expense"
+            ],
+            [
+              "Early",
+              "$27",
+              "$324"
+            ],
+            [
+              "Growing",
+              "$59",
+              "$708"
+            ],
+            [
+              "Established",
+              "$97",
+              "$1,164"
+            ]
+          ]
+        },
+        {
+          "markdown": "Early provides foundational accounting features with transaction limits.\n\nGrowing expands invoicing and bill entry while introducing additional automation and financial dashboards.\n\nEstablished provides more advanced capabilities, including multi-currency accounting, project tracking and employee expense claims.\n\nXero regularly advertises introductory discounts. Our standard cost comparison excludes these temporary offers.\n\nReview the [official Xero pricing page](https://www.xero.com/us/pricing-plans/) to confirm your actual signup and renewal prices."
+        }
+      ]
+    },
+    {
+      "id": "which-accounting-platform-is-cheaper",
+      "title": "Which Accounting Platform Is Cheaper?",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Wave has lower standard subscription expenses across the plans examined in this comparison.\n\nWave Pro's annual subscription costs $190, compared with an annualized $324 for Xero Early.\n\nThe difference is $134 over one year.\n\nHowever, these subscriptions do not provide identical functionality.\n\nA business requiring Xero Growing would pay $708 annually at unchanged monthly rates, producing a $518 annual difference compared with Wave Pro.\n\nThe additional expenditure may be justified when a business requires more advanced inventory functionality, financial dashboards or accounting workflows.\n\nThe important question is not simply which platform is cheaper, but which platform provides the required functionality at an acceptable total cost."
+        }
+      ]
+    },
+    {
+      "id": "interactive-accounting-software-cost-calculator",
+      "title": "Interactive Accounting Software Cost Calculator",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "estimateId": "standard"
+        },
+        {
+          "markdown": "Use our calculator to compare the modeled cost of Wave and Xero over your selected ownership period.\n\nChoose the relevant subscription plans and enter any additional recurring expenses.\n\nYou can also provide your ordinary monthly invoice and bill volumes to identify potential limitations associated with Xero Early.\n\nThe calculator uses standard subscription charges and clearly distinguishes user-entered expenses from provider-published prices.\n\nAdditional expenses may include payroll, inventory software, integrations and other business applications.\n\nPayment processing, taxes and implementation charges are excluded unless explicitly entered."
+        },
+        {
+          "estimateId": "limits"
+        }
+      ]
+    },
+    {
+      "id": "invoice-and-bill-limits",
+      "title": "Invoice and Bill Limits",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Wave provides unlimited estimates, invoices and bills through its Starter and Pro subscriptions.\n\nXero uses a different approach for its entry-level plan.\n\nIts [Early plan documentation](https://www.xero.com/us/pricing-plans/early/) identifies allowances of 20 invoices and five bills.\n\nBusinesses exceeding these ordinary limits should consider Growing or Established.\n\nFor example, a consultant who sends eight invoices and records three supplier bills each month may find Xero Early sufficient.\n\nA business sending 40 invoices and recording 25 bills monthly would generally need a higher Xero subscription.\n\nWave's unlimited invoice and bill creation can be particularly useful for businesses processing numerous straightforward transactions.\n\nHowever, the ability to create unlimited records does not necessarily mean every accounting or operational requirement is covered."
+        }
+      ]
+    },
+    {
+      "id": "bank-connections-and-reconciliation",
+      "title": "Bank Connections and Reconciliation",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Bank reconciliation involves checking accounting records against financial account activity.\n\nBoth Wave and Xero provide reconciliation functionality.\n\nWave Starter supports manual bank statement imports and bookkeeping.\n\nWave Pro introduces automatic transaction imports through supported financial institution connections.\n\nAccording to Wave's [legacy subscription documentation](https://support.waveapps.com/hc/en-us/articles/26449863006612-FAQ-Plans-for-legacy-businesses), previously grandfathered access to automatic bank imports and ordinary accounting collaborators ended on June 1, 2026.\n\nOlder comparisons may therefore describe free features that are no longer available to those users.\n\nXero provides bank reconciliation across its accounting subscriptions.\n\nIts higher plans also offer additional automation functionality.\n\nBusinesses should verify compatibility with their actual bank accounts before subscribing.\n\nAutomatic transaction imports can reduce manual entry, but users still need to review accounting categories, duplicates and reconciliation discrepancies."
+        }
+      ]
+    },
+    {
+      "id": "wave-vs-xero-payment-processing",
+      "title": "Wave vs Xero Payment Processing",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Both platforms provide ways for businesses to accept online invoice payments.\n\nHowever, the payment processing arrangements differ.\n\nWave provides its own integrated payment service for eligible businesses.\n\nXero supports payment services that can be connected to its accounting platform, including Stripe.\n\n### Wave payment fees"
+        },
+        {
+          "caption": "Wave vs Xero Payment Processing",
+          "rows": [
+            [
+              "Payment method",
+              "Starter",
+              "Pro"
+            ],
+            [
+              "Standard eligible cards",
+              "2.9% + $0.60",
+              "Fixed-fee discount on first 10 qualifying monthly payments"
+            ],
+            [
+              "American Express",
+              "3.4% + $0.60",
+              "Fixed-fee discount on first 10 qualifying monthly payments"
+            ],
+            [
+              "ACH bank transfer",
+              "1%, $1 minimum",
+              "1%, $1 minimum"
+            ]
+          ]
+        },
+        {
+          "markdown": "Wave Pro waives the ordinary fixed card charge for the first ten eligible transactions within the monthly discount period.\n\nSubsequent card payments use the ordinary fixed-fee structure.\n\nSee [Wave payment processing documentation](https://support.waveapps.com/hc/en-us/articles/218323823-Online-payments-processing-fees-and-timelines) for the applicable charges and settlement conditions.\n\n### Xero payment fees\n\nXero's incoming payment charges depend on the connected payment service and applicable merchant arrangement.\n\nIts [Stripe ACH documentation](https://central.xero.com/0/article/Accept-payments-with-ACH-Debit-by-Stripe) explains that eligible US businesses can accept bank transfer payments through Stripe.\n\nPayment processing fees are separate from the accounting subscription.\n\nBusinesses should review their actual payment provider's pricing before comparing transaction expenses.\n\nDo not confuse Xero's advertised free domestic ACH bill payments with the cost of accepting ACH invoice payments from customers. Paying suppliers and collecting customer payments are different services."
+        }
+      ]
+    },
+    {
+      "id": "inventory-management-compared",
+      "title": "Inventory Management Compared",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Inventory functionality is a significant distinction between Wave and Xero.\n\n### Wave inventory accounting\n\nWave allows businesses to record inventory purchases, inventory asset values and cost of goods sold.\n\nHowever, its [official inventory documentation](https://support.waveapps.com/hc/en-us/articles/208623546-Track-inventory-in-Wave) explains that businesses must calculate and maintain individual inventory unit values themselves.\n\nFor example, a retailer purchasing ten products at $20 each can record a $200 inventory asset.\n\nWhen products are sold, the business must calculate the corresponding inventory cost and update its accounting records.\n\nWave does not independently maintain the complete unit-level inventory calculation.\n\n### Xero inventory functionality\n\nXero provides dedicated inventory tools for businesses managing products and stock.\n\nIt also offers Inventory Plus for US businesses on Growing or Established.\n\nAccording to its [Inventory Plus documentation](https://www.xero.com/us/accounting-software/manage-inventory/inventory-plus/), the optional service supports e-commerce inventory workflows involving platforms such as Shopify and Amazon.\n\nInventory Plus has separate eligibility and pricing conditions.\n\nA business with complex stock movement may therefore find Xero's inventory functionality more relevant.\n\nHowever, businesses should confirm whether basic tracked inventory or the more advanced paid add-on satisfies their operational requirements."
+        }
+      ]
+    },
+    {
+      "id": "financial-reporting-and-cash-flow-forecasting",
+      "title": "Financial Reporting and Cash Flow Forecasting",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Both platforms provide accounting reports that help businesses evaluate their financial position.\n\nWave supports financial reporting through its bookkeeping system.\n\nXero provides additional financial analysis and cash flow forecasting capabilities across its subscription tiers.\n\nIts published forecasting periods are:"
+        },
+        {
+          "caption": "Financial Reporting and Cash Flow Forecasting",
+          "rows": [
+            [
+              "Xero plan",
+              "Cash flow forecast horizon"
+            ],
+            [
+              "Early",
+              "30 days"
+            ],
+            [
+              "Growing",
+              "60 days"
+            ],
+            [
+              "Established",
+              "180 days"
+            ]
+          ]
+        },
+        {
+          "markdown": "These tools can help business owners examine possible future cash flow based on available financial information.\n\nHowever, a longer forecasting horizon does not guarantee more accurate predictions.\n\nFuture customer payments, supplier costs and unexpected expenses may differ from the assumptions used.\n\nGrowing and Established also provide expanded performance dashboards.\n\nReview the reports your business requires before selecting a subscription based on the number of available financial tools."
+        }
+      ]
+    },
+    {
+      "id": "multiple-users-and-accountant-collaboration",
+      "title": "Multiple Users and Accountant Collaboration",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Businesses often need to share accounting records with employees, accountants or other authorized professionals.\n\nWave generally requires Pro for its ordinary accounting collaborator roles.\n\nIts [collaborator permission guide](https://support.waveapps.com/hc/en-us/articles/115000077186-Understanding-user-types-and-permission-levels-for-collaborators) describes different access levels and applicable plan requirements.\n\nCertain specialized roles may have separate eligibility conditions.\n\nXero advertises no per-user license fees across its standard accounting plans.\n\nThis can be particularly relevant for businesses that need several people to access financial records.\n\nFor example, a company may require access for its owner, bookkeeper and external accountant.\n\nThe business should still evaluate permissions rather than provide every user with unrestricted financial access.\n\nBoth platforms require appropriate access management to protect sensitive business information."
+        }
+      ]
+    },
+    {
+      "id": "foreign-currency-and-international-business",
+      "title": "Foreign Currency and International Business",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Businesses working with international customers may need to invoice in different currencies.\n\nWave supports foreign-currency invoices and bills.\n\nIts [foreign-currency documentation](https://support.waveapps.com/hc/en-us/articles/360035158192-Create-a-foreign-currency-invoice-or-bill) explains how the application tracks exchange-rate movements and related accounting gains or losses.\n\nXero provides multi-currency accounting through Established.\n\nThe distinction is therefore not that Wave lacks all foreign currency functionality.\n\nInstead, businesses should compare how each platform handles their specific international accounting requirements.\n\nThese can include foreign-currency bank accounts, supplier bills, exchange-rate adjustments, financial reporting and international payment services.\n\nCurrency conversion and payment processing charges may apply separately.\n\nConfirm the exact accounting and payment functionality needed before choosing a plan."
+        }
+      ]
+    },
+    {
+      "id": "payroll-and-employee-expenses",
+      "title": "Payroll and Employee Expenses",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Both providers offer optional payroll services.\n\nWave provides payroll functionality through a separate paid service.\n\nXero offers payroll powered by Gusto as an optional addition to its US accounting subscriptions.\n\nNeither platform's ordinary accounting subscription should automatically be treated as including employee payroll processing.\n\nActual expenses depend on the selected payroll service, employee count and applicable requirements.\n\nXero Established also includes employee expense and mileage claim functionality, which may be useful for businesses managing staff reimbursements.\n\nThe main comparison calculator excludes payroll unless users enter the applicable subscription expense."
+        }
+      ]
+    },
+    {
+      "id": "which-is-better-for-freelancers",
+      "title": "Which Is Better for Freelancers?",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Wave Starter can be attractive for freelancers who want basic invoicing and bookkeeping without mandatory subscription charges.\n\nWave Pro may be worth considering when automatic transaction imports and accounting collaboration become important.\n\nXero Early provides another option for freelancers who require its accounting environment and financial management tools.\n\nHowever, its invoice and bill restrictions should be considered.\n\nA freelancer with relatively straightforward bookkeeping may not need Xero's more expensive plans."
+        }
+      ]
+    },
+    {
+      "id": "which-is-better-for-retail-and-e-commerce-businesses",
+      "title": "Which Is Better for Retail and E-Commerce Businesses?",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "Retail and e-commerce businesses often need more than straightforward invoicing.\n\nTheir accounting requirements can include product quantities, inventory valuation, supplier transactions and stock-related reporting.\n\nXero's inventory tools and optional Inventory Plus service may provide relevant functionality for these requirements.\n\nWave can record inventory asset values and cost of goods sold, but businesses must maintain the corresponding unit-level calculations independently.\n\nCompare the complete cost of accounting and inventory management rather than selecting software based solely on its subscription price."
+        }
+      ]
+    },
+    {
+      "id": "wave-pros-and-cons",
+      "title": "Wave Pros and Cons",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "### Advantages\n\n- Permanent free accounting subscription.\n- Unlimited invoice and bill creation.\n- Affordable Pro subscription.\n- Manual bank reconciliation on Starter.\n- Foreign-currency invoice and bill functionality.\n\n### Limitations\n\n- Automatic bank imports generally require Pro.\n- Ordinary accounting collaboration requires Pro.\n- Inventory unit values must be calculated independently.\n- Advanced project and forecasting functionality may require other tools.\n- Payment processing and payroll introduce additional expenses."
+        }
+      ]
+    },
+    {
+      "id": "xero-pros-and-cons",
+      "title": "Xero Pros and Cons",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "### Advantages\n\n- No separate per-user licensing fees.\n- Dedicated inventory functionality.\n- Bank reconciliation across accounting plans.\n- Advanced financial dashboards on higher plans.\n- Multi-currency accounting and project tools through Established.\n\n### Limitations\n\n- No permanent free accounting subscription.\n- Early has invoice and bill limits.\n- Established has a relatively high recurring subscription expense.\n- Payroll and advanced inventory add-ons can increase costs.\n- Incoming payment fees depend on the connected payment service."
+        }
+      ]
+    },
+    {
+      "id": "how-we-compared-wave-and-xero",
+      "title": "How We Compared Wave and Xero",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "markdown": "We examined official US pricing information, accounting documentation, inventory functionality, bank reconciliation features and payment service arrangements.\n\nOur cost comparisons use independently calculated subscription expenses and explicitly disclosed assumptions.\n\nWe distinguished Wave's manual inventory accounting from Xero's dedicated inventory functionality.\n\nWe also avoided treating introductory subscription discounts as permanent prices.\n\nWe did not independently test application responsiveness, transaction synchronization reliability or actual bookkeeping time savings.\n\nOur conclusions are based on documented features and transparent cost analysis."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Wave cheaper than Xero?",
+      "answer": {
+        "text": "Yes, based on the standard subscription prices examined. Wave provides free basic accounting and a $190 annual Pro subscription. Xero Early costs $27 monthly, equivalent to $324 over twelve months. Additional services may affect total expenses."
+      }
+    },
+    {
+      "question": "Can Wave replace Xero?",
+      "answer": {
+        "text": "Wave may cover the requirements of businesses with straightforward bookkeeping and invoicing needs. However, businesses requiring dedicated inventory tracking, advanced forecasting or more extensive operational functionality may need Xero or additional software."
+      }
+    },
+    {
+      "question": "Does Xero offer unlimited invoicing?",
+      "answer": {
+        "text": "Xero Growing and Established remove the ordinary invoice and bill limits associated with Early. Early includes 20 invoices and five bills under its published plan conditions."
+      }
+    }
+  ],
+  "verdictTitle": "Final Verdict: Wave vs Xero",
+  "verdict": [
+    {
+      "text": "Wave offers an inexpensive way for freelancers and small businesses to manage bookkeeping and invoicing."
+    },
+    {
+      "text": "Xero provides a broader accounting environment for businesses requiring inventory functionality, financial forecasting and more extensive operational tools."
+    },
+    {
+      "text": "The right choice depends on your business requirements and total software expenses."
+    },
+    {
+      "text": "Use our ownership cost calculator to compare subscriptions and additional services, then evaluate whether each platform accommodates your actual transaction volume and accounting workflows."
+    },
+    {
+      "text": "Review current provider terms before purchasing a subscription."
+    }
+  ],
+  "tools": [
+    "gross-margin-calculator",
+    "roi-calculator"
+  ],
+  "related": [],
+  "publishedOn": "2026-12-05"
+}
