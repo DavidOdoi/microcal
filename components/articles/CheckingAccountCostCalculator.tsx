@@ -31,7 +31,7 @@ const savingsFields = [
   { key: 'otherFees', label: 'Other annual banking fees', money: true },
 ] as const;
 
-type Field = { key: string; label: string; money?: boolean; max?: number; unit?: string };
+type Field = { key: string; label: string; money?: boolean; max?: number; unit?: string; step?: string };
 type Values = Record<string, string>;
 
 export function CostFields({ title, fields, values, onChange, children }: {
@@ -40,9 +40,9 @@ export function CostFields({ title, fields, values, onChange, children }: {
 }) {
   return <fieldset className={`calculator-payment-options finance-fields ${styles.checkingFields}`}>
     <legend>{title}</legend>
-    {fields.map(({ key, label, money, max, unit }) => (
+    {fields.map(({ key, label, money, max, unit, step }) => (
       <CalculatorNumberField key={key} label={label} value={values[key]} onChange={value => onChange(key, value)}
-        prefix={money ? '$' : undefined} step={money ? '0.01' : '1'} max={max} unit={unit} />
+        prefix={money ? '$' : undefined} step={step ?? (money ? '0.01' : '1')} max={max} unit={unit} />
     ))}
     {children}
   </fieldset>;

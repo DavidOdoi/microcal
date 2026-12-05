@@ -20,7 +20,8 @@ export type RoundupArticleContent = {
     name: string;
     shortName: string;
     distinction: string;
-    product: string;
+    product: string | null;
+    hideFromTopPicks?: boolean;
     image?: { src: string; width: number; height: number };
     photo?: ReviewPhoto;
     summary: string;
@@ -47,6 +48,7 @@ export type RoundupArticleContent = {
 
 export function RoundupArticle({ article }: { article: RoundupArticleContent }) {
   const { title, description, path, category, picks, comparison, sections } = article;
+  const featured = picks.filter(pick => !pick.hideFromTopPicks);
   const contents = [
     { id: 'top-picks', label: 'Top picks' },
     ...(comparison.beforeReviews ? [{ id: 'compare', label: 'Compare the picks' }] : []),
@@ -74,12 +76,12 @@ export function RoundupArticle({ article }: { article: RoundupArticleContent }) 
   return (
     <ComparisonArticlePage title={title} description={description} path={path} category={category} contents={contents} layout="roundup" editorial={article.editorial}>
       <div className={styles.introduction}><Markdown skipHtml>{article.intro}</Markdown></div>
-      <RoundupTopPicks
-        compareLabel={`Compare all ${picks.length}`}
-        picks={picks.map(pick => ({ ...pick, offer: pick.offer ?? pick.summary }))}
+      {featured.length > 0 ? <RoundupTopPicks
+        compareLabel={`Compare all ${featured.length}`}
+        picks={featured.map(pick => ({ ...pick, offer: pick.offer ?? pick.summary }))}
         compact
         grid={article.pickGrid}
-      />
+      /> : <section aria-labelledby="top-picks"><h2 id="top-picks">Our top picks</h2><p>Check back for updated offers. Earlier offers are listed below for reference.</p></section>}
       {comparison.beforeReviews && comparisonSection}
       <header className={reviewStyles.reviewsHeading}>
         <h2 id="detailed-reviews">A closer look at our picks</h2>
@@ -100,9 +102,9 @@ export function RoundupArticle({ article }: { article: RoundupArticleContent }) 
             </dl>
           </ReviewDisclosure>
           {pick.terms && <ReviewDisclosure label="Account terms and disclosures"><Markdown skipHtml>{pick.terms}</Markdown></ReviewDisclosure>}
-          <footer className={reviewStyles.actions}>
+          {pick.product && <footer className={reviewStyles.actions}>
             <a className={styles.productLink} href={pick.product}>Visit {pick.shortName}</a>
-          </footer>
+          </footer>}
         </section>
       ))}
       {!comparison.beforeReviews && comparisonSection}

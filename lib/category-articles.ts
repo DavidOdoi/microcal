@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { CaliforniaCreditUnions, californiaCreditUnionsContent } from '@/components/articles/CaliforniaCreditUnions';
 import { CheckingAccountComparison, checkingAccountsContent, NoFeeCheckingAccountComparison, noFeeCheckingContent } from '@/components/articles/CheckingAccountComparison';
+import { CheckingAccountBonuses, checkingBonusMetadata } from '@/components/articles/CheckingAccountBonuses';
 import { MoneyMarketAccounts, moneyMarketContent } from '@/components/articles/MoneyMarketAccounts';
 import { OnlineBankAccounts, onlineBankAccountsContent } from '@/components/articles/OnlineBankAccounts';
 import { InvoicingSoftwareComparison } from '@/components/articles/InvoicingSoftwareComparison';
@@ -61,6 +62,16 @@ export const moneyMarketArticle: CategoryArticle = {
   Body: MoneyMarketAccounts,
 };
 
+export const checkingBonusArticle: CategoryArticle = {
+  category: 'savings',
+  slug: 'best-bonus-for-opening-checking-account',
+  permalink: checkingBonusMetadata.path,
+  kind: 'best',
+  title: checkingBonusMetadata.title,
+  description: checkingBonusMetadata.description,
+  Body: CheckingAccountBonuses,
+};
+
 export const invoicingSoftwareArticle: CategoryArticle = {
   category: 'business',
   slug: 'best-invoicing-software-for-small-businesses',
@@ -82,7 +93,7 @@ export const californiaCreditUnionsArticle: CategoryArticle = {
 };
 
 // Register complete articles with an existing category slug and a slug distinct from calculator slugs.
-export const categoryArticles: CategoryArticle[] = [checkingAccountsArticle, noFeeCheckingArticle, onlineBankAccountsArticle, moneyMarketArticle, invoicingSoftwareArticle, californiaCreditUnionsArticle];
+export const categoryArticles: CategoryArticle[] = [checkingAccountsArticle, noFeeCheckingArticle, onlineBankAccountsArticle, moneyMarketArticle, checkingBonusArticle, invoicingSoftwareArticle, californiaCreditUnionsArticle];
 
 export function categoryArticlePath({ category, slug, permalink }: CategoryArticle) {
   return permalink ?? `/${category}/${slug}/`;

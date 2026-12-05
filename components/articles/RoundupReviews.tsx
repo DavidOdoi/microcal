@@ -8,7 +8,7 @@ type RoundupPick = {
   id: string;
   name: string;
   distinction: string;
-  product: string;
+  product: string | null;
   image?: { src: string; width: number; height: number };
   shortName?: string;
   pros: readonly string[];
@@ -77,7 +77,7 @@ export function RoundupTopPicks({ picks, compareLabel, compact, grid }: {
               </div>
               <div className={reviewStyles.pickOffer}>
                 <p className={reviewStyles.pickPrice}>{offer}</p>
-                <a className={styles.productLink} href={product}>Visit site<span className={styles.srOnly}> for {name}</span></a>
+                {product && <a className={styles.productLink} href={product}>Visit site<span className={styles.srOnly}> for {name}</span></a>}
               </div>
             </div>
             <ReviewDisclosure label="Pros & cons"><ReviewTradeoffs pros={pros} cons={cons} /></ReviewDisclosure>
