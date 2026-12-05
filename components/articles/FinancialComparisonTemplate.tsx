@@ -68,7 +68,7 @@ function ProviderComparisonCard({ provider, guide }: { provider: ProviderProfile
     </header>
     {provider.summary && <p>{provider.summary}</p>}
     {metrics.length > 0 && <dl className={styles.metrics} data-count={metrics.length}>{metrics.map(({ label, display, source }) =>
-      <div key={label}><dt>{label}</dt><dd data-text={/\d/.test(display) ? undefined : true}><a href={guide.sources[source].url}>{display}</a></dd></div>)}</dl>}
+      <div key={label}><dt>{label}</dt><dd><a href={guide.sources[source].url}>{display}</a></dd></div>)}</dl>}
     {provider.features && <ul className={styles.providerFeatures}>{provider.features.map(feature => <li key={feature}>{feature}</li>)}</ul>}
     {cash && <p className={styles.qualification}>{cash.qualification}<References ids={[cash.apy.source]} guide={guide} /></p>}
     <div className={styles.providerFoot}>
