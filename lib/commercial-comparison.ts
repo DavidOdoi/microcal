@@ -50,6 +50,7 @@ const question = z.object({
 
 const evidence = z.object({
   providerId: z.string(),
+  sectionId: z.string().optional(),
   src: imagePath,
   ...dimensions,
   alt: z.string().min(1),
@@ -60,6 +61,26 @@ const evidence = z.object({
   kind: z.enum(['firsthand', 'marketing']),
   enlarge: z.boolean().optional(),
 });
+
+const paymentMethod = z.object({
+  id: z.string(),
+  label: z.string(),
+  basisPoints: z.number().int().min(0).max(10_000),
+  fixedCents: moneyCents,
+  capCents: moneyCents.optional(),
+  source: sourceId,
+  conditions: z.string().optional(),
+});
+
+const paymentFees = z.object({
+  fees: z.record(z.string(), z.array(paymentMethod).min(1)),
+  comparisonRows: z.array(z.object({ methodId: z.string(), label: z.string() })),
+});
+
+const verdict = z.discriminatedUnion('state', [
+  z.object({ state: z.enum(['winner', 'conditional']), providerId: z.string(), category: z.string(), reason: z.string() }),
+  z.object({ state: z.enum(['tie', 'insufficient-evidence']), category: z.string(), reason: z.string() }),
+]);
 
 const commercialSchema = z.object({
   providers: z.array(provider).min(2).max(3),
@@ -73,6 +94,8 @@ const commercialSchema = z.object({
     researchedOn: z.string().date().optional(),
   }),
   evidence: z.array(evidence).optional(),
+  scorecard: z.array(verdict).optional(),
+  paymentFees: paymentFees.optional(),
   selector: z.object({
     questions: z.array(question).min(1),
     recommendations: z.record(z.string(), z.string()),
@@ -84,6 +107,8 @@ export type CommercialComparison = z.infer<typeof commercialSchema>;
 export type CommercialProvider = z.infer<typeof provider>;
 export type CommercialPlan = z.infer<typeof plan>;
 export type CommercialCell = z.infer<typeof cell>;
+export type CommercialPaymentFees = z.infer<typeof paymentFees>;
+export type CategoryVerdict = z.infer<typeof verdict>;
 export type EvidenceImage = z.infer<typeof evidence>;
 export type SelectorConfig = NonNullable<CommercialComparison['selector']>;
 
@@ -107,8 +132,15 @@ export function adaptCommercialComparison(article: FinancialComparison, input: u
     ...Object.values(pricing).flatMap(plan => plan ? [plan.source, plan.promotion?.source] : []),
     ...Object.values(featureMetrics).map(metric => metric.source),
   ]);
+  referenceIds.push(...Object.values(commercial.paymentFees?.fees ?? {}).flatMap(methods => methods.map(method => method.source)));
   if (referenceIds.some(id => id && !Object.hasOwn(article.sources, id))) throw new Error(`Unknown source in ${article.slug}`);
-  if (commercial.evidence?.some(image => !providerIds.includes(image.providerId))) throw new Error(`Unknown screenshot provider in ${article.slug}`);
+  if (commercial.evidence?.some(image => !providerIds.includes(image.providerId) ||
+    (image.sectionId && !article.sections.some(section => section.id === image.sectionId)))) {
+    throw new Error(`Unknown screenshot placement or provider in ${article.slug}`);
+  }
+  if (commercial.scorecard?.some(item => 'providerId' in item && !providerIds.includes(item.providerId))) {
+    throw new Error(`Unknown scorecard provider in ${article.slug}`);
+  }
   if (commercial.selector) {
     const { questions, recommendations } = commercial.selector;
     if (questions.some(({ choices }) => choices.some(choice => choice.providerId && !providerIds.includes(choice.providerId))) ||

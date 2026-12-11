@@ -170,7 +170,7 @@ test('Dubsado vs HoneyBook serves the canonical comparison, pricing and exactly 
   assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
   const table = html.match(/<table[^>]*>[\s\S]*?Product features and pricing at a glance[\s\S]*?<\/table>/)?.[0];
   assert.ok(table);
-  for (const value of ['$35', '$36', '$55', '$59', '21 days', '30 days']) {
+  for (const value of ['$35/mo', '$36/mo', '$55/mo', '$59/mo', '$335', '$348', '0.8%', '1.5%', '21 days', '30 days']) {
     assert.ok(table.includes(value), value);
   }
   const chart = html.match(/<figure[^>]*>[\s\S]*?Annual cost with 12 monthly payments[\s\S]*?<\/figure>/)?.[0];
@@ -180,6 +180,17 @@ test('Dubsado vs HoneyBook serves the canonical comparison, pricing and exactly 
   assert.equal([...faq.matchAll(/<summary>/g)].length, 3);
   assert.doesNotMatch(html, /"@type":"(?:AggregateRating|Review)"|id="evidence"/);
   assert.ok(table.includes('href="https://www.dubsado.com/"') && table.includes('href="https://www.honeybook.com/"'));
+  assert.match(html, /id="scorecard"/);
+  assert.match(html, /<section id="quick-answer"[^>]*>[\s\S]*?<\/section><section id="pros-and-cons">/);
+  assert.match(html, /id="payment-processing"/);
+  assert.match(html, /property="og:image" content="[^"]*dubsado-vs-honeybook\/social-card\//);
+  assert.match(html, /"dateModified":"2026-12-11"/);
+  assert.match(html, /rel="author"[^>]*href="\/authors\/david-odoi\/"/);
+  assert.doesNotMatch(html, /Compare annual software and payment costs|id="cost-calculator"/);
+  const socialCard = await fetch(new URL(`${path}social-card/`, baseUrl));
+  assert.equal(socialCard.status, 200);
+  assert.match(socialCard.headers.get('content-type'), /image\/png/);
+
 });
 
 test('every sitemap entry is indexable, self-canonical, and reachable from the homepage', async () => {

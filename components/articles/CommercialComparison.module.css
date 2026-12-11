@@ -15,10 +15,10 @@
 .ctaRow .cta { display: flex; height: 100%; }
 .cta {
   display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
-  min-height: 48px; padding: .45rem .75rem; border-radius: .5rem; background: #1b5638;
+  min-height: 52px; padding: .5rem 1rem; border-radius: 999px; background: #087d3e;
   color: #fff; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none;
 }
-.cta:hover { background: #123d28; }
+.cta:hover { background: #086334; }
 .cta svg { flex: none; }
 .metric th {
   padding: .7rem clamp(.65rem, 2vw, 1.4rem) .25rem;
@@ -79,5 +79,34 @@
   .overview .scrollCue, .pricing .scrollCue { display: block; }
   .decisionGrid, .finalGrid, .evidenceGrid, .questions { grid-template-columns: minmax(0, 1fr); }
   .ctaRow .cta { min-height: 3.5rem; padding-inline: .3rem; }
-  .ctaRow svg { display: none; }
+  .ctaRow svg { width: .875rem; height: .875rem; }
+}
+
+.overviewTable { text-align: center; }
+.overviewTable thead th { padding-block: 1rem .8rem; }
+.overviewTable thead .logo { margin-inline: auto; max-height: 3rem; }
+.overviewTable .bestFor { max-width: 24ch; margin-inline: auto; }
+.metricValue { margin-block-end: .15rem; }
+.metric th { padding-top: .8rem; }
+.metric td { padding-bottom: .9rem; }
+.matrixSources { margin-top: .15rem; color: #1b5638; }
+.matrixSources summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 650; }
+.matrixSources ul { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0; padding: 0; list-style: none; }
+.matrixSources a { display: inline-flex; align-items: center; min-height: 44px; color: #1b5638; font-size: .875rem; text-decoration: underline; text-underline-offset: .15em; }
+.scorecard { margin: 0; border: 1px solid #d9e3db; border-radius: .65rem; }
+.scorecard > div { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 2fr); gap: .25rem 1rem; padding: .7rem .85rem; }
+.scorecard > div + div { border-top: 1px solid #d9e3db; }
+.scorecard dt { font-weight: 700; }
+.scorecard dd { margin: 0; }
+.scorecard dd strong { color: #1b5638; }
+.scorecardStatus { margin-inline-start: .4rem; color: #405448; font-size: .875rem; }
+.prosCards > div { display: flex; flex-direction: column; }
+.prosCards .cta { align-self: stretch; margin-top: auto; }
+.prosCards .tradeoffs { padding-bottom: .9rem; }
+.pricingActions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+@media (max-width: 680px) {
+  .paymentFees .scrollCue { display: block; }
+}
+@media (max-width: 380px) {
+  .scorecard > div { grid-template-columns: minmax(0, 1fr); }
 }

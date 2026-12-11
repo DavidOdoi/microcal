@@ -162,6 +162,7 @@
 .premium .intro, .premium .body p { line-height: 1.7; }
 .premium .body h2 { font-size: clamp(1.75rem, 3vw, 2rem); }
 .premium .body h3 { font-size: clamp(1.375rem, 2vw, 1.5rem); }
+.premium .body > .quick { padding: 0; margin-bottom: 1.75rem; background: transparent; }
 .premium .quick > div + p { margin-top: .9rem; }
 .premium .final > div + h3 { margin-top: 1.2rem; }
 .premium .toc a { min-height: 44px; align-content: center; font-size: var(--type-ui); }

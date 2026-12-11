@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Minus } from 'lucide-react';
 import { EditorialDate } from '@/components/site/EditorialInformation';
-import { price, pricingTiers, type CommercialCell, type CommercialProvider, type EvidenceImage } from '@/lib/commercial-comparison';
+import { price, pricingTiers, type CategoryVerdict, type CommercialPaymentFees, type CommercialCell, type CommercialProvider, type EvidenceImage } from '@/lib/commercial-comparison';
 import type { FinancialComparison, ProviderProfile } from '@/lib/financial-comparison';
 import { CommercialProviderLink, type ComparisonDestination } from './CommercialProviderLink';
 import styles from './CommercialComparison.module.css';
@@ -25,31 +25,41 @@ function ProductName({ profile }: { profile: ProviderProfile }) {
   </>;
 }
 
-function MetricValue({ metric, sources }: { metric?: CommercialCell; sources: FinancialComparison['sources'] }) {
+function MetricValue({ metric }: { metric?: CommercialCell }) {
   if (!metric?.value) return null;
   return <>
     <strong className={styles.metricValue}>{metric.value}</strong>
     {metric.note && <span>{metric.note}</span>}
-    {metric.source && <a className={styles.source} href={sources[metric.source].url} aria-label={sources[metric.source].title}>Source</a>}
   </>;
 }
 
 export function ProductComparisonTable({ guide, products }: { guide: CommercialGuide; products: DisplayProduct[] }) {
   const { commercial, sources, slug } = guide;
   const selectedPlans = pricingTiers.slice(0, 2).map(({ id, label }) => ({
-    id, label: id === 'entry' ? 'Starting monthly subscription' : 'Automation subscription',
+    id, label: id === 'entry' ? 'Starting price' : 'Automation plan',
     cells: products.map(({ content }) => {
       const plan = content.pricing[id];
-      return plan && { value: price(plan.monthlyCents), note: `${plan.name} · per month`, source: plan.source };
+      return plan && { value: `${price(plan.monthlyCents)}/mo`, note: plan.name, source: plan.source };
     }),
   }));
-  const metricRows = [...selectedPlans, ...commercial.metrics.map(metric => ({
+  const feeMetrics = commercial.paymentFees ? [
+    { id: 'annual-starter', label: 'Annual starter subscription', cells: products.map(({ content }) => {
+      const plan = content.pricing.entry;
+      return plan.annualCents === undefined ? undefined : { value: price(plan.annualCents), note: 'Annual billing', source: plan.source };
+    }) },
+    { id: 'ach', label: 'U.S. bank transfer fees', cells: products.map(({ profile }) => {
+      const method = commercial.paymentFees?.fees[profile.id]?.find(fee => fee.id === 'ach');
+      return method && { value: paymentRate(method), note: method.capCents === undefined ? method.conditions : `Maximum ${price(method.capCents)} per payment`, source: method.source };
+    }) },
+  ] : [];
+  const metricRows = [...selectedPlans, ...feeMetrics, ...commercial.metrics.map(metric => ({
     ...metric, cells: products.map(({ content }) => content.featureMetrics[metric.id]),
   }))].filter(row => row.cells.some(cell => cell?.value));
+  const metricSources = Array.from(new Set(metricRows.flatMap(({ cells }) => cells.flatMap(cell => cell?.source ? [cell.source] : []))));
   const wide = products.length === 3;
 
   return <section id="at-a-glance" className={styles.overview} aria-labelledby="comparison-summary">
-    <h2 id="comparison-summary">Compare {guide.comparisonName ?? products.map(({ profile }) => profile.name).join(' and ')}</h2>
+    <h2 id="comparison-summary">{guide.comparisonName ?? products.map(({ profile }) => profile.name).join(' vs ')} at a glance</h2>
     {wide && <p className={styles.scrollCue}>Scroll horizontally to compare all three products.</p>}
     <div className={styles.scroller} role="region" aria-labelledby="comparison-summary" tabIndex={0}>
       <table className={styles.overviewTable} data-wide={wide}>
@@ -70,7 +80,7 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
         {metricRows.map(({ id, label, cells }) => <tbody className={styles.metric} key={id}>
           <tr><th id={`metric-${id}`} scope="rowgroup" colSpan={products.length}>{label}</th></tr>
           <tr>{cells.map((cell, index) => <td key={products[index].profile.id} headers={`metric-${id} overview-${products[index].profile.id}`}>
-            <MetricValue metric={cell} sources={sources} />
+            <MetricValue metric={cell} />
           </td>)}</tr>
         </tbody>)}
       </table>
@@ -79,6 +89,14 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
       {commercial.research.researchedOn && <>Research dated <EditorialDate date={commercial.research.researchedOn} />. </>}
       {commercial.pricingNote}
     </p>
+    {metricSources.length > 0 && <details className={styles.matrixSources}>
+      <summary>Comparison sources</summary>
+      <ul role="list">{metricSources.map(id => {
+        const { provider, title, url } = sources[id];
+        const label = title.toLowerCase().startsWith(provider.toLowerCase()) ? title : `${provider} ${title.toLowerCase()}`;
+        return <li key={id}><a href={url}>{label}</a></li>;
+      })}</ul>
+    </details>}
   </section>;
 }
 
@@ -138,14 +156,19 @@ export function PricingComparison({ guide, products }: { guide: CommercialGuide;
       </div>)}
       {annualAutomationDifference > 0 && <p>The automation plans are {price(annualAutomationDifference)} apart over 12 monthly payments.</p>}
     </figure>
+    {!guide.commercial.paymentFees?.comparisonRows.length && <PricingActions products={products} slug={guide.slug} />}
   </section>;
 }
 
-export function ProductEvidenceGallery({ images = [], products }: { images?: EvidenceImage[]; products: DisplayProduct[] }) {
-  if (!images.length) return null;
-  return <section id="evidence">
-    <h2>Product screenshots</h2>
-    <div className={styles.evidenceGrid}>{images.map(image => {
+export function ProductEvidenceGallery({ images = [], products, sectionId }: {
+  images?: EvidenceImage[]; products: DisplayProduct[]; sectionId?: string;
+}) {
+  const localImages = images.filter(image => image.sectionId === sectionId);
+  if (!localImages.length) return null;
+  const Heading = sectionId ? 'h3' : 'h2';
+  return <section id={sectionId ? `${sectionId}-evidence` : 'evidence'}>
+    <Heading>Product screenshots</Heading>
+    <div className={styles.evidenceGrid}>{localImages.map(image => {
       const name = products.find(product => product.profile.id === image.providerId)?.profile.name;
       const screenshot = <Image src={image.src} width={image.width} height={image.height} alt={image.alt} />;
       return <figure key={image.src}>
@@ -159,10 +182,10 @@ export function ProductEvidenceGallery({ images = [], products }: { images?: Evi
   </section>;
 }
 
-export function ProsConsComparison({ products }: { products: DisplayProduct[] }) {
+export function ProsConsComparison({ products, slug }: { products: DisplayProduct[]; slug: string }) {
   return <section id="pros-and-cons">
     <h2>Pros and cons</h2>
-    <div className={styles.decisionGrid}>{products.map(({ profile, content }) => <div key={profile.id} id={`${profile.id}-details`}>
+    <div className={`${styles.decisionGrid} ${styles.prosCards}`}>{products.map(({ profile, content, destination }) => <div key={profile.id} id={`${profile.id}-details`}>
       <h3>{profile.name}</h3>
       {([['Pros', content.benefits, Check], ['Cons', content.drawbacks, Minus]] as const).map(([label, items, Icon]) => items.length > 0 &&
         <div key={label} className={styles.tradeoffs} data-type={label}>
@@ -170,8 +193,15 @@ export function ProsConsComparison({ products }: { products: DisplayProduct[] })
           <ul>{items.map(item => <li key={item}><Icon size={17} aria-hidden="true" /><span>{item}</span></li>)}</ul>
         </div>,
       )}
+      <CommercialProviderLink product={destination} slug={slug} placement="pros-cons" />
     </div>)}</div>
   </section>;
+}
+
+export function PricingActions({ products, slug }: { products: DisplayProduct[]; slug: string }) {
+  return <div className={styles.pricingActions}>{products.map(({ destination }) =>
+    <CommercialProviderLink key={destination.id} product={destination} slug={slug} placement="pricing" />,
+  )}</div>;
 }
 
 export function FinalComparisonCTA({ products, slug }: { products: DisplayProduct[]; slug: string }) {
@@ -181,4 +211,65 @@ export function FinalComparisonCTA({ products, slug }: { products: DisplayProduc
     <p><strong>{price(content.pricing.entry.monthlyCents)}</strong> per month on {content.pricing.entry.name}</p>
     <CommercialProviderLink product={destination} slug={slug} placement="verdict" />
   </div>)}</div>;
+}
+
+export function ComparisonScorecard({ items, products }: {
+  items: CategoryVerdict[];
+  products: DisplayProduct[];
+}) {
+  const outcomes = {
+    winner: 'Category pick',
+    conditional: 'Depends on your needs',
+    tie: 'Both',
+    'insufficient-evidence': 'Needs hands-on testing',
+  };
+  return <section id="scorecard" aria-labelledby="scorecard-heading">
+    <h2 id="scorecard-heading">Which platform has the edge?</h2>
+    <p>Editorial judgments based on the cited plan information and supplied pricing figures.</p>
+    <dl className={styles.scorecard}>{items.map(item => {
+      const name = 'providerId' in item
+        ? products.find(({ profile }) => profile.id === item.providerId)?.profile.name
+        : undefined;
+      return <div key={item.category}>
+        <dt>{item.category}</dt>
+        <dd><strong>{name ?? outcomes[item.state]}</strong>
+          {item.state === 'conditional' && <span className={styles.scorecardStatus}>{outcomes.conditional}</span>}
+          <p>{item.reason}</p>
+        </dd>
+      </div>;
+    })}</dl>
+  </section>;
+}
+
+function paymentRate(method: CommercialPaymentFees['fees'][string][number]) {
+  return `${method.basisPoints / 100}%${method.fixedCents ? ` + ${price(method.fixedCents)}` : ''}`;
+}
+
+export function PaymentFeeComparison({ guide, products }: { guide: CommercialGuide; products: DisplayProduct[] }) {
+  const model = guide.commercial.paymentFees;
+  if (!model?.comparisonRows.length) return null;
+  return <section id="payment-processing" className={styles.paymentFees}>
+    <h2>Payment processing fees</h2>
+    <p>A cap limits the charge on each qualifying payment. For a photographer taking a few large deposits, check each planned deposit against the per-payment cap and compare payout timing.</p>
+    <p className={styles.scrollCue}>Scroll horizontally to see all fee assumptions.</p>
+    <div className={styles.scroller} role="region" aria-label="Scrollable payment fee comparison" tabIndex={0}>
+      <table className={styles.pricingTable}>
+        <caption>U.S. payment fee assumptions</caption>
+        <thead><tr><th scope="col">Payment method</th>{products.map(({ profile }) => <th scope="col" key={profile.id}>{profile.name}</th>)}</tr></thead>
+        <tbody>{model.comparisonRows.map(({ methodId, label }) => <tr key={methodId}>
+          <th scope="row">{label}</th>
+          {products.map(({ profile }) => {
+            const method = model.fees[profile.id]?.find(fee => fee.id === methodId);
+            return <td key={profile.id}>{method && <>
+              <strong>{paymentRate(method)}</strong>
+              {method.capCents !== undefined && <span>Maximum {price(method.capCents)} per payment</span>}
+              {method.conditions && <span>{method.conditions}</span>}
+              <a className={styles.source} href={guide.sources[method.source].url}>Fee details</a>
+            </>}</td>;
+          })}
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <PricingActions products={products} slug={guide.slug} />
+  </section>;
 }

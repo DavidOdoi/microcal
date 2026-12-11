@@ -43,6 +43,7 @@ export type FinancialComparison = {
   title: string;
   seoTitle: string;
   description: string;
+  socialImage?: { url: string; width: number; height: number; alt: string };
   intro: string;
   category?: { name: string; slug: string };
   introDetails?: EditorialParagraph[];
@@ -63,7 +64,7 @@ export type FinancialComparison = {
   quickAnswer: EditorialParagraph[];
   matrix: { label: string; cells: readonly ComparisonCell[]; equivalent?: boolean }[];
   useCases: { label: string; explanation: string; sources?: string[] }[];
-  sections: { id: string; title: string; paragraphs: EditorialParagraph[]; markdown?: string; afterModuleMarkdown?: string; tables?: ComparisonTableData[]; blocks?: ({ markdown: string } | ComparisonTableData | { estimator: ComparisonEstimator })[]; module?: ComparisonModule; estimator?: ComparisonEstimator; prosCons?: { benefits: string[]; limitations: string[] }; providerLinks?: ProviderPair<{ label: string; source: string }> }[];
+  sections: { id: string; title: string; navigationLabel?: string; paragraphs: EditorialParagraph[]; markdown?: string; afterModuleMarkdown?: string; tables?: ComparisonTableData[]; blocks?: ({ markdown: string } | ComparisonTableData | { estimator: ComparisonEstimator })[]; module?: ComparisonModule; estimator?: ComparisonEstimator; prosCons?: { benefits: string[]; limitations: string[] }; providerLinks?: ProviderPair<{ label: string; source: string }> }[];
   faqs: readonly [{ question: string; answer: EditorialParagraph }, { question: string; answer: EditorialParagraph }, { question: string; answer: EditorialParagraph }];
   verdict: EditorialParagraph[];
   tools: string[];
