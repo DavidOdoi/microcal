@@ -1,4 +1,6 @@
 import './globals.css';
+import { JsonLd } from '@/components/site/EditorialSchema';
+import { davidOdoi, publisher, publisherId, siteUrl, schemaAuthor } from '@/lib/editorial';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader, type MenuCategory } from '@/components/site/SiteHeader';
 import { categoryArticlePath, categoryArticles } from '@/lib/category-articles';
@@ -70,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteHeader sections={menuSections} />
         <main>{children}</main>
+        <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Organization', '@id': publisherId, name: publisher.name, url: siteUrl, founder: schemaAuthor(davidOdoi) }} />
         <SiteFooter />
       </body>
     </html>

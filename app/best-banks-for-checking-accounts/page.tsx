@@ -1,3 +1,4 @@
+import { publisher } from '@/lib/editorial';
 import type { Metadata } from 'next';
 import { checkingAccountContents } from '@/components/articles/CheckingAccountComparison';
 import { ComparisonArticlePage } from '@/components/articles/ComparisonArticlePage';
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export default function BestCheckingAccountsPage() {
   const { Body, title, description, category } = article;
   return (
-    <ComparisonArticlePage title={title} description={description} path={path} category={{ name: 'Savings', slug: category }} contents={checkingAccountContents} layout="roundup">
+    <ComparisonArticlePage title={title} description={description} path={path} category={{ name: 'Savings', slug: category }} contents={checkingAccountContents} layout="roundup" editorial={{ label: 'Banking', author: publisher, publishedOn: '2026-11-23', methodologyHref: '#methodology' }}>
       <Body />
     </ComparisonArticlePage>
   );

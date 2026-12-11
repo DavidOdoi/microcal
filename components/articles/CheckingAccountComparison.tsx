@@ -1,3 +1,4 @@
+import { CommercialMethodology } from './CommercialMethodology';
 import Link from 'next/link';
 import { ComparisonTable } from './ComparisonTable';
 import styles from './ComparisonArticle.module.css';
@@ -346,11 +347,22 @@ export function CheckingAccountComparison() {
           rows={picks.map(bank => ({
             name: 'tableName' in bank ? bank.tableName : bank.name,
             values: [bank.fee, bank.apy, bank.bestFor],
+            links: { 'Monthly fee': bank.product, 'Checking APY': bank.product },
             href: `#${bank.id}`,
           }))}
           emphasizedColumn="Checking APY"
         />
-        <p className={styles.tableNote}><em>APYs are variable. The rates shown reflect available bank disclosures reviewed in November 2026. Monthly fees may be waived under qualifying conditions. Check each bank&#x27;s current terms before applying.</em></p>
+        <p className={styles.tableNote}><em>APYs are variable. The rates shown were reported in November 2026. Current terms still require verification. Monthly fees may be waived under qualifying conditions. Check each bank&#x27;s current terms before applying.</em></p>
+        <div id="methodology" className="commercial-methodology">
+          <h3>Research methodology</h3>
+          <CommercialMethodology method={{
+          category: 'banking', products: picks.map(bank => bank.name),
+          evaluation: 'The guide compares published account features and terms for the accounts listed.',
+          recommendations: 'The distinctions reflect trade-offs in fees, access, interest and service. The guide highlights different accounts for different priorities.',
+          limitations: 'Rates, fee waivers and account features can change. The guide records a November 2026 research period without a claim-level verification date.',
+          sources: picks.map(bank => ({ organization: bank.shortName, title: bank.name + ' product information', url: bank.product, claim: 'Check fees, conditions and current account features.', needsVerification: true })),
+          }} />
+        </div>
       </section>
 
       <section aria-labelledby="how-to-choose">

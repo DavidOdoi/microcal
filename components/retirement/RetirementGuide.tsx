@@ -1,3 +1,5 @@
+import { EditorialDate, EditorialInformation } from '@/components/site/EditorialInformation';
+import { publisherId, schemaAuthor, type EditorialDetails } from '@/lib/editorial';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -24,7 +26,14 @@ const guidePath = (guide: Guide) => guide.kind === 'relocation' ? relocationGuid
 const guideTopic = (guide: Guide) => guide.kind === 'relocation'
   ? { label: 'Relocation and Cost of Living', path: relocationDirectoryPath, others: visibleRelocationGuides }
   : { label: 'Retirement Planning', path: '/retirement/', others: publishedRetirementGuides };
-const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+function guideEditorial(guide: Guide): EditorialDetails {
+  if (guide.status === 'draft') return { methodologyHref: '#methodology' };
+  const { author, authorType, authorPath, publishedOn, updatedOn, verifiedOn, reviewer } = guide.editorial;
+  return {
+    author: { name: author, type: authorType ?? (author === 'MicroFinancePost' ? 'Organization' : 'Person'), path: authorPath },
+    publishedOn, updatedOn, verifiedOn, reviewer, methodologyHref: '#methodology',
+  };
+}
 
 export function retirementMetadata(guide: Guide): Metadata {
   const { seoTitle: title, description, hero } = guide;
@@ -35,7 +44,7 @@ export function retirementMetadata(guide: Guide): Metadata {
     ...(guide.kind === 'relocation' && { twitter: { title, description, card: hero ? 'summary_large_image' : 'summary', ...(hero && { images: [{ url: hero.src, alt: hero.alt }] }) } }),
     openGraph: {
       title, description, url, type: 'article', publishedTime: guide.editorial.publishedOn,
-      ...(guide.editorial.verifiedOn && { modifiedTime: guide.editorial.verifiedOn > guide.editorial.publishedOn ? guide.editorial.verifiedOn : guide.editorial.publishedOn }),
+      ...(guide.editorial.updatedOn && { modifiedTime: guide.editorial.updatedOn }),
       authors: [guide.editorial.author],
       ...(hero && { images: [{ url: hero.src, width: hero.width, height: hero.height, alt: hero.alt }] }),
     },
@@ -181,14 +190,14 @@ function BudgetComparison({ guide }: { guide: Guide }) {
 function GuideSchema({ guide }: { guide: Guide }) {
   if (guide.status !== 'published') return null;
   const url = root + guidePath(guide);
-  const { author, authorType, authorPath, publishedOn, verifiedOn } = guide.editorial;
+  const { author, publishedOn, updatedOn } = guideEditorial(guide);
   const topic = guideTopic(guide);
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Article', headline: guide.title, description: guide.description, mainEntityOfPage: url, datePublished: publishedOn,
-        ...(verifiedOn && { dateModified: verifiedOn > publishedOn ? verifiedOn : publishedOn }), author: { '@type': authorType ?? 'Person', name: author, ...(authorPath && { url: new URL(authorPath, root).href }) },
-        publisher: { '@type': 'Organization', name: 'MicroFinancePost', url: root },
+        dateModified: updatedOn, author: schemaAuthor(author),
+        publisher: { '@id': publisherId, '@type': 'Organization', name: 'MicroFinancePost', url: root },
         ...(guide.hero && { image: new URL(guide.hero.src, root).href }) },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: root + '/' },
@@ -230,11 +239,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
         <h1>{guide.title}</h1>
         <p className="retirement-deck">{guide.description}</p>
         {draft ? <p className="retirement-preview">Editorial preview · Destinations are unranked. Source research and image licensing are pending.</p> :
-          <div className="retirement-byline">
-            <p>By {guide.editorial.authorPath ? <Link href={guide.editorial.authorPath}>{guide.editorial.author}</Link> : guide.editorial.author}</p>
-            {guide.editorial.reviewer && <p>Reviewed by {guide.editorial.reviewer.url ? <a href={guide.editorial.reviewer.url}>{guide.editorial.reviewer.name}</a> : guide.editorial.reviewer.name}, {guide.editorial.reviewer.credential}</p>}
-            <p>Published <time dateTime={guide.editorial.publishedOn}>{date.format(new Date(guide.editorial.publishedOn))}</time>{guide.editorial.verifiedOn && <> · Verified <time dateTime={guide.editorial.verifiedOn}>{date.format(new Date(guide.editorial.verifiedOn))}</time></>}</p>
-          </div>}
+          <EditorialInformation {...guideEditorial(guide)} />}
         <div className="retirement-editorial-actions"><span>{Math.max(1, Math.ceil(words / 220))} min read</span><RetirementShare title={guide.title} /></div>
         <div className="retirement-hero-actions">
           <a href={showComparison ? '#compare' : '#destinations'} className="retirement-action retirement-action-secondary">Explore destinations <ArrowRight size={18} aria-hidden="true" /></a>
@@ -341,7 +346,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
           <ul className="retirement-source-list">{guide.sources.map(source => <li key={source.id} id={`source-${source.id}`}>
             <strong>{source.organization}</strong><p><a href={source.url}>{source.title}</a></p>
             {(source.period || source.verifiedOn) && <p className="retirement-caption">
-              {[source.period, source.verifiedOn && `Verified ${date.format(new Date(source.verifiedOn))}`].filter(Boolean).join(' · ')}
+              {source.period}{source.period && source.verifiedOn && ' · '}{source.verifiedOn && <>Verified <EditorialDate date={source.verifiedOn} /></>}
             </p>}
             <p>{source.notes}</p>
           </li>)}</ul>

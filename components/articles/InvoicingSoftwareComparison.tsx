@@ -1,3 +1,4 @@
+import { CommercialMethodology } from './CommercialMethodology';
 import Link from 'next/link';
 import { ComparisonTable } from './ComparisonTable';
 import styles from './ComparisonArticle.module.css';
@@ -445,7 +446,18 @@ export function InvoicingSoftwareComparison() {
           }))}
           emphasizedColumn="Starting price"
         />
-        <p className={styles.tableNote}><em>Prices are in US dollars and reflect publicly listed starting rates reviewed in November 2026. Promotional discounts, transaction fees, feature limitations, and taxes may apply.</em></p>
+        <p className={styles.tableNote}><em>Prices are in US dollars and reflect the starting rates reported in November 2026. Current prices still require verification. Promotional discounts, transaction fees, feature limitations, and taxes may apply.</em></p>
+        <div id="methodology" className="commercial-methodology">
+          <h3>Research methodology</h3>
+          <CommercialMethodology method={{
+          category: 'software', products: Object.values(providers).map(provider => provider.name),
+          criteria: 'Starting price, ease of use, invoice automation, payment options and business features.',
+          evaluation: 'The guide compares the published starting prices and features of the tools listed.',
+          recommendations: 'The distinctions follow use cases such as free invoicing, recurring billing and existing business workflows.',
+          limitations: 'Plans, processing fees, discounts and features can change. The guide records a November 2026 research period without a claim-level verification date.',
+          sources: Object.values(providers).map(provider => ({ organization: provider.name, title: 'Product pricing', url: provider.pricing, claim: 'Check starting price and plan conditions.', needsVerification: true })),
+          }} />
+        </div>
       </section>
 
       <section aria-labelledby="how-to-choose">

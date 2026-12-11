@@ -1,3 +1,7 @@
+import { EditorialInformation, InlineCitation } from '@/components/site/EditorialInformation';
+import { ArticleSchema } from '@/components/site/EditorialSchema';
+import { type EditorialDetails, publisher } from '@/lib/editorial';
+import { CommercialMethodology, comparisonMethodCategory } from './CommercialMethodology';
 import { Fragment } from 'react';
 import Markdown from 'react-markdown';
 import type { Metadata } from 'next';
@@ -24,7 +28,6 @@ const RetirementMatchComparison = dynamic(() => import('./FinancialComparisonToo
 
 const investmentCategory = { name: 'Investments', slug: 'investments' };
 const site = 'https://microfinancepost.com';
-const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 const dollars = (value: number) => comparisonDollars.format(value).replace(/\.00$/, '');
 const percent = (value: number) => `${value.toFixed(2)}%`;
 
@@ -41,7 +44,9 @@ function References({ ids = [], guide }: { ids?: string[]; guide: FinancialCompa
   if (!ids.length) return null;
   return <span className={styles.references}>{ids.map(id => {
     const entry = guide.sources[id];
-    return <a key={id} href={entry.url}>{entry.title}</a>;
+    return entry && <InlineCitation key={id} citation={{
+      organization: entry.provider, title: entry.title, url: entry.url, needsVerification: !entry.verifiedOn,
+    }} />;
   })}</span>;
 }
 
@@ -85,41 +90,6 @@ function UseCaseComparison({ guide }: { guide: FinancialComparison }) {
   </div>)}</dl>;
 }
 
-function ComparisonSchema({ guide }: { guide: FinancialComparison }) {
-  const url = `${site}/${guide.slug}/`;
-  const category = guide.category ?? investmentCategory;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      { '@type': 'Article', headline: guide.title, description: guide.description, mainEntityOfPage: url,
-        author: { '@type': 'Organization', name: guide.author.name, url: site + guide.author.path },
-        publisher: { '@type': 'Organization', name: 'MicroFinancePost', url: site },
-        ...(guide.publishedOn && { datePublished: guide.publishedOn }),
-        ...(guide.reviewedOn && { dateModified: guide.reviewedOn }) },
-      { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: site + '/' },
-        { '@type': 'ListItem', position: 2, name: category.name, item: `${site}/${category.slug}/` },
-        { '@type': 'ListItem', position: 3, name: guide.title, item: url },
-      ] },
-    ],
-  };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />;
-}
-
-function ComparisonSources({ guide }: { guide: FinancialComparison }) {
-  return <details className={styles.sourceList}>
-    <summary>Sources and verification status</summary>
-    <ul>{Object.entries(guide.sources).map(([id, entry]) => <li key={id}>
-      <a href={entry.url}>{entry.provider} · {entry.title}</a>
-      <p>{entry.product} · {entry.claim}</p>
-      <p>{entry.verifiedOn ? `Verified ${date.format(new Date(entry.verifiedOn))}` : 'Independent verification pending'}
-        {entry.researchedOn && ` · Supplied research date ${date.format(new Date(entry.researchedOn))}`}
-        {entry.effectiveOn && ` · Supplied effective date ${date.format(new Date(entry.effectiveOn))}`}</p>
-      {entry.qualifications && <p>{entry.qualifications}</p>}
-    </li>)}</ul>
-  </details>;
-}
-
 function EditorialTable({ table }: { table: ComparisonTableData }) {
   const [head, ...rows] = table.rows;
   return <div className={styles.matrixScroll} role="region" tabIndex={0} aria-label={table.caption}>
@@ -146,6 +116,12 @@ function RelatedComparisons({ guide }: { guide: FinancialComparison }) {
 export function FinancialComparisonTemplate({ guide }: { guide: FinancialComparison }) {
   const pair = <T,>(get: (provider: ProviderProfile) => T): ProviderPair<T> => [get(guide.providers[0]), get(guide.providers[1])];
   const category = guide.category ?? investmentCategory;
+  const affiliate = guide.providers.some(provider => provider.affiliateUrl);
+  const editorial: EditorialDetails = {
+    author: { ...guide.author, type: guide.author.name === publisher.name ? 'Organization' : (guide.author.type ?? 'Person') },
+    publishedOn: guide.publishedOn, updatedOn: guide.updatedOn, verifiedOn: guide.reviewedOn,
+    reviewer: guide.reviewer ? { name: guide.reviewer } : undefined, methodologyHref: '#methodology', affiliate,
+  };
   const names = guide.providers.map(provider => provider.name);
   const comparisonName = guide.comparisonName ?? names.join(' vs ');
   const [cashA, cashB] = pair(({ name, cash }) => cash && ({ name, apy: cash.apy.value, alternateApy: cash.alternateApy?.value }));
@@ -176,26 +152,19 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
   const paragraphs = (items: EditorialParagraph[]) => items.map(item => <Paragraph key={item.text} item={item} guide={guide} />);
 
   return <article className={styles.page} aria-labelledby="financial-comparison-title">
-    <ComparisonSchema guide={guide} />
+    <ArticleSchema title={guide.title} description={guide.description} path={`/${guide.slug}/`} category={{ label: category.name, href: `/${category.slug}/` }} editorial={editorial} />
     <header className={styles.hero}>
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={14} aria-hidden="true" /><Link href={`/${category.slug}/`}>{category.name}</Link><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">{comparisonName}</span></nav>
       <p className={styles.eyebrow}>{guide.categoryLabel ?? 'Financial platform comparison'}</p>
       <h1 id="financial-comparison-title">{guide.title}</h1>
       <p className={styles.intro}>{guide.description}</p>
+      <EditorialInformation {...editorial} />
       <div className={styles.byline}>
-        <span>By <Link href={guide.author.path}>{guide.author.name}</Link></span>
-        {guide.publishedOn && <span>Published <time dateTime={guide.publishedOn}>{date.format(new Date(guide.publishedOn))}</time></span>}
-        {guide.reviewedOn && <span>Verified <time dateTime={guide.reviewedOn}>{date.format(new Date(guide.reviewedOn))}</time></span>}
-        {guide.reviewer && <span>Reviewed by {guide.reviewer}</span>}
         <span>{Math.ceil(words / 220)} min read</span>
         {guide.status === 'draft' && <span className={styles.draft}>Editorial preview</span>}
       </div>
-      <div className={styles.editorialLinks}>
-        <a href="#methodology">How we compare providers</a>
-        {guide.providers.some(provider => provider.affiliateUrl) && <Link href="/terms-of-service/#third-parties">Affiliate policy</Link>}
-      </div>
     </header>
-    {guide.providers.some(provider => provider.affiliateUrl) && <p className={styles.notice}>MicroFinancePost may earn a commission through affiliate links on this page.</p>}
+    {affiliate && <p className={styles.notice}>MicroFinancePost may earn a commission through affiliate links on this page.</p>}
     {(guide.economicNotice ?? rateNotice) && <p className={styles.notice}>{guide.economicNotice ?? rateNotice}</p>}
     <p className={styles.intro}>{guide.intro}</p>
     {guide.introDetails?.map(item => <Paragraph item={item} guide={guide} key={item.text} />)}
@@ -248,8 +217,20 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
             <a key={link.source} href={guide.sources[link.source].url} className={styles.inlineLink}>{link.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div>}
         </section>)}
         <section id="methodology"><h2>Research methodology and sources</h2>
-          <p>We compare the available product terms, costs and eligibility that matter to the decision. The references below identify the documentation and any recorded research or verification dates.</p>
-          <ComparisonSources guide={guide} />
+          <CommercialMethodology method={{
+            category: comparisonMethodCategory(category.slug), products: names,
+            criteria: guide.matrix.map(row => row.label).join(', ') + '.',
+            evaluation: 'The comparison uses the cited product information and the scenarios described in the guide. Calculator outputs depend on the inputs shown.',
+            recommendations: 'The guide identifies the better fit by comparing the trade-offs for the reader priorities and scenarios it discusses.',
+            limitations: guide.economicNotice ?? rateNotice ?? 'Features, pricing and eligibility can change. Review the date and conditions recorded for each source.',
+            affiliate, verifiedOn: guide.reviewedOn,
+            sources: Object.values(guide.sources).map(entry => ({
+              organization: entry.provider, title: entry.title, url: entry.url,
+              claim: `${entry.product} · ${entry.claim}`, conditions: entry.qualifications,
+              accessedOn: entry.accessedOn, verifiedOn: entry.verifiedOn, researchDate: entry.researchedOn,
+              effectiveOn: entry.effectiveOn, needsVerification: !entry.verifiedOn,
+            })),
+          }} />
         </section>
         <section id="faq"><h2>Frequently Asked Questions</h2>
           {guide.faqs.map(faq => <details className={styles.faq} key={faq.question}><summary>{faq.question}</summary><Paragraph item={faq.answer} guide={guide} /></details>)}

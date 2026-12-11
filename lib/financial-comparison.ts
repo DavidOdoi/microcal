@@ -6,6 +6,7 @@ export type SourceReference = {
   claim: string;
   qualifications?: string;
   effectiveOn?: string;
+  accessedOn?: string;
   verifiedOn?: string;
   researchedOn?: string;
 };
@@ -46,9 +47,10 @@ export type FinancialComparison = {
   matrixNote?: EditorialParagraph;
   verdictTitle?: string;
   economicNotice?: string;
-  author: { name: string; path: string };
+  author: { name: string; path: string; type?: 'Organization' | 'Person' };
   publishedOn?: string;
   reviewedOn?: string;
+  updatedOn?: string;
   reviewer?: string;
   rateReviewDays: number;
   providers: readonly [ProviderProfile, ProviderProfile, ...ProviderProfile[]];

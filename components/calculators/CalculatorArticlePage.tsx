@@ -1,3 +1,6 @@
+import { EditorialInformation } from '@/components/site/EditorialInformation';
+import { JsonLd } from '@/components/site/EditorialSchema';
+import { publisherId } from '@/lib/editorial';
 import Image from 'next/image';
 import Link from 'next/link';
 import stateMapData from '@/content/paycheck-map-cities.json';
@@ -36,7 +39,7 @@ export function CalculatorArticlePage({ slug, name, heading, category, categoryN
   const canonical = `https://microfinancepost.com/calculators/${slug}/`;
   const map = getStatePaycheckMap(slug);
   const schema = { '@context': 'https://schema.org', '@graph': [
-    ...(pageDetails ? [{ '@type': 'WebPage', name, description, url: canonical, dateModified: pageDetails.dateModified, publisher: { '@type': 'Organization', name: pageDetails.publisher } }] : []),
+    ...(pageDetails ? [{ '@type': 'WebPage', name, description, url: canonical, dateModified: pageDetails.dateModified, publisher: { '@id': publisherId, '@type': 'Organization', name: pageDetails.publisher } }] : []),
     { '@type': 'WebApplication', name, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', url: canonical, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://microfinancepost.com/' },
@@ -45,8 +48,8 @@ export function CalculatorArticlePage({ slug, name, heading, category, categoryN
     ] },
   ] };
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${category}/`}>{categoryName}</Link><span>›</span><span>{name}</span></nav><h1>{heading ?? name}</h1>{typeof intro === 'string' ? <p>{intro}</p> : intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{pageDetails && <p className="finance-byline"><Link href="/about/">{pageDetails.publisher}</Link> · Updated <time dateTime={pageDetails.dateModified}>{new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(pageDetails.dateModified))}</time></p>}</div></header>
+    <JsonLd data={schema} />
+    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${category}/`}>{categoryName}</Link><span>›</span><span>{name}</span></nav><h1>{heading ?? name}</h1>{typeof intro === 'string' ? <p>{intro}</p> : intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}<EditorialInformation methodologyHref="/calculator-methodology/" updatedOn={pageDetails?.dateModified} /></div></header>
     <div className="finance-page container-site">
       {calculator}
       <article className="finance-article">

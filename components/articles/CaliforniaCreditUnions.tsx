@@ -1,4 +1,5 @@
 import dynamic from 'next/dynamic';
+import { publisher } from '@/lib/editorial';
 import data from '@/content/california-credit-unions.json';
 import type { ComparisonEstimator } from '@/lib/financial-comparison';
 import type { ComparisonFact } from './CommercialProductComparison';
@@ -48,7 +49,7 @@ const branchDetails: Record<string, string> = {
 
 const savingsCalculator: ComparisonEstimator = {
   title: 'Compare monthly account fees',
-  note: 'Enter the fee you actually pay and the fee you expect after any waivers. The estimate covers monthly maintenance fees only. Check ATM, overdraft and other charges separately.',
+  note: 'Enter the fee you actually pay and the fee you expect after any waivers. Annual savings = (current monthly fee − new monthly fee) × 12. For example, $12 a month versus $0 saves $144 a year in maintenance fees. Check ATM, overdraft and other charges separately.',
   fields: [
     { id: 'current', label: 'Current monthly fee', unit: 'usd', initial: 12, max: 1000 },
     { id: 'new', label: 'New monthly fee', unit: 'usd', initial: 0, max: 1000 },
@@ -67,15 +68,24 @@ export const californiaCreditUnionsContent = {
   path: '/best-credit-unions-in-california/',
   editorial: {
     label: 'Banking and credit unions',
-    author: { name: 'MicroFinancePost', path: '/about/', type: 'Organization' },
+    author: publisher,
     publishedOn,
     updatedOn: '2026-12-11',
     methodologyHref: '#methodology',
-    disclosure: { href: '/terms-of-service/#third-parties', text: 'Affiliate policy' },
   },
   intro: [opening, approach].join('\n\n'),
-  editorialNote: data.editorialNote,
-  methodology: 'We compared publicly available information on membership eligibility, everyday account features, fees, ATM and branch access, and financial services. Each pick reflects a different reader need. The reported dates in the comparison refer to the original article, and some details may have changed. Confirm current fees, rates and eligibility with each institution. A missing APY means a current savings rate was not verified. Use the [NCUA credit union locator](https://mapping.ncua.gov/) to confirm membership in the federal share insurance program and review [what federal share insurance covers](https://ncua.gov/consumers/share-insurance-coverage).',
+  editorialNote: data.editorialNote + ' **Verification pending.** Confirm current fees, minimum deposits, membership requirements and access directly with each institution. See our [affiliate terms](/terms-of-service/#third-parties).',
+  methodology: 'We compared publicly available information on membership eligibility, everyday account features, fees, ATM and branch access, and financial services. Each pick reflects a different reader need. The available account details come from the original article. Current financial terms still require confirmation. Confirm current fees, rates and eligibility with each institution. A missing APY means a current savings rate was not verified. Use the [NCUA credit union locator](https://mapping.ncua.gov/) to confirm membership in the federal share insurance program and review [what federal share insurance covers](https://ncua.gov/consumers/share-insurance-coverage).',
+  research: {
+    category: 'credit-unions',
+    evaluation: 'The guide uses publicly available provider information and regulator guidance. It compares seven institutions serving Californians and describes their suitability for different banking needs.',
+    recommendations: 'Golden 1 leads for broad California eligibility and everyday banking. The other distinctions reflect specific needs such as educator eligibility, regional branches, savings options or wider ATM access.',
+    limitations: 'The guide covers selected institutions and uses public product information. Firsthand account opening and testing are unverified. Current fees, APYs, deposits, membership eligibility and ATM figures require confirmation with the provider.',
+    sources: [
+      { organization: 'National Credit Union Administration', title: 'Credit Union Locator', url: 'https://mapping.ncua.gov/', claim: 'Look up a credit union and check its federal insurance status.' },
+      { organization: 'National Credit Union Administration', title: 'Share Insurance Coverage', url: 'https://ncua.gov/consumers/share-insurance-coverage', claim: 'Explains federal share insurance coverage and limits.' },
+    ],
+  },
   picks: data.picks.map(pick => {
     const originalFacts = Object.fromEntries(pick.facts.map(({ label, value }) => [label, value]));
     const officialChecking = checkingSources[pick.id];
@@ -83,21 +93,25 @@ export const californiaCreditUnionsContent = {
     const fee = feeDetails[pick.id];
     const insurance = originalFacts['Federal share insurance'];
     const eligibility = originalFacts['Primary membership route'];
-    const report = (value: string | undefined, source = pick.product, conditions?: string): ComparisonFact | undefined =>
-      value ? { value, source, conditions, reportedOn: publishedOn } : undefined;
+    const report = (label: string, value: string | undefined, source?: string, conditions?: string, title?: string): ComparisonFact | undefined =>
+      value ? { value, conditions, citation: {
+        organization: source === 'https://mapping.ncua.gov/' ? 'National Credit Union Administration' : pick.name,
+        title: title ?? 'Provider website for current terms',
+        url: source ?? pick.product, claim: `${label}: ${value}`, conditions, needsVerification: true,
+      } } : undefined;
 
     return {
       ...pick,
       eligibility,
       facts: {
-        fee: report(fee?.value, officialChecking, fee?.conditions),
-        deposit: report(originalFacts['Free checking opening deposit'], officialChecking, 'Applies to the free checking option described in this guide.'),
-        membershipSavings: report(originalFacts['Membership savings requirement']),
-        eligibility: report(eligibility),
-        atms: report(originalFacts['ATM network']),
-        branches: report(branchDetails[pick.id], officialBranch),
-        insurance: report(insurance && 'Federally insured by the NCUA', 'https://mapping.ncua.gov/'),
-        digital: report(originalFacts['Mobile banking'] && 'Mobile banking available'),
+        fee: report('Monthly checking fee', fee?.value, officialChecking, fee?.conditions, officialChecking && 'Free Checking account details'),
+        deposit: report('Minimum checking opening deposit', originalFacts['Free checking opening deposit'], undefined, 'Applies to the free checking option described in this guide.'),
+        membershipSavings: report('Membership savings requirement', originalFacts['Membership savings requirement']),
+        eligibility: report('Membership eligibility', eligibility),
+        atms: report('ATM network', originalFacts['ATM network']),
+        branches: report('Branch accessibility', branchDetails[pick.id], officialBranch, officialBranch && 'Linked page describes one branch location.', officialBranch && 'Official branch details'),
+        insurance: report('Share insurance', insurance && 'Federally insured by the NCUA', 'https://mapping.ncua.gov/', 'Look up the institution to confirm current status.', 'Credit Union Locator'),
+        digital: report('Digital banking', originalFacts['Mobile banking'] && 'Mobile banking available'),
       },
       additionalFacts: pick.facts.filter(({ label }) => ['Free checking', 'Rewards checking', 'Savings products', 'Business banking', 'Financial counseling'].includes(label)),
       highlights: pick.facts.filter(({ label }) => !['Primary membership route', 'Membership'].includes(label)).slice(0, 3),

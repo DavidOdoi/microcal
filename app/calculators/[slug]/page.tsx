@@ -1,3 +1,4 @@
+import { CalculatorMethodology } from '@/components/calculators/CalculatorMethodology';
 import { getCustomCalculatorPage } from '@/components/calculators/custom-calculator-pages';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title, description: calc.description, alternates: { canonical: calculatorPath(calc) }, openGraph: { title, description: calc.description } };
 }
 
-export default async function CalculatorDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+async function CalculatorDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const customPage = getCustomCalculatorPage(slug);
   if (customPage) { const Page = customPage.Component; return <Page />; }
@@ -88,4 +89,10 @@ export default async function CalculatorDetailPage({ params }: { params: Promise
       </section>
     </>
   );
+}
+
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return <><CalculatorDetailPage params={params} /><CalculatorMethodology slug={slug} /></>;
 }

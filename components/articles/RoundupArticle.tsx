@@ -1,3 +1,5 @@
+import { InlineCitation } from '@/components/site/EditorialInformation';
+import { CommercialMethodology, type CommercialMethod } from './CommercialMethodology';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Markdown from 'react-markdown';
@@ -45,6 +47,7 @@ export type RoundupArticleContent = {
   intro: string;
   editorialNote: string;
   methodology: string;
+  research?: Omit<CommercialMethod, 'products' | 'affiliate'>;
   picks: RoundupPick[];
   comparison: {
     title: string;
@@ -83,7 +86,7 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
     { id: article.verdict.id, label: 'Final verdict' },
   ];
   return (
-    <ComparisonArticlePage title={title} description={description} path={path} category={category} contents={contents} layout="roundup" editorial={article.editorial}>
+    <ComparisonArticlePage title={title} description={description} path={path} category={category} contents={contents} layout="roundup" editorial={{ ...article.editorial, affiliate: picks.some(pick => pick.affiliateUrl) }}>
       {picks.some(pick => pick.affiliateUrl) && <p className={styles.editorialNote}>MicroFinancePost may earn a commission through affiliate links on this page.</p>}
       <div className={styles.introduction}><Markdown skipHtml>{article.intro}</Markdown></div>
       <RoundupTopPicks compareLabel={`Compare all ${picks.length}`} picks={picks.map(pick => ({ ...pick, offer: pick.summary }))} compact />
@@ -113,7 +116,7 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
             {comparison.attributes.flatMap(({ id, label }) => {
               const fact = pick.facts[id];
               return fact ? <div key={id}>
-                <dt>{label}</dt><dd>{fact.value}{fact.conditions && ` (${fact.conditions})`}</dd>
+                <dt>{label}</dt><dd>{fact.value}{fact.conditions && ` (${fact.conditions})`}{fact.citation && <InlineCitation citation={fact.citation} />}</dd>
               </div> : [];
             })}
             {pick.additionalFacts?.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -140,6 +143,10 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
       <section aria-labelledby="methodology">
         <h2 id="methodology">Research methodology and sources</h2>
         <Markdown skipHtml>{article.methodology}</Markdown>
+        {article.research && <CommercialMethodology method={{
+          ...article.research, products: picks.map(pick => pick.name), affiliate: picks.some(pick => pick.affiliateUrl),
+          sources: [...article.research.sources ?? [], ...picks.flatMap(pick => Object.values(pick.facts).flatMap(fact => fact?.citation ?? []))],
+        }} />}
         <ul>{picks.map(pick => <li key={pick.id}><a href={pick.product}>{pick.name} official site</a></li>)}</ul>
       </section>
       {article.faq && <ArticleSection section={article.faq} />}

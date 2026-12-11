@@ -1,3 +1,4 @@
+import { davidOdoi, editorialDestinations } from '@/lib/editorial';
 import type { MetadataRoute } from 'next';
 import { comparisonsPath, publishedComparisons } from '@/content/comparisons/registry';
 import { publishedRetirementGuides, retirementGuidePath } from '@/lib/retirement-guides';
@@ -10,7 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const root = 'https://microfinancepost.com';
   return [
     { url: `${root}/`, changeFrequency: 'weekly', priority: 1 },
-    { url: `${root}/about/`, changeFrequency: 'yearly', priority: 0.4 },
+    ...editorialDestinations.map(({ href }) => ({ url: root + href, changeFrequency: 'yearly' as const, priority: 0.4 })),
+    { url: root + davidOdoi.path, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${root}/privacy-policy/`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${root}/terms-of-service/`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${root}/contact/`, changeFrequency: 'yearly', priority: 0.3 },
@@ -20,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publishedRelocationGuides.map(guide => ({ url: root + relocationGuidePath(guide) })),
     ...(publishedRelocationGuides.length ? [{ url: root + relocationDirectoryPath }] : []),
     { url: root + comparisonsPath },
-    ...publishedComparisons.map(guide => ({ url: `${root}/${guide.slug}/`, lastModified: guide.reviewedOn ?? guide.publishedOn })),
+    ...publishedComparisons.map(guide => ({ url: `${root}/${guide.slug}/`, lastModified: guide.updatedOn ?? guide.publishedOn })),
     ...categoryArticles.map((article) => ({ url: `${root}${categoryArticlePath(article)}` })),
     ...calculators.filter((calculator) => calculator.status === 'live').map((calculator) => ({
       url: `${root}${calculatorPath(calculator)}`,

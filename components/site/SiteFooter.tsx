@@ -1,3 +1,4 @@
+import { editorialDestinations } from '@/lib/editorial';
 import Link from 'next/link';
 import { categories } from '@/lib/site-data';
 import { Logo } from './Logo';
@@ -19,13 +20,13 @@ export function SiteFooter() {
       <div className="footer-bottom">
         <div className="container-site footer-meta">
           <p>© {new Date().getFullYear()} MicroFinancePost.com. All rights reserved.</p>
-          <div className="footer-links">
+          <nav className="footer-links" aria-label="Site information">
             <Link href="/calculators">Calculators</Link>
-            <Link href="/about">About & Methodology</Link>
+            {editorialDestinations.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
             <Link href="/contact">Contact</Link>
             <Link href="/privacy-policy/">Privacy Policy</Link>
             <Link href="/terms-of-service/">Terms of Service</Link>
-          </div>
+          </nav>
         </div>
         <div className="container-site footer-disclaimer">
           MicroFinancePost provides educational tools and information only. Results are estimates and do not constitute financial, tax, legal or investment advice. Consult a qualified professional before making financial decisions.

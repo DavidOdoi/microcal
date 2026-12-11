@@ -1646,3 +1646,17 @@ body > main :is(p, li, h1, h2, h3, h4, dt, dd, label, legend, small, summary, ca
 .finance-state-map { margin: 0 0 1.75rem; }
 .finance-state-map img { display: block; width: 100%; height: auto; border-radius: 1rem; }
 .finance-state-map figcaption { margin-top: .5rem; font-size: var(--type-small); }
+
+.editorial-information { margin-block: .8rem .65rem; font-size: var(--type-small); line-height: 1.45; }
+.editorial-byline, .editorial-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: .9rem; row-gap: .35rem; }
+.editorial-byline img { width: 2.25rem; height: 2.25rem; object-fit: cover; border-radius: 50%; }
+.editorial-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.editorial-information a, .editorial-citation a, .editorial-sources a, .calculator-method a { color: #215d37; text-decoration: underline; text-underline-offset: .16em; }
+.editorial-information a:focus-visible, .editorial-citation a:focus-visible, .editorial-sources a:focus-visible, .calculator-method a:focus-visible { outline: 2px solid #176439; outline-offset: 3px; }
+.editorial-citation { font-size: var(--type-small); }
+.editorial-sources li + li { margin-top: .75rem; }
+.editorial-sources li p { margin: .3rem 0; }
+.calculator-method code { white-space: normal; overflow-wrap: anywhere; color: inherit; }
+.calculator-method dt { font-weight: 700; margin-top: .85rem; }
+.calculator-method dd { margin: .2rem 0 0; }
+.commercial-methodology { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #dbe3d8; scroll-margin-top: 7rem; }

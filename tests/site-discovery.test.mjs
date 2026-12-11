@@ -60,7 +60,7 @@ test('checking-account comparison has one published URL linked from Savings', as
   assert.match(html, /<h1[^>]*>5 Best Banks for Checking Accounts in 2026<\/h1>/);
   assert.match(html, /<caption[^>]*>Monthly fees, checking APYs, and best uses by account<\/caption>/);
   assert.match(html, /<th scope="col"[^>]*>Checking APY<\/th>/);
-  assert.match(html, /<td[^>]*><span[^>]*aria-hidden="true">Checking APY<\/span><span[^>]*>0\.10%–0\.25%<\/span><\/td>/);
+  assert.match(html, /<td[^>]*><span[^>]*aria-hidden="true">Checking APY<\/span><span[^>]*><a href="https:\/\/www\.ally\.com\/bank\/interest-checking-account\/"[^>]*>0\.10%–0\.25%<\/a><\/span><\/td>/);
 
   const sitemap = await fetch(new URL('/sitemap.xml', baseUrl));
   const xml = await sitemap.text();
@@ -168,6 +168,10 @@ test('every sitemap entry is indexable, self-canonical, and reachable from the h
     assert.ok(title && !titles.has(title), `${location} has a distinct page title`);
     titles.add(title);
     assert.match(html, /<meta name="description" content="[^"]+"/, location);
+    if (url.pathname.endsWith('-calculator/')) {
+      assert.match(html, /id="calculation-methodology"/, location);
+      assert.match(html, /<dt>Worked example<\/dt>/, location);
+    }
     const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     internalLinks.set(location, [...markup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)]
       .map((match) => new URL(match[1], location))
@@ -216,4 +220,35 @@ test('Arizona retirement guide publishes at one canonical URL from the retiremen
   assert.match(html, /"@type":"ItemList"[^<]*"itemListOrder":"https:\/\/schema.org\/ItemListUnordered"/);
   assert.ok((await retirement.text()).includes(`href="${path}"`));
   assert.equal((await sitemap.text()).split(`<loc>${origin}${path}</loc>`).length, 2);
+});
+
+
+test('the credit union pilot separates attribution, update dates and source verification', async () => {
+  const path = '/best-credit-unions-in-california/';
+  const html = await (await fetch(new URL(path, baseUrl))).text();
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1]));
+  const article = schemas.flatMap(schema => schema['@graph'] ?? [schema]).find(schema => schema['@type'] === 'Article');
+  assert.equal(article.mainEntityOfPage, origin + path);
+  assert.equal(article.author['@type'], 'Organization');
+  assert.equal(article.author.name, 'MicroFinancePost');
+  assert.equal(article.datePublished, '2026-11-27');
+  assert.equal(article.dateModified, '2026-12-11');
+  assert.match(html, /Verification pending/);
+  assert.doesNotMatch(html, /Reviewed by|Accessed <time/);
+  assert.match(html, /www\.golden1\.com\/checking\/free-checking-account/);
+  assert.match(html, /id="methodology"/);
+});
+
+test('the founder profile has Person and ProfilePage markup without invented attribution', async () => {
+  const path = '/authors/david-odoi/';
+  const html = await (await fetch(new URL(path, baseUrl))).text();
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1]));
+  const profile = schemas.find(schema => schema['@type'] === 'ProfilePage');
+  assert.equal(profile.url, origin + path);
+  assert.equal(profile.mainEntity['@type'], 'Person');
+  assert.equal(profile.mainEntity.name, 'David Odoi');
+  assert.ok(schemas.some(schema => schema['@type'] === 'Organization' && schema.founder?.name === 'David Odoi'));
+  assert.doesNotMatch(html, /Certified Financial Advisor|Published articles/);
 });

@@ -1,3 +1,4 @@
+import { CalculatorMethodology } from '@/components/calculators/CalculatorMethodology';
 import { getCustomCalculatorPage } from '@/components/calculators/custom-calculator-pages';
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<RouteParams
   };
 }
 
-export default async function CategoryContentPage({ params }: { params: Promise<RouteParams> }) {
+async function CategoryContentPage({ params }: { params: Promise<RouteParams> }) {
   const { category, slug } = await params;
   const customPage = getCustomCalculatorPage(slug);
   if (customPage) {
@@ -95,4 +96,10 @@ export default async function CategoryContentPage({ params }: { params: Promise<
       </article>
     </>
   );
+}
+
+
+export default async function Page({ params }: { params: Promise<RouteParams> }) {
+  const { slug } = await params;
+  return <><CategoryContentPage params={params} /><CalculatorMethodology slug={slug} /></>;
 }

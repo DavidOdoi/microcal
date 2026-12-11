@@ -1,5 +1,6 @@
 'use client';
 
+import type { SourceCitation } from '@/lib/editorial';
 import { useState } from 'react';
 import styles from './CommercialProductComparison.module.css';
 
@@ -8,6 +9,7 @@ export type ComparisonFact = {
   source?: string;
   conditions?: string;
   reportedOn?: string;
+  citation?: SourceCitation;
 };
 
 export type CommercialProduct = {
@@ -58,6 +60,8 @@ export function CommercialProductComparison({ products, attributes, id = 'compar
                 <span>{fact?.value || 'Not verified'}</span>
                 {fact?.conditions && <small>{fact.conditions}</small>}
                 {fact?.reportedOn && <small>Reported <time dateTime={fact.reportedOn}>{fact.reportedOn}</time></small>}
+                {fact?.citation && <a href={fact.citation.url} aria-label={`Source for ${product.name}: ${attribute.label}`}>{fact.citation.title}</a>}
+                {fact?.citation?.needsVerification && <small>Verification pending</small>}
                 {fact?.source && <a href={fact.source} aria-label={`Official source for ${product.name}: ${attribute.label}`}>Official source</a>}
               </td>;
             })}

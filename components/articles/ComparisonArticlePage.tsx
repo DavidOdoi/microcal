@@ -3,17 +3,11 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import styles from './ComparisonArticle.module.css';
 
-const site = 'https://microfinancepost.com';
-const editorialDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+import { EditorialInformation } from '@/components/site/EditorialInformation';
+import { ArticleSchema } from '@/components/site/EditorialSchema';
+import { type EditorialDetails, publisher } from '@/lib/editorial';
 
-export type CommercialEditorial = {
-  label: string;
-  author: { name: string; path: string; type: 'Organization' | 'Person' };
-  publishedOn?: string;
-  updatedOn?: string;
-  methodologyHref: string;
-  disclosure?: { href: string; text: string };
-};
+export type CommercialEditorial = EditorialDetails & { label: string };
 
 export function ComparisonArticlePage({ title, description, path, category, contents, layout, editorial, children }: {
   title: string;
@@ -25,33 +19,8 @@ export function ComparisonArticlePage({ title, description, path, category, cont
   editorial?: CommercialEditorial;
   children: ReactNode;
 }) {
-  const canonical = `${site}${path}`;
   const categoryPath = `/${category.slug}/`;
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        headline: title,
-        description,
-        mainEntityOfPage: canonical,
-        ...(editorial && {
-          author: { '@type': editorial.author.type, name: editorial.author.name, url: site + editorial.author.path },
-          datePublished: editorial.publishedOn,
-          dateModified: editorial.updatedOn,
-        }),
-        publisher: { '@type': 'Organization', name: 'MicroFinancePost', url: `${site}/` },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
-          { '@type': 'ListItem', position: 2, name: category.name, item: `${site}${categoryPath}` },
-          { '@type': 'ListItem', position: 3, name: title, item: canonical },
-        ],
-      },
-    ],
-  };
+  const attribution = editorial ?? { author: publisher };
   const contentsList = <ul className={styles.contentsList}>
     {contents.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
   </ul>;
@@ -62,7 +31,7 @@ export function ComparisonArticlePage({ title, description, path, category, cont
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
+      <ArticleSchema title={title} description={description} path={path} category={{ label: category.name, href: categoryPath }} editorial={attribution} />
       <article aria-labelledby="comparison-title" className={layout === 'roundup' ? styles.roundup : undefined}>
         <header className={styles.hero}>
           <div className={styles.heroInner}>
@@ -73,18 +42,8 @@ export function ComparisonArticlePage({ title, description, path, category, cont
             </nav>
             {editorial && <p className={styles.eyebrow}>{editorial.label}</p>}
             <h1 id="comparison-title">{title}</h1>
-            {editorial && <>
-              <p className={styles.dek}>{description}</p>
-              <div className={styles.byline}>
-                <span>By <Link href={editorial.author.path}>{editorial.author.name}</Link></span>
-                {editorial.publishedOn && <span>Published <time dateTime={editorial.publishedOn}>{editorialDate.format(new Date(editorial.publishedOn))}</time></span>}
-                {editorial.updatedOn && <span>Updated <time dateTime={editorial.updatedOn}>{editorialDate.format(new Date(editorial.updatedOn))}</time></span>}
-              </div>
-              <div className={styles.editorialLinks}>
-                <a href={editorial.methodologyHref}>How we chose our picks</a>
-                {editorial.disclosure && <Link href={editorial.disclosure.href}>{editorial.disclosure.text}</Link>}
-              </div>
-            </>}
+            {editorial && <p className={styles.dek}>{description}</p>}
+            <EditorialInformation {...attribution} />
           </div>
         </header>
         <div className={layout === 'roundup' ? styles.roundupLayout : undefined}>
