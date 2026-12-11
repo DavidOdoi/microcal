@@ -176,6 +176,7 @@
 }
 
 .roundupLayout .article {
+  --product-comparison-text-size: var(--type-body);
   width: 100%;
   min-width: 0;
   padding: 0;
@@ -277,6 +278,10 @@
 .editorialLinks a { display: inline-flex; min-height: 48px; align-items: center; font-weight: 700; }
 .mobileContents { display: none; }
 .roundupLayout .article > :is(section, div) > p { max-width: 72ch; }
+.roundup .dek,
+.roundupLayout .article :is(.table, figcaption, :global(.editorial-citation)) {
+  font-size: var(--type-body);
+}
 .roundupLayout [id] { scroll-margin-top: 6.25rem; }
 .roundupLayout .productLink { min-height: 48px; }
 .roundupLayout :is(a, summary, select, button, [tabindex]):focus-visible,

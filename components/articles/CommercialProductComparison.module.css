@@ -53,7 +53,7 @@
   border-collapse: collapse;
   width: 100%;
   min-width: 19rem;
-  font-size: var(--type-small);
+  font-size: var(--product-comparison-text-size, var(--type-small));
   line-height: 1.45;
   text-align: left;
 }

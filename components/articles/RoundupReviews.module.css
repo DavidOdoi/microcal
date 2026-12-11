@@ -356,14 +356,13 @@
   margin: .3rem 0;
 }
 .pickFacts > div { padding: .5rem .65rem; border-radius: .45rem; background: #f5f8f3; }
-.pickFacts dt, .reviewFacts dt { color: #405448; font-size: var(--type-small); }
+.pickFacts dt, .reviewFacts dt { color: #405448; }
 .pickFacts dd { margin: .25rem 0 0; font-weight: 700; }
-.pickOffer .eligibility { margin: 0; font-size: var(--type-small); }
+.pickOffer .eligibility { margin: 0; }
 .pickActions { display: flex; flex-wrap: wrap; gap: .25rem .9rem; align-items: center; }
 .pickActions a { display: inline-flex; min-height: 48px; align-items: center; }
 .reviewFacts { padding: .55rem 0; }
 .reviewFacts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
-.reviewFacts a { font-size: var(--type-small); }
 .actions { margin-top: 1.1rem; padding-inline: 0; }
 .review :is(h2, h3, dt, dd) { overflow-wrap: anywhere; }
 
