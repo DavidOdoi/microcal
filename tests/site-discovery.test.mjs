@@ -269,3 +269,26 @@ test('the founder profile has Person and ProfilePage markup without invented att
   assert.match(calculator, /Founder and finance analyst/);
   assert.doesNotMatch(calculator, /By David ·|software developer|computer science/i);
 });
+
+
+test('the online bank roundup is linked from Savings and publishes one canonical article', async () => {
+  const path = '/best-online-bank-accounts/';
+  const [category, article, alias, sitemap] = await Promise.all([
+    fetch(new URL('/savings/', baseUrl)),
+    fetch(new URL(path, baseUrl)),
+    fetch(new URL(`/savings${path}`, baseUrl), { redirect: 'manual' }),
+    fetch(new URL('/sitemap.xml', baseUrl)),
+  ]);
+  assert.equal(article.status, 200);
+  assert.equal(alias.status, 308);
+  assert.equal(alias.headers.get('location'), path);
+  assert.ok((await category.text()).includes(`href="${path}"`));
+  assert.ok((await sitemap.text()).includes(`<loc>${origin}${path}</loc>`));
+  const html = await article.text();
+  assert.match(html, /<h1[^>]*>Best Online Bank Accounts for 2026<\/h1>/);
+  assert.match(html, /"@type":"Article"/);
+  assert.match(html, /id="compare-products"/);
+  assert.match(html, /Banking rate sheet/);
+  assert.doesNotMatch(html, /utm_source=chatgpt|Editor.s pre-publication checklist/);
+  assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
+});
