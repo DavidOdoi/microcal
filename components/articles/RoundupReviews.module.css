@@ -4,8 +4,7 @@
   align-items: center;
   justify-content: space-between;
   gap: .25rem 1rem;
-  padding-block-end: .65rem;
-  border-bottom: 2px solid #286840;
+  margin-bottom: .65rem;
 }
 
 .picksHeading h2 {
@@ -65,6 +64,9 @@
   text-align: center;
 }
 
+.pickInfo { display: flex; flex-direction: column; }
+.pickInfo:not([data-name-first='true']) .distinction { order: -1; }
+
 .pickInfo h3 {
   margin: .25rem 0 0;
   font-size: var(--type-subsection);
@@ -101,7 +103,7 @@
 .reviewsHeading {
   display: grid;
   gap: 1.1rem;
-  margin-block: clamp(2.75rem, 6vw, 5.25rem) 1.5rem;
+  margin-block: clamp(2.25rem, 4vw, 3.5rem) 1rem;
 }
 
 .reviewsHeading h2 {
@@ -113,10 +115,10 @@
   border: 1px solid #cdd9c9;
   border-radius: .85rem;
   background: #fff;
-  box-shadow: 0 .3rem 1rem #16321f0a;
 }
 
 .reviewsHeading + section.review { margin-top: 0; }
+.review + section.review { margin-top: 1.25rem; }
 
 .header {
   display: grid;
@@ -295,30 +297,7 @@
   font-weight: 700;
 }
 
-.pickRow.compactPickRow {
-  grid-template-columns: minmax(4.5rem, 17%) minmax(0, 1fr);
-  align-items: start;
-  column-gap: clamp(.85rem, 2vw, 1.4rem);
-  row-gap: .35rem;
-}
-
-.compactPickRow .logo {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-}
-
-.compactPickRow .pickInfo {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.compactPickRow .pickOffer {
-  grid-column: 2;
-  grid-row: 2;
-  justify-items: start;
-  padding: 0;
-  background: transparent;
-}
+.header:not(:has(.logo)) { grid-template-columns: minmax(0, 1fr); }
 
 .reviewPhoto {
   display: block;
@@ -328,49 +307,141 @@
   border-radius: .65rem;
 }
 
+.logo[data-has-image='false'] { background: #f3f7f0; }
+.picks { container: roundup-picks / inline-size; }
+
 .picksList[data-compact='true'] {
   display: grid;
-  gap: .6rem;
-  padding-top: .7rem;
+  gap: .85rem;
 }
 
 .picksList[data-compact='true'] .pick {
-  padding: clamp(.8rem, 2.5vw, 1.15rem);
-  border: 1px solid #cdd9ce;
-  border-radius: .7rem;
+  display: flex;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border: 1px solid #d5dfd5;
+  border-radius: .85rem;
   background: #fff;
-  box-shadow: 0 .2rem .7rem #16321f08;
 }
 
-.pickRow.compactPickRow { padding: 0; }
-.compactPickRow:not(:has(.logo)), .header:not(:has(.logo)) { grid-template-columns: minmax(0, 1fr); }
-.compactPickRow:not(:has(.logo)) .pickInfo { grid-column: 1; }
-.compactPickRow .logo { grid-row: 1; }
-.compactPickRow .pickOffer { grid-column: 1 / -1; justify-items: stretch; align-self: stretch; }
-.compactPickRow .pickPrice { font-weight: 400; }
-.logo[data-has-image='false'] { background: #f3f7f0; }
-.pickFacts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: .5rem;
-  margin: .3rem 0;
+.pickRow.compactPickRow {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  gap: .75rem;
+  padding: 0;
+  overflow-wrap: anywhere;
 }
-.pickFacts > div { padding: .5rem .65rem; border-radius: .45rem; background: #f5f8f3; }
-.pickFacts dt, .reviewFacts dt { color: #405448; }
-.pickFacts dd { margin: .25rem 0 0; font-weight: 700; }
+
+.compactPickRow .logo {
+  width: 4rem;
+  aspect-ratio: 3 / 2;
+  border-radius: .45rem;
+}
+
+.compactPickRow .pickInfo h3 {
+  margin: 0 0 .3rem;
+  font-size: var(--type-subsection);
+  line-height: 1.22;
+}
+
+.compactPickRow .pickInfo h3 a {
+  text-decoration: none;
+}
+
+.compactPickRow .pickInfo h3 a:hover { text-decoration: underline; }
+.compactPickRow .distinction { font-weight: 650; }
+
+.compactPickRow .pickOffer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 0;
+  background: transparent;
+}
+
+.compactPickRow .pickPrice {
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.pickFacts {
+  margin: 0;
+  color: #34473b;
+  line-height: 1.35;
+}
+
+.pickFacts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .45rem;
+  padding: .45rem 0;
+  border-top: 1px solid #e1e8df;
+}
+
+.pickFacts dd { margin: 0; font-weight: 650; color: #17251b; }
+
+.pickFacts[data-availability='true'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.pickFacts[data-availability='true'] > div {
+  display: block;
+  padding: .3rem .55rem;
+  border: 0;
+  border-radius: .4rem;
+  background: #eef5ea;
+}
+
+.pickFacts[data-availability='true'] :is(dt, dd) { display: inline; }
+.pickFacts[data-availability='true'] svg { display: inline; margin-inline-end: .3rem; vertical-align: -.12em; color: #215d37; }
+.qualification { font-weight: 400; }
+.qualification::before { content: ' · '; }
+
 .pickOffer .eligibility { margin: 0; }
-.pickActions { display: flex; flex-wrap: wrap; gap: .25rem .9rem; align-items: center; }
-.pickActions a { display: inline-flex; min-height: 48px; align-items: center; }
+
+.pickActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  align-items: center;
+}
+
+.compactPickRow .pickActions {
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: .65rem;
+  border-top: 1px solid #e1e8df;
+}
+
+.pickActions a { display: inline-flex; min-height: 44px; align-items: center; }
+.compactPickRow .pickActions a { font-weight: 650; }
+
+.pickActions a.visitLink {
+  gap: .3rem;
+  padding: .25rem .55rem;
+  border: 1px solid #b9cdbb;
+  border-radius: .4rem;
+  text-decoration: none;
+}
+
+.pickActions a.visitLink:hover { background: #eef5ea; }
 .reviewFacts { padding: .55rem 0; }
 .reviewFacts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .actions { margin-top: 1.1rem; padding-inline: 0; }
 .review :is(h2, h3, dt, dd) { overflow-wrap: anywhere; }
 
-@media (min-width: 48rem) {
+@container roundup-picks (min-width: 36rem) {
   .picksList[data-compact='true'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .picksList[data-compact='true'] .pick { display: grid; }
-  .pickRow.compactPickRow { grid-template-rows: auto 1fr; }
-  .compactPickRow .pickOffer { grid-template-rows: auto 1fr auto auto; align-items: start; }
-  .compactPickRow .pickActions { align-self: end; }
-  .compactPickRow .pickFacts { grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-wrap: anywhere; }
+}
+
+@container roundup-picks (min-width: 53rem) {
+  .picksList[data-compact='true']:is(:has(> :nth-child(3):last-child), :has(> :nth-child(5))) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

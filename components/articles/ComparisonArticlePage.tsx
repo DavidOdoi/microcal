@@ -34,7 +34,7 @@ export function ComparisonArticlePage({ title, description, path, category, cont
       <ArticleSchema title={title} description={description} path={path} category={{ label: category.name, href: categoryPath }} editorial={attribution} />
       <article aria-labelledby="comparison-title" className={layout === 'roundup' ? styles.roundup : undefined}>
         <header className={styles.hero}>
-          <div className={styles.heroInner}>
+          <div className={layout === 'roundup' ? `container-site ${styles.roundupHeroInner}` : styles.heroInner}>
             <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
               <Link href="/">Home</Link>
               <ChevronRight size={14} aria-hidden="true" />
@@ -46,7 +46,7 @@ export function ComparisonArticlePage({ title, description, path, category, cont
             <EditorialInformation {...attribution} />
           </div>
         </header>
-        <div className={layout === 'roundup' ? styles.roundupLayout : undefined}>
+        <div className={layout === 'roundup' ? `container-site ${styles.roundupLayout}` : undefined}>
           {layout === 'roundup' && <div className={styles.contentsRail}>
             {contentsNav}
             <details className={styles.mobileContents}>

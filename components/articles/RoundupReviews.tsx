@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowDown, ChevronDown, Minus, Plus } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, ChevronDown, Minus, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import styles from './ComparisonArticle.module.css';
 import reviewStyles from './RoundupReviews.module.css';
@@ -69,28 +69,37 @@ export function RoundupTopPicks({ picks, compareLabel, compact }: {
         <a href="#compare">{compareLabel} <ArrowDown size={16} aria-hidden="true" /></a>
       </div>
       <ul className={reviewStyles.picksList} data-compact={compact} role="list">
-        {picks.map(({ id, name, distinction, product, image, shortName, offer, highlights, eligibility, affiliateUrl }) => (
-          <li key={id} className={reviewStyles.pick}>
-            <div className={compact ? `${reviewStyles.pickRow} ${reviewStyles.compactPickRow}` : reviewStyles.pickRow}>
-              {(!compact || image) && <ProductMark image={image} shortName={shortName} />}
-              <div className={reviewStyles.pickInfo}>
-                <p className={reviewStyles.distinction}>{distinction}</p>
-                <h3><a href={`#${id}`}>{name}</a></h3>
-              </div>
-              <div className={reviewStyles.pickOffer}>
-                <p className={reviewStyles.pickPrice}>{offer}</p>
-                {highlights && <dl className={reviewStyles.pickFacts}>{highlights.map(({ label, value }) => <div key={label}>
-                  <dt>{label}</dt><dd>{value}</dd>
-                </div>)}</dl>}
-                {eligibility && <p className={reviewStyles.eligibility}><strong>Eligibility </strong>{eligibility}</p>}
-                <div className={reviewStyles.pickActions}>
-                  <a className={styles.productLink} href={affiliateUrl ?? product} rel={affiliateUrl ? 'sponsored' : undefined}>Explore {shortName ?? name}</a>
-                  <a href={`#${id}`} aria-label={`Read the ${name} review`}>Read review</a>
+        {picks.map(({ id, name, distinction, product, image, shortName, offer, highlights, eligibility, affiliateUrl }) => {
+          const availability = compact && !!highlights?.length && highlights.every(({ value }) => /^Yes(?:, |$)/i.test(value));
+          return (
+            <li key={id} className={reviewStyles.pick}>
+              <div className={compact ? `${reviewStyles.pickRow} ${reviewStyles.compactPickRow}` : reviewStyles.pickRow}>
+                {(!compact || image) && <ProductMark image={image} shortName={shortName} />}
+                <div className={reviewStyles.pickInfo} data-name-first={compact}>
+                  <h3><a href={`#${id}`}>{name}</a></h3>
+                  <p className={reviewStyles.distinction}>{distinction}</p>
+                </div>
+                <div className={reviewStyles.pickOffer}>
+                  <p className={reviewStyles.pickPrice}>{offer}</p>
+                  {!!highlights?.length && <dl className={reviewStyles.pickFacts} data-availability={Boolean(availability)}>{highlights.map(({ label, value }) => <div key={label}>
+                    <dt>{availability && <Check size={16} aria-hidden="true" />}{label}</dt>
+                    <dd>{availability
+                      ? <><span className={styles.srOnly}>Yes{value.length > 3 ? ', ' : ''}</span>{value.slice(5) && <span className={reviewStyles.qualification}>{value.slice(5)}</span>}</>
+                      : value}</dd>
+                  </div>)}</dl>}
+                  {eligibility && <p className={reviewStyles.eligibility}><strong>Eligibility </strong>{eligibility}</p>}
+                  <div className={reviewStyles.pickActions}>
+                    <a href={`#${id}`} aria-label={`Read the ${name} review`}>Read review</a>
+                    <a className={compact ? reviewStyles.visitLink : styles.productLink} href={affiliateUrl ?? product}
+                      aria-label={compact ? `Visit site for ${name}` : undefined} rel={affiliateUrl ? 'sponsored' : undefined}>
+                      {compact ? <>Visit site <ArrowUpRight size={16} aria-hidden="true" /></> : `Explore ${shortName ?? name}`}
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
