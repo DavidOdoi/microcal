@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import { RoundupArticle } from '@/components/articles/RoundupArticle';
+import { bestRoundups, bestRoundupMetadata, getBestRoundup } from '@/lib/best-roundups';
 import { CalculatorCard } from '@/components/site/CalculatorCard';
 import { PageHero } from '@/components/site/PageHero';
 import { articleLabels, categoryArticlePath, categoryArticles } from '@/lib/category-articles';
@@ -14,12 +16,18 @@ import { getBatchComparison } from '@/content/comparisons/batch/articles';
 import { comparisonMetadata, FinancialComparisonTemplate } from '@/components/articles/FinancialComparisonTemplate';
 import { getRetirementGuide, publishedRetirementGuides, retirementGuidePath } from '@/lib/retirement-guides';
 
+export function generateStaticParams() {
+  return bestRoundups.map(({ slug }) => ({ category: slug }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const { category } = await params;
   const guide = getRetirementGuide(category) ?? getRelocationGuide(category);
   if (guide) return retirementMetadata(guide);
   const comparison = getBatchComparison(category);
   if (comparison) return comparisonMetadata(comparison);
+  const roundup = getBestRoundup(category);
+  if (roundup) return bestRoundupMetadata(roundup);
   const found = getCategory(category);
   if (!found) return { title: 'Topic not found — MicroFinancePost', robots: { index: false } };
   const title = `${found.name} Calculators & Guides — MicroFinancePost`;
@@ -32,6 +40,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   if (guide) return <RetirementGuide guide={guide} />;
   const comparison = getBatchComparison(category);
   if (comparison) return <FinancialComparisonTemplate guide={comparison} />;
+  const roundup = getBestRoundup(category);
+  if (roundup) return <RoundupArticle article={roundup} />;
   const found = getCategory(category);
 
   if (!found) {

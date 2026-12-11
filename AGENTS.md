@@ -7,3 +7,10 @@
 - HELOC uses an explicit Calculate Payment action and Reset. Keep results labeled as awaiting recalculation when inputs change.
 - Preserve page intros unless the user asks to change them. When the user supplies replacement supporting content, preserve their wording and structure, replace the old article and FAQs, and add relevant internal links around existing phrases without adding filler.
 - Verify both `/calculators/[slug]/` and the calculator's canonical category URL. Run calculator tests, route checks against the running app, lint, and a production build. For visual changes, check desktop and mobile, input changes, calculation, reset, and validation in a browser.
+
+## “Best” keyword articles
+
+- Use [Best Credit Unions in California](https://www.microfinancepost.com/best-credit-unions-in-california/) as the reference. Render new “Best” articles with the shared `RoundupArticle` template in `components/articles/RoundupArticle.tsx` and its existing 18 px body styling.
+- Follow the roundup order for the byline and introduction, top picks, comparison table, interactive comparison, detailed reviews, buying guide, methodology and sources, three FAQs, and final verdict. Add a calculator where it helps the reader compare.
+- Target about 1,800 words of editorial copy. Include search-focused metadata, clear attribution, and official source links for the claims the draft relies on. Preserve the conditions and dates attached to supplied figures. State the scope of the research accurately.
+- Publish each draft for review before proceeding to the next one, unless the user asks to publish the batch together.

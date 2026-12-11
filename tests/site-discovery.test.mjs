@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const baseUrl = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
@@ -80,22 +81,11 @@ test('invoicing software guide is discoverable from Business and has both compar
   const page = await fetch(new URL(path, baseUrl));
   assert.equal(page.status, 200);
   const html = await page.text();
-  assert.match(html, /<h1[^>]*>7 Best Invoicing Software for Small Businesses in 2026<\/h1>/);
-  const softwareTable = html.match(/<caption[^>]*>Starting prices and best uses for seven invoicing tools<\/caption>([\s\S]*?)<\/table>/)?.[1];
+  assert.match(html, /<h1[^>]*>5 Best Invoicing Software for Small Businesses<\/h1>/);
+  const softwareTable = html.match(/<caption[^>]*>Best invoicing software compared<\/caption>([\s\S]*?)<\/table>/)?.[1];
   assert.ok(softwareTable);
-  assert.deepEqual(
-    [...softwareTable.matchAll(/<th scope="row"[^>]*><a href="([^"]+)">/g)].map(match => match[1]),
-    [
-      'https://www.zoho.com/us/invoice/',
-      'https://www.waveapps.com/invoicing',
-      'https://www.freshbooks.com/invoice',
-      'https://quickbooks.intuit.com/invoicing/',
-      'https://squareup.com/us/en/invoices',
-      'https://stripe.com/invoicing',
-      'https://www.getharvest.com/',
-    ],
-  );
-  assert.match(html, /<caption[^>]*>Features of free and paid invoicing software<\/caption>/);
+  assert.equal([...softwareTable.matchAll(/<th scope="row"/g)].length, 5);
+  assert.match(html, /<h2 id="compare-products">Compare side by side<\/h2>/);
   assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
 
   const sitemap = await fetch(new URL('/sitemap.xml', baseUrl));
@@ -130,7 +120,7 @@ test('comparison guides link to their article sections in order', async () => {
     const links = [...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
     const headings = [...html.matchAll(/<h2\b[^>]*id="([^"]+)"/g)]
       .map(match => match[1]).filter(id => id !== 'contents-title');
-    if (path === '/best-credit-unions-in-california/') {
+    if (path !== '/best-banks-for-checking-accounts/') {
       assert.deepEqual(links, ['top-picks', 'compare', 'compare-products', 'detailed-reviews', 'how-to-choose', 'methodology', 'faq', 'final-verdict']);
       assert.deepEqual(headings.filter(id => links.includes(id)), links);
       assert.match(html, /<details[^>]*><summary>On this page<\/summary><nav aria-label="Table of contents">/);
@@ -138,6 +128,36 @@ test('comparison guides link to their article sections in order', async () => {
       assert.deepEqual(links, headings, path);
     }
     assert.ok(!links.includes('quick-answer'), path);
+  }
+});
+
+test('the new roundup batch renders its comparisons, editorial metadata, FAQs and sources', async () => {
+  const articles = JSON.parse(readFileSync(new URL('../content/best-roundups.json', import.meta.url), 'utf8'));
+  assert.equal(new Set(articles.map(article => article.path)).size, articles.length);
+
+  for (const { path, category, picks, faq } of articles) {
+    const response = await fetch(new URL(path, baseUrl), { redirect: 'manual' });
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    assert.equal([...html.matchAll(/class="editorial-byline"/g)].length, 1, path);
+    const articleSchema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(match => JSON.parse(match[1])['@graph'] ?? []).find(schema => schema['@type'] === 'Article');
+    assert.ok(articleSchema?.datePublished, path);
+    assert.ok(articleSchema.author?.name, path);
+    assert.equal(articleSchema.author.url, origin + '/about/', path);
+    const faqMarkup = html.match(/<section aria-labelledby="faq">([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(faqMarkup, path);
+    assert.equal([...faqMarkup.matchAll(/<h3>/g)].length, 3, path);
+    assert.equal([...faq.body.matchAll(/^### /gm)].length, 3, path);
+    assert.match(html, /<h2 id="methodology">Research methodology and sources<\/h2>/, path);
+    assert.match(html, /<h2 id="compare-products">Compare side by side<\/h2>/, path);
+    for (const pick of picks) {
+      assert.ok(html.includes(`id="${pick.id}"`) && html.includes(`href="${pick.product.replaceAll('&', '&amp;')}"`), `${path} ${pick.name}`);
+    }
+
+    const alias = await fetch(new URL(`/${category.slug}${path}`, baseUrl), { redirect: 'manual' });
+    assert.equal(alias.status, 308, path);
+    assert.equal(alias.headers.get('location'), path);
   }
 });
 

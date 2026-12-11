@@ -122,16 +122,13 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
             {pick.additionalFacts?.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
           <Markdown skipHtml>{pick.overview}</Markdown>
-          <h3>Why we picked it</h3>
-          <Markdown skipHtml>{pick.why}</Markdown>
-          <h3>Who it’s for</h3>
-          <Markdown skipHtml>{pick.audience}</Markdown>
-          <h3>Pros and cons</h3>
-          <ReviewTradeoffs pros={pick.pros} cons={pick.cons} />
+          {pick.why && <><h3>Why we picked it</h3><Markdown skipHtml>{pick.why}</Markdown></>}
+          {pick.audience && <><h3>Who it’s for</h3><Markdown skipHtml>{pick.audience}</Markdown></>}
+          {(pick.pros.length > 0 || pick.cons.length > 0) && <><h3>Pros and cons</h3><ReviewTradeoffs pros={pick.pros} cons={pick.cons} /></>}
           <h3>Official sources</h3>
           <ul>{pick.sources.map(source => <li key={source.href}><a href={source.href}>{source.label}</a></li>)}</ul>
           <footer className={reviewStyles.actions}>
-            <a className={styles.productLink} href={pick.affiliateUrl ?? pick.product} rel={pick.affiliateUrl ? 'sponsored' : undefined}>Explore accounts at {pick.shortName}</a>
+            <a className={styles.productLink} href={pick.affiliateUrl ?? pick.product} rel={pick.affiliateUrl ? 'sponsored' : undefined}>Explore {pick.shortName}</a>
           </footer>
         </section>
       ))}
