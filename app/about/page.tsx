@@ -29,7 +29,7 @@ export default function AboutPage() {
         ))}
         <section>
           <h2>Founder</h2>
-          <p><Link href={davidOdoi.path}>{davidOdoi.name}</Link> is the founder and software developer behind MicroFinancePost.</p>
+          <p><Link href={davidOdoi.path}>{davidOdoi.name}</Link> is a finance analyst and the founder of MicroFinancePost.</p>
         </section>
         <section>
           <h2>Editorial policies and methodology</h2>

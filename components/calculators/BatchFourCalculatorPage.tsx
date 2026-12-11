@@ -35,7 +35,7 @@ export function BatchFourCalculatorPage({ slug }: { slug: BatchFourSlug }) {
   ]).replace(/</g, '\\u003c');
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }}/>
-    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={15}/><Link href={`/${page.category}/`}>{page.category.replaceAll('-', ' ')}</Link><ChevronRight size={15}/><span>{page.name}</span></nav><h1>{page.name}</h1><p>{page.intro}</p><p className="finance-byline">By David · <Link href="/about/">Calculation methodology</Link></p><CalculatorEditorialInformation author={davidOdoi} /></div></header>
+    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={15}/><Link href={`/${page.category}/`}>{page.category.replaceAll('-', ' ')}</Link><ChevronRight size={15}/><span>{page.name}</span></nav><h1>{page.name}</h1><p>{page.intro}</p><CalculatorEditorialInformation author={davidOdoi} /></div></header>
     <main className="finance-page container-site"><div id={slug}><Calculator/></div><article className="finance-article"><Article/></article>{slug !== 'heloc-payment-calculator' && <nav className="finance-related" aria-label="Related calculators"><h2>Related calculators</h2>{related.map(([name, href]) => <Link key={href} href={href}>{name}<span aria-hidden="true">→</span></Link>)}</nav>}</main>
   </>;
 }

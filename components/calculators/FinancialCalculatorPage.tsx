@@ -50,7 +50,7 @@ export function FinancialCalculatorPage({ slug }: { slug: FinancialPageSlug }) {
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
-    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={15} /><Link href={`/${page.category}/`}>{page.category === 'debt' ? 'Debt' : 'Savings'}</Link><ChevronRight size={15} /><span>{page.name}</span></nav><h1>{page.name}</h1><p>{page.intro}</p><p className="finance-byline">By David · <Link href="/about/">Calculation methodology</Link></p><CalculatorEditorialInformation author={davidOdoi} /></div></header>
+    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={15} /><Link href={`/${page.category}/`}>{page.category === 'debt' ? 'Debt' : 'Savings'}</Link><ChevronRight size={15} /><span>{page.name}</span></nav><h1>{page.name}</h1><p>{page.intro}</p><CalculatorEditorialInformation author={davidOdoi} /></div></header>
     <main className="finance-page container-site">
       {slug === 'cd-interest-calculator' ? <div id="cd-interest-calculator"><Calculator /></div> : <Calculator />}
       <article className="finance-article">

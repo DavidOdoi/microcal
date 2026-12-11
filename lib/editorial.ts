@@ -45,10 +45,9 @@ export const davidOdoi: EditorialAuthor & { path: '/authors/david-odoi/'; title:
   name: 'David Odoi',
   type: 'Person',
   path: '/authors/david-odoi/',
-  title: 'Founder and software developer',
-  biography: 'David Odoi founded MicroFinancePost. He has a computer science background and focuses on building financial calculators and researching financial information for readers.',
-  qualifications: ['Background in computer science'],
-  expertise: ['Financial calculator development', 'Software development', 'Financial information research'],
+  title: 'Founder and finance analyst',
+  biography: 'David Odoi is a finance analyst and the founder of MicroFinancePost. His work focuses on financial calculators and research that help readers understand borrowing, savings and other personal finance decisions.',
+  expertise: ['Financial analysis', 'Financial calculators', 'Personal finance research'],
 };
 
 export const editorialDestinations = [
