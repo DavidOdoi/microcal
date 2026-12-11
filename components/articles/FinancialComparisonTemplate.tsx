@@ -8,13 +8,15 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, CircleMinus, Layers } from 'lucide-react';
 import { calculatorPath } from '@/lib/calculator-path';
 import { getCalculator } from '@/lib/site-data';
-import { comparisonDollars, type ComparisonTableData, type EditorialParagraph, type FinancialComparison, type ProviderPair, type ProviderProfile } from '@/lib/financial-comparison';
+import { comparisonDollars, type ComparisonCell, type ComparisonTableData, type EditorialParagraph, type FinancialComparison, type ProviderPair, type ProviderProfile } from '@/lib/financial-comparison';
 import { rateReviewStatus } from '@/lib/financial-comparison-calculations';
 import { CommercialProductComparison } from './CommercialProductComparison';
 import { FinancialComparisonMatrix } from './FinancialComparisonMatrix';
+import { displayComparisonProducts, FinalComparisonCTA, PricingComparison, ProductComparisonTable, ProductEvidenceGallery, ProsConsComparison, QuickVerdict } from './CommercialComparison';
+import { RecommendationSelector } from './RecommendationSelector';
 import styles from './FinancialComparison.module.css';
 
 const SavingsComparisonCalculator = dynamic(() => import('./FinancialComparisonTools').then(module => module.SavingsComparisonCalculator));
@@ -34,7 +36,7 @@ const percent = (value: number) => `${value.toFixed(2)}%`;
 export function comparisonMetadata(guide: FinancialComparison): Metadata {
   const url = `${site}/${guide.slug}/`;
   return { title: guide.seoTitle, description: guide.description, alternates: { canonical: url },
-    openGraph: { title: guide.seoTitle, description: guide.description, url, type: 'article', publishedTime: guide.publishedOn },
+    openGraph: { title: guide.seoTitle, description: guide.description, url, type: 'article', publishedTime: guide.publishedOn, modifiedTime: guide.updatedOn },
     twitter: { card: 'summary', title: guide.seoTitle, description: guide.description },
     ...(guide.status === 'draft' && { robots: { index: false, follow: false } }),
   };
@@ -122,8 +124,10 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
   const editorial: EditorialDetails = {
     author: { ...guide.author, type: guide.author.name === publisher.name ? 'Organization' : (guide.author.type ?? 'Person') },
     publishedOn: guide.publishedOn, updatedOn: guide.updatedOn, verifiedOn: guide.reviewedOn,
-    reviewer: guide.reviewer ? { name: guide.reviewer } : undefined, methodologyHref: '#methodology', affiliate,
+    reviewer: guide.reviewerProfile ?? (guide.reviewer ? { name: guide.reviewer } : undefined), methodologyHref: '#methodology', affiliate,
   };
+  const commercial = guide.commercial && { ...guide, commercial: guide.commercial };
+  const products = commercial ? displayComparisonProducts(commercial) : [];
   const names = guide.providers.map(provider => provider.name);
   const comparisonName = guide.comparisonName ?? names.join(' vs ');
   const [cashA, cashB] = pair(({ name, cash }) => cash && ({ name, apy: cash.apy.value, alternateApy: cash.alternateApy?.value }));
@@ -138,47 +142,70 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
   const rateNotice = rateStatuses.includes('unverified') ? 'Rates shown are illustrative assumptions from the research snapshot. Check each provider for its current rate and eligibility requirements.'
     : rateStatuses.includes('stale') ? 'Some rates have passed their review interval. Check current provider terms before relying on them.' : undefined;
   const words = [guide.intro, ...(guide.introDetails ?? []).map(item => item.text), ...guide.sections.flatMap(section => [section.markdown, section.afterModuleMarkdown, ...(section.blocks ?? []).flatMap(block => 'markdown' in block ? [block.markdown] : []), ...section.paragraphs.map(item => item.text)]), ...guide.quickAnswer.map(item => item.text), ...guide.faqs.map(item => item.answer.text), ...guide.verdict.map(item => item.text)].join(' ').split(/\s+/).length;
-  const hasProductSelector = guide.providers.length > 2;
+  const hasProductSelector = !commercial && guide.providers.length > 2;
   const matrix = guide.matrix.filter(row => row.cells.some(cell => cell.text.trim()));
   const comparisonAttributes = matrix.map((row, index) => ({ id: String(index), label: row.label }));
   const sections = [
-    { id: 'quick-answer', title: 'Quick answer' },
-    { id: 'at-a-glance', title: 'At a glance' },
+    ...(commercial ? [
+      { id: 'at-a-glance', title: 'At a glance' },
+      { id: 'quick-answer', title: 'Quick verdict' },
+      { id: 'pricing', title: 'Pricing' },
+      { id: 'features', title: 'Features' },
+    ] : [{ id: 'quick-answer', title: 'Quick answer' }, { id: 'at-a-glance', title: 'At a glance' }]),
     ...(hasProductSelector ? [{ id: 'compare-products', title: 'Compare side by side' }] : []),
     ...(guide.sections.length ? [{ id: guide.sections[0].id, title: 'Detailed comparison' }] : []),
+    ...(commercial ? [
+      { id: 'pros-and-cons', title: 'Pros and cons' },
+      ...(commercial.commercial.evidence?.length ? [{ id: 'evidence', title: 'Product screenshots' }] : []),
+      ...(commercial.commercial.selector ? [{ id: 'recommendation', title: 'Find your fit' }] : []),
+    ] : []),
     { id: 'methodology', title: 'Methodology and sources' },
     { id: 'faq', title: 'FAQs' },
     { id: 'verdict', title: 'Final verdict' },
   ];
   const nav = <ul>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ul>;
-  const renderCell = (cell: EditorialParagraph, key: string) => cell.text.trim()
-    ? <Fragment key={key}>{cell.text}<References ids={cell.sources} guide={guide} /></Fragment>
-    : null;
+  const renderCell = (cell: ComparisonCell, key: string) => {
+    if (!cell.text.trim()) return null;
+    const icon = cell.state && { included: Check, 'not-included': CircleMinus, 'higher-plan': Layers, conditional: undefined }[cell.state];
+    const Icon = commercial ? icon : undefined;
+    return <Fragment key={key}>
+      {Icon && <Icon className={styles.featureMarker} size={17} aria-hidden="true" />}
+      {cell.text}<References ids={cell.sources} guide={guide} />
+    </Fragment>;
+  };
   const paragraphs = (items: EditorialParagraph[]) => items.map(item => <Paragraph key={item.text} item={item} guide={guide} />);
 
-  return <article className={styles.page} aria-labelledby="financial-comparison-title">
+  return <article className={commercial ? `container-site ${styles.page} ${styles.premium}` : styles.page} aria-labelledby="financial-comparison-title">
     <ArticleSchema title={guide.title} description={guide.description} path={`/${guide.slug}/`} category={{ label: category.name, href: `/${category.slug}/` }} editorial={editorial} />
     <header className={styles.hero}>
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={14} aria-hidden="true" /><Link href={`/${category.slug}/`}>{category.name}</Link><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">{comparisonName}</span></nav>
       <p className={styles.eyebrow}>{guide.categoryLabel ?? 'Financial platform comparison'}</p>
       <h1 id="financial-comparison-title">{guide.title}</h1>
-      <p className={styles.intro}>{guide.description}</p>
+      {!commercial && <p className={styles.intro}>{guide.description}</p>}
       <EditorialInformation {...editorial} />
-      <div className={styles.byline}>
+      {!commercial && <div className={styles.byline}>
         <span>{Math.ceil(words / 220)} min read</span>
         {guide.status === 'draft' && <span className={styles.draft}>Editorial preview</span>}
-      </div>
+      </div>}
     </header>
     {affiliate && <p className={styles.notice}>MicroFinancePost may earn a commission through affiliate links on this page.</p>}
     {(guide.economicNotice ?? rateNotice) && <p className={styles.notice}>{guide.economicNotice ?? rateNotice}</p>}
     <p className={styles.intro}>{guide.intro}</p>
-    {guide.introDetails?.map(item => <Paragraph item={item} guide={guide} key={item.text} />)}
-    <div className={styles.providerGrid} data-count={guide.providers.length}>{guide.providers.map(provider => <ProviderComparisonCard key={provider.id} provider={provider} guide={guide} />)}</div>
+    {!commercial && guide.introDetails?.map(item => <Paragraph item={item} guide={guide} key={item.text} />)}
+    {commercial
+      ? <ProductComparisonTable guide={commercial} products={products} />
+      : <div className={styles.providerGrid} data-count={guide.providers.length}>{guide.providers.map(provider => <ProviderComparisonCard key={provider.id} provider={provider} guide={guide} />)}</div>}
     <div className={styles.layout}>
       <div className={styles.body}>
         <details className={styles.mobileToc}><summary>On this page</summary><nav aria-label="Table of contents">{nav}</nav></details>
-        <section id="quick-answer" className={styles.quick}><h2>{comparisonName}: The Quick Answer</h2>{paragraphs(guide.quickAnswer)}</section>
-        <section id="at-a-glance"><h2>{comparisonName} at a Glance</h2>
+        <section id="quick-answer" className={styles.quick}>
+          <h2>{commercial ? 'Which should you choose?' : `${comparisonName}: The Quick Answer`}</h2>
+          {commercial && <QuickVerdict products={products} />}
+          {paragraphs(guide.quickAnswer)}
+        </section>
+        {commercial && <PricingComparison guide={commercial} products={products} />}
+        <section id={commercial ? 'features' : 'at-a-glance'}><h2>{commercial ? 'Features compared' : `${comparisonName} at a Glance`}</h2>
+          {commercial && <p className={styles.featureScrollCue}>Scroll horizontally to see all product features.</p>}
           <FinancialComparisonMatrix names={names} rows={matrix.map(row => ({ label: row.label, equivalent: row.equivalent, cells: row.cells.map((cell, index) => renderCell(cell, names[index])) }))} />
           {guide.matrixNote && <Paragraph item={guide.matrixNote} guide={guide} />}
         </section>
@@ -196,7 +223,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
             } : undefined];
           })),
         }))} />}
-        {guide.useCases.length > 0 && <section id="best-fit"><h2>Best Fit by Reader Priority</h2><UseCaseComparison guide={guide} /></section>}
+        {!commercial && guide.useCases.length > 0 && <section id="best-fit"><h2>Best Fit by Reader Priority</h2><UseCaseComparison guide={guide} /></section>}
         {guide.sections.map(section => <section key={section.id} id={section.id}>
           <h2>{section.title}</h2>
           {paragraphs(section.paragraphs)}
@@ -221,13 +248,20 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
           {section.providerLinks && <div className={styles.verdictLinks}>{section.providerLinks.map(link =>
             <a key={link.source} href={guide.sources[link.source].url} className={styles.inlineLink}>{link.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div>}
         </section>)}
+        {commercial && <>
+          <ProsConsComparison products={products} />
+          <ProductEvidenceGallery products={products} images={commercial.commercial.evidence} />
+          {guide.useCases.length > 0 && <section id="best-fit"><h2>Best fit by business type</h2><UseCaseComparison guide={guide} /></section>}
+          {commercial.commercial.selector && <RecommendationSelector config={commercial.commercial.selector} products={products.map(({ destination }) => destination)} slug={guide.slug} />}
+        </>}
         <section id="methodology"><h2>Research methodology and sources</h2>
+          {commercial?.commercial.research.firsthandTesting && <p>{commercial.commercial.research.firsthandTesting}</p>}
           <CommercialMethodology method={{
             category: comparisonMethodCategory(category.slug), products: names,
             criteria: matrix.length ? matrix.map(row => row.label).join(', ') + '.' : undefined,
-            evaluation: 'The comparison uses the cited product information and the scenarios described in the guide. Calculator outputs depend on the inputs shown.',
+            evaluation: commercial?.commercial.research.evaluation ?? 'The comparison uses the cited product information and the scenarios described in the guide. Calculator outputs depend on the inputs shown.',
             recommendations: 'The guide identifies the better fit by comparing the trade-offs for the reader priorities and scenarios it discusses.',
-            limitations: guide.economicNotice ?? rateNotice ?? 'Features, pricing and eligibility can change. Review the date and conditions recorded for each source.',
+            limitations: commercial?.commercial.research.limitations ?? guide.economicNotice ?? rateNotice ?? 'Features, pricing and eligibility can change. Review the date and conditions recorded for each source.',
             affiliate, verifiedOn: guide.reviewedOn,
             sources: Object.values(guide.sources).map(entry => ({
               organization: entry.provider, title: entry.title, url: entry.url,
@@ -242,7 +276,9 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
         </section>
         <section id="verdict" className={styles.final}><h2>{guide.verdictTitle ?? 'Final Verdict'}</h2>
           {paragraphs(guide.verdict)}
-          <div className={styles.verdictLinks}>{guide.providers.map(provider => <ProviderLink key={provider.id} provider={provider} compact />)}</div>
+          {commercial
+            ? <FinalComparisonCTA products={products} slug={guide.slug} />
+            : <div className={styles.verdictLinks}>{guide.providers.map(provider => <ProviderLink key={provider.id} provider={provider} compact />)}</div>}
           <h3>Related comparisons and calculators</h3>
           <RelatedComparisons guide={guide} />
         </section>

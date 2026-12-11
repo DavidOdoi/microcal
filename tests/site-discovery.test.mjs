@@ -161,6 +161,27 @@ test('the new roundup batch renders its comparisons, editorial metadata, FAQs an
   }
 });
 
+test('Dubsado vs HoneyBook serves the canonical comparison, pricing and exactly three FAQs in HTML', async () => {
+  const path = '/dubsado-vs-honeybook/';
+  const response = await fetch(new URL(path, baseUrl), { redirect: 'manual' });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+  assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
+  const table = html.match(/<table[^>]*>[\s\S]*?Product features and pricing at a glance[\s\S]*?<\/table>/)?.[0];
+  assert.ok(table);
+  for (const value of ['$35', '$36', '$55', '$59', '21 days', '30 days']) {
+    assert.ok(table.includes(value), value);
+  }
+  const chart = html.match(/<figure[^>]*>[\s\S]*?Annual cost with 12 monthly payments[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(chart);
+  for (const value of ['$420', '$432', '$660', '$708']) assert.ok(chart.includes(value), value);
+  const faq = html.match(/<section id="faq">([\s\S]*?)<\/section>/)?.[1];
+  assert.equal([...faq.matchAll(/<summary>/g)].length, 3);
+  assert.doesNotMatch(html, /"@type":"(?:AggregateRating|Review)"|id="evidence"/);
+  assert.ok(table.includes('href="https://www.dubsado.com/"') && table.includes('href="https://www.honeybook.com/"'));
+});
+
 test('every sitemap entry is indexable, self-canonical, and reachable from the homepage', async () => {
   const response = await fetch(new URL('/sitemap.xml', baseUrl));
   assert.equal(response.status, 200);

@@ -1,420 +1,149 @@
 import type { FinancialComparison } from '@/lib/financial-comparison';
 
 export const dubsadoCopy = {
-  "title": "Dubsado vs HoneyBook: Which Is Better for Your Business?",
-  "intro": "Dubsado and HoneyBook help freelancers, creative professionals and service-based businesses manage clients, send contracts, automate workflows and collect payments.",
-  "introDetails": [
-    {
-      "text": "Although both platforms offer similar core functionality, their pricing structures, customization options, payment processing costs and team features differ."
-    },
-    {
-      "text": "Dubsado offers an attractive combination of customizable workflows and capped ACH payment fees. HoneyBook provides integrated client management, interactive documents, scheduling and business payment tools."
-    },
-    {
-      "text": "This Dubsado vs HoneyBook comparison examines their subscription plans, transaction charges, business management features and practical ownership costs to help you make an informed decision."
-    }
-  ],
-  "quickAnswer": [
-    {
-      "text": "Dubsado is particularly attractive for businesses that require customizable client workflows, multiple payment processor options and economical bank transfer processing."
-    },
-    {
-      "text": "HoneyBook is worth considering if you prefer an integrated client experience that combines proposals, contracts, scheduling, invoices and payments."
-    },
-    {
-      "text": "Both offer entry-level plans for basic client management and more advanced plans for automation."
-    },
-    {
-      "text": "Based on their published standard annual prices, Dubsado has a lower subscription cost at both entry-level and automation tiers. Its capped ACH processing fee can also make a meaningful difference for businesses collecting large invoices."
-    },
-    {
-      "text": "However, subscription pricing alone should not determine your decision. Team size, payment methods, integrations and workflow requirements can significantly affect overall value."
-    }
-  ],
-  "matrix": [
-    [
-      "Starting annual subscription",
-      "$335",
-      "$348"
-    ],
-    [
-      "Starting monthly subscription",
-      "$35",
-      "$36"
-    ],
-    [
-      "Automation plan, annual",
-      "$525",
-      "$588"
-    ],
-    [
-      "Unlimited clients and projects",
-      "Yes",
-      "Yes"
-    ],
-    [
-      "Invoicing and contracts",
-      "Yes",
-      "Yes"
-    ],
-    [
-      "Client portals",
-      "Yes",
-      "Yes"
-    ],
-    [
-      "Workflow automation",
-      "Premier",
-      "Essentials and Premium"
-    ],
-    [
-      "Lead capture forms",
-      "Plan-dependent",
-      "Plan-dependent"
-    ],
-    [
-      "Payment processing",
-      "Multiple processor options",
-      "Integrated payments"
-    ],
-    [
-      "US ACH fees",
-      "0.8%, capped at $5",
-      "1.5%"
-    ],
-    [
-      "QuickBooks integration",
-      "Premier",
-      "Essentials and Premium"
-    ],
-    [
-      "Multiple brands or companies",
-      "Paid additional brands",
-      "Premium"
-    ],
-    [
-      "Free trial",
-      "Available",
-      "Available"
-    ]
-  ],
-  "matrixNote": {
-    "text": "Prices are standard US pricing references. Temporary promotions, legacy subscriptions, regional differences and additional charges may affect the amount you pay."
-  },
   "sections": [
     {
-      "id": "what-is-dubsado",
-      "title": "What Is Dubsado?",
+      "id": "client-management-and-onboarding",
+      "title": "Client management and onboarding",
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "Dubsado is a client and business management platform designed to help service professionals organize their administrative processes.\n\nInstead of managing client records, contracts, invoices and project communication through several disconnected applications, businesses can centralize these activities.\n\nIts entry-level subscription provides core client management functionality, while the Premier plan adds more extensive scheduling, automation and integration capabilities.\n\nOne notable aspect of Dubsado is its configurable business processes.\n\nFor example, a web designer could organize a workflow around an initial inquiry, discovery meeting, proposal, contract, deposit and project onboarding.\n\nA photographer may require a different sequence involving questionnaires, appointment scheduling and installment payments.\n\nDubsado's configurable tools allow businesses to organize their processes around these different requirements.\n\nVisit the [official Dubsado website](https://www.dubsado.com/) for additional product information."
+          "markdown": "The first task a client management platform should solve is keeping customer information organized.\n\nImagine running a wedding photography business. A potential customer submits an inquiry, requests a consultation, receives a proposal, signs an agreement and pays an initial deposit.\n\nWithout a centralized system, those activities might involve separate email threads, documents, scheduling applications and payment services.\n\nBoth platforms provide tools that can consolidate this process.\n\nDubsado is particularly worth exploring if you want to build a structured onboarding process around different client requirements.\n\nHoneyBook deserves attention if your workflow revolves around preparing client-facing documents and collecting bookings and payments through one platform.\n\nBefore choosing, map the documents, questions and follow-up actions each of your services needs.\n\nThat difference can determine how much customization you genuinely need.\n\n**Verdict.** Both are credible options. The preferred platform depends on your onboarding requirements."
         }
       ]
     },
     {
-      "id": "what-is-honeybook",
-      "title": "What Is HoneyBook?",
+      "id": "workflow-automation",
+      "title": "Workflow automation",
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "HoneyBook is a client relationship platform designed for independent professionals and small service businesses.\n\nIt combines administrative activities associated with acquiring clients, managing projects and collecting payments.\n\nIts interactive documents allow businesses to create client-facing experiences that can combine proposals, contracts, invoices and payment steps.\n\nFor example, an event planner can prepare a service proposal, collect a signed agreement and request an initial payment as part of the same client onboarding process.\n\nHoneyBook provides three subscription tiers, with more advanced automation, integrations, reporting and team features available at higher levels.\n\nIts integrated payment functionality is particularly relevant for businesses seeking to manage client communication and financial transactions within the same platform.\n\nExplore the [HoneyBook platform](https://www.honeybook.com/) to review its documented functionality."
+          "markdown": "Automation becomes valuable when your business repeatedly performs the same administrative tasks.\n\nConsider a web design agency that needs to:\n\n- Respond to new inquiries.\n- Schedule discovery calls.\n- Send project proposals.\n- Collect signed agreements and deposits.\n- Remind clients to submit website content.\n- Request final payment.\n\nThese tasks can consume substantial time when handled manually.\n\nDubsado provides workflows through Premier, while HoneyBook makes its automation tools available through Essentials and Premium.\n\nThe important distinction is that neither entry-level subscription provides the full workflow automation experience.\n\nIf automation is the primary reason you are purchasing either product, budget for the corresponding higher subscription from the beginning.\n\n**Verdict.** Both support automation on higher plans. Dubsado Premier costs less at standard monthly pricing."
         }
       ]
     },
     {
-      "id": "dubsado-vs-honeybook-pricing",
-      "title": "Dubsado vs HoneyBook Pricing",
+      "id": "invoicing-and-payment-collection",
+      "title": "Invoicing and payment collection",
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "Both platforms charge recurring subscription fees, but their plans are structured differently.\n\n### Dubsado pricing"
+          "markdown": "An attractive invoice is useful, but the more important question is whether customers can pay conveniently and whether the business receives payments at an acceptable cost.\n\n[Dubsado Payments](https://help.dubsado.com/en/articles/15920643-dubsado-payments-processing-fees) is powered by Stripe and supports merchants across multiple countries. Its U.S. processing schedule distinguishes domestic card payments, international cards and ACH bank transfers."
         },
         {
-          "caption": "Dubsado vs HoneyBook Pricing",
+          "caption": "Published Dubsado Payments fees for U.S. merchants",
           "rows": [
             [
-              "Plan",
-              "Monthly billing",
-              "Annual billing",
-              "Annual savings"
+              "Dubsado Payments — U.S. merchants",
+              "Published processing fee"
             ],
             [
-              "Starter",
-              "$35/month",
-              "$335/year",
-              "$85"
+              "Domestic cards",
+              "2.9% + $0.30"
             ],
             [
-              "Premier",
-              "$55/month",
-              "$525/year",
-              "$135"
+              "International cards",
+              "4.4% + $0.30"
+            ],
+            [
+              "ACH bank payments",
+              "0.8%, capped at $5"
             ]
           ]
         },
         {
-          "markdown": "Dubsado Starter provides the core tools needed to manage client relationships and basic business administration.\n\nPremier adds automated workflows, scheduling, additional lead capture functionality and advanced integrations.\n\nDubsado's [official pricing page](https://www.dubsado.com/pricing) should be consulted for current rates, particularly because older subscribers may retain different subscription terms.\n\n### HoneyBook pricing"
-        },
-        {
-          "caption": "Dubsado vs HoneyBook Pricing · 2",
-          "rows": [
-            [
-              "Plan",
-              "Monthly billing",
-              "Standard annual billing",
-              "Annual savings"
-            ],
-            [
-              "Starter",
-              "$36/month",
-              "$348/year",
-              "$84"
-            ],
-            [
-              "Essentials",
-              "$59/month",
-              "$588/year",
-              "$120"
-            ],
-            [
-              "Premium",
-              "$129/month",
-              "$1,308/year",
-              "$240"
-            ]
-          ]
-        },
-        {
-          "markdown": "HoneyBook Starter supports basic client management, proposals, contracts and payments.\n\nEssentials adds workflow automation, more extensive scheduling and additional integration capabilities.\n\nPremium is positioned toward businesses requiring expanded team access, reporting and support.\n\nHoneyBook periodically advertises introductory discounts. Our comparison uses the standard subscription figures described in its [pricing documentation](https://www.honeybook.com/pricing) rather than assuming a temporary discount continues indefinitely.\n\nAlways confirm your actual renewal price before subscribing."
+          "markdown": "For an illustrative $2,000 invoice, the domestic card processing charge would be $58.30, while the qualifying ACH payment would incur $5 under the published fee structure.\n\nThat is a difference of $53.30 on one transaction.\n\nHoneyBook also supports card and eligible bank payments. Its [processing guide](https://help.honeybook.com/en/articles/2209043-payment-statuses-processing-times) estimates ordinary U.S. card processing at two to three business days and ACH processing at seven to eight business days.\n\nBusinesses should compare both processing costs and payout timing, particularly if they frequently receive large client deposits.\n\n**Verdict.** Dubsado is worth investigating for larger U.S. invoices because of its documented ACH fee cap. Compare the fee schedule and payout timing available to your business before choosing."
         }
       ]
     },
     {
-      "id": "which-platform-is-cheaper",
-      "title": "Which Platform Is Cheaper?",
+      "id": "forms-proposals-and-contracts",
+      "title": "Forms, proposals and contracts",
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "Based on the standard annual subscription prices used in this comparison, Dubsado Starter costs $13 less per year than HoneyBook Starter.\n\nThe difference becomes $63 annually when comparing Dubsado Premier with HoneyBook Essentials.\n\nHowever, payment processing can create a much larger cost difference than the subscriptions themselves.\n\nConsider a business collecting $60,000 annually through its client management software.\n\nIts annual processing expenditure will depend on the payment methods used, the number of transactions and the size of each payment.\n\nA business collecting numerous small invoices may have a different cost profile from one collecting a smaller number of large project deposits.\n\nConsequently, the lowest subscription price does not necessarily identify the lowest-cost platform."
-        }
-      ]
-    },
-    {
-      "id": "dubsado-vs-honeybook-payment-processing-fees",
-      "title": "Dubsado vs HoneyBook Payment Processing Fees",
-      "paragraphs": [],
-      "blocks": [
-        {
-          "markdown": "Payment processing deserves particular attention because transaction charges reduce the amount businesses ultimately receive.\n\nDubsado Payments supports different rates depending on the merchant's location and the payment method used.\n\nHoneyBook also distinguishes payment types and card payment arrangements.\n\n### US payment fee comparison"
-        },
-        {
-          "caption": "Dubsado vs HoneyBook Payment Processing Fees",
-          "rows": [
-            [
-              "Payment type",
-              "Dubsado Payments",
-              "HoneyBook"
-            ],
-            [
-              "Domestic Visa/Mastercard",
-              "2.9% + $0.30",
-              "2.9% + $0.25"
-            ],
-            [
-              "US ACH bank transfer",
-              "0.8%, capped at $5",
-              "1.5%"
-            ],
-            [
-              "International card",
-              "4.4% + $0.30",
-              "No extra international surcharge"
-            ]
-          ]
-        },
-        {
-          "markdown": "HoneyBook applies a separate published rate of 3.4% plus $0.09 to American Express, Discover and stored-card transactions.\n\nIts advertised lower Tap to Pay rate applies to eligible in-person transactions rather than every online payment.\n\nSources: [Dubsado processing fees](https://help.dubsado.com/en/articles/15920643-dubsado-payments-processing-fees) and [HoneyBook payment fee guide](https://www.honeybook.com/blog/honeybook-payment-fees).\n\nOther charges may apply, including failed payment fees, disputes, refunds and optional accelerated payouts."
-        }
-      ]
-    },
-    {
-      "id": "annual-software-and-payment-cost-calculator",
-      "title": "Annual Software and Payment Cost Calculator",
-      "paragraphs": [],
-      "module": "business-cost",
-      "afterModuleMarkdown": "The calculation assumes that your modeled payments have equal transaction amounts and use the selected processing method.\n\nFor businesses with irregular payment sizes, the detailed calculation mode allows individual transactions or grouped transaction amounts to be entered separately.\n\nThe results exclude sales taxes, refunds, chargebacks, optional services, implementation costs and negotiated merchant pricing.",
-      "blocks": [
-        {
-          "markdown": "The following calculator combines subscription expenses with estimated payment processing charges.\n\nEnter your average payment amount, annual transaction count and required subscription level."
-        }
-      ]
-    },
-    {
-      "id": "how-much-could-dubsado-save-on-large-invoices",
-      "title": "How Much Could Dubsado Save on Large Invoices?",
-      "paragraphs": [],
-      "blocks": [
-        {
-          "markdown": "Dubsado's published US ACH pricing includes a maximum fee of $5 per transaction.\n\nThe cap becomes relevant when an individual payment reaches $625.\n\nHoneyBook's published 1.5% bank transfer fee is proportional to the transaction amount.\n\nFor example, a $2,500 ACH payment would produce a modeled fee of $5 through Dubsado Payments and $37.50 through HoneyBook.\n\nConsider an illustrative photography business that collects 24 payments of $2,500 throughout the year."
-        },
-        {
-          "caption": "How Much Could Dubsado Save on Large Invoices?",
-          "rows": [
-            [
-              "Expense",
-              "Dubsado Premier",
-              "HoneyBook Essentials"
-            ],
-            [
-              "Annual subscription",
-              "$525",
-              "$588"
-            ],
-            [
-              "ACH processing",
-              "$120",
-              "$900"
-            ],
-            [
-              "Combined annual cost",
-              "$645",
-              "$1,488"
-            ]
-          ]
-        },
-        {
-          "markdown": "The modeled annual difference is $843.\n\nThis comparison assumes that every payment qualifies for the published US ACH rates and no additional charges apply.\n\nThe result demonstrates why businesses should evaluate payment processing alongside subscription pricing.\n\nHowever, payment settlement times, customer preferences and payment failure risks also matter."
-        }
-      ]
-    },
-    {
-      "id": "client-management-and-crm-features",
-      "title": "Client Management and CRM Features",
-      "paragraphs": [],
-      "blocks": [
-        {
-          "markdown": "Both platforms help service businesses organize client relationships.\n\nRather than relying on separate spreadsheets and email threads, users can maintain client and project information within a central system.\n\nDubsado's project management tools support configurable forms, communication templates and client-facing portals.\n\nHoneyBook combines client records with a customizable project pipeline and associated documents.\n\nThe practical difference depends on how your business operates.\n\nFor example, a marketing consultant with repeatable monthly projects may prioritize efficient client onboarding and consistent invoice schedules.\n\nA wedding planner managing several types of events may place greater importance on organizing different project stages and client requirements.\n\nBoth platforms provide useful foundations for these activities.\n\nThe most suitable system is the one that accommodates your actual client management process with the least unnecessary administration."
-        }
-      ]
-    },
-    {
-      "id": "proposals-contracts-and-client-experience",
-      "title": "Proposals, Contracts and Client Experience",
-      "paragraphs": [],
-      "blocks": [
-        {
-          "markdown": "Professional documents help service businesses communicate project expectations, pricing and payment requirements.\n\nDubsado provides tools for forms, proposals and contracts, including more extensive public proposal functionality on Premier.\n\nHoneyBook uses interactive files to combine several client-facing activities.\n\nFor a business offering predefined service packages, the ability to connect package selection, agreements and payment requests can simplify onboarding.\n\nFor a business that needs different forms and workflows for different client categories, configuration flexibility may matter more.\n\nBoth providers support client-facing experiences, but businesses should evaluate how their existing documents translate into each system.\n\nBefore subscribing, create a sample proposal and test the complete client experience from initial inquiry through payment.\n\nDo not assume that a software-generated contract automatically meets every legal requirement for your business.\n\nSeek appropriate legal guidance for important contractual terms."
-        }
-      ]
-    },
-    {
-      "id": "dubsado-vs-honeybook-workflow-automation",
-      "title": "Dubsado vs HoneyBook Workflow Automation",
-      "paragraphs": [],
-      "blocks": [
-        {
-          "markdown": "Automation can reduce repetitive administrative tasks when correctly configured.\n\nBoth platforms reserve their more extensive workflow automation functionality for higher subscription tiers.\n\nDubsado includes automated workflows in Premier.\n\nHoneyBook provides automation functionality through Essentials and Premium.\n\nCommon business processes may involve inquiry responses, document delivery, appointment reminders and onboarding communication.\n\nConsider a hypothetical business receiving 40 new inquiries each month.\n\nIf its administrative workflow requires three minutes of repetitive work per inquiry, that represents approximately two hours of work monthly.\n\nAutomation could reduce some of this workload, depending on how much of the process can reliably be automated.\n\nThis is an illustrative time calculation, not measured productivity data from either provider.\n\nBusinesses should avoid automating sensitive communication or contractual decisions without appropriate oversight."
+          "markdown": "A good client management platform should make purchasing your services straightforward for customers.\n\nA potential client should not need to navigate several unrelated applications simply to review a proposal, accept your terms and make an initial payment.\n\nDubsado provides reusable form and email templates, with public proposal functionality included in Premier.\n\nHoneyBook includes proposals, contracts and professional templates in its Starter subscription.\n\nFor businesses selling relatively standardized service packages, these features can help create a more organized purchasing experience.\n\nHowever, if you sell highly customized services, investigate how easily each platform allows you to modify documents, adjust package prices and collect different information from individual clients.\n\n**Verdict.** HoneyBook deserves particular consideration for businesses prioritizing proposal and contract functionality at the entry-level subscription."
         }
       ]
     },
     {
       "id": "scheduling-and-appointment-management",
-      "title": "Scheduling and Appointment Management",
+      "title": "Scheduling and appointment management",
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "Scheduling is useful for consultants, photographers, coaches and other appointment-based professionals.\n\nDubsado Premier provides scheduling capabilities, while Starter includes basic calendar connections without the full scheduler.\n\nHoneyBook offers limited scheduling functionality at Starter level, with expanded functionality available through higher plans.\n\nA business that only needs one standard consultation appointment may have simpler requirements than one offering several appointment categories, paid sessions and reminders.\n\nWhen comparing the platforms, consider how appointments are connected to your client onboarding process.\n\nCheck whether the required calendar integrations, scheduling features and notification options are available on your intended subscription.\n\nThe [HoneyBook pricing matrix](https://www.honeybook.com/pricing) and [Dubsado plan comparison](https://www.dubsado.com/pricing) provide current plan-specific information."
+          "markdown": "If your business regularly schedules consultations, discovery calls or appointments, integrated scheduling could reduce your dependence on additional software.\n\nBoth platforms restrict their advanced scheduling functionality to higher subscription levels."
+        },
+        {
+          "caption": "Scheduling and appointment management by plan",
+          "rows": [
+            [
+              "Scheduling feature",
+              "Dubsado",
+              "HoneyBook"
+            ],
+            [
+              "Calendar connection or access",
+              "Starter",
+              "Starter"
+            ],
+            [
+              "Integrated appointment scheduler",
+              "Premier",
+              "Essentials"
+            ]
+          ]
+        },
+        {
+          "markdown": "Before subscribing, determine whether you need clients to book appointments independently or whether ordinary calendar management is sufficient.\n\n**Verdict.** Dubsado provides access to its scheduler at a slightly lower standard monthly subscription price."
         }
       ]
     },
     {
-      "id": "team-members-and-multiple-businesses",
-      "title": "Team Members and Multiple Businesses",
+      "id": "ease-of-use-and-setup",
+      "title": "Ease of use and setup",
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "Team access can significantly influence software costs as a business grows.\n\nDubsado's published pricing includes three additional users without a separate user charge. Larger teams can require paid user add-ons.\n\nIt also lists an additional brand charge of $10 monthly.\n\nHoneyBook Essentials lists access for up to two team members, while its current Premium pricing page describes expanded team access and multiple-company functionality.\n\nBecause user counts and company limits can change, verify whether the account owner is included in the advertised limits.\n\nAlso examine whether each team member can access only the projects and financial information relevant to their role.\n\nA solo freelancer may have little reason to pay for advanced team functionality. A growing agency may find that user permissions and multi-business organization justify a higher subscription."
+          "markdown": "The real cost of business software includes the time required to configure it.\n\nA platform may have excellent features but provide little value if you never finish setting up the workflows your business needs.\n\n[Dubsado's documentation](https://help.dubsado.com/en/articles/15668755-create-a-flow-template) describes a visual flow editor where businesses configure actions, triggers and approval requirements. This provides useful control over when emails, invoices and other documents are sent.\n\nFor example, a designer could configure a process that sends an onboarding questionnaire after a client signs a contract, rather than sending every document simultaneously.\n\nHoneyBook offers a consolidated client management environment covering proposals, contracts, invoices and booking-related activities.\n\nWhen evaluating either platform, start with one complete client journey instead of attempting to configure your entire business immediately.\n\nCreate a sample customer, prepare a proposal, generate an invoice and investigate how each platform manages the next stage.\n\n**Verdict.** Ease of use is subjective. A definitive winner should be based on completing equivalent tasks in both platforms."
         }
       ]
     },
     {
-      "id": "accounting-and-software-integrations",
-      "title": "Accounting and Software Integrations",
+      "id": "integrations",
+      "title": "Integrations",
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "Client management software should work alongside a business's accounting processes rather than create additional reconciliation work.\n\nDubsado provides advanced integration capabilities through Premier, including documented bookkeeping connections and Zapier integration.\n\nHoneyBook offers a QuickBooks Online integration through Essentials and Premium.\n\nThe integration can help transfer supported financial transactions into accounting software.\n\nHowever, users should not assume that every client record, contract or project automatically synchronizes in both directions.\n\nConfirm supported data types, synchronization behavior and duplicate transaction handling before migrating existing processes.\n\nDubsado and HoneyBook should not automatically be treated as replacements for a comprehensive accounting system.\n\nBusinesses may still require separate software for financial statements, tax reporting, payroll or more extensive bookkeeping."
-        }
-      ]
-    },
-    {
-      "id": "which-is-better-for-photographers",
-      "title": "Which Is Better for Photographers?",
-      "paragraphs": [],
-      "blocks": [
+          "markdown": "Integrations matter when you already use separate accounting, marketing or productivity applications.\n\nReplacing every existing business application simply because you purchased a new CRM can create unnecessary disruption."
+        },
         {
-          "markdown": "Both platforms address important photography business requirements, including client inquiries, contracts, invoices and booking processes.\n\nDubsado's capped ACH fee may be particularly attractive when photography packages involve large deposits or installment payments.\n\nHoneyBook's interactive documents and integrated booking experience may appeal to photographers who want clients to complete several onboarding steps in one place.\n\nConsider the complete workflow from the first inquiry to the final payment.\n\nPay attention to transaction charges, questionnaire functionality, appointment scheduling and the number of projects managed simultaneously.\n\nUse the free trials to reproduce a realistic client booking before making a commitment."
-        }
-      ]
-    },
-    {
-      "id": "which-is-better-for-freelancers-and-agencies",
-      "title": "Which Is Better for Freelancers and Agencies?",
-      "paragraphs": [],
-      "blocks": [
+          "caption": "Integrations by plan",
+          "rows": [
+            [
+              "Integration",
+              "Dubsado",
+              "HoneyBook"
+            ],
+            [
+              "QuickBooks",
+              "Premier",
+              "Essentials or higher"
+            ],
+            [
+              "Xero",
+              "Premier",
+              ""
+            ],
+            [
+              "Zapier",
+              "Premier",
+              ""
+            ]
+          ]
+        },
         {
-          "markdown": "Freelancers should focus on the features needed to win clients, organize projects and receive payments without adding excessive recurring expenses.\n\nAn entry-level plan may be sufficient when client onboarding is straightforward and manual administration remains manageable.\n\nAgencies may benefit more from advanced automation, team permissions, bookkeeping integrations and standardized client processes.\n\nThe financial difference between subscription plans should be considered alongside the amount of work they may help eliminate.\n\nHowever, do not assume that purchasing a higher subscription will automatically improve productivity.\n\nThe software must be configured around an effective business process."
-        }
-      ]
-    },
-    {
-      "id": "dubsado-pros-and-cons",
-      "title": "Dubsado Pros and Cons",
-      "paragraphs": [],
-      "prosCons": {
-        "benefits": [
-          "Lower standard annual subscription costs in this comparison.",
-          "Capped US ACH processing fees.",
-          "Configurable client management and workflows.",
-          "Several supported payment processor options.",
-          "Flexible additional brand arrangements."
-        ],
-        "limitations": [
-          "Advanced automation requires Premier.",
-          "Additional brands and larger teams may increase costs.",
-          "Custom workflow configuration may require setup time.",
-          "Payment processor rules vary by country and transaction type."
-        ]
-      }
-    },
-    {
-      "id": "honeybook-pros-and-cons",
-      "title": "HoneyBook Pros and Cons",
-      "paragraphs": [],
-      "prosCons": {
-        "benefits": [
-          "Integrated proposals, agreements and payments.",
-          "Scheduling and automation functionality on eligible plans.",
-          "Advanced team and reporting options through Premium.",
-          "Competitive published rates for certain domestic card payments.",
-          "Documented setup assistance for existing client files."
-        ],
-        "limitations": [
-          "Standard automation subscription costs more than Dubsado Premier.",
-          "Percentage-based ACH fees may be expensive for large invoices.",
-          "Certain integrations require higher subscription tiers.",
-          "Geographic availability is more restricted than Dubsado Payments."
-        ]
-      }
-    },
-    {
-      "id": "how-we-compared-dubsado-and-honeybook",
-      "title": "How We Compared Dubsado and HoneyBook",
-      "paragraphs": [],
-      "blocks": [
-        {
-          "markdown": "Our comparison uses official pricing information, product documentation and payment processing fee schedules.\n\nWe evaluated subscription expenses, payment fees, automation, client management, scheduling, integrations and team functionality.\n\nOur cost illustrations are independently calculated using the disclosed financial assumptions.\n\nWe did not conduct a complete hands-on product usability assessment, so we do not assign unsupported usability ratings or claim to have measured actual productivity improvements.\n\nPromotional pricing and negotiated merchant rates are excluded from the standard cost comparison."
+          "markdown": "Dubsado's Premier plan is particularly worth considering for businesses using Xero as their accounting platform.\n\nIf your business already relies on QuickBooks Online, both platforms provide documented integration options through their higher subscription levels.\n\n**Verdict.** Dubsado has an advantage for businesses requiring its documented Xero integration."
         }
       ]
     }
@@ -423,41 +152,34 @@ export const dubsadoCopy = {
     {
       "question": "Is Dubsado cheaper than HoneyBook?",
       "answer": {
-        "text": "Dubsado's standard annual Starter subscription is $335 compared with $348 for HoneyBook Starter. Dubsado Premier also costs less than HoneyBook Essentials under the standard annual pricing used in this comparison. Actual total expenses depend on payment fees, promotions and additional features."
+        "text": "Dubsado Starter and Premier have lower standard monthly prices than HoneyBook Starter and Essentials. Annual billing, promotional offers and payment processing fees can change the total cost."
       }
     },
     {
-      "question": "Is HoneyBook or Dubsado better for photographers?",
+      "question": "Is Dubsado or HoneyBook better for freelancers?",
       "answer": {
-        "text": "Both can support photography businesses. Dubsado may be attractive for large invoices and customized workflows, while HoneyBook offers integrated client-facing documents and booking features. The most suitable choice depends on your existing business process."
+        "text": "Both platforms can support freelancers. Dubsado deserves consideration if you need customized workflows and accounting integrations, while HoneyBook is worth exploring if you prioritize proposals, contracts and centralized client communication. Your preferred platform should reflect how you manage your clients."
       }
     },
     {
-      "question": "Can Dubsado or HoneyBook replace QuickBooks?",
+      "question": "Can I use Dubsado or HoneyBook instead of accounting software?",
       "answer": {
-        "text": "Not necessarily. Both focus primarily on client and business management rather than comprehensive accounting. Businesses requiring extensive bookkeeping, financial reporting or tax-related functionality may still need dedicated accounting software."
+        "text": "Both platforms include invoicing and financial management features, but they should not automatically be treated as complete replacements for dedicated accounting software. Businesses requiring comprehensive financial reporting, tax preparation or advanced bookkeeping should evaluate their accounting requirements separately."
       }
     }
   ],
-  "verdictTitle": "Final Verdict: Dubsado vs HoneyBook",
   "verdict": [
     {
-      "text": "Dubsado offers a compelling cost structure for service professionals who need flexible client management and regularly receive large ACH payments."
+      "text": "Dubsado is our preferred starting point for businesses that prioritize customized automation and its documented accounting integrations."
     },
     {
-      "text": "HoneyBook provides an integrated client experience with interactive documents, scheduling, payments and advanced team options."
+      "text": "HoneyBook deserves consideration if you want a platform centered on managing clients, creating proposals and handling the booking process."
     },
     {
-      "text": "Neither platform is universally better."
+      "text": "If you are still undecided, evaluate both platforms using the same sample client project."
     },
     {
-      "text": "Start by identifying your required features, annual transaction volume, average payment size and preferred payment methods."
-    },
-    {
-      "text": "Use the cost calculator to compare their modeled financial impact, then test your actual business workflow during the available trial periods."
-    },
-    {
-      "text": "Review the providers' current subscription terms and payment conditions before making your final decision."
+      "text": "The best platform is not necessarily the one with the longest feature list. It is the one that helps you manage your business without creating unnecessary administrative work."
     }
   ]
-} satisfies Pick<FinancialComparison, 'title' | 'intro' | 'introDetails' | 'quickAnswer' | 'matrixNote' | 'sections' | 'faqs' | 'verdictTitle' | 'verdict'> & { matrix: string[][] };
+} satisfies Pick<FinancialComparison, 'sections' | 'faqs' | 'verdict'>;

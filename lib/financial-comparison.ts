@@ -1,3 +1,7 @@
+import type { CommercialComparison } from './commercial-comparison';
+
+import type { EditorialAuthor, EditorialDetails } from './editorial';
+
 export type SourceReference = {
   provider: string;
   title: string;
@@ -11,7 +15,7 @@ export type SourceReference = {
   researchedOn?: string;
 };
 export type ComparisonValue = { value: number; source: string };
-export type ComparisonCell = { text: string; sources?: string[] };
+export type ComparisonCell = { text: string; sources?: string[]; state?: 'included' | 'not-included' | 'higher-plan' | 'conditional' };
 export type ProviderProfile = {
   id: string;
   name: string;
@@ -47,11 +51,12 @@ export type FinancialComparison = {
   matrixNote?: EditorialParagraph;
   verdictTitle?: string;
   economicNotice?: string;
-  author: { name: string; path: string; type?: 'Organization' | 'Person' };
+  author: Omit<EditorialAuthor, 'path' | 'type'> & { path: string; type?: EditorialAuthor['type'] };
   publishedOn?: string;
   reviewedOn?: string;
   updatedOn?: string;
   reviewer?: string;
+  reviewerProfile?: EditorialDetails['reviewer'];
   rateReviewDays: number;
   providers: readonly [ProviderProfile, ProviderProfile, ...ProviderProfile[]];
   sources: Record<string, SourceReference>;
@@ -63,6 +68,7 @@ export type FinancialComparison = {
   verdict: EditorialParagraph[];
   tools: string[];
   related: { label: string; href: string }[];
+  commercial?: CommercialComparison;
   businessCost?: BusinessCostInputs;
   tradingContracts?: TradingContractInputs;
   retirementMatch?: RetirementMatchInputs;
