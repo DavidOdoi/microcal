@@ -1,3 +1,5 @@
+import { CalculatorEditorialInformation } from '@/components/site/EditorialInformation';
+import { davidOdoi, schemaAuthor } from '@/lib/editorial';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { DtiCalculator, EmergencyFundCalculator, CdInterestCalculator } from './FinancialCalculator';
@@ -36,19 +38,19 @@ export function FinancialCalculatorPage({ slug }: { slug: FinancialPageSlug }) {
   const baseUrl = 'https://microfinancepost.com';
   const canonical = `${baseUrl}/${page.category}/${slug}/`;
   const structuredData = [
-    { '@context': 'https://schema.org', '@type': 'WebPage', name: page.title, description: page.description, url: canonical, author: { '@type': 'Person', name: 'David' } },
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: page.title, description: page.description, url: canonical, author: schemaAuthor(davidOdoi) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
       { '@type': 'ListItem', position: 2, name: page.category === 'debt' ? 'Debt' : 'Savings', item: `${baseUrl}/${page.category}/` },
       { '@type': 'ListItem', position: 3, name: page.name, item: canonical },
     ] },
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: page.name, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', description: page.description, url: canonical, author: { '@type': 'Person', name: 'David' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: page.name, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', description: page.description, url: canonical, author: schemaAuthor(davidOdoi), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   ];
   const schema = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
-    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={15} /><Link href={`/${page.category}/`}>{page.category === 'debt' ? 'Debt' : 'Savings'}</Link><ChevronRight size={15} /><span>{page.name}</span></nav><h1>{page.name}</h1><p>{page.intro}</p><p className="finance-byline">By David · <Link href="/about/">Calculation methodology</Link></p></div></header>
+    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={15} /><Link href={`/${page.category}/`}>{page.category === 'debt' ? 'Debt' : 'Savings'}</Link><ChevronRight size={15} /><span>{page.name}</span></nav><h1>{page.name}</h1><p>{page.intro}</p><p className="finance-byline">By David · <Link href="/about/">Calculation methodology</Link></p><CalculatorEditorialInformation author={davidOdoi} /></div></header>
     <main className="finance-page container-site">
       {slug === 'cd-interest-calculator' ? <div id="cd-interest-calculator"><Calculator /></div> : <Calculator />}
       <article className="finance-article">

@@ -82,7 +82,7 @@ async function CategoryContentPage({ params }: { params: Promise<RouteParams> })
 
   return (
     <>
-      <PageHero className="content-hero" eyebrow={articleLabels[article.kind]} title={article.title} crumbs={
+      <PageHero editorial={{}} className="content-hero" eyebrow={articleLabels[article.kind]} title={article.title} crumbs={
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <ChevronRight size={16} />

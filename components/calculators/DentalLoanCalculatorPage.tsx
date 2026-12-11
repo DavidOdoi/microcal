@@ -1,3 +1,5 @@
+import { CalculatorEditorialInformation } from '@/components/site/EditorialInformation';
+import { schemaAuthor } from '@/lib/editorial';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { DentalLoanCalculator } from './DentalLoanCalculator';
@@ -9,8 +11,8 @@ export const dentalLoanMetadata: Metadata = { title, description, alternates: { 
 
 export function DentalLoanCalculatorPage() {
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Dental Loan Calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', url: canonical, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }) }} />
-    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href="/loans/">Loans</Link><span>›</span><span>Dental Loan Calculator</span></nav><h1>Dental Loan Calculator</h1><p>Estimate monthly payments for dental treatment after insurance and a down payment. Compare fixed-rate financing costs, optional loan fees, and the effect of paying extra toward principal.</p></div></header>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', author: schemaAuthor(), name: 'Dental Loan Calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', url: canonical, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }) }} />
+    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href="/loans/">Loans</Link><span>›</span><span>Dental Loan Calculator</span></nav><h1>Dental Loan Calculator</h1><p>Estimate monthly payments for dental treatment after insurance and a down payment. Compare fixed-rate financing costs, optional loan fees, and the effect of paying extra toward principal.</p><CalculatorEditorialInformation /></div></header>
     <main className="finance-page container-site"><DentalLoanCalculator /><article className="finance-article">
       <h2>How to estimate dental financing</h2>
       <p>Start with your dentist’s written treatment estimate. Subtract the amount your insurer expects to pay and the amount you will pay upfront. The remaining treatment balance is the amount to finance. Confirm insurance coverage, annual benefit limits, and payment timing before borrowing.</p>

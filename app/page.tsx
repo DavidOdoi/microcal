@@ -1,3 +1,4 @@
+import { EditorialInformation } from '@/components/site/EditorialInformation';
 import Link from 'next/link';
 import { ArrowRight, BadgeCheck, Lock, Sparkles } from 'lucide-react';
 import { calculators, categories } from '@/lib/site-data';
@@ -28,6 +29,7 @@ export default function HomePage() {
             <p>
               Free calculators for loans, mortgages, savings, retirement, taxes and more — simple, transparent and private.
             </p>
+            <EditorialInformation />
             <HomeSearch />
             <div className="popular-tags">
               {popular.map(([tag, href]) => (

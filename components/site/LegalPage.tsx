@@ -5,7 +5,7 @@ type LegalSection = { id: string; title: string; content: ReactNode };
 
 export function LegalPage({ title, intro, sections }: { title: string; intro: string; sections: LegalSection[] }) {
   return <>
-    <PageHero eyebrow="Website policies" title={title}>{intro}</PageHero>
+    <PageHero editorial={{}} eyebrow="Website policies" title={title}>{intro}</PageHero>
     <article className="container-site section-block narrow-content legal-content" aria-label={title}>
       <p><strong>Effective date:</strong> <time dateTime="2026-11-16">November 16, 2026</time><br /><strong>Last updated:</strong> <time dateTime="2026-11-16">November 16, 2026</time></p>
       <nav aria-label={`${title} contents`} className="legal-contents">

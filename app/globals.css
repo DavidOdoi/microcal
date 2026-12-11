@@ -1660,3 +1660,5 @@ body > main :is(p, li, h1, h2, h3, h4, dt, dd, label, legend, small, summary, ca
 .calculator-method dt { font-weight: 700; margin-top: .85rem; }
 .calculator-method dd { margin: .2rem 0 0; }
 .commercial-methodology { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #dbe3d8; scroll-margin-top: 7rem; }
+
+.hero-shell .editorial-information a { color: inherit; }

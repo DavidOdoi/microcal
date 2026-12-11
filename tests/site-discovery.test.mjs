@@ -168,6 +168,12 @@ test('every sitemap entry is indexable, self-canonical, and reachable from the h
     assert.ok(title && !titles.has(title), `${location} has a distinct page title`);
     titles.add(title);
     assert.match(html, /<meta name="description" content="[^"]+"/, location);
+    if (!['/contact/', '/authors/david-odoi/'].includes(url.pathname)) {
+      const titleEnd = html.indexOf('</h1>');
+      assert.ok(titleEnd >= 0, location);
+      const byline = html.slice(titleEnd, titleEnd + 4500).match(/class="editorial-byline"[^>]*>[\s\S]*?(<a[^>]*>)/)?.[1];
+      assert.ok(byline?.includes('rel="author"') && /href="(\/about\/|\/authors\/david-odoi\/)"/.test(byline), `${location} has a linked byline near the title`);
+    }
     if (url.pathname.endsWith('-calculator/')) {
       assert.match(html, /id="calculation-methodology"/, location);
       assert.match(html, /<dt>Worked example<\/dt>/, location);
@@ -250,5 +256,11 @@ test('the founder profile has Person and ProfilePage markup without invented att
   assert.equal(profile.mainEntity['@type'], 'Person');
   assert.equal(profile.mainEntity.name, 'David Odoi');
   assert.ok(schemas.some(schema => schema['@type'] === 'Organization' && schema.founder?.name === 'David Odoi'));
-  assert.doesNotMatch(html, /Certified Financial Advisor|Published articles/);
+  assert.doesNotMatch(html, /Certified Financial Advisor/);
+  assert.match(html, /Published calculator guides/);
+  assert.match(html, /href="\/home-equity\/heloc-payment-calculator\/"/);
+
+  const calculator = await (await fetch(new URL('/home-equity/heloc-payment-calculator/', baseUrl))).text();
+  assert.match(calculator, /<a(?=[^>]*href="\/authors\/david-odoi\/")(?=[^>]*rel="author")[^>]*>David Odoi<\/a>/);
+  assert.match(calculator, /"author":\{"@type":"Person","name":"David Odoi"/);
 });

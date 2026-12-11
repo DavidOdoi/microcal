@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { EditorialDetails, SourceCitation } from '@/lib/editorial';
+import { publisher, type EditorialAuthor, type EditorialDetails, type SourceCitation } from '@/lib/editorial';
 
 const editorialDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -8,22 +8,26 @@ export function EditorialDate({ date }: { date: string }) {
   return <time dateTime={date}>{editorialDate.format(new Date(date))}</time>;
 }
 
-export function EditorialInformation({ author, publishedOn, updatedOn, verifiedOn, reviewer, methodologyHref = '/methodology/', affiliate }: EditorialDetails) {
+export function EditorialInformation({ author = publisher, publishedOn, updatedOn, verifiedOn, reviewer, methodologyHref = '/methodology/', affiliate }: EditorialDetails) {
   return <div className="editorial-information">
-    {(author || publishedOn || updatedOn || verifiedOn || reviewer) && <div className="editorial-byline">
+    <div className="editorial-byline">
       {author?.photo && <Image {...author.photo} alt="" />}
-      {author && <span>By {author.path ? <Link href={author.path}>{author.name}</Link> : author.name}</span>}
+      <span>By {author.path ? <Link href={author.path} rel="author">{author.name}</Link> : author.name}{author.title && ` · ${author.title}`}</span>
       {publishedOn && <span>Published <EditorialDate date={publishedOn} /></span>}
       {updatedOn && <span>Updated <EditorialDate date={updatedOn} /></span>}
       {verifiedOn && <span>Verified <EditorialDate date={verifiedOn} /></span>}
       {reviewer && <span>Reviewed by {reviewer.url ? <a href={reviewer.url}>{reviewer.name}</a> : reviewer.name}{reviewer.credential && `, ${reviewer.credential}`}</span>}
-    </div>}
+    </div>
     <nav className="editorial-links" aria-label="Editorial information">
       <Link href="/editorial-policy/">Editorial policy</Link>
-      <Link href={methodologyHref}>Research methodology</Link>
+      <Link href={methodologyHref}>{methodologyHref === '/calculator-methodology/' ? 'Calculator methodology' : 'Research methodology'}</Link>
       {affiliate && <Link href="/affiliate-disclosure/">Affiliate disclosure</Link>}
     </nav>
   </div>;
+}
+
+export function CalculatorEditorialInformation({ author, updatedOn }: { author?: EditorialAuthor; updatedOn?: string }) {
+  return <EditorialInformation author={author} methodologyHref="/calculator-methodology/" updatedOn={updatedOn} />;
 }
 
 export function InlineCitation({ citation }: { citation: SourceCitation }) {

@@ -44,7 +44,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
 
   return (
     <>
-      <PageHero eyebrow={`${found.name} tools`} title={found.tagline} crumbs={
+      <PageHero editorial={{}} eyebrow={`${found.name} tools`} title={found.tagline} crumbs={
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <ChevronRight size={16} />

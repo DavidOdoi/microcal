@@ -12,7 +12,7 @@ export default function ComparisonsPage() {
   const groups = ['Investments', 'Budgeting', 'Business', 'Taxes'];
 
   return <>
-    <PageHero eyebrow="Compare platforms" title={title}>{description}</PageHero>
+    <PageHero editorial={{}} eyebrow="Compare platforms" title={title}>{description}</PageHero>
     <div className="container-site category-layout">
       <div>
         {groups.map(group => <section key={group}>

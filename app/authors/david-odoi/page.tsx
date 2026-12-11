@@ -1,8 +1,14 @@
+import { batchFourPages } from '@/lib/batch-four-pages';
+import { batchTwoPages } from '@/lib/batch-two-pages';
+import { financialPages } from '@/lib/financial-pages';
 import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/site/EditorialSchema';
 import { PageHero } from '@/components/site/PageHero';
 import { davidOdoi as author, publisherId, schemaAuthor, siteUrl } from '@/lib/editorial';
+
+const creditedCalculators = Object.entries({ ...financialPages, ...batchTwoPages, ...batchFourPages })
+  .map(([slug, page]) => ({ label: page.name, href: `/${page.category}/${slug}/` }));
 
 export const metadata = {
   title: `${author.name} — MicroFinancePost`,
@@ -30,6 +36,9 @@ export default function AuthorPage() {
       {author.expertise && <section><h2>Areas of focus</h2><ul>{author.expertise.map(item => <li key={item}>{item}</li>)}</ul></section>}
       {author.profiles?.length ? <section><h2>Professional profiles</h2><ul>{author.profiles.map(item => <li key={item.url}><a href={item.url}>{item.label}</a></li>)}</ul></section> : null}
       {author.articles?.length ? <section><h2>Published articles</h2><ul>{author.articles.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul></section> : null}
+      <section><h2>Published calculator guides</h2>
+        <ul>{creditedCalculators.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
+      </section>
       <p><Link href="/about/">About MicroFinancePost</Link> · <Link href="/editorial-policy/">Editorial policy</Link></p>
     </article>
   </>;

@@ -68,7 +68,7 @@ export function policyMetadata(slug: PolicySlug): Metadata {
 export function EditorialPolicyPage({ slug }: { slug: PolicySlug }) {
   const { title, intro, sections } = pages[slug];
   return <>
-    <PageHero eyebrow="MicroFinancePost" title={title}>{intro}</PageHero>
+    <PageHero editorial={slug === 'calculator-methodology' ? { methodologyHref: '/calculator-methodology/' } : {}} eyebrow="MicroFinancePost" title={title}>{intro}</PageHero>
     <article className="container-site section-block narrow-content legal-content">
       {sections.map(([heading, text]) => <section key={heading}><h2>{heading}</h2><p>{text}</p></section>)}
       <p><Link href="/about/">About MicroFinancePost</Link> · <Link href="/contact/">Contact us</Link> · <Link href="/terms-of-service/#third-parties">Terms of service</Link></p>

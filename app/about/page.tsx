@@ -17,7 +17,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About us" title="Clear numbers for confident decisions.">
+      <PageHero editorial={{}} eyebrow="About us" title="Clear numbers for confident decisions.">
         MicroFinancePost exists to make the math behind everyday money decisions simple and honest.
       </PageHero>
       <div className="container-site section-block narrow-content about-principles">

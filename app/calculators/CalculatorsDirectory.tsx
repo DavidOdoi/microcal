@@ -15,7 +15,7 @@ export function CalculatorsDirectory() {
 
   return (
     <>
-      <PageHero eyebrow="Calculator directory" title="Every tool you need, organized.">
+      <PageHero editorial={{ methodologyHref: '/calculator-methodology/' }} eyebrow="Calculator directory" title="Every tool you need, organized.">
         Filter by topic or search by name. New calculators are added regularly.
       </PageHero>
       <div className="container-site directory-page">

@@ -65,7 +65,7 @@ async function CalculatorDetailPage({ params }: { params: Promise<{ slug: string
 
   return (
     <>
-      <PageHero className="content-hero" eyebrow={category.name} title={calc.name} crumbs={
+      <PageHero editorial={{ methodologyHref: '/calculator-methodology/' }} className="content-hero" eyebrow={category.name} title={calc.name} crumbs={
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <ChevronRight size={16} />
