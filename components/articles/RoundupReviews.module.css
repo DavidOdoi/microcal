@@ -55,6 +55,8 @@
 }
 
 .wordmark {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: .25rem;
   color: #215d37;
   font-size: var(--type-brand);
@@ -105,19 +107,6 @@
 .reviewsHeading h2 {
   font-size: var(--type-section);
 }
-
-.editorialNote {
-  padding: .85rem 1rem;
-  border-inline-start: 3px solid #39724f;
-  background: #f2f7ee;
-}
-
-.editorialNote p {
-  margin: 0;
-  line-height: 1.55;
-}
-
-.editorialNote p + p { margin-top: .35rem; }
 
 .review {
   padding: clamp(1rem, 3vw, 2.25rem);
@@ -204,13 +193,6 @@
 .disclosure summary::-webkit-details-marker { display: none; }
 .disclosure summary svg { flex: none; }
 .disclosure[open] summary svg { transform: rotate(180deg); }
-
-.pick .disclosure { border: 0; }
-
-.pick .disclosure summary {
-  justify-content: flex-start;
-  width: fit-content;
-}
 
 .disclosureBody { padding: 0 0 1rem; }
 .disclosureBody > :first-child { margin-top: 0; }
@@ -338,16 +320,58 @@
   background: transparent;
 }
 
-.header.featureHeader {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.featureHeader .distinction { order: 0; }
-
 .reviewPhoto {
   display: block;
   width: 100%;
   height: auto;
   margin-block: .9rem .75rem;
   border-radius: .65rem;
+}
+
+.picksList[data-compact='true'] {
+  display: grid;
+  gap: .6rem;
+  padding-top: .7rem;
+}
+
+.picksList[data-compact='true'] .pick {
+  padding: clamp(.8rem, 2.5vw, 1.15rem);
+  border: 1px solid #cdd9ce;
+  border-radius: .7rem;
+  background: #fff;
+  box-shadow: 0 .2rem .7rem #16321f08;
+}
+
+.pickRow.compactPickRow { padding: 0; }
+.compactPickRow:not(:has(.logo)), .header:not(:has(.logo)) { grid-template-columns: minmax(0, 1fr); }
+.compactPickRow:not(:has(.logo)) .pickInfo { grid-column: 1; }
+.compactPickRow .logo { grid-row: 1; }
+.compactPickRow .pickOffer { grid-column: 1 / -1; justify-items: stretch; align-self: stretch; }
+.compactPickRow .pickPrice { font-weight: 400; }
+.logo[data-has-image='false'] { background: #f3f7f0; }
+.pickFacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .5rem;
+  margin: .3rem 0;
+}
+.pickFacts > div { padding: .5rem .65rem; border-radius: .45rem; background: #f5f8f3; }
+.pickFacts dt, .reviewFacts dt { color: #405448; font-size: var(--type-small); }
+.pickFacts dd { margin: .25rem 0 0; font-weight: 700; }
+.pickOffer .eligibility { margin: 0; font-size: var(--type-small); }
+.pickActions { display: flex; flex-wrap: wrap; gap: .25rem .9rem; align-items: center; }
+.pickActions a { display: inline-flex; min-height: 48px; align-items: center; }
+.reviewFacts { padding: .55rem 0; }
+.reviewFacts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.reviewFacts a { font-size: var(--type-small); }
+.actions { margin-top: 1.1rem; padding-inline: 0; }
+.review :is(h2, h3, dt, dd) { overflow-wrap: anywhere; }
+
+@media (min-width: 48rem) {
+  .picksList[data-compact='true'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .picksList[data-compact='true'] .pick { display: grid; }
+  .pickRow.compactPickRow { grid-template-rows: auto 1fr; }
+  .compactPickRow .pickOffer { grid-template-rows: auto 1fr auto auto; align-items: start; }
+  .compactPickRow .pickActions { align-self: end; }
+  .compactPickRow .pickFacts { grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-wrap: anywhere; }
 }

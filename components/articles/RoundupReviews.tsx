@@ -14,13 +14,16 @@ type RoundupPick = {
   pros: readonly string[];
   cons: readonly string[];
   offer: ReactNode;
+  highlights?: { label: string; value: string }[];
+  eligibility?: string;
+  affiliateUrl?: string;
 };
 
 export type ReviewPhoto = { src: string; width: number; height: number; alt: string };
 
 function ProductMark({ image, shortName }: Pick<RoundupPick, 'image' | 'shortName'>) {
   return (
-    <span className={reviewStyles.logo} aria-hidden="true">
+    <span className={reviewStyles.logo} data-has-image={Boolean(image)} aria-hidden="true">
       {image ? <Image {...image} alt="" /> : <span className={reviewStyles.wordmark}>{shortName}</span>}
     </span>
   );
@@ -65,21 +68,27 @@ export function RoundupTopPicks({ picks, compareLabel, compact }: {
         <h2 id="top-picks">Our top picks</h2>
         <a href="#compare">{compareLabel} <ArrowDown size={16} aria-hidden="true" /></a>
       </div>
-      <ul className={reviewStyles.picksList} role="list">
-        {picks.map(({ id, name, distinction, product, image, shortName, pros, cons, offer }) => (
+      <ul className={reviewStyles.picksList} data-compact={compact} role="list">
+        {picks.map(({ id, name, distinction, product, image, shortName, offer, highlights, eligibility, affiliateUrl }) => (
           <li key={id} className={reviewStyles.pick}>
             <div className={compact ? `${reviewStyles.pickRow} ${reviewStyles.compactPickRow}` : reviewStyles.pickRow}>
-              <ProductMark image={image} shortName={shortName} />
+              {(!compact || image) && <ProductMark image={image} shortName={shortName} />}
               <div className={reviewStyles.pickInfo}>
                 <p className={reviewStyles.distinction}>{distinction}</p>
                 <h3><a href={`#${id}`}>{name}</a></h3>
               </div>
               <div className={reviewStyles.pickOffer}>
                 <p className={reviewStyles.pickPrice}>{offer}</p>
-                <a className={styles.productLink} href={product}>Visit site<span className={styles.srOnly}> for {name}</span></a>
+                {highlights && <dl className={reviewStyles.pickFacts}>{highlights.map(({ label, value }) => <div key={label}>
+                  <dt>{label}</dt><dd>{value}</dd>
+                </div>)}</dl>}
+                {eligibility && <p className={reviewStyles.eligibility}><strong>Eligibility </strong>{eligibility}</p>}
+                <div className={reviewStyles.pickActions}>
+                  <a className={styles.productLink} href={affiliateUrl ?? product} rel={affiliateUrl ? 'sponsored' : undefined}>Explore {shortName ?? name}</a>
+                  <a href={`#${id}`} aria-label={`Read the ${name} review`}>Read review</a>
+                </div>
               </div>
             </div>
-            <ReviewDisclosure label="Pros & cons"><ReviewTradeoffs pros={pros} cons={cons} /></ReviewDisclosure>
           </li>
         ))}
       </ul>
@@ -95,8 +104,8 @@ export function RoundupReviewHeader({ pick, rank, feature, children }: {
 }) {
   const { id, name, distinction, image, shortName } = pick;
   return (
-    <header className={feature ? `${reviewStyles.header} ${reviewStyles.featureHeader}` : reviewStyles.header}>
-      {!feature && <ProductMark image={image} shortName={shortName} />}
+    <header className={reviewStyles.header}>
+      {(!feature || image) && <ProductMark image={image} shortName={shortName} />}
       <div>
         <h2 id={id} className={reviewStyles.title}>
           <span>{rank}. {name}</span>

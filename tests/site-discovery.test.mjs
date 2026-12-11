@@ -118,7 +118,7 @@ test('the California credit union guide is public and linked from Savings', asyn
   assert.match(html, /<caption[^>]*>Best Credit Unions in California Compared<\/caption>/);
 });
 
-test('the comparison guides list every section in their table of contents', async () => {
+test('comparison guides link to their article sections in order', async () => {
   for (const path of [
     '/best-banks-for-checking-accounts/',
     '/best-invoicing-software-for-small-businesses/',
@@ -130,7 +130,13 @@ test('the comparison guides list every section in their table of contents', asyn
     const links = [...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
     const headings = [...html.matchAll(/<h2\b[^>]*id="([^"]+)"/g)]
       .map(match => match[1]).filter(id => id !== 'contents-title');
-    assert.deepEqual(links, headings, path);
+    if (path === '/best-credit-unions-in-california/') {
+      assert.deepEqual(links, ['top-picks', 'compare', 'compare-products', 'detailed-reviews', 'how-to-choose', 'methodology', 'faq', 'final-verdict']);
+      assert.deepEqual(headings.filter(id => links.includes(id)), links);
+      assert.match(html, /<details[^>]*><summary>On this page<\/summary><nav aria-label="Table of contents">/);
+    } else {
+      assert.deepEqual(links, headings, path);
+    }
     assert.ok(!links.includes('quick-answer'), path);
   }
 });

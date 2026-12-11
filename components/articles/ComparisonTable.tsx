@@ -7,17 +7,18 @@ export type ComparisonTableRow = {
   links?: Record<string, string>;
 };
 
-export function ComparisonTable({ headingId, caption, rowHeader, columns, rows, emphasizedColumn }: {
+export function ComparisonTable({ headingId, caption, rowHeader, columns, rows, emphasizedColumn, scrollOnMobile }: {
   headingId: string;
   caption: string;
   rowHeader: string;
   columns: string[];
   rows: ComparisonTableRow[];
   emphasizedColumn?: string;
+  scrollOnMobile?: boolean;
 }) {
   return (
     <div className={styles.tableFrame} role="region" aria-labelledby={headingId} tabIndex={0}>
-      <table className={styles.table} role="table">
+      <table className={scrollOnMobile ? `${styles.table} ${styles.scrollTable}` : styles.table} role="table">
         <caption className={styles.srOnly}>{caption}</caption>
         <thead role="rowgroup">
           <tr role="row">

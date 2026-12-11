@@ -1,106 +1,153 @@
+import type { ReactNode } from 'react';
+import Link from 'next/link';
 import Markdown from 'react-markdown';
-import { ComparisonArticlePage } from './ComparisonArticlePage';
+import { ComparisonArticlePage, type CommercialEditorial } from './ComparisonArticlePage';
 import { ComparisonTable, type ComparisonTableRow } from './ComparisonTable';
-import { ReviewDisclosure, ReviewTradeoffs, RoundupReviewHeader, RoundupTopPicks, type ReviewPhoto } from './RoundupReviews';
+import { CommercialProductComparison, type CommercialProduct } from './CommercialProductComparison';
+import { ReviewTradeoffs, RoundupReviewHeader, RoundupTopPicks, type ReviewPhoto } from './RoundupReviews';
 import styles from './ComparisonArticle.module.css';
 import reviewStyles from './RoundupReviews.module.css';
+
+type RoundupSection = {
+  id: string;
+  title: string;
+  body: string;
+  table?: { rowHeader: string; columns: string[]; rows: ComparisonTableRow[] };
+  afterTable?: string;
+};
+
+type RoundupPick = CommercialProduct & {
+  shortName: string;
+  distinction: string;
+  product: string;
+  affiliateUrl?: string;
+  image?: { src: string; width: number; height: number };
+  photo?: ReviewPhoto;
+  summary: string;
+  pros: string[];
+  cons: string[];
+  overview: string;
+  bottomLine: string;
+  why: string;
+  audience: string;
+  eligibility?: string;
+  additionalFacts?: { label: string; value: string }[];
+  highlights: { label: string; value: string }[];
+  sources: { label: string; href: string }[];
+};
 
 export type RoundupArticleContent = {
   title: string;
   description: string;
   path: `/${string}/`;
   category: { name: string; slug: string };
+  editorial: CommercialEditorial;
   intro: string;
   editorialNote: string;
-  picks: {
-    id: string;
-    name: string;
-    shortName: string;
-    distinction: string;
-    product: string;
-    image?: { src: string; width: number; height: number };
-    photo?: ReviewPhoto;
-    summary: string;
-    pros: string[];
-    cons: string[];
-    overview: string;
-    bottomLine: string;
-    why: string;
-    audience: string;
-    facts: { label: string; value: string }[];
-  }[];
-  comparison: { title: string; rowHeader: string; columns: string[] };
-  sections: {
-    id: string;
+  methodology: string;
+  picks: RoundupPick[];
+  comparison: {
     title: string;
-    body: string;
-    table?: { rowHeader: string; columns: string[]; rows: ComparisonTableRow[] };
-    afterTable?: string;
-  }[];
+    rowHeader: string;
+    attributes: { id: string; label: string }[];
+    summaryAttributes: string[];
+  };
+  buyingGuide: RoundupSection[];
+  faq?: RoundupSection;
+  verdict: RoundupSection;
+  related: { label: string; href: string }[];
 };
 
-export function RoundupArticle({ article }: { article: RoundupArticleContent }) {
-  const { title, description, path, category, picks, comparison, sections } = article;
+function ArticleSection({ section }: { section: RoundupSection }) {
+  const { id, title, body, table, afterTable } = section;
+  return <section aria-labelledby={id}>
+    <h2 id={id}>{title}</h2>
+    <Markdown skipHtml>{body}</Markdown>
+    {table && <ComparisonTable headingId={id} caption={title} {...table} />}
+    {afterTable && <Markdown skipHtml>{afterTable}</Markdown>}
+  </section>;
+}
+
+export function RoundupArticle({ article, tool }: { article: RoundupArticleContent; tool?: ReactNode }) {
+  const { title, description, path, category, picks, comparison } = article;
+  const summary = comparison.attributes.filter(attribute => comparison.summaryAttributes.includes(attribute.id));
+  const columns = summary.map(attribute => attribute.label);
   const contents = [
     { id: 'top-picks', label: 'Top picks' },
+    { id: 'compare', label: 'Comparison table' },
+    { id: 'compare-products', label: 'Compare side by side' },
     { id: 'detailed-reviews', label: 'Detailed reviews' },
-    ...picks.map(({ id, name }) => ({ id, label: name })),
-    { id: 'compare', label: 'Compare the picks' },
-    ...sections.map(({ id, title }) => ({ id, label: title })),
+    ...article.buyingGuide.slice(0, 1).map(({ id }) => ({ id, label: 'Buying guide' })),
+    { id: 'methodology', label: 'Methodology and sources' },
+    ...(article.faq ? [{ id: article.faq.id, label: 'FAQs' }] : []),
+    { id: article.verdict.id, label: 'Final verdict' },
   ];
   return (
-    <ComparisonArticlePage title={title} description={description} path={path} category={category} contents={contents} layout="roundup">
+    <ComparisonArticlePage title={title} description={description} path={path} category={category} contents={contents} layout="roundup" editorial={article.editorial}>
+      {picks.some(pick => pick.affiliateUrl) && <p className={styles.editorialNote}>MicroFinancePost may earn a commission through affiliate links on this page.</p>}
       <div className={styles.introduction}><Markdown skipHtml>{article.intro}</Markdown></div>
-      <RoundupTopPicks
-        compareLabel={`Compare all ${picks.length}`}
-        picks={picks.map(pick => ({ ...pick, offer: pick.summary }))}
-        compact
-      />
+      <RoundupTopPicks compareLabel={`Compare all ${picks.length}`} picks={picks.map(pick => ({ ...pick, offer: pick.summary }))} compact />
+      <section className={styles.comparison} aria-labelledby="compare">
+        <h2 id="compare">{comparison.title}</h2>
+        <ComparisonTable headingId="compare" caption={comparison.title} rowHeader={comparison.rowHeader} scrollOnMobile columns={['Best for', ...columns]}
+          rows={picks.map(pick => ({
+            name: pick.shortName,
+            href: `#${pick.id}`,
+            values: [pick.distinction, ...summary.map(({ id }) => {
+              const fact = pick.facts[id];
+              return fact?.conditions ? `${fact.value} (${fact.conditions})` : fact?.value ?? 'Not verified';
+            })],
+          }))} />
+        <Markdown skipHtml>{article.editorialNote}</Markdown>
+      </section>
+      <CommercialProductComparison products={picks.map(({ id, name, facts }) => ({ id, name, facts }))} attributes={comparison.attributes} />
       <header className={reviewStyles.reviewsHeading}>
         <h2 id="detailed-reviews">A closer look at our picks</h2>
-        <div className={reviewStyles.editorialNote}><Markdown skipHtml>{article.editorialNote}</Markdown></div>
       </header>
       {picks.map((pick, index) => (
         <section key={pick.id} className={reviewStyles.review} aria-labelledby={pick.id}>
           <RoundupReviewHeader pick={pick} rank={index + 1} feature={{ photo: pick.photo }}>
-            <div className={reviewStyles.reviewSummary}><Markdown skipHtml>{pick.overview}</Markdown></div>
+            <div className={reviewStyles.reviewSummary}><Markdown skipHtml>{`**Bottom line.** ${pick.bottomLine}`}</Markdown></div>
           </RoundupReviewHeader>
-          <ReviewDisclosure label="Pros & cons" open><ReviewTradeoffs pros={pick.pros} cons={pick.cons} /></ReviewDisclosure>
-          <div className={reviewStyles.reviewIntro}><Markdown skipHtml>{`**Bottom line.** ${pick.bottomLine}`}</Markdown></div>
-          <ReviewDisclosure label="Why we picked it"><Markdown skipHtml>{pick.why}</Markdown></ReviewDisclosure>
-          <ReviewDisclosure label="Who it’s for"><Markdown skipHtml>{pick.audience}</Markdown></ReviewDisclosure>
-          <ReviewDisclosure label="Key account features">
-            <dl className={reviewStyles.reviewFacts}>
-              {pick.facts.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-            </dl>
-          </ReviewDisclosure>
+          <dl className={reviewStyles.reviewFacts}>
+            {comparison.attributes.flatMap(({ id, label }) => {
+              const fact = pick.facts[id];
+              return fact ? <div key={id}>
+                <dt>{label}</dt><dd>{fact.value}{fact.conditions && ` (${fact.conditions})`}</dd>
+              </div> : [];
+            })}
+            {pick.additionalFacts?.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+          <Markdown skipHtml>{pick.overview}</Markdown>
+          <h3>Why we picked it</h3>
+          <Markdown skipHtml>{pick.why}</Markdown>
+          <h3>Who it’s for</h3>
+          <Markdown skipHtml>{pick.audience}</Markdown>
+          <h3>Pros and cons</h3>
+          <ReviewTradeoffs pros={pick.pros} cons={pick.cons} />
+          <h3>Official sources</h3>
+          <ul>{pick.sources.map(source => <li key={source.href}><a href={source.href}>{source.label}</a></li>)}</ul>
           <footer className={reviewStyles.actions}>
-            <a className={styles.productLink} href={pick.product}>Visit {pick.shortName}</a>
+            <a className={styles.productLink} href={pick.affiliateUrl ?? pick.product} rel={pick.affiliateUrl ? 'sponsored' : undefined}>Explore accounts at {pick.shortName}</a>
           </footer>
         </section>
       ))}
-      <section className={styles.comparison} aria-labelledby="compare">
-        <h2 id="compare">{comparison.title}</h2>
-        <ComparisonTable
-          headingId="compare"
-          caption={comparison.title}
-          rowHeader={comparison.rowHeader}
-          columns={['Best for', ...comparison.columns]}
-          rows={picks.map(pick => ({
-            name: pick.shortName,
-            href: `#${pick.id}`,
-            values: [pick.distinction, ...comparison.columns.map(column => pick.facts.find(fact => fact.label === column)?.value ?? '—')],
-          }))}
-        />
+      {tool && <section aria-labelledby="fee-savings">
+        <h2 id="fee-savings">Fee-free banking savings calculator</h2>
+        {tool}
+      </section>}
+      {article.buyingGuide.map(section => <ArticleSection key={section.id} section={section} />)}
+      <section aria-labelledby="methodology">
+        <h2 id="methodology">Research methodology and sources</h2>
+        <Markdown skipHtml>{article.methodology}</Markdown>
+        <ul>{picks.map(pick => <li key={pick.id}><a href={pick.product}>{pick.name} official site</a></li>)}</ul>
       </section>
-      {sections.map(({ id, title, body, table, afterTable }) => (
-        <section key={id} aria-labelledby={id}>
-          <h2 id={id}>{title}</h2>
-          <Markdown skipHtml>{body}</Markdown>
-          {table && <ComparisonTable headingId={id} caption={title} {...table} />}
-          {afterTable && <Markdown skipHtml>{afterTable}</Markdown>}
-        </section>
-      ))}
+      {article.faq && <ArticleSection section={article.faq} />}
+      <ArticleSection section={article.verdict} />
+      <section aria-labelledby="related-guides">
+        <h2 id="related-guides">Related calculators and guides</h2>
+        <ul>{article.related.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
+      </section>
     </ComparisonArticlePage>
   );
 }
