@@ -45,7 +45,7 @@ function References({ ids = [], guide }: { ids?: string[]; guide: FinancialCompa
   return <span className={styles.references}>{ids.map(id => {
     const entry = guide.sources[id];
     return entry && <InlineCitation key={id} citation={{
-      organization: entry.provider, title: entry.title, url: entry.url, needsVerification: !entry.verifiedOn,
+      organization: entry.provider, title: entry.title, url: entry.url,
     }} />;
   })}</span>;
 }
@@ -92,11 +92,13 @@ function UseCaseComparison({ guide }: { guide: FinancialComparison }) {
 
 function EditorialTable({ table }: { table: ComparisonTableData }) {
   const [head, ...rows] = table.rows;
+  const visibleRows = rows.filter(([, ...values]) => values.some(value => value.trim()));
+  if (!visibleRows.length) return null;
   return <div className={styles.matrixScroll} role="region" tabIndex={0} aria-label={table.caption}>
     <table className={styles.table}>
       <caption>{table.caption}</caption>
       <thead><tr>{head.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-      <tbody>{rows.map(([label, ...values]) => <tr key={label}>
+      <tbody>{visibleRows.map(([label, ...values]) => <tr key={label}>
         <th scope="row">{label}</th>{values.map((value, index) => <td key={head[index + 1]}>{value}</td>)}
       </tr>)}</tbody>
     </table>
@@ -137,7 +139,8 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
     : rateStatuses.includes('stale') ? 'Some rates have passed their review interval. Check current provider terms before relying on them.' : undefined;
   const words = [guide.intro, ...(guide.introDetails ?? []).map(item => item.text), ...guide.sections.flatMap(section => [section.markdown, section.afterModuleMarkdown, ...(section.blocks ?? []).flatMap(block => 'markdown' in block ? [block.markdown] : []), ...section.paragraphs.map(item => item.text)]), ...guide.quickAnswer.map(item => item.text), ...guide.faqs.map(item => item.answer.text), ...guide.verdict.map(item => item.text)].join(' ').split(/\s+/).length;
   const hasProductSelector = guide.providers.length > 2;
-  const comparisonAttributes = guide.matrix.map((row, index) => ({ id: String(index), label: row.label }));
+  const matrix = guide.matrix.filter(row => row.cells.some(cell => cell.text.trim()));
+  const comparisonAttributes = matrix.map((row, index) => ({ id: String(index), label: row.label }));
   const sections = [
     { id: 'quick-answer', title: 'Quick answer' },
     { id: 'at-a-glance', title: 'At a glance' },
@@ -148,7 +151,9 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
     { id: 'verdict', title: 'Final verdict' },
   ];
   const nav = <ul>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ul>;
-  const renderCell = (cell: EditorialParagraph, key: string) => <Fragment key={key}>{cell.text}<References ids={cell.sources} guide={guide} /></Fragment>;
+  const renderCell = (cell: EditorialParagraph, key: string) => cell.text.trim()
+    ? <Fragment key={key}>{cell.text}<References ids={cell.sources} guide={guide} /></Fragment>
+    : null;
   const paragraphs = (items: EditorialParagraph[]) => items.map(item => <Paragraph key={item.text} item={item} guide={guide} />);
 
   return <article className={styles.page} aria-labelledby="financial-comparison-title">
@@ -174,21 +179,21 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
         <details className={styles.mobileToc}><summary>On this page</summary><nav aria-label="Table of contents">{nav}</nav></details>
         <section id="quick-answer" className={styles.quick}><h2>{comparisonName}: The Quick Answer</h2>{paragraphs(guide.quickAnswer)}</section>
         <section id="at-a-glance"><h2>{comparisonName} at a Glance</h2>
-          <FinancialComparisonMatrix names={names} rows={guide.matrix.map(row => ({ label: row.label, equivalent: row.equivalent, cells: row.cells.map((cell, index) => renderCell(cell, names[index])) }))} />
+          <FinancialComparisonMatrix names={names} rows={matrix.map(row => ({ label: row.label, equivalent: row.equivalent, cells: row.cells.map((cell, index) => renderCell(cell, names[index])) }))} />
           {guide.matrixNote && <Paragraph item={guide.matrixNote} guide={guide} />}
         </section>
         {hasProductSelector && <CommercialProductComparison attributes={comparisonAttributes} products={guide.providers.map((provider, productIndex) => ({
           id: provider.id,
           name: provider.name,
-          facts: Object.fromEntries(guide.matrix.map((row, index) => {
+          facts: Object.fromEntries(matrix.map((row, index) => {
             const cell = row.cells[productIndex];
             const source = cell?.sources?.map(id => guide.sources[id]).find(entry => entry);
-            return [String(index), cell && {
+            return [String(index), cell?.text.trim() ? {
               value: cell.text,
               source: source?.url,
               conditions: source?.qualifications,
               reportedOn: source?.verifiedOn ?? source?.researchedOn,
-            }];
+            } : undefined];
           })),
         }))} />}
         {guide.useCases.length > 0 && <section id="best-fit"><h2>Best Fit by Reader Priority</h2><UseCaseComparison guide={guide} /></section>}
@@ -219,7 +224,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
         <section id="methodology"><h2>Research methodology and sources</h2>
           <CommercialMethodology method={{
             category: comparisonMethodCategory(category.slug), products: names,
-            criteria: guide.matrix.map(row => row.label).join(', ') + '.',
+            criteria: matrix.length ? matrix.map(row => row.label).join(', ') + '.' : undefined,
             evaluation: 'The comparison uses the cited product information and the scenarios described in the guide. Calculator outputs depend on the inputs shown.',
             recommendations: 'The guide identifies the better fit by comparing the trade-offs for the reader priorities and scenarios it discusses.',
             limitations: guide.economicNotice ?? rateNotice ?? 'Features, pricing and eligibility can change. Review the date and conditions recorded for each source.',
@@ -228,7 +233,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
               organization: entry.provider, title: entry.title, url: entry.url,
               claim: `${entry.product} · ${entry.claim}`, conditions: entry.qualifications,
               accessedOn: entry.accessedOn, verifiedOn: entry.verifiedOn, researchDate: entry.researchedOn,
-              effectiveOn: entry.effectiveOn, needsVerification: !entry.verifiedOn,
+              effectiveOn: entry.effectiveOn,
             })),
           }} />
         </section>

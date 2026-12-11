@@ -52,7 +52,6 @@ const allyFacts = bankFacts('Ally Bank', {
 
 const sofiFacts = bankFacts('SoFi', {
   monthlyFee: ['$0', 'Banking fee schedule', sofi.fees, 'Third-party transaction fees and optional paid benefits are separate.'],
-  opening: ['Not verified', 'Checking and Savings', sofi.banking, 'Confirm any initial funding requirement before opening.'],
   checkingYield: ['0.50% APY', 'Banking rate sheet', sofi.rates, undefined, '2026-10-20'],
   savingsYield: ['0.80% standard or 3.30% qualifying APY', 'Banking rate sheet', sofi.rates, 'Higher rate requires eligible direct deposit or $5,000 in qualifying deposits during a rolling 31-day period. Excludes promotions and paid memberships.', '2026-10-20'],
   cash: ['Green Dot retailers', 'Banking fee schedule', sofi.fees, 'The supplied research reports a third-party fee of up to $4.95 per deposit.'],

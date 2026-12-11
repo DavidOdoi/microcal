@@ -201,6 +201,7 @@ test('every sitemap entry is indexable, self-canonical, and reachable from the h
       assert.match(html, /<dt>Worked example<\/dt>/, location);
     }
     const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    assert.doesNotMatch(markup, /\b(?:not verified|verification pending|not confirmed)\b|>\s*not provided[.!]?\s*</i, location);
     internalLinks.set(location, [...markup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)]
       .map((match) => new URL(match[1], location))
       .filter((target) => target.origin === origin && !target.search)
@@ -262,7 +263,7 @@ test('the credit union pilot separates attribution, update dates and source veri
   assert.equal(article.author.name, 'MicroFinancePost');
   assert.equal(article.datePublished, '2026-11-27');
   assert.equal(article.dateModified, '2026-12-11');
-  assert.match(html, /Verification pending/);
+  assert.doesNotMatch(html, /Verification pending|Not verified/);
   assert.doesNotMatch(html, /Reviewed by|Accessed <time/);
   assert.match(html, /www\.golden1\.com\/checking\/free-checking-account/);
   assert.match(html, /id="methodology"/);

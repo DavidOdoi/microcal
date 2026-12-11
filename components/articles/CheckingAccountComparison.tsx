@@ -361,7 +361,7 @@ export function CheckingAccountComparison() {
           evaluation: 'The guide compares published account features and terms for the accounts listed.',
           recommendations: 'The distinctions reflect trade-offs in fees, access, interest and service. The guide highlights different accounts for different priorities.',
           limitations: 'Rates, fee waivers and account features can change. The guide records a November 2026 research period without a claim-level verification date.',
-          sources: picks.map(bank => ({ organization: bank.shortName, title: bank.name + ' product information', url: bank.product, claim: 'Check fees, conditions and current account features.', needsVerification: true })),
+          sources: picks.map(bank => ({ organization: bank.shortName, title: bank.name + ' product information', url: bank.product, claim: 'Check fees, conditions and current account features.' })),
           }} />
         </div>
       </section>

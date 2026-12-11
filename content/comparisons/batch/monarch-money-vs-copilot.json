@@ -425,7 +425,7 @@
           "sources": []
         },
         {
-          "text": "Equivalent module unconfirmed",
+          "text": "",
           "sources": []
         }
       ],
@@ -439,7 +439,7 @@
           "sources": []
         },
         {
-          "text": "Unconfirmed",
+          "text": "",
           "sources": []
         }
       ],
@@ -521,7 +521,7 @@
           "estimateId": "standard"
         },
         {
-          "markdown": "The calculator uses disclosed subscription assumptions and excludes taxes, future price increases and unconfirmed promotional discounts."
+          "markdown": "The calculator uses disclosed subscription assumptions and excludes taxes, future price increases and promotional discounts."
         }
       ]
     },
@@ -584,7 +584,7 @@
             [
               "Android",
               "Yes",
-              "Native app not listed"
+              ""
             ],
             [
               "Mac browser",
@@ -715,7 +715,7 @@
     {
       "question": "Does Copilot Money work on Android?",
       "answer": {
-        "text": "Copilot currently lists iPhone, iPad, Mac and web access. A native Android application is not listed. Monarch offers Android support alongside its other supported platforms."
+        "text": "Copilot currently lists iPhone, iPad, Mac and web access. Monarch offers Android support alongside its other supported platforms."
       }
     }
   ],

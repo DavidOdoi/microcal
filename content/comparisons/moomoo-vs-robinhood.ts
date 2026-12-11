@@ -76,7 +76,7 @@ const robinhood: ProviderProfile = {
   metrics: [metric('US stock commission', r.stock), metric('Fractional purchase minimum', r.fractional),
     { label: 'Retail index options per contract', display: `${money(r.goldIndexOptions.value)}–${money(r.indexOptions.value)}`, source: r.indexOptions.source },
     metric('Gold annual membership', r.goldAnnual)],
-  limitation: { text: 'Enhanced IRA matching has retention conditions. A comprehensive paper trading simulator is unconfirmed.', sources: ['robinhood-match', 'robinhood-legend'] },
+  limitation: { text: 'Enhanced IRA matching has retention conditions.', sources: ['robinhood-match', 'robinhood-legend'] },
 };
 const references = [
   [m.stock.source, r.stock.source], [m.etf.source, r.etf.source], [m.equityOptions.source, r.equityOptions.source],

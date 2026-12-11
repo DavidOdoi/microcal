@@ -14,11 +14,11 @@ const pages = {
   },
   'fact-checking-policy': {
     title: 'Fact-Checking Policy',
-    intro: 'How to interpret sources and verification labels on MicroFinancePost.',
+    intro: 'How MicroFinancePost uses sources and records verification dates.',
     sections: [
       ['Source hierarchy', 'For product-specific fees, rates and eligibility, the most relevant evidence is the provider’s current product disclosure or fee schedule. For government rules and published statistics, use the issuing agency or regulator. Use a provider homepage to locate the specific document that supports a figure.'],
       ['Dates and verification', 'A research date identifies when the available research was recorded. An access date identifies when a specific source was accessed. A verification date is shown only where a verification is recorded. Publication and article update dates describe the article.'],
-      ['Open verification items', 'Figures marked Verification pending or Not verified need confirmation before you rely on them. Existing material may carry older research or links that need a more precise source.'],
+      ['Changing terms', 'Rates, fees and eligibility can change after publication. Confirm current terms in the provider’s latest disclosure.'],
     ],
   },
   'corrections-policy': {

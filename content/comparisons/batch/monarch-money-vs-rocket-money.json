@@ -308,10 +308,8 @@
       "label": "Assisted subscription cancellation",
       "cells": [
         {
-          "text": "Not confirmed",
-          "sources": [
-            "source-14"
-          ]
+          "text": "",
+          "sources": []
         },
         {
           "text": "Paid plans",
@@ -326,7 +324,7 @@
       "label": "Bill negotiation",
       "cells": [
         {
-          "text": "Not confirmed",
+          "text": "",
           "sources": []
         },
         {
@@ -372,7 +370,7 @@
           "sources": []
         },
         {
-          "text": "Not confirmed",
+          "text": "",
           "sources": []
         }
       ],
@@ -386,7 +384,7 @@
           "sources": []
         },
         {
-          "text": "Equivalent feature not confirmed",
+          "text": "",
           "sources": []
         }
       ],

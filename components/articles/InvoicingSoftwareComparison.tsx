@@ -455,7 +455,7 @@ export function InvoicingSoftwareComparison() {
           evaluation: 'The guide compares the published starting prices and features of the tools listed.',
           recommendations: 'The distinctions follow use cases such as free invoicing, recurring billing and existing business workflows.',
           limitations: 'Plans, processing fees, discounts and features can change. The guide records a November 2026 research period without a claim-level verification date.',
-          sources: Object.values(providers).map(provider => ({ organization: provider.name, title: 'Product pricing', url: provider.pricing, claim: 'Check starting price and plan conditions.', needsVerification: true })),
+          sources: Object.values(providers).map(provider => ({ organization: provider.name, title: 'Product pricing', url: provider.pricing, claim: 'Check starting price and plan conditions.' })),
           }} />
         </div>
       </section>

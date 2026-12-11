@@ -604,7 +604,7 @@
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "Portfolio management is an important area of differentiation.\n\nStock Rover's paid plans provide portfolio functionality and supported brokerage integration.\n\nUsers can examine holdings, compare portfolio characteristics, review projected dividend income and access other analytical tools.\n\nThe ability to connect supported brokerage accounts may reduce manual entry, although compatibility and synchronization behavior should be confirmed for each institution.\n\nStock Rover also provides portfolio simulation and correlation tools.\n\nThese analytical features depend on assumptions and historical information. Their outputs are not guaranteed forecasts.\n\nFinviz Elite also includes portfolio and watchlist functionality.\n\nIts current documentation lists up to 100 portfolios with 500 holdings or transactions per portfolio.\n\nThese features can help users organize investments and monitor relevant securities.\n\nWe did not establish equivalent direct brokerage synchronization in Finviz's reviewed documentation.\n\nThat distinction should remain marked as unconfirmed rather than represented as an absolute product limitation."
+          "markdown": "Portfolio management is an important area of differentiation.\n\nStock Rover's paid plans provide portfolio functionality and supported brokerage integration.\n\nUsers can examine holdings, compare portfolio characteristics, review projected dividend income and access other analytical tools.\n\nThe ability to connect supported brokerage accounts may reduce manual entry, although compatibility and synchronization behavior should be confirmed for each institution.\n\nStock Rover also provides portfolio simulation and correlation tools.\n\nThese analytical features depend on assumptions and historical information. Their outputs are not guaranteed forecasts.\n\nFinviz Elite also includes portfolio and watchlist functionality.\n\nIts current documentation lists up to 100 portfolios with 500 holdings or transactions per portfolio.\n\nThese features can help users organize investments and monitor relevant securities.\n\nWe did not establish equivalent direct brokerage synchronization in Finviz's reviewed documentation."
         }
       ]
     },
@@ -644,7 +644,7 @@
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "### Advantages\n\n- Accessible free stock screening.\n- Dedicated market heatmaps and visualization tools.\n- Advanced technical charting through Elite.\n- Real-time stock quotes on the paid subscription.\n- Lower standard annual paid entry price than Stock Rover.\n\n### Limitations\n\n- Documented exchange coverage focuses on US markets.\n- Some advanced research tools require Elite.\n- Free stock quotes are delayed.\n- Equivalent brokerage synchronization was not confirmed.\n- Promotional pricing should not be confused with renewal costs."
+          "markdown": "### Advantages\n\n- Accessible free stock screening.\n- Dedicated market heatmaps and visualization tools.\n- Advanced technical charting through Elite.\n- Real-time stock quotes on the paid subscription.\n- Lower standard annual paid entry price than Stock Rover.\n\n### Limitations\n\n- Documented exchange coverage focuses on US markets.\n- Some advanced research tools require Elite.\n- Free stock quotes are delayed.\n- Promotional pricing should not be confused with renewal costs."
         }
       ]
     },

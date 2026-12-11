@@ -31,7 +31,7 @@ export function CommercialMethodology({ method }: { method: CommercialMethod }) 
       <dt>How recommendations are determined</dt><dd>{method.recommendations}</dd>
       <dt>Limitations</dt><dd>{method.limitations}</dd>
       <dt>Commercial relationships</dt><dd>{method.affiliate ? 'This article identifies affiliate links. Selection follows the criteria above.' : 'The article uses direct provider links. Selection follows the criteria above.'} <a href="/affiliate-disclosure/">Affiliate disclosure</a></dd>
-      <dt>Financial terms verification</dt><dd>{method.verifiedOn ? <>Recorded verification <EditorialDate date={method.verifiedOn} />. See the source entries for scope.</> : 'A full verification date is unavailable. Check current terms with the provider before relying on the comparison.'}</dd>
+      {method.verifiedOn && <><dt>Financial terms verification</dt><dd>Recorded verification <EditorialDate date={method.verifiedOn} />. See the source entries for scope.</dd></>}
     </dl>
     {method.sources?.length ? <><h3>Sources</h3><EditorialSources sources={method.sources} /></> : null}
   </>;

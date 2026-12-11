@@ -33,7 +33,6 @@ export function CalculatorEditorialInformation({ author, updatedOn }: { author?:
 export function InlineCitation({ citation }: { citation: SourceCitation }) {
   return <span className="editorial-citation">
     {' '}<a href={citation.url}>{citation.title}</a>
-    {citation.needsVerification && ' · Verification pending'}
   </span>;
 }
 
@@ -44,12 +43,11 @@ export function EditorialSources({ sources }: { sources: readonly SourceCitation
       <strong>{source.organization}</strong> · <a href={source.url}>{source.title}</a>
       {source.claim && <p>{source.claim}</p>}
       {source.conditions && <p>{source.conditions}</p>}
-      {(source.accessedOn || source.researchDate || source.effectiveOn || source.verifiedOn || source.needsVerification) && <p>
+      {(source.accessedOn || source.researchDate || source.effectiveOn || source.verifiedOn) && <p>
         {source.accessedOn && <>Accessed <EditorialDate date={source.accessedOn} />. </>}
         {source.researchDate && <>Research dated <EditorialDate date={source.researchDate} />. </>}
         {source.effectiveOn && <>Effective <EditorialDate date={source.effectiveOn} />. </>}
         {source.verifiedOn && <>Verified <EditorialDate date={source.verifiedOn} />. </>}
-        {source.needsVerification && 'Verification pending.'}
       </p>}
     </li>)}
   </ul>;

@@ -74,13 +74,13 @@ export const californiaCreditUnionsContent = {
     methodologyHref: '#methodology',
   },
   intro: [opening, approach].join('\n\n'),
-  editorialNote: data.editorialNote + ' **Verification pending.** Confirm current fees, minimum deposits, membership requirements and access directly with each institution. See our [affiliate terms](/terms-of-service/#third-parties).',
-  methodology: 'We compared publicly available information on membership eligibility, everyday account features, fees, ATM and branch access, and financial services. Each pick reflects a different reader need. The available account details come from the original article. Current financial terms still require confirmation. Confirm current fees, rates and eligibility with each institution. A missing APY means a current savings rate was not verified. Use the [NCUA credit union locator](https://mapping.ncua.gov/) to confirm membership in the federal share insurance program and review [what federal share insurance covers](https://ncua.gov/consumers/share-insurance-coverage).',
+  editorialNote: data.editorialNote + ' Confirm current fees, minimum deposits, membership requirements and access directly with each institution. See our [affiliate terms](/terms-of-service/#third-parties).',
+  methodology: 'We compared publicly available information on membership eligibility, everyday account features, fees, ATM and branch access, and financial services. Each pick reflects a different reader need. The available account details come from the original article. Confirm current fees, rates and eligibility with each institution. Use the [NCUA credit union locator](https://mapping.ncua.gov/) to confirm membership in the federal share insurance program and review [what federal share insurance covers](https://ncua.gov/consumers/share-insurance-coverage).',
   research: {
     category: 'credit-unions',
     evaluation: 'The guide uses publicly available provider information and regulator guidance. It compares seven institutions serving Californians and describes their suitability for different banking needs.',
     recommendations: 'Golden 1 leads for broad California eligibility and everyday banking. The other distinctions reflect specific needs such as educator eligibility, regional branches, savings options or wider ATM access.',
-    limitations: 'The guide covers selected institutions and uses public product information. Firsthand account opening and testing are unverified. Current fees, APYs, deposits, membership eligibility and ATM figures require confirmation with the provider.',
+    limitations: 'The guide covers selected institutions and uses public product information. Current fees, APYs, deposits, membership eligibility and ATM figures require confirmation with the provider.',
     sources: [
       { organization: 'National Credit Union Administration', title: 'Credit Union Locator', url: 'https://mapping.ncua.gov/', claim: 'Look up a credit union and check its federal insurance status.' },
       { organization: 'National Credit Union Administration', title: 'Share Insurance Coverage', url: 'https://ncua.gov/consumers/share-insurance-coverage', claim: 'Explains federal share insurance coverage and limits.' },
@@ -97,7 +97,7 @@ export const californiaCreditUnionsContent = {
       value ? { value, conditions, citation: {
         organization: source === 'https://mapping.ncua.gov/' ? 'National Credit Union Administration' : pick.name,
         title: title ?? 'Provider website for current terms',
-        url: source ?? pick.product, claim: `${label}: ${value}`, conditions, needsVerification: true,
+        url: source ?? pick.product, claim: `${label}: ${value}`, conditions,
       } } : undefined;
 
     return {

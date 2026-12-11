@@ -70,7 +70,7 @@ export const moomooCopy = {
     [
       "Paper trading",
       "Available",
-      "Full simulator availability not confirmed"
+      ""
     ],
     [
       "Individual retirement accounts",

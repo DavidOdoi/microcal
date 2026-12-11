@@ -98,7 +98,7 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
             href: `#${pick.id}`,
             values: [pick.distinction, ...summary.map(({ id }) => {
               const fact = pick.facts[id];
-              return fact?.conditions ? `${fact.value} (${fact.conditions})` : fact?.value ?? 'Not verified';
+              return fact?.conditions ? `${fact.value} (${fact.conditions})` : fact?.value ?? '';
             })],
           }))} />
         <Markdown skipHtml>{article.editorialNote}</Markdown>
@@ -112,15 +112,15 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
           <RoundupReviewHeader pick={pick} rank={index + 1} feature={{ photo: pick.photo }}>
             <div className={reviewStyles.reviewSummary}><Markdown skipHtml>{`**Bottom line.** ${pick.bottomLine}`}</Markdown></div>
           </RoundupReviewHeader>
-          <dl className={reviewStyles.reviewFacts}>
+          {(!!pick.additionalFacts?.length || comparison.attributes.some(({ id }) => pick.facts[id]?.value.trim())) && <dl className={reviewStyles.reviewFacts}>
             {comparison.attributes.flatMap(({ id, label }) => {
               const fact = pick.facts[id];
-              return fact ? <div key={id}>
+              return fact?.value.trim() ? <div key={id}>
                 <dt>{label}</dt><dd>{fact.value}{fact.conditions && ` (${fact.conditions})`}{fact.citation && <InlineCitation citation={fact.citation} />}</dd>
               </div> : [];
             })}
             {pick.additionalFacts?.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-          </dl>
+          </dl>}
           <Markdown skipHtml>{pick.overview}</Markdown>
           {pick.why && <><h3>Why we picked it</h3><Markdown skipHtml>{pick.why}</Markdown></>}
           {pick.audience && <><h3>Who it’s for</h3><Markdown skipHtml>{pick.audience}</Markdown></>}

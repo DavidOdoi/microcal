@@ -34,7 +34,6 @@ export type SourceCitation = {
   researchDate?: string;
   effectiveOn?: string;
   conditions?: string;
-  needsVerification?: boolean;
 };
 
 export const publisher = {
