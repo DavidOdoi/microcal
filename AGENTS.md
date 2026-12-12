@@ -14,3 +14,7 @@
 - Follow the roundup order for the byline and introduction, top picks, comparison table, interactive comparison, detailed reviews, buying guide, methodology and sources, three FAQs, and final verdict. Add a calculator where it helps the reader compare.
 - Target about 1,800 words of editorial copy. Include search-focused metadata, clear attribution, and official source links for the claims the draft relies on. Preserve the conditions and dates attached to supplied figures. State the scope of the research accurately.
 - Publish each draft for review before proceeding to the next one, unless the user asks to publish the batch together.
+
+## Article source links
+
+- Place external links on descriptive text in the article. In comparison tables, link the plan name, fee amount, promotion, or feature value directly to its source. Store source URLs in the article data so the shared components can render the links.

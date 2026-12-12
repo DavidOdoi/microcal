@@ -25,10 +25,11 @@ function ProductName({ profile }: { profile: ProviderProfile }) {
   </>;
 }
 
-function MetricValue({ metric }: { metric?: CommercialCell }) {
+function MetricValue({ metric, sources }: { metric?: CommercialCell; sources: CommercialGuide['sources'] }) {
   if (!metric?.value) return null;
+  const href = metric.source && sources[metric.source]?.url;
   return <>
-    <strong className={styles.metricValue}>{metric.value}</strong>
+    <strong className={styles.metricValue}>{href ? <a className={styles.source} href={href}>{metric.value}</a> : metric.value}</strong>
     {metric.note && <span>{metric.note}</span>}
   </>;
 }
@@ -55,7 +56,6 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
   const metricRows = [...selectedPlans, ...feeMetrics, ...commercial.metrics.map(metric => ({
     ...metric, cells: products.map(({ content }) => content.featureMetrics[metric.id]),
   }))].filter(row => row.cells.some(cell => cell?.value));
-  const metricSources = Array.from(new Set(metricRows.flatMap(({ cells }) => cells.flatMap(cell => cell?.source ? [cell.source] : []))));
   const wide = products.length === 3;
 
   return <section id="at-a-glance" className={styles.overview} aria-labelledby="comparison-summary">
@@ -80,7 +80,7 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
         {metricRows.map(({ id, label, cells }) => <tbody className={styles.metric} key={id}>
           <tr><th id={`metric-${id}`} scope="rowgroup" colSpan={products.length}>{label}</th></tr>
           <tr>{cells.map((cell, index) => <td key={products[index].profile.id} headers={`metric-${id} overview-${products[index].profile.id}`}>
-            <MetricValue metric={cell} />
+            <MetricValue metric={cell} sources={sources} />
           </td>)}</tr>
         </tbody>)}
       </table>
@@ -89,14 +89,6 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
       {commercial.research.researchedOn && <>Research dated <EditorialDate date={commercial.research.researchedOn} />. </>}
       {commercial.pricingNote}
     </p>
-    {metricSources.length > 0 && <details className={styles.matrixSources}>
-      <summary>Comparison sources</summary>
-      <ul role="list">{metricSources.map(id => {
-        const { provider, title, url } = sources[id];
-        const label = title.toLowerCase().startsWith(provider.toLowerCase()) ? title : `${provider} ${title.toLowerCase()}`;
-        return <li key={id}><a href={url}>{label}</a></li>;
-      })}</ul>
-    </details>}
   </section>;
 }
 
@@ -128,12 +120,11 @@ export function PricingComparison({ guide, products }: { guide: CommercialGuide;
           {products.map(({ profile, content }) => {
             const plan = content.pricing[id];
             return <td key={profile.id}>{plan && <>
-              <strong>{plan.name}</strong>
+              <strong><a className={styles.source} href={guide.sources[plan.source].url}>{plan.name}</a></strong>
               <span>{price(plan.monthlyCents)} per month</span>
               {plan.annualCents !== undefined && <span>{price(plan.annualCents)} billed annually</span>}
               {plan.conditions && <span>{plan.conditions}</span>}
-              {plan.promotion && <span>{plan.promotion.display}. {plan.promotion.terms} <a href={guide.sources[plan.promotion.source].url}>Promotion details</a></span>}
-              <a className={styles.source} href={guide.sources[plan.source].url}>Plan details</a>
+              {plan.promotion && <span><a className={styles.source} href={guide.sources[plan.promotion.source].url}>{plan.promotion.display}</a>. {plan.promotion.terms}</span>}
             </>}</td>;
           })}
         </tr>)}</tbody>
@@ -261,10 +252,9 @@ export function PaymentFeeComparison({ guide, products }: { guide: CommercialGui
           {products.map(({ profile }) => {
             const method = model.fees[profile.id]?.find(fee => fee.id === methodId);
             return <td key={profile.id}>{method && <>
-              <strong>{paymentRate(method)}</strong>
+              <strong><a className={styles.source} href={guide.sources[method.source].url}>{paymentRate(method)}</a></strong>
               {method.capCents !== undefined && <span>Maximum {price(method.capCents)} per payment</span>}
               {method.conditions && <span>{method.conditions}</span>}
-              <a className={styles.source} href={guide.sources[method.source].url}>Fee details</a>
             </>}</td>;
           })}
         </tr>)}</tbody>

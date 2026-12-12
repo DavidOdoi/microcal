@@ -69,8 +69,7 @@
 .table thead th { background: #e7efe3; }
 .table tbody tr:nth-child(even) { background: #f7f9f5; }
 .table tbody tr:last-child > * { border-bottom: 0; }
-.table :is(a, small) { display: block; margin-top: .3rem; }
-.table small { font-size: inherit; color: #405448; }
+.table small { display: block; margin-top: .3rem; font-size: inherit; color: #405448; }
 .table a { text-decoration: underline; text-underline-offset: .14em; }
 
 .srOnly {

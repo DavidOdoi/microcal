@@ -29,7 +29,6 @@
 .metric td { padding: .25rem clamp(.65rem, 2vw, 1.4rem) .8rem; vertical-align: top; }
 .metric td > span, .pricingTable td > span { display: block; }
 .metricValue { display: block; font-size: clamp(1.5rem, 3vw, 1.875rem); line-height: 1.2; font-variant-numeric: tabular-nums; }
-.source { display: inline-flex; min-height: 44px; align-items: center; font-size: .875rem; }
 .disclaimer, .scrollCue { color: #405448; }
 .disclaimer { margin: .6rem 0 0; }
 .scrollCue { display: none; margin: 0 0 .45rem; font-size: .875rem; }
@@ -89,10 +88,6 @@
 .metricValue { margin-block-end: .15rem; }
 .metric th { padding-top: .8rem; }
 .metric td { padding-bottom: .9rem; }
-.matrixSources { margin-top: .15rem; color: #1b5638; }
-.matrixSources summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 650; }
-.matrixSources ul { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0; padding: 0; list-style: none; }
-.matrixSources a { display: inline-flex; align-items: center; min-height: 44px; color: #1b5638; font-size: .875rem; text-decoration: underline; text-underline-offset: .15em; }
 .scorecard { margin: 0; border: 1px solid #d9e3db; border-radius: .65rem; }
 .scorecard > div { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 2fr); gap: .25rem 1rem; padding: .7rem .85rem; }
 .scorecard > div + div { border-top: 1px solid #d9e3db; }

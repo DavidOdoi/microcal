@@ -173,6 +173,8 @@ test('Dubsado vs HoneyBook serves the canonical comparison, pricing and exactly 
   for (const value of ['$35/mo', '$36/mo', '$55/mo', '$59/mo', '$335', '$348', '0.8%', '1.5%', '21 days', '30 days']) {
     assert.ok(table.includes(value), value);
   }
+  assert.match(table, /href="https:\/\/www\.dubsado\.com\/pricing">\$35\/mo<\/a>/);
+  assert.match(table, /href="https:\/\/www\.honeybook\.com\/pricing">30 days<\/a>/);
   const chart = html.match(/<figure[^>]*>[\s\S]*?Annual cost with 12 monthly payments[\s\S]*?<\/figure>/)?.[0];
   assert.ok(chart);
   for (const value of ['$420', '$432', '$660', '$708']) assert.ok(chart.includes(value), value);
@@ -182,7 +184,15 @@ test('Dubsado vs HoneyBook serves the canonical comparison, pricing and exactly 
   assert.ok(table.includes('href="https://www.dubsado.com/"') && table.includes('href="https://www.honeybook.com/"'));
   assert.match(html, /id="scorecard"/);
   assert.match(html, /<section id="quick-answer"[^>]*>[\s\S]*?<\/section><section id="pros-and-cons">/);
-  assert.match(html, /id="payment-processing"/);
+  const pricing = html.match(/<section id="pricing"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(pricing);
+  assert.match(pricing, /href="https:\/\/www\.dubsado\.com\/pricing">Premier<\/a>/);
+  assert.match(pricing, /href="https:\/\/www\.honeybook\.com\/pricing">Essentials<\/a>/);
+  const fees = html.match(/<section id="payment-processing"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(fees);
+  assert.match(fees, /href="https:\/\/help\.dubsado\.com\/[^"]+dubsado-payments-processing-fees">0\.8%<\/a>/);
+  assert.match(fees, /href="https:\/\/www\.honeybook\.com\/blog\/honeybook-payment-fees">2\.9% \+ \$0\.25<\/a>/);
+  assert.doesNotMatch(html, />\s*(?:Plan details|Fee details|Comparison sources)\s*</);
   const features = html.match(/<section id="features">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(features);
   assert.match(features, /Client and project management<\/th><td><a href="https:\/\/www\.dubsado\.com\/pricing">Both plans<\/a><\/td><td><a href="https:\/\/www\.honeybook\.com\/pricing">All plans<\/a><\/td>/);

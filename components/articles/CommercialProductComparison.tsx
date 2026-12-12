@@ -57,12 +57,11 @@ export function CommercialProductComparison({ products, attributes, id = 'compar
             <th scope="row">{attribute.label}</th>
             {selected.map(product => {
               const fact = product.facts[attribute.id];
+              const href = fact?.citation?.url ?? fact?.source;
               return <td key={product.id}>{fact?.value.trim() && <>
-                <span>{fact.value}</span>
+                {href ? <a href={href}>{fact.value}</a> : fact.value}
                 {fact.conditions && <small>{fact.conditions}</small>}
                 {fact.reportedOn && <small>Reported <time dateTime={fact.reportedOn}>{fact.reportedOn}</time></small>}
-                {fact.citation && <a href={fact.citation.url} aria-label={`Source for ${product.name}: ${attribute.label}`}>{fact.citation.title}</a>}
-                {fact.source && <a href={fact.source} aria-label={`Official source for ${product.name}: ${attribute.label}`}>Official source</a>}
               </>}</td>;
             })}
           </tr>)}
