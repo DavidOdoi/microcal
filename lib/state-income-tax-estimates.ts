@@ -50,7 +50,7 @@ export const stateIncomeTaxRules = {
     deduction: same(8000,16000,12000), exemption: 1144, dependent: 1144, payroll: { label: 'Hawaii employee temporary disability estimate', rate: .005 },
     notes: 'The bracket calculation is an estimate. Hawaii may require tax-table lookups. TDI is capped per week, so the annual estimate assumes evenly distributed wages and 52 paid weeks.' },
   idaho: { rates: [.053], deduction: 'federal',
-    notes: 'The indexed 2026 zero-tax threshold was not confirmed in the brief. Enter the published threshold in advanced settings to see an Idaho tax and take-home estimate. Enter eligible refundable food tax credits separately.' },
+    notes: 'Enter the published 2026 zero-tax threshold in advanced settings to calculate Idaho tax and take-home pay. Enter eligible refundable food tax credits separately.' },
   illinois: { rates: [.0495], exemption: 2925, dependent: 2925,
     notes: 'Ordinary exemption allowances are phased out entirely above the applicable federal AGI ceiling. Enter any other eligible Illinois adjustments separately.' },
   indiana: { rates: [.0295], exemption: 1000, dependent: 1000, manualLocal: true,

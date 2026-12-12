@@ -42,7 +42,8 @@ const usd = (cents: number) => currency.format(cents / 100);
 type GuideSection = { heading: string; id: string; blocks: ({ markdown: string } | { rows: string[][]; caption: string })[] };
 
 function GuideSection({ section }: { section: GuideSection }) {
-  return <section className="finance-article-section" id={section.id}>
+  const id = section.id.includes('methodology') ? 'calculation-methodology' : section.id;
+  return <section className="finance-article-section" id={id}>
     <h2>{section.heading}</h2>
     {section.blocks.map((block, index) => 'rows' in block ? (
       <div className="finance-table-wrap" key={index} role="region" tabIndex={0} aria-label={block.caption}>
@@ -67,9 +68,18 @@ function SalaryExamples({ code }: { code: StateIncomeTaxCode }) {
     dependents: 0, adjustments: 0, addbacks: 0, refundable: 0, localRate: 0,
     employeeOvertime: 0, spouseOvertime: 0, tips: 0, recapture: 0, dividend: 0,
   }));
+  const example = estimates[1];
   return <section className="finance-article-section" id="salary-examples">
     <h2>{incomeTaxStateName(code)} salary after tax by income level</h2>
     <p>These 2026 examples show the calculator’s estimates for a single employee using the default deductions and payroll assumptions, with no dependents, additional credits or local income tax.</p>
+    <dl className="finance-breakdown">
+      <div><dt>Worked example</dt><dd>{usd(example.gross)} annual W-2 salary</dd></div>
+      <div><dt>Federal income tax</dt><dd>{usd(example.federalTax)}</dd></div>
+      <div><dt>Social Security and Medicare</dt><dd>{usd(example.socialSecurity + example.medicare + example.additionalMedicare)}</dd></div>
+      <div><dt>{incomeTaxStateName(code)} income tax</dt><dd>{usd(example.stateTax ?? 0)}</dd></div>
+      {example.statePayroll > 0 && <div><dt>Employee state payroll contributions</dt><dd>{usd(example.statePayroll)}</dd></div>}
+      <div><dt>Estimated annual take-home</dt><dd>{usd(example.cash ?? 0)}</dd></div>
+    </dl>
     <div className="finance-table-wrap" role="region" tabIndex={0} aria-label="2026 salary examples">
       <table><caption>2026 take-home pay estimates</caption>
         <thead><tr><th scope="col">Annual salary</th><th scope="col">State income tax</th><th scope="col">Annual take-home</th><th scope="col">Monthly average</th></tr></thead>
@@ -100,8 +110,9 @@ export function getStateIncomeTaxPage(slug: string) {
       calculator={<StateIncomeTaxCalculator code={code} />}
       article={<>
         <GuideSection section={instructions} />
-        {sections.filter(section => section !== instructions).map(section => <GuideSection section={section} key={section.id} />)}
-        <SalaryExamples code={code} />
+        {sections.filter(section => section !== instructions).map((section, index) => index === 0
+          ? <div key={section.id}><GuideSection section={section} /><SalaryExamples code={code} /></div>
+          : <GuideSection section={section} key={section.id} />)}
         <section className="finance-article-section" id="faq"><h2>Frequently asked questions</h2>
           {guide.faqs.map(({ question, answer }) => <details className="finance-advanced" key={question}>
             <summary>{question}</summary><Markdown skipHtml>{answer}</Markdown>
