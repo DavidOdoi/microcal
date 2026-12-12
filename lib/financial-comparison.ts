@@ -71,7 +71,7 @@ export type FinancialComparison = {
   tools: string[];
   related: { label: string; href: string }[];
   commercial?: CommercialComparison;
-  mortgageTool?: 'apr' | 'term' | 'recast' | 'biweekly' | 'invest' | 'broker';
+  mortgageTool?: 'apr' | 'term' | 'recast' | 'biweekly' | 'invest' | 'broker' | 'insurance' | 'credit-union' | 'equity';
   businessCost?: BusinessCostInputs;
   tradingContracts?: TradingContractInputs;
   retirementMatch?: RetirementMatchInputs;

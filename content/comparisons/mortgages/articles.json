@@ -2945,5 +2945,1160 @@
         "url": "https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/"
       }
     ]
+  },
+  {
+    "slug": "mortgage-insurance-vs-home-insurance",
+    "path": "/mortgage-insurance-vs-home-insurance/",
+    "title": "Mortgage Insurance vs Home Insurance: What Is the Difference?",
+    "seoTitle": "Mortgage Insurance vs Home Insurance: Key Differences",
+    "description": "Compare mortgage insurance and homeowners insurance on costs, coverage, requirements and cancellation. Calculate how both affect your monthly mortgage payment.",
+    "intro": "Imagine purchasing a $350,000 home with a 10% down payment. Your lender requires private mortgage insurance, and you also need homeowners insurance before completing the purchase.\n\nYou might reasonably wonder why you need two insurance products for the same property.\n\nThe answer is that they protect against different financial risks.\n\nMortgage insurance protects the lender against certain losses if you fail to repay your mortgage. Homeowners insurance helps protect your property, belongings and finances against risks covered by your policy.\n\nDepending on your mortgage and property, you may need both.\n\nUnderstanding their differences can help you estimate your actual housing expenses, avoid unnecessary insurance costs and identify when mortgage insurance may no longer be required.",
+    "quickAnswer": [
+      {
+        "text": "Mortgage insurance and homeowners insurance serve different purposes. Mortgage insurance protects the lender against certain losses from borrower default. Homeowners insurance protects against covered property damage and other insured risks. One does not replace the other."
+      }
+    ],
+    "matrix": [
+      [
+        "Feature",
+        "Mortgage insurance",
+        "Homeowners insurance"
+      ],
+      [
+        "Primary purpose",
+        "Protects the lender against specified credit losses",
+        "Protects against covered property damage and other insured risks"
+      ],
+      [
+        "Main beneficiary",
+        "Mortgage lender or loan guarantor",
+        "Homeowner, with lender interests also protected"
+      ],
+      [
+        "Covers fire damage",
+        "No",
+        "Generally, subject to policy terms"
+      ],
+      [
+        "Covers theft",
+        "No",
+        "Generally, subject to policy terms"
+      ],
+      [
+        "Protects against missed mortgage payments",
+        "Protects lender, not borrower",
+        "No"
+      ],
+      [
+        "Usually required",
+        "Depends on loan type and down payment",
+        "Generally required by mortgage lenders"
+      ],
+      [
+        "Can be canceled after building equity",
+        "Sometimes, depending on loan type",
+        "Not on that basis alone"
+      ],
+      [
+        "Payment arrangement",
+        "Monthly, upfront or another approved structure",
+        "Monthly through escrow or directly to insurer"
+      ],
+      [
+        "Needed after mortgage payoff",
+        "No mortgage insurance on the repaid loan",
+        "Generally worth maintaining"
+      ]
+    ],
+    "scorecard": [
+      [
+        "Lender loss following mortgage default",
+        "Mortgage insurance or applicable loan guarantee"
+      ],
+      [
+        "Fire damaging the home",
+        "Homeowners insurance, subject to coverage"
+      ],
+      [
+        "Theft of personal belongings",
+        "Homeowners insurance, subject to coverage"
+      ],
+      [
+        "Visitor injury creating personal liability",
+        "Applicable homeowners liability coverage"
+      ],
+      [
+        "Flood damage",
+        "Separate flood insurance where applicable"
+      ],
+      [
+        "Earthquake damage",
+        "Separate coverage or endorsement where available"
+      ],
+      [
+        "Borrower losing employment",
+        "Neither standard product automatically provides income replacement"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "what-is-mortgage-insurance",
+        "title": "What is mortgage insurance?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Mortgage insurance reduces certain lending risks associated with mortgage default.\n\nLenders may require mortgage insurance when borrowers purchase homes with relatively small down payments.\n\nFor many conventional mortgages, private mortgage insurance, commonly called PMI, is required when the initial down payment is below 20%.\n\nFor example, purchasing a $350,000 home with a $35,000 down payment produces an initial loan amount of $315,000.\n\nThe initial loan-to-value ratio is 90%.\n\nThat means the borrower may need PMI if financing the purchase with a conventional mortgage.\n\nMortgage insurance can help borrowers obtain financing without saving a full 20% down payment. However, it adds to their borrowing expenses.\n\nImportantly, paying mortgage insurance does not prevent foreclosure if the borrower fails to meet the mortgage obligations.\n\nSee the [Consumer Financial Protection Bureau's mortgage insurance explanation](https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/)."
+          }
+        ]
+      },
+      {
+        "id": "what-is-homeowners-insurance",
+        "title": "What is homeowners insurance?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Homeowners insurance provides financial protection against specified risks affecting your property and personal finances.\n\nA standard policy may include coverage for the dwelling, personal belongings, liability and additional living expenses following an insured event.\n\nFor example, if a covered fire damages your home, homeowners insurance may contribute toward repairing or rebuilding the property, subject to the policy's coverage limits, deductibles and exclusions.\n\nMortgage lenders generally require appropriate property insurance because the home serves as collateral for the loan.\n\nHowever, homeowners insurance also remains relevant after the mortgage has been fully repaid.\n\nOwning a property outright does not eliminate the financial consequences of fire, theft or other covered events.\n\nSee the [National Association of Insurance Commissioners homeowners insurance guide](https://content.naic.org/consumer/homeowners-insurance)."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-insurance-pros-and-cons",
+        "title": "Mortgage insurance pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n- Can make lower-down-payment financing accessible.\n- May allow eligible borrowers to purchase a home sooner.\n- Conventional borrower-paid PMI may eventually be removable.\n- Provides an alternative to accumulating a full 20% down payment before purchasing.\n### Cons\n- Increases mortgage borrowing expenses.\n- Does not protect the borrower against foreclosure.\n- Cancellation rules depend on the mortgage program.\n- Some arrangements involve upfront premiums.\n- Government-backed mortgage insurance may remain payable for an extended period."
+          }
+        ]
+      },
+      {
+        "id": "homeowners-insurance-pros-and-cons",
+        "title": "Homeowners insurance pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n- Helps cover substantial property-related financial losses.\n- May protect personal belongings.\n- Can provide personal liability protection.\n- May cover eligible temporary living expenses after an insured event.\n- Provides financial protection even after the mortgage is repaid.\n### Cons\n- Creates an ongoing homeownership expense.\n- Premiums can increase over time.\n- Claims may be subject to deductibles.\n- Coverage exclusions and limits can leave some losses uninsured.\n- Additional insurance may be necessary for floods, earthquakes or other excluded risks."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-insurance-vs-home-insurance-costs",
+        "title": "Mortgage insurance vs home insurance costs",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Mortgage insurance costs depend on the mortgage program and applicable pricing arrangements.\n\nHomeowners insurance premiums depend on factors such as property location, construction, coverage limits, deductibles and the insurer's underwriting requirements.\n\nThe two expenses should be calculated separately.\n\nConsider this hypothetical home purchase."
+          },
+          {
+            "caption": "Mortgage insurance vs home insurance costs",
+            "rows": [
+              [
+                "Financial input",
+                "Amount"
+              ],
+              [
+                "Home purchase price",
+                "$350,000"
+              ],
+              [
+                "Down payment",
+                "$35,000"
+              ],
+              [
+                "Mortgage amount",
+                "$315,000"
+              ],
+              [
+                "Loan term",
+                "30 years"
+              ],
+              [
+                "Illustrative fixed interest rate",
+                "6%"
+              ],
+              [
+                "Assumed annual PMI rate",
+                "0.6% of original loan amount"
+              ],
+              [
+                "Assumed annual homeowners insurance premium",
+                "$1,800"
+              ],
+              [
+                "Assumed annual property taxes",
+                "$4,200For this simplified example, PMI is modeled as a constant premium calculated from the original loan amount."
+              ]
+            ]
+          },
+          {
+            "markdown": "Actual mortgage insurance premiums may use different calculation methods.\nMonthly insurance costs"
+          },
+          {
+            "caption": "Mortgage insurance vs home insurance costs",
+            "rows": [
+              [
+                "Insurance expense",
+                "Monthly amount",
+                "Annual amount"
+              ],
+              [
+                "Mortgage insurance",
+                "$157.50",
+                "$1,890"
+              ],
+              [
+                "Homeowners insurance",
+                "$150",
+                "$1,800"
+              ],
+              [
+                "Combined insurance expenses",
+                "$307.50",
+                "$3,690The mortgage insurance estimate is calculated as:"
+              ]
+            ]
+          },
+          {
+            "markdown": "$315,000 × 0.006 ÷ 12 = $157.50.\n\nThe homeowners insurance estimate is calculated as:\n\n$1,800 ÷ 12 = $150.\n\nNeither figure represents an actual insurance quotation."
+          }
+        ]
+      },
+      {
+        "id": "how-both-affect-your-monthly-mortgage-payment",
+        "title": "How both affect your monthly mortgage payment",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Using the same hypothetical purchase:"
+          },
+          {
+            "caption": "How both affect your monthly mortgage payment",
+            "rows": [
+              [
+                "Monthly housing expense",
+                "Amount"
+              ],
+              [
+                "Principal and interest",
+                "$1,888.58"
+              ],
+              [
+                "Mortgage insurance",
+                "$157.50"
+              ],
+              [
+                "Homeowners insurance",
+                "$150.00"
+              ],
+              [
+                "Property taxes",
+                "$350.00"
+              ],
+              [
+                "Total estimated monthly housing payment",
+                "$2,546.08A borrower looking only at principal and interest might expect to pay approximately $1,889 monthly."
+              ]
+            ]
+          },
+          {
+            "markdown": "After adding the modeled insurance premiums and property taxes, the housing payment increases to approximately $2,546.\n\nThat is a difference of $657.50 every month.\n\nHome maintenance, utilities, HOA fees and other expenses are not included.\n\nUse our mortgage payment calculator to compare these expenses with your household budget."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-insurance-vs-home-insurance-calculator",
+        "title": "Mortgage insurance vs home insurance calculator",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Our interactive calculator helps estimate how insurance affects your monthly housing expenses.\n\nEnter:\n- Home purchase price.\n- Down payment.\n- Mortgage interest rate.\n- Loan term.\n- Estimated monthly mortgage insurance or annual premium rate.\n- Annual homeowners insurance premium.\n- Annual property taxes.\n- Optional HOA fees.\n- Optional additional property insurance.\nThe calculator displays principal and interest, individual insurance expenses, total housing payments and the estimated effect of removing mortgage insurance.\n\nAll insurance premiums should be based on actual quotations where possible."
+          }
+        ]
+      },
+      {
+        "id": "what-happens-with-a-20-down-payment",
+        "title": "What happens with a 20% down payment?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Using the same $350,000 home, compare a 10% down payment with a 20% down payment.\n\nAssume the same hypothetical 6% interest rate and 30-year conventional mortgage term."
+          },
+          {
+            "caption": "What happens with a 20% down payment?",
+            "rows": [
+              [
+                "Financial metric",
+                "10% down",
+                "20% down"
+              ],
+              [
+                "Down payment",
+                "$35,000",
+                "$70,000"
+              ],
+              [
+                "Initial loan amount",
+                "$315,000",
+                "$280,000"
+              ],
+              [
+                "Initial loan-to-value ratio",
+                "90%",
+                "80%"
+              ],
+              [
+                "Monthly principal and interest",
+                "$1,888.58",
+                "$1,678.74"
+              ],
+              [
+                "Illustrative monthly PMI",
+                "$157.50",
+                "$0"
+              ],
+              [
+                "Monthly homeowners insurance",
+                "$150",
+                "$150"
+              ],
+              [
+                "Monthly property taxes",
+                "$350",
+                "$350"
+              ],
+              [
+                "Estimated total housing payment",
+                "$2,546.08",
+                "$2,178.74The larger down payment reduces the modeled monthly housing expense by approximately $367.34."
+              ]
+            ]
+          },
+          {
+            "markdown": "Part of the reduction comes from borrowing less money. The remainder comes from avoiding the assumed PMI requirement.\n\nHowever, the borrower needs an additional $35,000 at closing.\n\nThat additional cash could otherwise remain available for emergency savings, repairs or other financial obligations.\n\nConventional mortgage offers with different down payments may also carry different interest rates and financing charges."
+          }
+        ]
+      },
+      {
+        "id": "types-of-mortgage-insurance",
+        "title": "Types of mortgage insurance",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Conventional private mortgage insurance\nPMI is commonly associated with conventional mortgages where the initial borrower equity is below the relevant lender requirement.\n\nPremiums can be structured in different ways, including monthly borrower-paid premiums and lender-paid arrangements.\n\nThe pricing and cancellation rules can differ.\n\nSee the CFPB's private mortgage insurance guide.\nFHA mortgage insurance\nFederal Housing Administration mortgages generally involve an upfront mortgage insurance premium and ongoing annual mortgage insurance collected through monthly installments.\n\nHUD publishes a standard upfront premium of 1.75% of the base loan amount for most FHA forward mortgage programs.\n\nFor a hypothetical $300,000 base FHA loan, that would represent $5,250 in upfront mortgage insurance.\n\nIf financed into the mortgage, it increases the loan principal and the associated borrowing expenses.\n\nAnnual mortgage insurance depends on the applicable loan characteristics and program rules.\n\nSee HUD's FHA mortgage insurance premium structure.\nVA home loan arrangements\nEligible VA-backed purchase loans do not require ordinary monthly PMI.\n\nHowever, an applicable VA funding fee may be required unless the borrower qualifies for an exemption.\n\nVA financing does not eliminate the need for appropriate homeowners insurance.\n\nSee the Department of Veterans Affairs home purchase loan guide.\nUSDA loan arrangements\nEligible USDA-guaranteed mortgages can involve guarantee fees and ongoing annual charges.\n\nBorrowers should confirm the specific program terms rather than treating USDA charges as conventional PMI."
+          }
+        ]
+      },
+      {
+        "id": "when-can-mortgage-insurance-be-canceled",
+        "title": "When can mortgage insurance be canceled?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "For many conventional mortgages covered by the applicable federal PMI cancellation requirements, borrowers can request cancellation when the mortgage reaches 80% of the property's original value.\n\nSeveral conditions can apply.\n\nThese include a written request, acceptable payment history, current payments, confirmation concerning junior liens and evidence that the property's value has not declined where required.\n\nAutomatic termination generally occurs when the scheduled principal balance reaches 78% of the original property value, provided the borrower is current.\n\nA separate midpoint termination protection also applies to eligible mortgages.\n\nFor a standard 30-year mortgage, the midpoint occurs after 15 years.\n\nThe original property value generally refers to the applicable original purchase or appraisal value under the relevant rules, rather than automatically using today's higher market value.\n\nSee the CFPB's PMI cancellation guidance.\nMortgage insurance cancellation example\nAssume a home's original value is $350,000."
+          },
+          {
+            "caption": "When can mortgage insurance be canceled?",
+            "rows": [
+              [
+                "Cancellation-related metric",
+                "Amount"
+              ],
+              [
+                "Original property value",
+                "$350,000"
+              ],
+              [
+                "80% balance threshold",
+                "$280,000"
+              ],
+              [
+                "78% scheduled balance threshold",
+                "$273,000"
+              ],
+              [
+                "Illustrative monthly PMI",
+                "$157.50"
+              ],
+              [
+                "Annual savings after cancellation",
+                "$1,890"
+              ]
+            ]
+          },
+          {
+            "markdown": "Reaching the 80% threshold does not automatically establish that the borrower satisfies every cancellation requirement.\n\nBorrowers should contact their servicer and review the original mortgage insurance disclosures.\n\nFHA mortgage insurance follows different rules.\n\nFor FHA loans with case numbers assigned on or after June 3, 2013, HUD generally applies an 11-year maximum premium period when the original loan-to-value ratio is 90% or below, subject to the loan term. Above 90%, annual premiums generally continue for the loan term or 30 years, whichever is shorter.\n\nSee HUD's FHA mortgage insurance duration guidance."
+          }
+        ]
+      },
+      {
+        "id": "what-homeowners-insurance-typically-covers",
+        "title": "What homeowners insurance typically covers",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A homeowners insurance policy may include several categories of protection.\nDwelling coverage\nHelps repair or rebuild the insured structure following covered damage.\nPersonal property coverage\nHelps cover eligible losses involving belongings such as furniture, clothing and electronics.\nPersonal liability coverage\nMay provide protection when the homeowner becomes legally responsible for covered injuries or property damage.\nAdditional living expenses\nMay help pay certain extra living expenses if an insured event makes the property temporarily uninhabitable.\n\nThe actual protection depends on the policy.\n\nStandard homeowners insurance generally excludes flood and earthquake damage. Separate insurance or endorsements may be necessary.\n\nHomeowners should examine coverage limits, deductibles, exclusions and replacement-cost provisions before choosing a policy."
+          }
+        ]
+      },
+      {
+        "id": "how-escrow-affects-insurance-payments",
+        "title": "How escrow affects insurance payments",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Many mortgage lenders collect money for homeowners insurance and property taxes through an escrow account.\n\nInstead of paying the annual insurance premium directly, the homeowner contributes toward the expense through regular mortgage payments.\n\nThe servicer then pays the relevant insurance and tax bills when due.\n\nEscrow is a payment mechanism, not an additional insurance product.\n\nFor example, an annual homeowners insurance premium of $1,800 corresponds to $150 monthly in a simplified escrow estimate.\n\nIf the annual premium increases to $2,160, the equivalent monthly amount becomes $180.\n\nYour fixed mortgage principal and interest may remain unchanged while the total payment rises because of the insurance increase.\n\nActual escrow payments can also reflect shortages, adjustments and permitted reserves.\n\nSee the CFPB's escrow account explanation."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-insurance-vs-mortgage-protection-insurance",
+        "title": "Mortgage insurance vs mortgage protection insurance",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Mortgage protection insurance is another term borrowers may encounter.\n\nIt should not be confused with conventional PMI.\n\nDepending on the product, mortgage protection insurance may provide benefits following specified events such as the death of an insured borrower.\n\nSome products offer other limited protections under their policy terms.\n\nConventional mortgage insurance primarily protects the lender against credit losses.\n\nBefore purchasing mortgage protection insurance, compare its benefits, exclusions and beneficiaries with any existing life or disability insurance coverage."
+          }
+        ]
+      },
+      {
+        "id": "how-to-reduce-your-insurance-expenses",
+        "title": "How to reduce your insurance expenses",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "For conventional mortgage insurance, investigate the applicable cancellation requirements once your outstanding balance approaches the relevant threshold.\n\nYou may also want to compare different mortgage offers before purchasing a home, including their mortgage insurance arrangements and upfront costs.\n\nFor homeowners insurance, request comparable quotations from licensed insurers.\n\nCompare policies using equivalent dwelling coverage, deductibles and liability protection.\n\nA lower premium is not necessarily better if the policy provides materially less coverage.\n\nAlso verify whether bundling arrangements, property improvements or other documented discounts are available.\n\nAvoid eliminating essential property coverage simply to reduce your monthly expenses."
+          }
+        ]
+      },
+      {
+        "id": "calculation-methodology",
+        "title": "How we calculated these comparisons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The mortgage payment examples use standard fixed-rate monthly amortization.\n\nThe mortgage insurance examples use explicitly stated hypothetical premiums calculated from original loan principal.\n\nHomeowners insurance and property taxes are user-entered estimates rather than national averages.\n\nThe cancellation thresholds are based on official consumer guidance, with separate treatment for conventional and FHA financing.\n\nWe have not obtained personalized insurance quotations or assessed individual mortgage eligibility."
+          },
+          {
+            "markdown": "### Official sources\n\n- [CFPB mortgage insurance guide](https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/)\n- [NAIC homeowners insurance guidance](https://content.naic.org/consumer/homeowners-insurance)\n- [CFPB cancellation requirements](https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/)\n- [HUD single-family housing policy handbook](https://www.hud.gov/program_offices/housing/sfh/handbook_4000-1)\n- [VA purchase loans](https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/)\n- [CFPB payment breakdown](https://www.consumerfinance.gov/owning-a-home/loan-estimate/)"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do I need both mortgage insurance and homeowners insurance?",
+        "answer": {
+          "text": "You may need both. Mortgage insurance depends on your mortgage program and financing arrangement, while homeowners insurance is generally required by mortgage lenders to protect the property securing the loan."
+        }
+      },
+      {
+        "question": "Can I cancel homeowners insurance after reaching 20% equity?",
+        "answer": {
+          "text": "Reaching 20% equity may make some borrowers eligible to request conventional PMI cancellation. It does not eliminate the lender's property insurance requirements or the financial risks associated with owning a home."
+        }
+      },
+      {
+        "question": "Is mortgage insurance included in homeowners insurance?",
+        "answer": {
+          "text": "No. They are separate products with different purposes. Both expenses may appear within your overall monthly mortgage payment, but they provide different protections."
+        }
+      }
+    ],
+    "verdict": [
+      {
+        "text": "Mortgage insurance is a financing-related expense that primarily protects the lender. Homeowners insurance protects against covered property damage and other insured risks."
+      },
+      {
+        "text": "Borrowers should budget for both where required and understand how their mortgage program affects insurance expenses."
+      },
+      {
+        "text": "Review your Loan Estimate, insurance quotations and mortgage insurance disclosures before purchasing a home."
+      },
+      {
+        "text": "Once you become eligible to remove conventional PMI, confirm the applicable requirements with your servicer. Continue maintaining appropriate homeowners insurance regardless of your mortgage balance."
+      }
+    ],
+    "references": [
+      {
+        "claim": "Mortgage insurance purpose and requirements",
+        "title": "CFPB mortgage insurance guide",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/"
+      },
+      {
+        "claim": "Homeowners insurance coverage",
+        "title": "NAIC homeowners insurance guidance",
+        "url": "https://content.naic.org/consumer/homeowners-insurance"
+      },
+      {
+        "claim": "Conventional PMI cancellation",
+        "title": "CFPB cancellation requirements",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/"
+      },
+      {
+        "claim": "FHA premiums and duration",
+        "title": "HUD single-family housing policy handbook",
+        "url": "https://www.hud.gov/program_offices/housing/sfh/handbook_4000-1"
+      },
+      {
+        "claim": "VA loan insurance requirements",
+        "title": "VA purchase loans",
+        "url": "https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/"
+      },
+      {
+        "claim": "Escrow and total monthly payments",
+        "title": "CFPB payment breakdown",
+        "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+      }
+    ]
+  },
+  {
+    "slug": "credit-union-vs-bank-mortgage",
+    "path": "/credit-union-vs-bank-mortgage/",
+    "title": "Credit Union vs Bank Mortgage: Which Is Better for Buying a Home?",
+    "seoTitle": "Credit Union vs Bank Mortgage: Rates, Fees & Benefits",
+    "description": "Compare credit union and bank mortgages on interest rates, closing costs, membership requirements, loan options and long-term borrowing expenses.",
+    "intro": "A difference of just 0.25 percentage points in your mortgage interest rate could save you more than $17,000 in scheduled interest on a $300,000, 30-year mortgage.\n\nThat makes comparing lenders worthwhile, even if you already have a good relationship with your bank or credit union.\n\nCredit unions are member-owned, not-for-profit financial institutions. Banks generally operate under different ownership and commercial structures.\n\nBoth can offer competitive mortgages, but their rates, fees, membership requirements and available financing programs can differ.\n\nThe better mortgage is not determined by the institution's ownership structure alone. It depends on the actual financing terms you receive and whether the lender can meet your borrowing requirements.",
+    "quickAnswer": [
+      {
+        "text": "Credit unions are worth considering for competitive mortgage pricing and member-focused services. Banks may offer attractive loan programs, established digital platforms and relationship benefits. Compare written Loan Estimates from both before choosing."
+      }
+    ],
+    "matrix": [
+      [
+        "Feature",
+        "Credit union mortgage",
+        "Bank mortgage"
+      ],
+      [
+        "Ownership",
+        "Member-owned financial cooperative",
+        "Typically shareholder-owned or privately owned; structures vary"
+      ],
+      [
+        "Membership requirement",
+        "Generally required",
+        "Credit union membership not required"
+      ],
+      [
+        "Mortgage interest rates",
+        "Potentially competitive",
+        "Potentially competitive"
+      ],
+      [
+        "Closing costs",
+        "Depend on lender and loan",
+        "Depend on lender and loan"
+      ],
+      [
+        "Mortgage programs",
+        "Institution-specific",
+        "Institution-specific"
+      ],
+      [
+        "Relationship benefits",
+        "Member-specific offers may apply",
+        "Customer relationship offers may apply"
+      ],
+      [
+        "Online mortgage tools",
+        "Depend on institution",
+        "Depend on institution"
+      ],
+      [
+        "Geographic availability",
+        "May be limited",
+        "May be local, regional or national"
+      ],
+      [
+        "Loan servicing",
+        "May retain or transfer servicing",
+        "May retain or transfer servicing"
+      ],
+      [
+        "Approval requirements",
+        "Depend on loan program and underwriting",
+        "Depend on loan program and underwriting"
+      ]
+    ],
+    "scorecard": [
+      [
+        "Membership accessibility",
+        "Banks"
+      ],
+      [
+        "Member-owned operating structure",
+        "Credit unions"
+      ],
+      [
+        "Lowest mortgage interest rate",
+        "Depends on actual offers"
+      ],
+      [
+        "Lowest closing costs",
+        "Depends on actual offers"
+      ],
+      [
+        "Mortgage program availability",
+        "Depends on institution"
+      ],
+      [
+        "Digital application experience",
+        "Requires individual evaluation"
+      ],
+      [
+        "Customer service",
+        "Requires individual evaluation"
+      ],
+      [
+        "Mortgage approval likelihood",
+        "Depends on underwriting and borrower circumstances"
+      ],
+      [
+        "Overall financial value",
+        "Determined by comparable written offers"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "when-to-consider-each-option",
+        "title": "When to consider each option",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Consider a credit union mortgage if:\n- You qualify for membership.\n- The credit union provides competitive written financing terms.\n- You value its member services and communication arrangements.\n- It offers a suitable mortgage program for your circumstances.\n- Its closing timeline fits your home purchase requirements.\nConsider a bank mortgage if:\n- You want access to a particular bank's mortgage programs.\n- You qualify for documented relationship benefits.\n- The bank provides competitive rates and closing costs.\n- Its application and servicing arrangements suit your preferences.\n- It can accommodate your property type and borrowing requirements.\nYou do not need to restrict your mortgage search to one institution type."
+          }
+        ]
+      },
+      {
+        "id": "credit-union-mortgage-pros-and-cons",
+        "title": "Credit union mortgage pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n- Member-owned financial institution structure.\n- Potentially competitive mortgage rates and fees.\n- Possible member-specific financing programs.\n- May provide access to locally focused lending services.\n- Existing membership relationships may simplify some administrative processes.\n### Cons\n- Membership eligibility requirements apply.\n- Mortgage availability and geographic coverage can vary.\n- Some institutions offer relatively few loan programs.\n- Digital application capabilities vary.\n- A competitive rate is not guaranteed."
+          }
+        ]
+      },
+      {
+        "id": "bank-mortgage-pros-and-cons",
+        "title": "Bank mortgage pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n- No credit union membership requirement.\n- Some banks provide extensive mortgage product selections.\n- Potential relationship benefits for qualifying customers.\n- Established application and servicing infrastructure at some institutions.\n- May integrate conveniently with existing banking arrangements.\n### Cons\n- Mortgage fees and rates vary considerably.\n- Existing banking relationships do not guarantee better pricing.\n- Some attractive offers require additional eligibility conditions.\n- Service quality and closing timelines depend on the lender.\n- A large institution is not necessarily more suitable for every borrower."
+          }
+        ]
+      },
+      {
+        "id": "what-is-a-credit-union-mortgage",
+        "title": "What is a credit union mortgage?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A credit union mortgage is a home loan provided through a credit union.\n\nThe National Credit Union Administration describes credit unions as financial cooperatives owned and controlled by their members.\n\nTheir purpose is to provide financial services to members rather than generate profits for external shareholders.\n\nHowever, credit unions still need to earn sufficient revenue to cover operating expenses, manage lending risks and maintain financial stability.\n\nTheir organizational structure does not mean their mortgages are always inexpensive.\n\nA credit union must still evaluate whether a borrower qualifies for the proposed financing arrangement.\n\nSee the NCUA's explanation of credit union structure."
+          }
+        ]
+      },
+      {
+        "id": "what-is-a-bank-mortgage",
+        "title": "What is a bank mortgage?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A bank mortgage is a home loan originated through a banking institution.\n\nBanks may offer conventional mortgages, government-backed loans, jumbo mortgages and other financing products, depending on their lending activities.\n\nSome operate nationally, while others primarily serve particular regions or communities.\n\nBanks may also provide mortgage offers linked to existing customer relationships.\n\nFor example, an eligible customer might receive a lender credit or another documented financing benefit through a specific program.\n\nBorrowers should verify whether such benefits require maintaining particular account balances or purchasing additional services.\n\nThe complete financial arrangement matters more than the advertised discount alone."
+          }
+        ]
+      },
+      {
+        "id": "are-credit-union-mortgages-cheaper-than-bank-mortgages",
+        "title": "Are credit union mortgages cheaper than bank mortgages?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Credit unions can offer competitive mortgage financing, but their ownership structure does not establish which lender will provide the lowest overall borrowing expenses.\n\nMortgage pricing depends on several factors, including:\n- Borrower credit profile.\n- Loan amount.\n- Down payment.\n- Loan program.\n- Property characteristics.\n- Market conditions.\n- Interest rate lock.\n- Discount points and financing charges.\nTwo credit unions may provide substantially different mortgage offers to the same borrower.\n\nThe same applies to two banks.\n\nThe Consumer Financial Protection Bureau encourages prospective borrowers to compare multiple mortgage offers instead of relying on a single lender.\n\nSee the CFPB's mortgage shopping guidance."
+          }
+        ]
+      },
+      {
+        "id": "credit-union-vs-bank-mortgage-rate-comparison",
+        "title": "Credit union vs bank mortgage rate comparison",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Consider a hypothetical $300,000 fixed-rate mortgage with a 30-year repayment term.\n\nAssume a credit union offers a 6% interest rate, while a bank offers 6.25%.\n\nFor this first example, assume both charge $4,000 in comparable upfront financing expenses."
+          },
+          {
+            "caption": "Credit union vs bank mortgage rate comparison",
+            "rows": [
+              [
+                "Mortgage detail",
+                "Credit union",
+                "Bank"
+              ],
+              [
+                "Loan amount",
+                "$300,000",
+                "$300,000"
+              ],
+              [
+                "Interest rate",
+                "6.00%",
+                "6.25%"
+              ],
+              [
+                "Loan term",
+                "30 years",
+                "30 years"
+              ],
+              [
+                "Monthly principal and interest",
+                "$1,798.65",
+                "$1,847.15"
+              ],
+              [
+                "Total scheduled interest",
+                "$347,514.57",
+                "$364,974.58"
+              ],
+              [
+                "Assumed upfront financing expenses",
+                "$4,000",
+                "$4,000"
+              ],
+              [
+                "Full-term modeled borrowing cost",
+                "$351,514.57",
+                "$368,974.58"
+              ]
+            ]
+          },
+          {
+            "markdown": "Under these assumptions, the credit union mortgage costs approximately $48.50 less per month.\n\nThe difference in scheduled interest over the full term is approximately $17,460.\n\nThese rates are hypothetical and should not be interpreted as current credit union or bank mortgage rates.\n\nA bank could just as easily provide the lower-rate offer."
+          }
+        ]
+      },
+      {
+        "id": "credit-union-vs-bank-mortgage-calculator",
+        "title": "Credit union vs bank mortgage calculator",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Use our interactive mortgage comparison calculator to evaluate written offers from either institution.\n\nEnter:\n- Home purchase price.\n- Down payment.\n- Interest rate for each offer.\n- Repayment term.\n- Discount points.\n- Borrower-paid financing fees.\n- Lender credits.\n- Monthly mortgage insurance, where applicable.\n- Expected loan holding period.\nThe calculator estimates monthly payments, total scheduled interest, upfront expenses, outstanding balances and borrowing costs during the selected period.\n\nIt also allows borrowers to compare the impact of paying higher upfront fees to obtain a lower interest rate.\n\nUse actual Loan Estimates wherever possible."
+          }
+        ]
+      },
+      {
+        "id": "when-a-lower-mortgage-rate-is-not-the-cheaper-option",
+        "title": "When a lower mortgage rate is not the cheaper option",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Suppose the credit union's 6% offer requires $9,000 in upfront financing charges, while the bank's 6.25% offer requires only $2,000.\n\nThe lower credit union rate remains attractive over the full repayment period. However, its upfront expenses are $7,000 higher."
+          },
+          {
+            "caption": "When a lower mortgage rate is not the cheaper option",
+            "rows": [
+              [
+                "Five-year comparison",
+                "Credit union",
+                "Bank"
+              ],
+              [
+                "Monthly principal and interest",
+                "$1,798.65",
+                "$1,847.15"
+              ],
+              [
+                "Interest paid after 60 payments",
+                "$87,082.16",
+                "$90,840.82"
+              ],
+              [
+                "Upfront financing charges",
+                "$9,000",
+                "$2,000"
+              ],
+              [
+                "Modeled five-year borrowing cost",
+                "$96,082.16",
+                "$92,840.82"
+              ],
+              [
+                "Remaining mortgage balance",
+                "$279,163.07",
+                "$280,011.72The bank mortgage produces approximately $3,241 less in modeled borrowing costs over the first five years."
+              ]
+            ]
+          },
+          {
+            "markdown": "The reason is that the credit union's lower interest rate has not yet generated enough interest savings to recover its larger upfront charges.\n\nThis example demonstrates why choosing the lowest advertised rate is not always financially advantageous.\n\nRead our mortgage APR vs interest rate comparison for further information."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-closing-costs",
+        "title": "Mortgage closing costs",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Both banks and credit unions can charge expenses associated with originating and completing a mortgage.\n\nThese may include origination charges, discount points, appraisal expenses and settlement-related services.\n\nNot every closing expense is controlled by the lender.\n\nProperty taxes, homeowners insurance, prepaid expenses and escrow deposits also affect the amount required at closing.\n\nWhen comparing lenders, focus on comparable costs and identify which expenses differ because of the financing offer.\n\nA lender quoting lower property taxes does not necessarily provide a better mortgage.\n\nThe taxes may simply have been estimated differently.\n\nSee the CFPB Loan Estimate comparison guide for details about reviewing comparable mortgage costs."
+          }
+        ]
+      },
+      {
+        "id": "credit-union-membership-requirements",
+        "title": "Credit union membership requirements",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Unlike banks, credit unions generally serve people who qualify within an established field of membership.\n\nEligibility can be based on employment, geographic location, family relationships, organizational affiliation or other permitted criteria.\n\nSome credit unions have relatively broad membership arrangements.\n\nOthers primarily serve particular communities or employers.\n\nBefore applying for a mortgage, establish whether you qualify for membership and whether additional requirements apply to the specific loan program.\n\nAlso confirm whether you must maintain a membership account during the mortgage relationship.\n\nDo not assume that every credit union is available to every US borrower."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-loan-programs-and-flexibility",
+        "title": "Mortgage loan programs and flexibility",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Some institutions offer a broad range of mortgage products, while others concentrate on a smaller selection.\n\nDepending on the lender, available financing may include:\n- Conventional fixed-rate mortgages.\n- Adjustable-rate mortgages.\n- FHA loans.\n- VA loans.\n- USDA loans.\n- Jumbo mortgages.\n- First-time homebuyer programs.\n- Portfolio mortgage products.\nA portfolio mortgage is generally retained by the originating institution rather than immediately sold into the secondary mortgage market.\n\nSome banks and credit unions offer portfolio financing with institution-specific requirements.\n\nHowever, retaining a mortgage does not automatically mean the lender will approve borrowers who do not satisfy ordinary underwriting standards.\n\nAsk which programs are available and what documentation each requires."
+          }
+        ]
+      },
+      {
+        "id": "are-credit-unions-better-for-borrowers-with-imperfect-credit",
+        "title": "Are credit unions better for borrowers with imperfect credit?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Not necessarily.\n\nA credit union may offer a mortgage program that fits a particular borrower's circumstances, but its member-owned structure does not guarantee more flexible underwriting.\n\nBanks may also provide financing programs designed for borrowers with different credit profiles and financial circumstances.\n\nApproval can depend on income documentation, existing debt, credit history, property characteristics and the selected mortgage program.\n\nBorrowers should request information about available loan options rather than assume one type of institution will be more willing to approve their application.\n\nAn initial prequalification or preapproval does not guarantee final mortgage approval."
+          }
+        ]
+      },
+      {
+        "id": "customer-service-and-mortgage-processing",
+        "title": "Customer service and mortgage processing",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A smaller financial institution may provide a more direct relationship with a mortgage professional.\n\nA larger institution may offer extensive digital application tools and specialized processing teams.\n\nNeither characteristic guarantees better service.\n\nEvaluate practical matters such as:\n- How quickly the lender responds to questions.\n- Whether the application requirements are clearly explained.\n- Who handles communication during underwriting.\n- Whether documents can be submitted securely.\n- How mortgage rate locks are managed.\n- Whether the lender can meet the expected closing date.\nWe have not independently measured customer satisfaction or processing times across banks and credit unions."
+          }
+        ]
+      },
+      {
+        "id": "what-happens-after-your-mortgage-closes",
+        "title": "What happens after your mortgage closes?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The institution originating your mortgage may not necessarily continue servicing the loan.\n\nMortgage servicing involves collecting payments, maintaining applicable escrow accounts and administering the mortgage.\n\nBoth banks and credit unions may retain or transfer servicing rights.\n\nIf servicing changes, you may need to send future payments to a different company.\n\nThat does not ordinarily change the contractual fixed interest rate or other agreed loan terms.\n\nHowever, communication processes and online account access may change.\n\nAsk your lender about its servicing arrangements before closing if maintaining a particular institutional relationship is important to you."
+          }
+        ]
+      },
+      {
+        "id": "does-deposit-insurance-affect-mortgage-quality",
+        "title": "Does deposit insurance affect mortgage quality?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Credit unions and banks may provide deposit insurance through different federal insurance arrangements.\n\nFederally insured credit unions generally receive account protection through the National Credit Union Share Insurance Fund. Eligible deposits at FDIC-insured banks receive applicable FDIC coverage.\n\nThis protection relates to deposit accounts and institutional failure.\n\nIt does not establish that one institution offers a cheaper mortgage or protect borrowers against their mortgage repayment obligations.\n\nBorrowers should evaluate their savings arrangements and mortgage offers separately."
+          }
+        ]
+      },
+      {
+        "id": "how-to-compare-credit-union-and-bank-loan-estimates",
+        "title": "How to compare credit union and bank Loan Estimates",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Request written offers based on equivalent loan amounts, repayment periods, property information and financing objectives.\n\nIdeally, obtain the offers within a similar timeframe because mortgage rates can change.\n\nReview the following items carefully.\nInterest rate and APR\nThe contractual interest rate determines the scheduled principal and interest payment. APR incorporates applicable financing charges into an annualized borrowing-cost measure.\nMonthly payment\nReview principal, interest, mortgage insurance and applicable escrow expenses separately.\nOrigination charges and discount points\nDetermine whether a lower interest rate requires additional upfront spending.\nLender credits\nConfirm how the credit affects upfront expenses and whether it comes with a different interest rate.\nCash to close\nEstablish the total funds required to complete the transaction.\nExpected holding-period costs\nCompare borrowing expenses over the period you realistically expect to retain the mortgage.\n\nFor additional information, use the CFPB Loan Estimate explainer."
+          }
+        ]
+      },
+      {
+        "id": "questions-to-ask-both-lenders",
+        "title": "Questions to ask both lenders",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Before selecting either institution, request information about:\n- The exact mortgage program and eligibility requirements.\n- The available interest rate and rate-lock period.\n- Itemized origination charges and other financing expenses.\n- Mortgage insurance requirements.\n- Required down payment and cash to close.\n- Processing and closing timelines.\n- Servicing arrangements after closing.\nAsk whether any quoted benefit depends on opening another account, maintaining a particular balance or satisfying other conditions.\n\nCompare those requirements as part of the overall financial arrangement."
+          }
+        ]
+      },
+      {
+        "id": "calculation-methodology",
+        "title": "How we compared credit union and bank mortgages",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Our comparison uses official NCUA information about credit union structure and CFPB guidance on mortgage shopping and Loan Estimates.\n\nAll numerical scenarios use hypothetical fixed-rate mortgages and clearly identified financing expenses.\n\nCalculations use standard monthly amortization with full numerical precision before displaying rounded monetary amounts.\n\nWe have not obtained individual bank or credit union mortgage quotations, tested customer service or evaluated borrower-specific eligibility.\n\nThe examples demonstrate financial trade-offs rather than establish current market rates."
+          },
+          {
+            "markdown": "### Official sources\n\n- [NCUA credit union guidance](https://mycreditunion.gov/about-credit-unions)\n- [CFPB mortgage lender shopping guidance](https://www.consumerfinance.gov/owning-a-home/explore/choose-lenders/)\n- [CFPB Loan Estimate comparison](https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/)\n- [CFPB Loan Estimate explainer](https://www.consumerfinance.gov/owning-a-home/loan-estimate/)"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is it better to get a mortgage from a credit union or a bank?",
+        "answer": {
+          "text": "A credit union may offer competitive rates and member-focused services, while a bank may provide attractive mortgage programs or relationship benefits. The better choice depends on your actual Loan Estimates, eligibility, financing expenses and service requirements."
+        }
+      },
+      {
+        "question": "Do credit unions offer lower mortgage interest rates?",
+        "answer": {
+          "text": "Some credit unions offer competitive rates, but their rates are not always lower than those available through banks. Compare written offers for equivalent loan amounts, terms and borrower circumstances."
+        }
+      },
+      {
+        "question": "Do I need to be a credit union member to get a mortgage?",
+        "answer": {
+          "text": "Credit union membership is generally required, although the timing and specific eligibility requirements depend on the institution. Contact the credit union to establish whether you qualify and what membership arrangements apply."
+        }
+      }
+    ],
+    "verdict": [
+      {
+        "text": "Credit unions are a valuable option when shopping for a mortgage, particularly if you qualify for membership and receive attractive financing terms."
+      },
+      {
+        "text": "Banks remain equally important to evaluate because they may provide competitive rates, suitable loan programs or useful relationship benefits."
+      },
+      {
+        "text": "Request multiple comparable Loan Estimates, calculate the cost of each mortgage over your expected holding period and verify the lender's ability to meet your requirements."
+      },
+      {
+        "text": "A mortgage should be selected based on its documented financial terms and suitability rather than the institution's ownership structure alone."
+      }
+    ],
+    "references": [
+      {
+        "claim": "Credit union ownership and membership",
+        "title": "NCUA credit union guidance",
+        "url": "https://mycreditunion.gov/about-credit-unions"
+      },
+      {
+        "claim": "Choosing which lenders to contact",
+        "title": "CFPB mortgage lender shopping guidance",
+        "url": "https://www.consumerfinance.gov/owning-a-home/explore/choose-lenders/"
+      },
+      {
+        "claim": "Closing costs and lender credits",
+        "title": "CFPB Loan Estimate comparison",
+        "url": "https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/"
+      },
+      {
+        "claim": "Loan Estimate components",
+        "title": "CFPB Loan Estimate explainer",
+        "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+      }
+    ]
+  },
+  {
+    "slug": "home-equity-loan-vs-second-mortgage",
+    "path": "/home-equity-loan-vs-second-mortgage/",
+    "title": "Home Equity Loan vs Second Mortgage: Are They the Same Thing?",
+    "seoTitle": "Home Equity Loan vs Second Mortgage: Key Differences",
+    "description": "Understand the difference between home equity loans and second mortgages. Compare HELOCs, borrowing costs, monthly payments and home equity risks.",
+    "intro": "Suppose your home is worth $400,000 and you still owe $250,000 on your mortgage.\n\nYou have approximately $150,000 in home equity, and you are considering borrowing $50,000 to renovate your property.\n\nYour lender might offer a home equity loan or describe the proposed financing as a second mortgage.\n\nDespite the different terminology, these descriptions can refer to the same borrowing arrangement.\n\nA home equity loan is a specific type of loan secured against your property. A second mortgage describes an additional mortgage that generally ranks behind an existing first mortgage.\n\nUnderstanding this distinction can help you compare home equity loans, home equity lines of credit and other financing alternatives without confusing the underlying loan structure.",
+    "quickAnswer": [
+      {
+        "text": "A home equity loan is commonly a second mortgage when you already have a first mortgage. However, second mortgages also include other arrangements, such as home equity lines of credit. The terms are related but not interchangeable in every situation."
+      }
+    ],
+    "matrix": [
+      [
+        "Feature",
+        "Home equity loan",
+        "Second mortgage"
+      ],
+      [
+        "What the term describes",
+        "A specific borrowing product",
+        "The position of a mortgage lien"
+      ],
+      [
+        "Secured against property",
+        "Yes",
+        "Yes"
+      ],
+      [
+        "Requires an existing first mortgage",
+        "Not necessarily",
+        "Generally yes"
+      ],
+      [
+        "Funds received",
+        "Usually a lump sum",
+        "Depends on the product"
+      ],
+      [
+        "Interest rate",
+        "Often fixed",
+        "Fixed or adjustable"
+      ],
+      [
+        "Repayment structure",
+        "Generally scheduled installments",
+        "Depends on the product"
+      ],
+      [
+        "Can include a HELOC",
+        "No, they are different products",
+        "Yes"
+      ],
+      [
+        "Existing first mortgage",
+        "Usually remains unchanged",
+        "Remains outstanding"
+      ],
+      [
+        "Foreclosure risk",
+        "Yes",
+        "Yes"
+      ]
+    ],
+    "scorecard": [
+      [
+        "Finance a project with a known total cost",
+        "Fixed-rate home equity loan"
+      ],
+      [
+        "Borrow gradually as expenses arise",
+        "HELOC"
+      ],
+      [
+        "Preserve an attractive existing first mortgage rate",
+        "Separate home equity loan or HELOC"
+      ],
+      [
+        "Replace the existing mortgage and access additional cash",
+        "Cash-out refinance"
+      ],
+      [
+        "Avoid using the home as collateral",
+        "Unsecured financing alternatives"
+      ],
+      [
+        "Obtain funds without taking on additional debt",
+        "Available savings or delaying the expense"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "what-is-a-home-equity-loan",
+        "title": "What is a home equity loan?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A home equity loan allows homeowners to borrow money against the equity accumulated in their property.\n\nThe borrower generally receives the funds as a lump sum and repays the loan through scheduled installments.\n\nMany home equity loans have fixed interest rates, which can make their principal and interest payments relatively predictable.\n\nFor example, a homeowner might borrow $50,000 to complete a substantial kitchen renovation.\n\nRather than replacing an existing first mortgage, the homeowner takes out a separate loan secured against the same property.\n\nThe borrower must then maintain both sets of repayment obligations.\n\nSee the [Consumer Financial Protection Bureau's home equity loan explanation](https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/).\n\nA home equity loan is secured debt. Failing to repay it could put the property at risk of foreclosure."
+          }
+        ]
+      },
+      {
+        "id": "what-is-a-second-mortgage",
+        "title": "What is a second mortgage?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A second mortgage is an additional loan secured against a property that already has another mortgage.\n\nThe word second generally refers to the mortgage's lien priority.\n\nIf the property is sold through a foreclosure process to satisfy secured debts, a second mortgage generally ranks behind the first mortgage, subject to applicable legal rules and other claims.\n\nThe second mortgage lender may therefore face greater financial risk if the property is insufficient to repay both loans.\n\nThat is one reason second mortgage interest rates can be higher than first mortgage rates.\n\nCommon examples of second mortgages include:\n- Closed-end home equity loans.\n- Home equity lines of credit.\n- Piggyback mortgages used alongside first mortgages.\nSee the [CFPB's second mortgage and junior-lien guidance](https://www.consumerfinance.gov/ask-cfpb/what-is-a-second-mortgage-loan-or-junior-lien-en-105/)."
+          }
+        ]
+      },
+      {
+        "id": "can-you-have-a-home-equity-loan-without-a-first-mortgage",
+        "title": "Can you have a home equity loan without a first mortgage?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Yes.\n\nA homeowner who has fully repaid an original mortgage may still qualify for a loan secured against their property.\n\nFor example, someone owning a $300,000 property outright might borrow $40,000 through a home equity loan.\n\nBecause no existing first mortgage is outstanding, the new loan may occupy the first-lien position.\n\nIt remains a home equity loan, but it is not necessarily a second mortgage.\n\nThis example demonstrates why the two terms should not always be used interchangeably."
+          }
+        ]
+      },
+      {
+        "id": "home-equity-loan-pros-and-cons",
+        "title": "Home equity loan pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n- Provides a lump sum for a known expense.\n- Fixed-rate options can offer predictable payments.\n- May preserve an existing first mortgage's interest rate.\n- Provides access to accumulated home equity.\n- Defined repayment term helps establish a repayment schedule.\n### Cons\n- Uses your home as collateral.\n- Creates another repayment obligation."
+          }
+        ]
+      },
+      {
+        "id": "home-equity-loan-or-heloc",
+        "title": "Home equity loan or HELOC?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A home equity loan generally disburses the full amount at closing. An often fixed rate and scheduled installments can suit a project with a known budget. A HELOC lets you draw funds as expenses arise. Review the index, margin, rate caps and draw and repayment periods. Payments can increase when a variable rate rises or when principal repayment begins.\n\nA [cash-out refinance](/mortgages/refinance-calculator/) pays off the original mortgage with a larger new loan. Compare fees and the interest cost of refinancing the full existing balance, especially if your first mortgage has a favorable rate."
+          }
+        ]
+      },
+      {
+        "id": "equity-and-repayment",
+        "title": "Home equity, combined loan-to-value and repayment",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A $400,000 home with a $250,000 first mortgage has $150,000 in equity before fees. Adding a $50,000 home equity loan would bring total secured balances to $300,000 and combined loan-to-value to 75%. A $50,000 fixed loan at an illustrative 8% for 15 years would add about $477.83 per month in principal and interest. Your first mortgage payment also remains due.\n\nCompare the new payment and upfront fees with the amount you need. The borrowing limit shown by the calculator is an assumption. A lender can apply different valuation, credit and income requirements."
+          }
+        ]
+      },
+      {
+        "id": "calculation-methodology",
+        "title": "Calculation methodology and sources",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The example divides the combined principal by the estimated property value to calculate combined loan-to-value. Monthly payments use standard fixed-rate amortization. The example assumes upfront fees are paid separately.\n\n- [CFPB home equity loan explanation](https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/)\n- [CFPB second mortgage guidance](https://www.consumerfinance.gov/ask-cfpb/what-is-a-second-mortgage-loan-or-junior-lien-en-105/)\n- [CFPB home equity line of credit guidance](https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/)"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is a home equity loan always a second mortgage?",
+        "answer": {
+          "text": "A home equity loan usually takes second lien position if a first mortgage is outstanding. When the home is owned outright, the home equity loan can take first lien position."
+        }
+      },
+      {
+        "question": "Can a HELOC be a second mortgage?",
+        "answer": {
+          "text": "Yes. A HELOC secured by a home with an existing first mortgage commonly takes second lien position. Its repayment terms and access to funds differ from a lump-sum loan."
+        }
+      },
+      {
+        "question": "What happens if I cannot repay a second mortgage?",
+        "answer": {
+          "text": "The lender may be able to foreclose on the property, subject to applicable law and loan terms. The senior lien generally gets paid first from sale proceeds. Contact your servicer early if you are struggling with payments."
+        }
+      }
+    ],
+    "verdict": [
+      {
+        "text": "Compare the borrowing products your lender actually offers. A fixed home equity loan can suit a known cost, while a HELOC can help with expenses spread over time. Check payments, total borrowing costs and how much of your home’s value you are pledging before taking on a junior lien."
+      }
+    ],
+    "references": [
+      {
+        "claim": "Home equity loan structure",
+        "title": "CFPB home equity loan explanation",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/"
+      },
+      {
+        "claim": "Junior liens and second mortgages",
+        "title": "CFPB second mortgage guidance",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-second-mortgage-loan-or-junior-lien-en-105/"
+      },
+      {
+        "claim": "HELOC features and risks",
+        "title": "CFPB home equity line of credit guidance",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/"
+      }
+    ]
   }
 ]

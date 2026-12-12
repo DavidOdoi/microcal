@@ -9,7 +9,7 @@ import { comparisonDollars } from '@/lib/financial-comparison';
 import { ComparisonCostBars } from './ComparisonCostBars';
 import styles from './CommercialComparison.module.css';
 
-export type MortgageTool = 'apr' | 'term' | 'recast' | 'biweekly' | 'invest' | 'broker';
+export type MortgageTool = 'apr' | 'term' | 'recast' | 'biweekly' | 'invest' | 'broker' | 'credit-union';
 type Field = { key: string; label: string; initial: string; unit?: 'dollars' | 'percent' | 'months' | 'years'; optional?: boolean; advanced?: boolean };
 const dollars = (value: number) => comparisonDollars.format(value);
 const field = (key: string, label: string, initial: number | '', unit: Field['unit'] = 'dollars'): Field => ({
@@ -75,6 +75,24 @@ const fields: Record<MortgageTool, Field[]> = {
     }),
     field('hold', 'Expected holding period', 60, 'months'),
   ],
+  'credit-union': [
+    ...['A', 'B'].flatMap(letter => {
+      const label = letter === 'A' ? 'Credit union offer' : 'Bank offer';
+      return [
+        field('principal' + letter, label + ' loan amount', 300000),
+        field('rate' + letter, label + ' interest rate', letter === 'A' ? 6 : 6.25, 'percent'),
+        field('term' + letter, label + ' term', 30, 'years'),
+        field('points' + letter, label + ' discount points', 0, 'percent'),
+        field('charges' + letter, label + ' other APR-eligible prepaid charges', 4000),
+        advanced(field('other' + letter, label + ' other upfront closing costs', 0)),
+        advanced(field('credits' + letter, label + ' lender credits', 0)),
+        advanced(field('financed' + letter, label + ' financed costs', 0)),
+        advanced(field('pmi' + letter, label + ' monthly mortgage insurance', 0)),
+        advanced(field('pmiMonths' + letter, label + ' months of mortgage insurance', 0)),
+      ];
+    }),
+    field('hold', 'Expected holding period', 60, 'months'),
+  ],
 };
 
 const assumptions: Record<MortgageTool, string> = {
@@ -84,6 +102,8 @@ const assumptions: Record<MortgageTool, string> = {
   biweekly: 'The accelerated biweekly estimate adds one-twelfth of the required payment to monthly principal. It does not simulate exact dates of half-payments. Twice-monthly installments do not add an extra yearly payment. Ask your servicer how it credits partial payments and whether fees or prepayment restrictions apply.',
   invest: 'Investment returns are hypothetical and can be negative. Shared housing expenses and the home’s value are excluded. Returns are effective annual rates with end-of-month contributions. Separately entered annual fees and ongoing tax drag multiply the annual growth factor by one minus each rate. Any entered mortgage-interest tax benefit is invested each month; liquidation taxes are excluded. A split strategy uses the same percentage for the initial lump sum and additional monthly cash. An entered prepayment fee comes from the initial prepayment allocation.',
   broker: 'The example offers are illustrative. Enter discount points separately. APR uses only entered eligible cash-paid charges, with lender credits applied to eligible charges first. Financed charges increase the loan balance and are counted once in economic cost; enter those charges only in the financed field. Actual Loan Estimates may treat fees and credits differently.',
+  'credit-union': 'Use comparable loan amounts and quotes. If mortgage insurance applies, enter the monthly amount and the number of months you expect to pay it. The APR estimate uses the eligible upfront charges you enter. Use your lender’s disclosed APR for offers with mortgage insurance.',
+
 };
 
 type Schedule = ReturnType<typeof amortizeMortgage>['schedule'];
@@ -93,7 +113,7 @@ type Result = { names: string[]; rows: Row[]; figures: { title: string; amounts:
 
 function resultsFor(tool: MortgageTool, values: Record<string, string>): Result | null {
   const n = (key: string) => Number(values[key]);
-  if (tool === 'apr' || tool === 'broker') {
+  if (tool === 'apr' || tool === 'broker' || tool === 'credit-union') {
     const hold = n('hold');
     const offer = (letter: 'A' | 'B') => tool === 'apr'
       ? mortgageOffer(n('principal'), n('rate' + letter), n('term' + letter) * 12, n('points' + letter), n('charges' + letter), hold)
@@ -102,17 +122,26 @@ function resultsFor(tool: MortgageTool, values: Record<string, string>): Result 
     const a = offer('A');
     const b = offer('B');
     if (!a || !b) return null;
-    const names = tool === 'apr' ? ['Offer A', 'Offer B'] : ['Broker-arranged offer', 'Direct-lender offer'];
+    const names = tool === 'apr' ? ['Offer A', 'Offer B']
+      : tool === 'credit-union' ? ['Credit union offer', 'Bank offer'] : ['Broker-arranged offer', 'Direct-lender offer'];
+    const premiums = (letter: 'A' | 'B', months: number) => tool === 'credit-union'
+      ? n('pmi' + letter) * Math.min(months, n('term' + letter) * 12, n('pmiMonths' + letter)) : 0;
+    const holdingA = a.holdingCost + premiums('A', hold);
+    const holdingB = b.holdingCost + premiums('B', hold);
+    const fullA = a.fullCost + premiums('A', Infinity);
+    const fullB = b.fullCost + premiums('B', Infinity);
     const lower = (left: number, right: number, label: string, equalWithin: number) => Math.abs(left - right) < equalWithin
       ? `The offers have the same modeled ${label} to the displayed precision.`
       : `${left < right ? names[0] : names[1]} has the lower modeled ${label}.`;
     return { names, rows: [
-      ['Monthly principal and interest', a.payment, b.payment], ['Estimated APR', `${a.apr.toFixed(3)}%`, `${b.apr.toFixed(3)}%`],
-      ['Upfront financing expense', a.fees, b.fees], ...(tool === 'broker' ? [['Financed charges', a.financedFees, b.financedFees] satisfies Row] : []), ['Total scheduled interest', a.totalInterest, b.totalInterest],
-      ['Full-term borrowing expense', a.fullCost, b.fullCost], ['Remaining principal', a.holdingBalance, b.holdingBalance],
-      ['Interest during holding period', a.holdingInterest, b.holdingInterest], ['Borrowing expense during holding period', a.holdingCost, b.holdingCost],
-    ], figures: [{ title: `Borrowing expense over ${hold} months`, amounts: [a.holdingCost, b.holdingCost] }],
-    note: `${tool === 'broker' ? lower(a.fullCost, b.fullCost, 'full-term borrowing expense', .005) : lower(a.apr, b.apr, 'full-term APR', .0005)} ${lower(a.holdingCost, b.holdingCost, `${hold}-month borrowing expense`, .005)} The modeled difference over that period is ${dollars(Math.abs(a.holdingCost - b.holdingCost))}. Borrowing expense excludes repaid principal.` };
+      ['Monthly principal and interest', a.payment, b.payment],
+      ...(tool === 'credit-union' ? [['Initial monthly payment with entered mortgage insurance', a.payment + premiums('A', 1), b.payment + premiums('B', 1)] satisfies Row] : []),
+      [tool === 'credit-union' ? 'Estimated APR excluding mortgage insurance' : 'Estimated APR', `${a.apr.toFixed(3)}%`, `${b.apr.toFixed(3)}%`],
+      ['Upfront financing expense', a.fees, b.fees], ...(tool !== 'apr' ? [['Financed charges', a.financedFees, b.financedFees] satisfies Row] : []), ['Total scheduled interest', a.totalInterest, b.totalInterest],
+      ['Full-term borrowing expense', fullA, fullB], ['Remaining principal', a.holdingBalance, b.holdingBalance],
+      ['Interest during holding period', a.holdingInterest, b.holdingInterest], ['Borrowing expense during holding period', holdingA, holdingB],
+    ], figures: [{ title: `Borrowing expense over ${hold} months`, amounts: [holdingA, holdingB] }],
+    note: `${tool !== 'apr' ? lower(fullA, fullB, 'full-term borrowing expense', .005) : lower(a.apr, b.apr, 'full-term APR', .0005)} ${lower(holdingA, holdingB, `${hold}-month borrowing expense`, .005)} The modeled difference over that period is ${dollars(Math.abs(holdingA - holdingB))}. Borrowing expense excludes repaid principal.` };
   }
 
   if (tool === 'term') {

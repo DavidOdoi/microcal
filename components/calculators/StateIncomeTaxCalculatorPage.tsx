@@ -32,7 +32,9 @@ import minnesota from '@/content/income-tax/minnesota.json';
 import mississippi from '@/content/income-tax/mississippi.json';
 import missouri from '@/content/income-tax/missouri.json';
 
-const guides = { alabama, alaska, arizona, arkansas, california, colorado, connecticut, delaware, florida, georgia, hawaii, idaho, illinois, indiana, iowa, kansas, kentucky, louisiana, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri };
+import montana from '@/content/income-tax/montana.json';
+
+const guides = { alabama, alaska, arizona, arkansas, california, colorado, connecticut, delaware, florida, georgia, hawaii, idaho, illinois, indiana, iowa, kansas, kentucky, louisiana, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri, montana };
 
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const usd = (cents: number) => currency.format(cents / 100);

@@ -1,3 +1,5 @@
+import { HomeEquityLoanCalculator } from '@/components/calculators/HomeEquityLoanCalculator';
+import { MortgageInsuranceComparisonCalculator } from './MortgageInsuranceComparisonCalculator';
 import { EditorialInformation, InlineCitation } from '@/components/site/EditorialInformation';
 import { ArticleSchema } from '@/components/site/EditorialSchema';
 import { type EditorialDetails, publisher } from '@/lib/editorial';
@@ -264,7 +266,9 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
         {commercial && <ProsConsComparison products={products} slug={guide.slug} showLinks={!guide.mortgageTool} />}
         {guide.mortgageTool && <section id="mortgage-comparison-calculator">
           <h2>Interactive mortgage comparison calculator</h2>
-          <MortgageComparisonCalculator tool={guide.mortgageTool} />
+          {guide.mortgageTool === 'insurance' ? <MortgageInsuranceComparisonCalculator />
+            : guide.mortgageTool === 'equity' ? <HomeEquityLoanCalculator />
+              : <MortgageComparisonCalculator tool={guide.mortgageTool} />}
         </section>}
         {commercial && !guide.mortgageTool && <>
           <PricingComparison guide={commercial} products={products} />

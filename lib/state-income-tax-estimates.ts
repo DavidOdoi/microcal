@@ -28,10 +28,10 @@ export const stateIncomeTaxRules = {
   california: { rates: [.01,.02,.04,.06,.08,.093,.103,.113,.123], ceilings: ceilings(
     [11456,27157,42861,59498,75197,384109,460927,768213],
     [22912,54314,85722,118996,150394,768218,921854,1536426],
-    [22927,54317,69998,86635,102329,522390,626866,1044777]),
+    [22927,54316,70018,86654,102356,522385,626864,1044771]),
     deduction: same(5900,11800,11800), personalCredit: 158, dependentCredit: 491,
     payroll: { label: 'California State Disability Insurance', rate: .013 },
-    notes: 'California applies an additional 1% above $1 million of taxable income. Enter your allowable total state credits from the official worksheet if exemption-credit phaseouts apply.' },
+    notes: 'California applies an additional 1% above $1 million of taxable income. Above $100,000 AGI the preview leaves exemption credits to the manual entry, so it will not overstate a credit while the tax-year phaseout schedule is unchecked.' },
   colorado: { rates: [.044], deduction: 'federal', manualLocal: true, payroll: { label: 'Colorado employee FAMLI contribution', rate: .0044, cap: 184500 },
     notes: 'Colorado starts with federal taxable income and applies state adjustments. Enter any required addbacks, including qualifying federal deductions that Colorado disallows. The model uses the 2026 statutory rate.' },
   connecticut: { rates: [.02,.045,.055,.06,.065,.069,.0699], ceilings: ceilings([10000,50000,100000,200000,250000,500000],[20000,100000,200000,400000,500000,1000000],[16000,80000,160000,320000,400000,800000],[10000,50000,100000,200000,250000,500000]),
@@ -86,6 +86,8 @@ export const stateIncomeTaxRules = {
   missouri: { rates: [0,.02,.025,.03,.035,.04,.045,.047],
     ceilings: ceilings([1348,2696,4044,5392,6740,8088,9436]), deduction: 'federal', manualLocal: true,
     notes: 'Kansas City and St. Louis each impose a 1% earnings tax where applicable. The default federal income tax deduction uses the latest return schedule supplied in the brief and is provisional for 2026.' },
+  montana: { rates: [.047, .0565], ceilings: ceilings([47500], [95000], [71250]), deduction: 'federal',
+    notes: 'This estimate uses ordinary wage income. Enter your eligible refundable Montana Earned Income Tax Credit manually. Qualifying long-term capital gains use separate rules.' },
 } satisfies Record<string, Rule>;
 
 export type StateIncomeTaxCode = keyof typeof stateIncomeTaxRules;
@@ -138,13 +140,13 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     const full = { single:15000,joint:24000,separate:12000,head:19000 }[status];
     const start = { single:30000,joint:48000,separate:24000,head:38000 }[status];
     exemptions = Math.max(0, full - 1000 * Math.ceil(Math.max(0, agi - start) / 1000));
-    const limits = { single:[56500,5000,50,250], joint:[100500,5000,100,500], separate:[50250,2500,25,250], head:[78500,4000,80,400] }[status];
+    const limits = { single:[56500,5000,25,250], joint:[100500,5000,50,500], separate:[50250,2500,25,250], head:[78500,4000,40,400] }[status];
     const [startPhase, width, step, cap] = limits;
     surtax = Math.min(cap, Math.ceil(Math.max(0,agi-startPhase)/width)*step) + extra.recapture;
   }
   if (code === 'maine') {
-    deduction *= phase(agi, {single:102250,separate:102250,joint:204550,head:153400}[status], status === 'joint' ? 150000 : 75000);
-    exemptions *= phase(agi, {single:341000,separate:204575,joint:409150,head:375100}[status], status === 'separate' ? 62500 : 125000);
+    deduction *= phase(agi, {single:102250,separate:102250,joint:204550,head:153400}[status], status === 'joint' ? 150000 : status === 'head' ? 112500 : 75000);
+    exemptions *= phase(agi, {single:341000,separate:204575,joint:409150,head:375050}[status], status === 'separate' ? 62500 : 125000);
   }
   if (code === 'maryland') {
     const [a,b,c] = status === 'joint' || status === 'head' ? [150000,175000,200000] : [100000,125000,150000];
@@ -167,11 +169,20 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   },0);
   deduction = extra.deduction ?? deduction;
   const stateTaxable = extra.taxableOverride ?? Math.max(0, agi - deduction - exemptions - adjustment);
-  const taxable = code === 'delaware' && stateTaxable <= 60000 && stateTaxable > 2000 ? Math.floor(stateTaxable/50)*50+25 : stateTaxable;
+  const taxable = code === 'arkansas' && stateTaxable <= 94700 ? Math.floor(stateTaxable / 100) * 100 + 50
+    : code === 'delaware' && stateTaxable <= 60000 && stateTaxable > 2000 ? Math.floor(stateTaxable/50)*50+25 : stateTaxable;
   let grossTax = stateBracketTax(taxable, rule.ceilings?.[status] ?? [], rule.rates);
-  if (code === 'arkansas' && taxable > 94700) {
-    grossTax = stateBracketTax(taxable,[4700],[.02,.037]);
-    if (taxable < 97601) grossTax -= Math.max(0,290-10*Math.floor((taxable-94701)/100));
+  if (code === 'arkansas') {
+    if (stateTaxable <= 94700) {
+      const cutoffs = [5599,11199,15999,26399,94700];
+      const index = cutoffs.findIndex(limit => stateTaxable <= limit);
+      grossTax = taxable * rule.rates[index] - [0,111.98,223.97,287.97,367.16][index];
+    } else {
+      const wholeDollars = Math.round(stateTaxable);
+      const transition = Math.max(0, 290 - 10 * Math.max(0, Math.floor((wholeDollars - 94701) / 100)));
+      grossTax = taxable * .037 - 79.90 - transition;
+    }
+    grossTax = Math.round(grossTax);
   }
   if (code === 'mississippi' && status === 'joint' && input.spouse && extra.taxableOverride === undefined) {
     const perWorker = (input.adjustments + adjustment + exemptions + deduction - extra.addbacks) / 2;
@@ -186,7 +197,10 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     grossTax = [0,0,27,61,101,148,202,263][index] + Math.max(0, taxable - (cutoffs[index - 1] ?? 0)) * rule.rates[index];
   }
   if (code === 'idaho') grossTax = Math.max(0,stateTaxable-(extra.threshold ?? 0))*.053;
-  if (code === 'california') surtax += Math.max(0, stateTaxable - 1e6) * .01;
+  if (code === 'california') {
+    surtax += Math.max(0, stateTaxable - 1e6) * .01;
+    if (agi > 100000) credit = 0;
+  }
   if (code === 'massachusetts') surtax += Math.max(0, stateTaxable - 1107750) * .04;
   if (code === 'maine') surtax += Math.max(0, stateTaxable - (status === 'single' || status === 'separate' ? 750000 : 1000000)) * .02;
 

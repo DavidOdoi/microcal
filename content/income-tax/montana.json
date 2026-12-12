@@ -1,0 +1,323 @@
+{
+  "description": "Calculate Montana income tax, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes with our free calculator.",
+  "intro": [
+    "Montana's scheduled income tax reductions mean many employees could retain more of their salaries in 2027 without receiving a pay raise.",
+    "Our free Montana income tax calculator estimates your federal income tax, Montana income tax, Social Security and Medicare contributions using your salary, filing status and eligible deductions.",
+    "Whether you are negotiating a job offer in Billings, working in Bozeman or considering relocation to Missoula, this calculator helps you understand how much of your income remains available for spending and saving."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Montana?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-montana",
+      "blocks": [
+        {
+          "markdown": "Montana has two ordinary individual income tax brackets. In 2026, the marginal rates are 4.7% and 5.65%. In 2027, the upper rate decreases to 5.4%, while the lower bracket expands."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Montana income tax, 2026",
+              "4.7%–5.65%"
+            ],
+            [
+              "Montana income tax, 2027",
+              "4.7%–5.4%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Montana?"
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Montana income tax brackets for 2026",
+      "id": "montana-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "Montana applies two progressive ordinary income tax rates."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "4.7% bracket",
+              "5.65% bracket"
+            ],
+            [
+              "Single",
+              "Up to $47,500",
+              "Above $47,500"
+            ],
+            [
+              "Married filing separately",
+              "Up to $47,500",
+              "Above $47,500"
+            ],
+            [
+              "Married filing jointly",
+              "Up to $95,000",
+              "Above $95,000"
+            ],
+            [
+              "Head of household",
+              "Up to $71,250",
+              "Above $71,250"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "Up to $95,000",
+              "Above $95,000"
+            ]
+          ],
+          "caption": "Montana income tax brackets for 2026"
+        },
+        {
+          "markdown": "These rates apply to ordinary taxable income rather than gross salary.\n\nFor example, a single taxpayer with $60,000 in Montana taxable income would pay:\n\nFirst $47,500 × 4.7% = $2,232.50.\n\nRemaining $12,500 × 5.65% = $706.25.\n\nTotal Montana income tax before credits: $2,938.75."
+        }
+      ]
+    },
+    {
+      "heading": "Montana standard deductions",
+      "id": "montana-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Montana simplified its individual income tax system beginning in 2024.\n\nThe state now generally starts with federal taxable income and applies required Montana additions and eligible subtractions.\n\nConsequently, taxpayers using the ordinary federal standard deduction generally receive its benefit when calculating Montana taxable income."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Montana standard deductions"
+        },
+        {
+          "markdown": "Eligible older and legally blind taxpayers may qualify for additional federal standard deductions.\n\nTaxpayers who itemize deductions must consider applicable Montana adjustments.\n\nThe federal standard deduction should never be subtracted twice when calculating Montana taxable income.\n\nSee the [Montana Tax Simplification Resource Hub](https://www.revenue.mt.gov/montana-tax-simplification-resource-hub)."
+        }
+      ]
+    },
+    {
+      "heading": "Does Montana have personal exemptions?",
+      "id": "does-montana-have-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "Montana eliminated its ordinary personal and dependent exemptions as part of its tax simplification reforms.\n\nBefore 2024, taxpayers could claim separate Montana exemption allowances.\n\nUnder the current system, Montana generally uses federal taxable income as its starting point.\n\nParents and other eligible taxpayers may still qualify for federal and Montana tax credits, depending on their circumstances.\n\nHowever, the calculator does not automatically subtract outdated Montana personal or dependent exemption amounts."
+        }
+      ]
+    },
+    {
+      "heading": "Montana Earned Income Tax Credit",
+      "id": "montana-earned-income-tax-credit",
+      "blocks": [
+        {
+          "markdown": "Montana increased its Earned Income Tax Credit beginning in 2026.\n\nThe refundable state credit equals 20% of the qualifying federal Earned Income Tax Credit.\n\nFor example, a taxpayer qualifying for a $2,500 federal earned income credit could potentially receive a $500 Montana credit.\n\nEligibility depends on applicable income, filing status, residency and other statutory requirements.\n\nBecause the credit is refundable, qualifying taxpayers may receive a refund even when it exceeds their ordinary Montana income tax liability.\n\nOur basic salary examples exclude specialized refundable credits."
+        }
+      ]
+    },
+    {
+      "heading": "Montana capital gains taxes",
+      "id": "montana-capital-gains-taxes",
+      "blocks": [
+        {
+          "markdown": "Montana applies different tax rates to qualifying net long-term capital gains.\n\nThe applicable rates are 3% and 4.1% in both 2026 and 2027.\n\nThe amount eligible for the lower capital gains rate depends partly on ordinary taxable income and the applicable tax bracket threshold.\n\nShort-term capital gains generally follow ordinary income tax treatment.\n\nBecause investment income requires additional calculations, our default Montana calculator focuses on ordinary employment income rather than comprehensive investment taxation."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Montana",
+      "id": "social-security-and-medicare-taxes-in-montana",
+      "blocks": [
+        {
+          "markdown": "Montana employees generally pay federal payroll taxes."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$11,922.60"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Montana"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the applicable filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Montana income taxes",
+      "id": "how-retirement-contributions-affect-montana-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may consequently reduce Montana taxable income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k) in 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Montana taxable income",
+              "$53,900"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Montana income tax",
+              "$2,594.10"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$60,098.40"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$55,098.40"
+            ]
+          ],
+          "caption": "How retirement contributions affect Montana income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal and Montana income taxes by $1,382.50.\n\nThe contribution itself is allocated to retirement savings rather than remaining available for everyday expenses.\n\nOur calculator distinguishes income after taxes from cash take-home after employee deductions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Montana residents should consider",
+      "id": "other-taxes-montana-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Montana does not impose a general statewide sales tax. However, certain resort communities impose local taxes on qualifying goods and services.\n\nResidents may also pay property taxes based on property assessments, local rates and applicable exemptions.\n\nMontana municipalities generally do not impose a separate personal income tax on ordinary employee wages.\n\nHomeowners can use our Montana mortgage calculator to estimate housing expenses, including mortgage payments, property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income because they depend on individual spending and property ownership.\n\nSelf-employed individuals may also owe federal self-employment tax. Our default calculator focuses on ordinary W-2 employment."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Montana income tax calculator uses separate federal, Montana and employee payroll tax calculations.\n\nMontana taxable income begins with federal taxable income, adjusted for required state additions and eligible subtractions.\n\nOrdinary state income tax is calculated using the applicable two-bracket marginal rate schedule.\n\nThe default model assumes full-year Montana residency, ordinary W-2 employment and standard deduction eligibility.\n\nComplex investment income, nonresident income allocations, alternative minimum tax and specialized credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact employer paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Montana?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $58,715.90 annually, or $4,892.99 monthly, after estimated federal income tax, Montana income tax, Social Security and Medicare."
+    },
+    {
+      "question": "What is Montana's income tax rate in 2027?",
+      "answer": "Montana applies ordinary marginal income tax rates of 4.7% and 5.4% in 2027. The lower rate applies to the first $65,000 of taxable income for single filers and the first $130,000 for married couples filing jointly."
+    },
+    {
+      "question": "Does Montana have a state standard deduction?",
+      "answer": "Montana no longer has a separate ordinary state standard deduction. Its income tax calculation generally begins with federal taxable income, allowing the applicable federal standard deduction to reduce Montana taxable income, subject to state modifications."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Montana Department of Revenue's 2026–2027 income tax changes",
+      "url": "https://revenue.mt.gov/news/recent-news/HB-337"
+    },
+    {
+      "label": "Montana Tax Simplification Resource Hub",
+      "url": "https://www.revenue.mt.gov/montana-tax-simplification-resource-hub"
+    },
+    {
+      "label": "IRS 2027 inflation adjustments",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "Montana individual filing requirements",
+      "url": "https://revenue.mt.gov/taxes/individual-income-tax/filing-requirements"
+    },
+    {
+      "label": "Montana estimated income tax guidance",
+      "url": "https://revenue.mt.gov/publications/publication-1"
+    },
+    {
+      "label": "Federal 2026 tax parameters",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    }
+  ]
+}

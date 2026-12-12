@@ -104,9 +104,49 @@ const configs: Record<Tool, { options: ProviderPair<Option>; questions: Selector
     ],
     guidance: 'Compare formal Loan Estimates across channels. No channel guarantees approval, a lower rate or a faster closing.',
   },
+  insurance: {
+    options: [
+      option('mortgage-insurance', 'Financing a purchase with a smaller down payment', 'Check which premiums your loan program requires and when they may end.',
+        ['May allow an eligible purchase with a smaller down payment.', 'Some conventional PMI can be canceled.'], ['Adds to financing costs.', 'Protects the lender against some losses.']),
+      option('home-insurance', 'Protecting the home and belongings', 'Compare coverage limits, exclusions and deductibles across quotes.',
+        ['Can cover insured property damage and personal liability.', 'Can cover some additional living expenses.'], ['Coverage limits, deductibles and exclusions apply.', 'Flood and earthquake risks may require separate coverage.']),
+    ],
+    questions: [
+      question('What risk are you trying to understand?', choice('Losses to the lender after default', 'mortgage-insurance'), choice('Property damage or personal liability', 'home-insurance')),
+      question('What cost are you reviewing?', choice('A premium from the lender', 'mortgage-insurance'), choice('A property policy quotation', 'home-insurance')),
+    ],
+    guidance: 'Review the financing disclosures and insurance policy separately. The same home purchase can require both.',
+  },
+  'credit-union': {
+    options: [
+      option('credit-union', 'Eligible members comparing local or specialized offers', 'Review the actual credit union Loan Estimate and membership conditions.',
+        ['May offer member programs or locally focused service.', 'Can provide a competitive written offer.'], ['Membership rules apply.', 'Product availability and geographic coverage vary.']),
+      option('bank', 'Borrowers evaluating bank programs and relationship benefits', 'Review the actual bank Loan Estimate and relationship requirements.',
+        ['May offer broad product selection or relationship benefits.', 'Can provide a competitive written offer.'], ['Fees and rates vary considerably.', 'Relationship benefits may have conditions.']),
+    ],
+    questions: [
+      question('Which program can you access?', choice('A credit union membership offer', 'credit-union'), choice('A specific bank program', 'bank'), choice('Comparable offers from both')),
+      question('Which offer is better on your own figures?', choice('The credit union offer', 'credit-union'), choice('The bank offer', 'bank'), choice('I still need written estimates')),
+    ],
+    guidance: 'Use comparable written terms and evaluate your own holding period, closing deadline and cash to close.',
+  },
+  equity: {
+    options: [
+      option('home-equity-loan', 'A known borrowing amount and a scheduled payment', 'A fixed-rate lump-sum loan can suit a defined expense.',
+        ['Can provide a fixed repayment schedule.', 'Can preserve the terms of an existing first mortgage.'], ['The home secures the loan.', 'Interest generally applies to the full amount borrowed at closing.']),
+      option('second-mortgage', 'Understanding lien priority across products', 'Evaluate the specific product, including whether a HELOC fits uneven spending.',
+        ['Can describe a home equity loan, HELOC or another junior lien.', 'May keep an existing first mortgage in place.'], ['Creates a separate secured obligation.', 'Payments can vary by product.']),
+    ],
+    questions: [
+      question('When do you need the funds?', choice('A known amount now', 'home-equity-loan'), choice('As expenses arise', 'second-mortgage')),
+      question('Do you already have a mortgage?', choice('Yes', 'second-mortgage'), choice('No', undefined, 'An equity loan may take first-lien position on a home you own outright.')),
+    ],
+    guidance: 'Compare actual equity products and review their secured repayment obligations. A home equity loan can itself be a second mortgage.',
+  },
+
 };
 
-const tools: Tool[] = ['apr', 'term', 'recast', 'biweekly', 'invest', 'broker'];
+const tools: Tool[] = ['apr', 'term', 'recast', 'biweekly', 'invest', 'broker', 'insurance', 'credit-union', 'equity'];
 const exampleMetrics: Partial<Record<Tool, { label: string; values: ProviderPair<string> }>> = {
   term: { label: 'Illustrative monthly principal and interest on $300,000 at 6%', values: ['$2,149.29', '$1,798.65'] },
   recast: { label: 'Illustrative monthly principal and interest after a $50,000 contribution', values: ['$1,688.02', '$1,535.22'] },
@@ -114,7 +154,7 @@ const exampleMetrics: Partial<Record<Tool, { label: string; values: ProviderPair
   invest: { label: 'Illustrative investment balances after 30 years at 6% effective annual return', values: ['$496,830.39', '$487,256.49'] },
   broker: { label: 'Illustrative costs over five years', values: ['$96,082.16', '$92,840.82'] },
 };
-const labels = ['Mortgage APR vs Interest Rate', '20-Year vs 30-Year Mortgage', 'Mortgage Recast vs Refinance', 'Biweekly vs Monthly Mortgage Payments', 'Pay Off Mortgage vs Invest Calculator', 'Mortgage Broker vs Loan Officer'];
+const labels = ['Mortgage APR vs Interest Rate', '20-Year vs 30-Year Mortgage', 'Mortgage Recast vs Refinance', 'Biweekly vs Monthly Mortgage Payments', 'Pay Off Mortgage vs Invest Calculator', 'Mortgage Broker vs Loan Officer', 'Mortgage Insurance vs Home Insurance', 'Credit Union vs Bank Mortgage', 'Home Equity Loan vs Second Mortgage'];
 
 export const mortgageComparisons: FinancialComparison[] = drafts.map((draft, index) => {
   const tool = tools[index];
@@ -165,7 +205,7 @@ export const mortgageComparisons: FinancialComparison[] = drafts.map((draft, ind
     ...draft, path: draft.path, comparisonName: labels[index], status: 'published', category, categoryLabel: 'Mortgage comparison',
     author: davidOdoi, publishedOn: checkedOn, rateReviewDays: 90, mortgageTool: tool,
     providers: [profiles[0], profiles[1]], matrix: [], sources, commercial, useCases: [],
-    sections: draft.sections.map(section => section.id === 'calculation-methodology' ? {
+    sections: draft.sections.map(section => index < 6 && section.id === 'calculation-methodology' ? {
       ...section,
       paragraphs: [{ text: `The illustrative calculation examples were checked on ${checkedOn} using the shared mortgage amortization model.` }],
     } : section),
