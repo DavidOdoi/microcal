@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, Search, X } from 'lucide-react';
 import { Logo } from './Logo';
 
 type MenuLink = { title: string; href: string };
@@ -12,7 +12,6 @@ export type MenuCategory = {
   slug: string;
   name: string;
   groups: MenuGroup[];
-  planned: string[];
 };
 type MenuSection = MenuCategory & { subcategories: MenuCategory[] };
 
@@ -25,6 +24,9 @@ export function SiteHeader({ sections }: { sections: MenuSection[] }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [, currentCategory, currentSlug] = pathname.split('/');
+  const categoryPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  const activeCategory = sections.flatMap(section => [section, ...section.subcategories])
+    .find(category => category.slug === currentCategory || category.groups.some(group => group.links.some(link => link.href === categoryPath)))?.slug;
 
   function closeMenu() {
     setMobileOpen(false);
@@ -69,7 +71,7 @@ export function SiteHeader({ sections }: { sections: MenuSection[] }) {
         <Search size={16} aria-hidden="true" />
         <input
           type="search"
-          aria-label="Search calculators"
+          aria-label="Search MicroFinancePost"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search"
@@ -91,7 +93,7 @@ export function SiteHeader({ sections }: { sections: MenuSection[] }) {
     >
       <div className="container-site header-inner">
         <Link href="/" aria-label="MicroFinancePost home" onClick={closeMenu}>
-          <Logo inverted />
+          <Logo />
         </Link>
 
         <button
@@ -116,8 +118,7 @@ export function SiteHeader({ sections }: { sections: MenuSection[] }) {
               const { slug, name, subcategories } = section;
               const isExpanded = expanded === slug;
               const isCurrent = currentCategory === slug;
-              const isActive = isCurrent || subcategories.some((category) => category.slug === currentCategory);
-              const isGrouped = subcategories.length > 0;
+              const isActive = slug === activeCategory || subcategories.some(category => category.slug === activeCategory);
               return (
                 <li
                   key={slug}
@@ -135,7 +136,7 @@ export function SiteHeader({ sections }: { sections: MenuSection[] }) {
                       aria-current={isCurrent && !currentSlug ? 'page' : undefined}
                       onClick={closeMenu}
                       onPointerEnter={(event) => {
-                        if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 70em)').matches) {
+                        if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 74em)').matches) {
                           setExpanded(slug);
                         }
                       }}
@@ -154,30 +155,18 @@ export function SiteHeader({ sections }: { sections: MenuSection[] }) {
                     </button>
                   </div>
                   <div id={`category-panel-${slug}`} className="category-panel" hidden={!isExpanded}>
-                    {isGrouped && (
-                      <ul className="category-panel-links" aria-label={`${name} categories`}>
-                        {subcategories.map((category) => (
+                    {isExpanded ? (
+                      <CategoryMenuContent section={section} activeCategory={activeCategory} currentPath={categoryPath} onNavigate={closeMenu} />
+                    ) : subcategories.length > 0 && (
+                      <ul>
+                        {subcategories.map(category => (
                           <li key={category.slug}>
-                            <Link
-                              href={`/${category.slug}/`}
-                              aria-current={currentCategory === category.slug && !currentSlug ? 'page' : undefined}
-                              onClick={closeMenu}
-                            >
+                            <Link href={`/${category.slug}/`} aria-current={categoryPath === `/${category.slug}/` ? 'page' : undefined}>
                               {category.name}
                             </Link>
                           </li>
                         ))}
                       </ul>
-                    )}
-                    {isExpanded && (
-                      <div className={isGrouped ? 'category-panel-sections' : undefined}>
-                        {[section, ...subcategories].map((category) => (
-                          <div key={category.slug}>
-                            {isGrouped && <h2 className="category-panel-title">{category.name}</h2>}
-                            <CategoryMenuContent category={category} grouped={isGrouped} onNavigate={closeMenu} />
-                          </div>
-                        ))}
-                      </div>
                     )}
                   </div>
                 </li>
@@ -199,32 +188,48 @@ export function SiteHeader({ sections }: { sections: MenuSection[] }) {
   );
 }
 
-function CategoryMenuContent({ category, grouped, onNavigate }: {
-  category: MenuCategory;
-  grouped: boolean;
+function CategoryMenuContent({ section, activeCategory, currentPath, onNavigate }: {
+  section: MenuSection;
+  activeCategory?: string;
+  currentPath: string;
   onNavigate: () => void;
 }) {
-  const Heading = grouped ? 'h3' : 'h2';
+  const categories = [section, ...section.subcategories];
+  const [selected, setSelected] = useState(categories.find(category => category.slug === activeCategory)?.slug ?? section.slug);
+  const category = categories.find(item => item.slug === selected) ?? section;
+  const titleId = `category-links-${section.slug}`;
+  const overviewHref = `/${category.slug}/`;
+
   return (
-    <div className="category-panel-grid">
-      {category.groups.map(({ title, links }) => (
-        <div key={title}>
-          <Heading>{title}</Heading>
-          <ul className="category-panel-list">
-            {links.map(({ href, title: label }) => (
-              <li key={href}><Link href={href} onClick={onNavigate}>{label}</Link></li>
+    <div className="category-panel-layout">
+      <div className="category-panel-rail">
+        {categories.length > 1 && (
+          <ul className="category-panel-links" aria-label={`${section.name} topics`}>
+            {categories.map(item => (
+              <li key={item.slug}>
+                <button type="button" aria-pressed={item.slug === selected} aria-controls={titleId} onClick={() => setSelected(item.slug)}>
+                  {item.name}
+                </button>
+              </li>
             ))}
           </ul>
-        </div>
-      ))}
-      {category.planned.length > 0 && (
-        <div>
-          <Heading>Planned articles</Heading>
-          <ul className="category-panel-list planned-articles">
-            {category.planned.map((title) => <li key={title}>{title}</li>)}
-          </ul>
-        </div>
-      )}
+        )}
+        <Link className="category-overview-link" href={overviewHref} aria-current={currentPath === overviewHref ? 'page' : undefined} onClick={onNavigate}>
+          Browse {category.name}<ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
+      <div id={titleId} className="category-panel-grid">
+        {category.groups.map(({ title, links }) => (
+          <section key={title} aria-label={title}>
+            <h2>{title}</h2>
+            <ul className="category-panel-list">
+              {links.map(({ href, title: label }) => (
+                <li key={href}><Link href={href} onClick={onNavigate}>{label}</Link></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

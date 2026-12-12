@@ -5,7 +5,7 @@ import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader, type MenuCategory } from '@/components/site/SiteHeader';
 import { categoryArticlePath, categoryArticles } from '@/lib/category-articles';
 import { calculatorPath } from '@/lib/calculator-path';
-import { plannedCategoryArticles } from '@/lib/planned-category-articles';
+import { publishedComparisons } from '@/content/comparisons/registry';
 import { calculatorsIn, categories } from '@/lib/site-data';
 import type { Metadata } from 'next';
 
@@ -34,15 +34,21 @@ const menuCategories: MenuCategory[] = categories.map(({ slug, name }) => {
     },
     ...articleGroups.map(({ kind, title }) => ({
       title,
-      links: articles.filter((article) => article.kind === kind)
-        .map((article) => ({ title: article.title, href: categoryArticlePath(article) })),
+      links: [
+        ...articles.filter(article => article.kind === kind)
+          .map(article => ({ title: article.title, href: categoryArticlePath(article) })),
+        ...(kind === 'vs' ? publishedComparisons.filter(article => article.category?.slug === slug)
+          .map(article => ({
+            title: article.comparisonName ?? article.providers.map(provider => provider.name).join(' vs '),
+            href: `/${article.slug}/`,
+          })) : []),
+      ],
     })),
   ];
   return {
     slug,
     name,
     groups: groups.filter((group) => group.links.length > 0),
-    planned: (plannedCategoryArticles[slug] ?? []).map((article) => article.title),
   };
 });
 

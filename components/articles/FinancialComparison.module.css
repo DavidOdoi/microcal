@@ -1,12 +1,23 @@
-.page { --line: #dce4dc; --ink: #14241b; --muted: #405448; --accent: #294f3d; --pale: #eff5ef; margin: 0 auto; padding: 2.5rem 0 5rem; color: var(--ink); font-size: var(--type-body); }
-.page:not(.premium) { width: min(calc(100% - 2rem), 1240px); }
+.page {
+  --line: var(--editorial-rule);
+  --ink: var(--editorial-ink);
+  --muted: var(--editorial-muted);
+  --accent: var(--editorial-link);
+  --pale: var(--editorial-band);
+  width: min(var(--editorial-width), calc(100% - 2 * var(--editorial-gutter)));
+  margin: 0 auto;
+  padding: var(--editorial-space) 0 5rem;
+  color: var(--editorial-text);
+  font-size: var(--type-body);
+  line-height: var(--type-body-leading);
+}
 .page a:focus-visible, .page button:focus-visible, .page summary:focus-visible, .matrixScroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.hero { padding: 0 0 1.65rem; }
+.hero { padding-bottom: clamp(1.3rem, 2.5vw, 2rem); border-bottom: 1px solid var(--editorial-rule); }
 .breadcrumbs, .byline { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .6rem; color: var(--muted); }
 .breadcrumbs a, .byline a { text-decoration: underline; text-underline-offset: .16em; }
 .eyebrow { color: var(--accent); font-weight: 750; letter-spacing: .1em; text-transform: uppercase; margin: 1.7rem 0 .55rem; }
-.hero h1 { font-size: clamp(2rem, 5.6vw, 4rem); line-height: 1.04; letter-spacing: -.045em; max-width: 18ch; margin: 0; }
-.intro { margin: 1rem 0 1.25rem; max-width: 66ch; line-height: 1.6; color: var(--muted); }
+.hero h1 { max-width: 27ch; margin: 0; color: var(--ink); font-family: var(--editorial-display); font-size: var(--editorial-title); font-weight: 700; line-height: 1.08; letter-spacing: -.025em; }
+.intro { margin: 1rem 0 1.25rem; max-width: var(--editorial-measure); line-height: var(--type-body-leading); color: var(--muted); }
 .byline { gap: .3rem 1rem; }
 .draft { color: #293d30; font-weight: 700; border-radius: .3rem; background: var(--pale); padding: .17rem .45rem; }
 .notice { padding: .65rem .9rem; border-left: 2px solid var(--accent); background: var(--pale); color: var(--muted); margin: 0 0 .9rem; }
@@ -30,10 +41,10 @@
 .inlineLink { color: var(--accent); text-decoration: underline; text-underline-offset: .17em; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 238px); align-items: start; gap: clamp(1.4rem, 4vw, 3rem); padding-top: 1.8rem; }
 .body { min-width: 0; }
-.body > section { margin: 0 0 2.6rem; scroll-margin-top: 7rem; }
-.body h2 { font-size: var(--type-section); line-height: 1.2; letter-spacing: -.025em; margin: 0 0 .8rem; }
+.body > section { margin: 0 0 var(--editorial-space); scroll-margin-top: 7rem; }
+.body h2 { color: var(--ink); font-family: var(--editorial-display); font-size: var(--type-section); line-height: 1.2; letter-spacing: -.025em; margin: 0 0 .8rem; }
 .body h3 { margin: 0 0 .55rem; }
-.body p { max-width: 75ch; line-height: 1.62; margin: 0 0 .85rem; }
+.body p { max-width: var(--editorial-measure); margin: 0 0 1rem; }
 .body p:last-child { margin-bottom: 0; }
 .quick, .final { padding: clamp(1rem, 2.3vw, 1.6rem); border-radius: .65rem; background: var(--pale); }
 .references { display: inline; color: var(--accent); }
@@ -107,7 +118,6 @@
   .mobileToc a { padding: .55rem .2rem; min-height: 44px; align-content: center; }
 }
 @media (max-width: 680px) {
-  .page:not(.premium) { width: min(calc(100% - 1.25rem), 1240px); padding-top: 1.65rem; }
   .providerGrid, .tool :global(.finance-calculator-grid), .prosCons, .related { grid-template-columns: minmax(0, 1fr); }
   .useCases > div { grid-template-columns: minmax(0, 1fr); }
 }
@@ -155,10 +165,7 @@
 .providerLink { min-height: 48px; }
 
 
-.premium .hero { padding-bottom: .25rem; }
-.premium .hero h1 { font-size: clamp(1.875rem, 4.8vw, 2.75rem); max-width: 27ch; line-height: 1.12; }
 .premium .eyebrow { font-size: .875rem; margin-top: 1rem; }
-.premium .intro, .premium .body p { line-height: 1.7; }
 .premium .body h2 { font-size: clamp(1.75rem, 3vw, 2rem); }
 .premium .body h3 { font-size: clamp(1.375rem, 2vw, 1.5rem); }
 .premium .body > .quick { padding: 0; margin-bottom: 1.75rem; background: transparent; }

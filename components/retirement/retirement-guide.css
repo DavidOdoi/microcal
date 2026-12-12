@@ -1,25 +1,26 @@
 .retirement-guide {
-  --guide-ink: #17291d;
-  --guide-muted: #47574b;
-  --guide-rule: #d6dfd2;
-  --guide-accent: #245638;
-  --guide-tint: #f1f5ed;
-  width: min(80rem, calc(100% - 2rem));
+  --guide-ink: var(--editorial-ink);
+  --guide-muted: var(--editorial-muted);
+  --guide-rule: var(--editorial-rule);
+  --guide-accent: var(--editorial-link);
+  --guide-tint: var(--editorial-band);
+  width: min(var(--editorial-width), calc(100% - 2 * var(--editorial-gutter)));
   padding-bottom: 4rem;
-  line-height: 1.7;
-  color: var(--guide-ink);
+  line-height: var(--type-body-leading);
+  color: var(--editorial-text);
 }
 .retirement-guide a { color: var(--guide-accent); text-decoration: underline; text-underline-offset: .2em; }
 .retirement-guide :focus-visible { outline: 2px solid var(--guide-accent); outline-offset: 3px; }
-.retirement-editorial { padding: clamp(1.5rem, 4vw, 3.5rem) 0 2rem; border-bottom: 1px solid var(--guide-rule); }
+.retirement-editorial { padding: var(--editorial-space) 0 2rem; border-bottom: 1px solid var(--guide-rule); }
 .retirement-editorial nav { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; color: var(--guide-muted); font-size: var(--type-ui); }
 .retirement-editorial-copy { max-width: 52rem; }
 .retirement-guide h1, .retirement-guide h2, .retirement-guide h3 {
   margin: 0;
 }
-.retirement-guide h1 { font-size: clamp(2rem, 3.5vw, 3rem); max-width: 26ch; text-wrap: balance; }
+.retirement-guide h1, .retirement-section > h2 { color: var(--guide-ink); font-family: var(--editorial-display); }
+.retirement-guide h1 { font-size: var(--editorial-title); max-width: 27ch; line-height: 1.08; letter-spacing: -.025em; }
 .retirement-guide p, .retirement-guide li { font-size: var(--type-body); }
-.retirement-guide p { margin: .8rem 0; }
+.retirement-guide p { max-width: var(--editorial-measure); margin: 1rem 0; }
 .retirement-guide .retirement-label { color: var(--guide-accent); font-size: var(--type-small); line-height: 1.45; font-weight: 700; letter-spacing: .105em; text-transform: uppercase; }
 .retirement-guide .retirement-deck { color: var(--guide-muted); font-size: var(--type-body); max-width: 58ch; }
 .retirement-guide .retirement-preview { display: inline-block; background: var(--guide-tint); border-left: 3px solid var(--guide-accent); padding: .65rem .9rem; font-size: var(--type-small); }
@@ -38,9 +39,9 @@
 .retirement-sidebar a { display: block; padding: .35rem .55rem; line-height: 1.4; text-decoration: none; font-size: var(--type-ui); }
 .retirement-sidebar a[aria-current] { background: var(--guide-tint); font-weight: 700; }
 .retirement-toc-mobile { display: none; }
-.retirement-intro { max-width: 75ch; }
+.retirement-intro { max-width: var(--editorial-measure); }
 .retirement-section, .retirement-destination, .retirement-source-list li { scroll-margin-top: 7rem; }
-.retirement-section { margin-top: clamp(2.75rem, 5vw, 4rem); padding-top: 1.35rem; border-top: 1px solid var(--guide-rule); }
+.retirement-section { margin-top: var(--editorial-space); padding-top: 1.35rem; border-top: 1px solid var(--guide-rule); }
 .retirement-section h2 + p, .retirement-subsection { margin-top: 1rem; }
 .retirement-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--guide-rule); margin-top: 1rem; background: var(--guide-tint); gap: 1px; }
 .retirement-stat-grid > div { padding: .8rem .9rem; background: white; min-width: 0; }
@@ -370,19 +371,8 @@ body:has(> main .retirement-guide-monochrome) {
   --gold: #000;
   --border: #dedede;
 }
-body:has(> main .retirement-guide-monochrome) :is(.site-header, .main-nav, .header-search, .mobile-menu-button, .brand-mark) {
-  background: #fff;
-  border-color: var(--border);
-  color: #000;
-}
-body:has(> main .retirement-guide-monochrome) .brand-mark { border: 1px solid #000; }
-body:has(> main .retirement-guide-monochrome) :is(.brand-logo, .brand-name span, .footer-grid a, .footer-meta, .footer-disclaimer) { color: #000; }
-body:has(> main .retirement-guide-monochrome) :is(.header-search, .mobile-search) input::placeholder { color: #000; }
+body:has(> main .retirement-guide-monochrome) :is(.footer-grid a, .footer-meta, .footer-disclaimer) { color: #000; }
 body:has(> main .retirement-guide-monochrome) :is(.footer-bottom, .site-footer) { border-top: 1px solid var(--border); }
-body:has(> main .retirement-guide-monochrome) .category-nav-control:is(:hover, .nav-link-active) > a {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
 
 @media (max-width: 820px) {
   .retirement-hero-has-photo { grid-template-columns: minmax(0, 1fr); }
