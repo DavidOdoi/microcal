@@ -14,6 +14,7 @@ import { rateReviewStatus } from '@/lib/financial-comparison-calculations';
 import { CommercialProductComparison } from './CommercialProductComparison';
 import { FinancialComparisonMatrix } from './FinancialComparisonMatrix';
 import { ComparisonScorecard, PaymentFeeComparison, displayComparisonProducts, FinalComparisonCTA, PricingComparison, ProductComparisonTable, ProductEvidenceGallery, ProsConsComparison, QuickVerdict } from './CommercialComparison';
+import { PayrollComparisonCalculator } from './PayrollComparisonCalculator';
 import { RecommendationSelector } from './RecommendationSelector';
 import styles from './FinancialComparison.module.css';
 
@@ -91,16 +92,19 @@ function UseCaseComparison({ guide }: { guide: FinancialComparison }) {
   </div>)}</dl>;
 }
 
-function EditorialTable({ table }: { table: ComparisonTableData }) {
+function EditorialTable({ table, inlineLinks }: { table: ComparisonTableData; inlineLinks?: boolean }) {
   const [head, ...rows] = table.rows;
   const visibleRows = rows.filter(([, ...values]) => values.some(value => value.trim()));
   if (!visibleRows.length) return null;
+  const renderCell = (value: string) => inlineLinks && value.includes('](')
+    ? <Markdown skipHtml allowedElements={['a']} unwrapDisallowed>{value}</Markdown>
+    : value;
   return <div className={styles.matrixScroll} role="region" tabIndex={0} aria-label={table.caption}>
     <table className={styles.table}>
       <caption>{table.caption}</caption>
       <thead><tr>{head.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
       <tbody>{visibleRows.map(([label, ...values]) => <tr key={label}>
-        <th scope="row">{label}</th>{values.map((value, index) => <td key={head[index + 1]}>{value}</td>)}
+        <th scope="row">{renderCell(label)}</th>{values.map((value, index) => <td key={head[index + 1]}>{renderCell(value)}</td>)}
       </tr>)}</tbody>
     </table>
   </div>;
@@ -152,6 +156,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
       { id: 'quick-answer', title: 'Quick verdict' },
       { id: 'pros-and-cons', title: 'Pros and cons' },
       { id: 'pricing', title: 'Pricing' },
+      ...(commercial.commercial.payrollCalculator ? [{ id: 'payroll-cost', title: 'Cost calculator' }] : []),
       ...(commercial.commercial.paymentFees?.comparisonRows.length ? [{ id: 'payment-processing', title: 'Payment processing' }] : []),
       { id: 'features', title: 'Features' },
     ] : [{ id: 'quick-answer', title: 'Quick answer' }, { id: 'at-a-glance', title: 'At a glance' }]),
@@ -183,7 +188,8 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
     </header>
     {affiliate && <p className={styles.notice}>MicroFinancePost may earn a commission through affiliate links on this page.</p>}
     {(guide.economicNotice ?? rateNotice) && <p className={styles.notice}>{guide.economicNotice ?? rateNotice}</p>}
-    <p className={styles.intro}>{guide.intro}</p>
+    {commercial?.commercial.payrollCalculator && guide.status === 'draft' && <p className={styles.notice}>Editorial preview</p>}
+    {guide.intro.split('\n\n').map(paragraph => <p className={styles.intro} key={paragraph}>{paragraph}</p>)}
     {!commercial && guide.introDetails?.map(item => <Paragraph item={item} guide={guide} key={item.text} />)}
     {commercial
       ? <ProductComparisonTable guide={commercial} products={products} />
@@ -200,6 +206,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
         {commercial && <ProsConsComparison products={products} slug={guide.slug} />}
         {commercial && <>
           <PricingComparison guide={commercial} products={products} />
+          {commercial.commercial.payrollCalculator && <PayrollComparisonCalculator provider={commercial.commercial.payrollCalculator} />}
           <PaymentFeeComparison guide={commercial} products={products} />
         </>}
         <section id={commercial ? 'features' : 'at-a-glance'}><h2>{commercial ? 'Features compared' : `${comparisonName} at a Glance`}</h2>
@@ -229,7 +236,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
           {section.blocks?.map(block => {
             if ('markdown' in block) return <Markdown key={block.markdown} skipHtml>{block.markdown}</Markdown>;
             if ('estimator' in block) return <ScenarioComparisonCalculator key={block.estimator.title} config={block.estimator} />;
-            return <EditorialTable key={block.caption} table={block} />;
+            return <EditorialTable key={block.caption} table={block} inlineLinks={Boolean(commercial?.commercial.payrollCalculator)} />;
           })}
           {section.tables?.map(table => <EditorialTable key={table.caption} table={table} />)}
           {section.prosCons && <div className={styles.prosCons}>

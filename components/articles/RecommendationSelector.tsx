@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import type { SelectorConfig } from '@/lib/commercial-comparison';
 import { CommercialProviderLink, type ComparisonDestination } from './CommercialProviderLink';
+import { scoreRecommendation } from '@/lib/comparison-recommendation';
 import styles from './CommercialComparison.module.css';
 
 export function RecommendationSelector({ config, products, slug }: {
@@ -14,22 +15,14 @@ export function RecommendationSelector({ config, products, slug }: {
   const [answers, setAnswers] = useState<Partial<Record<number, number>>>({});
   const answered = Object.keys(answers).length;
   const total = config.questions.length;
-  const scores = products.map(product => ({
-    product,
-    score: config.questions.reduce((sum, question, index) => {
-      const answer = answers[index];
-      return sum + (answer !== undefined && question.choices[answer]?.providerId === product.id ? 1 : 0);
-    }, 0),
-  }));
-  const highest = Math.max(...scores.map(({ score }) => score));
-  const leaders = scores.filter(({ score }) => score === highest);
-  const winner = answered === total && leaders.length === 1 ? leaders[0].product : undefined;
-  const result = winner ? config.recommendations[winner.id] : config.tie;
-  const tieHeading = products.length === 2 ? 'Both platforms fit your answers' : 'Several platforms match your answers';
+  const { leaders: leaderIds, conflict, reasons } = scoreRecommendation(config.questions, answers, products.map(product => product.id), config.conflicts);
+  const leaders = products.filter(product => leaderIds.includes(product.id));
+  const winner = !conflict && leaders.length === 1 ? leaders[0] : undefined;
+  const result = conflict?.message ?? (winner ? config.recommendations[winner.id] : config.tie);
 
   return <section id="recommendation" className={styles.selector} aria-labelledby="recommendation-heading">
     <h2 id="recommendation-heading">Which platform fits your business?</h2>
-    <p>Each answer adds one point to the product it favors. Neutral answers add zero.</p>
+    <p>Answers are weighted by the requirements they identify. This is an editorial suggestion.</p>
     <label htmlFor={`${id}-progress`}>{answered} of {total} answered</label>
     <progress id={`${id}-progress`} value={answered} max={total} />
     <form onReset={() => setAnswers({})}>
@@ -45,12 +38,13 @@ export function RecommendationSelector({ config, products, slug }: {
       </div>
       <div className={styles.result} role="status">
         {answered === total ? <>
-          <strong>{winner ? `Explore ${winner.name} first` : tieHeading}</strong>
+          <strong>{winner ? `Explore ${winner.name} first` : conflict ? 'Compare separate services' : 'Compare equivalent packages'}</strong>
           <p>{result}</p>
+          {reasons.length > 0 && <ul>{reasons.map((choice, index) => <li key={index}>{choice.label}</li>)}</ul>}
         </> : 'Answer all questions to see a recommendation.'}
       </div>
       <div className={styles.resultActions}>
-        {answered === total && (winner ? [winner] : leaders.map(({ product }) => product)).map(product =>
+        {answered === total && (winner ? [winner] : conflict ? products : leaders).map(product =>
           <CommercialProviderLink key={product.id} product={product} slug={slug} placement="selector" />)}
         <button type="reset" disabled={!answered}>Start again</button>
       </div>

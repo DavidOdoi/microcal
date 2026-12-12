@@ -2,8 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Minus } from 'lucide-react';
 import { EditorialDate } from '@/components/site/EditorialInformation';
-import { price, pricingTiers, type CategoryVerdict, type CommercialPaymentFees, type CommercialCell, type CommercialProvider, type EvidenceImage } from '@/lib/commercial-comparison';
+import { monthlyPlanPrice, price, pricingTiers, type CategoryVerdict, type CommercialPaymentFees, type CommercialCell, type CommercialProvider, type EvidenceImage } from '@/lib/commercial-comparison';
 import type { FinancialComparison, ProviderProfile } from '@/lib/financial-comparison';
+import { ComparisonCostBars } from './ComparisonCostBars';
 import { CommercialProviderLink, type ComparisonDestination } from './CommercialProviderLink';
 import styles from './CommercialComparison.module.css';
 
@@ -40,7 +41,7 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
     id, label: id === 'entry' ? 'Starting price' : 'Automation plan',
     cells: products.map(({ content }) => {
       const plan = content.pricing[id];
-      return plan && { value: `${price(plan.monthlyCents)}/mo`, note: plan.name, source: plan.source };
+      return plan && { value: (plan.monthlyCents === undefined || plan.perEmployeeCents !== undefined || plan.priceLabel ? monthlyPlanPrice(plan) : `${price(plan.monthlyCents)}/mo`), note: plan.name, source: plan.source };
     }),
   }));
   const feeMetrics = commercial.paymentFees ? [
@@ -53,7 +54,7 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
       return method && { value: paymentRate(method), note: method.capCents === undefined ? method.conditions : `Maximum ${price(method.capCents)} per payment`, source: method.source };
     }) },
   ] : [];
-  const metricRows = [...selectedPlans, ...feeMetrics, ...commercial.metrics.map(metric => ({
+  const metricRows = commercial.overview ?? [...selectedPlans, ...feeMetrics, ...commercial.metrics.map(metric => ({
     ...metric, cells: products.map(({ content }) => content.featureMetrics[metric.id]),
   }))].filter(row => row.cells.some(cell => cell?.value));
   const wide = products.length === 3;
@@ -89,6 +90,10 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
       {commercial.research.researchedOn && <>Research dated <EditorialDate date={commercial.research.researchedOn} />. </>}
       {commercial.pricingNote}
     </p>
+    {commercial.expandableSources && <details className={styles.researchSources}>
+      <summary>Sources for payroll pricing and features</summary>
+      <ul>{Object.entries(sources).map(([id, entry]) => <li key={id}><a className={styles.source} href={entry.url}>{entry.title}</a></li>)}</ul>
+    </details>}
   </section>;
 }
 
@@ -104,7 +109,7 @@ export function PricingComparison({ guide, products }: { guide: CommercialGuide;
   const barGroups = tiers.filter(({ id }) => id !== 'advanced');
   const max = Math.max(1, ...barGroups.flatMap(({ id }) => products.map(({ content }) => (content.pricing[id]?.monthlyCents ?? 0) * 12)));
   const [left, right] = products.map(({ content }) => content.pricing.automation);
-  const annualAutomationDifference = products.length === 2 && left && right
+  const annualAutomationDifference = products.length === 2 && left?.monthlyCents !== undefined && right?.monthlyCents !== undefined
     ? Math.abs(left.monthlyCents - right.monthlyCents) * 12
     : 0;
   return <section id="pricing" className={styles.pricing}>
@@ -121,7 +126,7 @@ export function PricingComparison({ guide, products }: { guide: CommercialGuide;
             const plan = content.pricing[id];
             return <td key={profile.id}>{plan && <>
               <strong><a className={styles.source} href={guide.sources[plan.source].url}>{plan.name}</a></strong>
-              <span>{price(plan.monthlyCents)} per month</span>
+              <span>{monthlyPlanPrice(plan)}</span>
               {plan.annualCents !== undefined && <span>{price(plan.annualCents)} billed annually</span>}
               {plan.conditions && <span>{plan.conditions}</span>}
               {plan.promotion && <span><a className={styles.source} href={guide.sources[plan.promotion.source].url}>{plan.promotion.display}</a>. {plan.promotion.terms}</span>}
@@ -131,22 +136,17 @@ export function PricingComparison({ guide, products }: { guide: CommercialGuide;
       </table>
     </div>
     {guide.commercial.pricingNotes?.map(note => <p key={note}>{note}</p>)}
-    <figure className={styles.costChart}>
+    {!guide.commercial.payrollCalculator && <figure className={styles.costChart}>
       <figcaption>Annual cost with 12 monthly payments</figcaption>
       {barGroups.map(({ id, label }) => <div key={id}>
         <h3>{label}</h3>
-        <ul role="list">{products.flatMap(({ profile, content }, index) => {
+        <ComparisonCostBars maximum={max} rows={products.flatMap(({ profile, content }, position) => {
           const plan = content.pricing[id];
-          if (!plan) return [];
-          const total = plan.monthlyCents * 12;
-          return [<li key={profile.id}>
-            <span>{profile.name}</span><strong>{price(total)}</strong>
-            <span className={styles.barTrack} aria-hidden="true"><span data-position={index} style={{ width: `${total / max * 100}%` }} /></span>
-          </li>];
-        })}</ul>
+          return plan?.monthlyCents === undefined ? [] : [{ label: profile.name, total: plan.monthlyCents * 12, position }];
+        })} />
       </div>)}
       {annualAutomationDifference > 0 && <p>The automation plans are {price(annualAutomationDifference)} apart over 12 monthly payments.</p>}
-    </figure>
+    </figure>}
     {!guide.commercial.paymentFees?.comparisonRows.length && <PricingActions products={products} slug={guide.slug} />}
   </section>;
 }
@@ -199,7 +199,7 @@ export function FinalComparisonCTA({ products, slug }: { products: DisplayProduc
   return <div className={styles.finalGrid}>{products.map(({ profile, content, destination }) => <div key={profile.id}>
     <h3><ProductName profile={profile} /></h3>
     <p>{content.bestFor}</p>
-    <p><strong>{price(content.pricing.entry.monthlyCents)}</strong> per month on {content.pricing.entry.name}</p>
+    <p><strong>{monthlyPlanPrice(content.pricing.entry)}</strong> · {content.pricing.entry.name}</p>
     <CommercialProviderLink product={destination} slug={slug} placement="verdict" />
   </div>)}</div>;
 }
@@ -224,7 +224,7 @@ export function ComparisonScorecard({ items, products }: {
       return <div key={item.category}>
         <dt>{item.category}</dt>
         <dd><strong>{name ?? outcomes[item.state]}</strong>
-          {item.state === 'conditional' && <span className={styles.scorecardStatus}>{outcomes.conditional}</span>}
+          {item.state === 'conditional' && name && <span className={styles.scorecardStatus}>{outcomes.conditional}</span>}
           <p>{item.reason}</p>
         </dd>
       </div>;

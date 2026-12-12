@@ -10,12 +10,14 @@ const moneyCents = z.number().int().nonnegative();
 
 const plan = z.object({
   name: z.string(),
-  monthlyCents: moneyCents,
+  monthlyCents: moneyCents.optional(),
+  perEmployeeCents: moneyCents.optional(),
+  priceLabel: z.string().optional(),
   annualCents: moneyCents.optional(),
   promotion: z.object({ display: z.string(), terms: z.string(), source: sourceId }).optional(),
   conditions: z.string().optional(),
   source: sourceId,
-});
+}).refine(plan => plan.monthlyCents !== undefined || plan.perEmployeeCents !== undefined || Boolean(plan.priceLabel));
 
 const cell = z.object({
   value: z.string(),
@@ -45,7 +47,7 @@ const provider = z.object({
 
 const question = z.object({
   prompt: z.string(),
-  choices: z.array(z.object({ label: z.string(), providerId: z.string().optional() })).min(2),
+  choices: z.array(z.object({ label: z.string(), providerId: z.string().optional(), weight: z.number().int().positive().optional(), required: z.boolean().optional() })).min(2),
 });
 
 const evidence = z.object({
@@ -78,7 +80,8 @@ const paymentFees = z.object({
 });
 
 const verdict = z.discriminatedUnion('state', [
-  z.object({ state: z.enum(['winner', 'conditional']), providerId: z.string(), category: z.string(), reason: z.string() }),
+  z.object({ state: z.literal('winner'), providerId: z.string(), category: z.string(), reason: z.string() }),
+  z.object({ state: z.literal('conditional'), providerId: z.string().optional(), category: z.string(), reason: z.string() }),
   z.object({ state: z.enum(['tie', 'insufficient-evidence']), category: z.string(), reason: z.string() }),
 ]);
 
@@ -86,6 +89,9 @@ const commercialSchema = z.object({
   providers: z.array(provider).min(2).max(3),
   metrics: z.array(z.object({ id: z.string(), label: z.string() })),
   pricingNote: z.string(),
+  payrollCalculator: z.enum(['adp', 'paychex', 'onpay', 'rippling', 'deel']).optional(),
+  overview: z.array(z.object({ id: z.string(), label: z.string(), cells: z.array(cell) })).optional(),
+  expandableSources: z.boolean().optional(),
   pricingNotes: z.array(z.string()).optional(),
   research: z.object({
     evaluation: z.string(),
@@ -100,6 +106,7 @@ const commercialSchema = z.object({
     questions: z.array(question).min(1),
     recommendations: z.record(z.string(), z.string()),
     tie: z.string(),
+    conflicts: z.array(z.object({ answers: z.array(z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()])).min(1), message: z.string() })).optional(),
   }).optional(),
 });
 
@@ -128,17 +135,21 @@ export function adaptCommercialComparison(article: FinancialComparison, input: u
   for (const source of Object.values(article.sources)) absoluteHttps.parse(source.url);
   for (const link of article.related) internalPath.parse(link.href);
   if (article.reviewerProfile?.url) absoluteHttps.parse(article.reviewerProfile.url);
+  if (commercial.overview?.some(row => row.cells.length !== providerIds.length)) {
+    throw new Error(`Overview rows must match article providers in ${article.slug}`);
+  }
   const referenceIds = commercial.providers.flatMap(({ pricing, featureMetrics }) => [
     ...Object.values(pricing).flatMap(plan => plan ? [plan.source, plan.promotion?.source] : []),
     ...Object.values(featureMetrics).map(metric => metric.source),
   ]);
+  referenceIds.push(...(commercial.overview ?? []).flatMap(row => row.cells.map(entry => entry.source)));
   referenceIds.push(...Object.values(commercial.paymentFees?.fees ?? {}).flatMap(methods => methods.map(method => method.source)));
   if (referenceIds.some(id => id && !Object.hasOwn(article.sources, id))) throw new Error(`Unknown source in ${article.slug}`);
   if (commercial.evidence?.some(image => !providerIds.includes(image.providerId) ||
     (image.sectionId && !article.sections.some(section => section.id === image.sectionId)))) {
     throw new Error(`Unknown screenshot placement or provider in ${article.slug}`);
   }
-  if (commercial.scorecard?.some(item => 'providerId' in item && !providerIds.includes(item.providerId))) {
+  if (commercial.scorecard?.some(item => 'providerId' in item && item.providerId && !providerIds.includes(item.providerId))) {
     throw new Error(`Unknown scorecard provider in ${article.slug}`);
   }
   if (commercial.selector) {
@@ -159,3 +170,9 @@ export const pricingTiers = [
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
 export const price = (cents: number) => usd.format(cents / 100);
+
+export function monthlyPlanPrice(plan: CommercialPlan) {
+  if (plan.priceLabel) return plan.priceLabel;
+  const extra = plan.perEmployeeCents === undefined ? '' : `${price(plan.perEmployeeCents)} per employee per month`;
+  return plan.monthlyCents === undefined ? extra : [`${price(plan.monthlyCents)} per month`, extra].filter(Boolean).join(' + ');
+}
