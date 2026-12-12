@@ -1,0 +1,378 @@
+{
+  "description": "Calculate Colorado income tax, federal taxes, Social Security, Medicare and FAMLI contributions. Estimate your annual salary after taxes.",
+  "intro": [
+    "Our free Colorado income tax calculator estimates these expenses using your annual salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Denver, relocating to Colorado Springs or working in Boulder, this calculator helps you understand how much of your salary remains available for everyday expenses and savings."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Colorado?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-colorado",
+      "blocks": [
+        {
+          "markdown": "Colorado's statutory individual income tax rate for 2026 is 4.4%, subject to applicable temporary rate adjustments.\n\nColorado voters also approved a graduated income tax structure scheduled to begin in 2027, introducing marginal rates ranging from 3.7% to 8.4%."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Colorado statutory income tax, 2026",
+              "4.4%"
+            ],
+            [
+              "Colorado graduated income tax, 2027",
+              "3.7%–8.4%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Standard employee FAMLI share, 2026",
+              "0.44%"
+            ],
+            [
+              "Standard employee FAMLI share, 2027",
+              "0.43%"
+            ],
+            [
+              "Local occupational taxes",
+              "Applicable in certain municipalities"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Colorado?"
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Colorado income tax rates for 2026 and 2027",
+      "id": "colorado-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Colorado has historically used a flat individual income tax structure, although temporary reductions have applied during certain tax years."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Colorado income tax rate"
+            ],
+            [
+              "2020",
+              "4.55%"
+            ],
+            [
+              "2021",
+              "4.50%"
+            ],
+            [
+              "2022",
+              "4.40%"
+            ],
+            [
+              "2023",
+              "4.40%"
+            ],
+            [
+              "2024",
+              "4.25%"
+            ],
+            [
+              "2025",
+              "4.40%"
+            ],
+            [
+              "2026",
+              "4.40% statutory rate"
+            ]
+          ],
+          "caption": "Colorado income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "Colorado's 2026 statewide election introduced a significant change to the state's income tax structure.\n\nUnder Amendment 87, the following graduated rates are scheduled to apply beginning in 2027."
+        },
+        {
+          "rows": [
+            [
+              "Colorado taxable income",
+              "Marginal tax rate"
+            ],
+            [
+              "First $25,000",
+              "3.7%"
+            ],
+            [
+              "$25,000–$100,000",
+              "4.2%"
+            ],
+            [
+              "$100,000–$500,000",
+              "4.4%"
+            ],
+            [
+              "$500,000–$750,000",
+              "7.4%"
+            ],
+            [
+              "$750,000–$1,000,000",
+              "7.9%"
+            ],
+            [
+              "Above $1,000,000",
+              "8.4%"
+            ]
+          ],
+          "caption": "Colorado income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "Under a graduated tax structure, each rate applies to the corresponding portion of taxable income.\n\nFor example, $60,000 of Colorado taxable income would produce a modeled 2027 state tax of:\n\n- First $25,000 at 3.7%: $925.\n- Remaining $35,000 at 4.2%: $1,470.\n- Total state income tax before credits: $2,395.\n\nThe calculator will incorporate final administrative guidance as it becomes available.\n\nSee the [Colorado Department of Revenue income tax guide](https://tax.colorado.gov/individual-income-tax-guide) for applicable filing rules."
+        }
+      ]
+    },
+    {
+      "heading": "Colorado standard deductions",
+      "id": "colorado-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Colorado generally begins its income tax calculation with federal taxable income rather than providing a completely independent ordinary standard deduction schedule.\n\nFor many ordinary wage earners, the federal standard deduction therefore also reduces income subject to Colorado tax."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026 federal deduction"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Colorado standard deductions"
+        },
+        {
+          "markdown": "Colorado requires certain additions and allows certain subtractions when determining state taxable income.\n\nConsequently, federal taxable income and Colorado taxable income are not always identical.\n\nHigher-income taxpayers may also be subject to limitations on deductions allowed for Colorado purposes.\n\nSee the [IRS inflation-adjusted tax items](https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year)."
+        }
+      ]
+    },
+    {
+      "heading": "Colorado paid family and medical leave insurance",
+      "id": "colorado-paid-family-and-medical-leave-insurance",
+      "blocks": [
+        {
+          "markdown": "Colorado operates a Family and Medical Leave Insurance program, commonly called FAMLI.\n\nThe program provides benefits to eligible workers taking qualifying family or medical leave.\n\nThe total standard premium is generally shared between employees and employers under applicable contribution rules."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Total premium",
+              "Standard employee half-share"
+            ],
+            [
+              "2025",
+              "0.90%",
+              "0.45%"
+            ],
+            [
+              "2026",
+              "0.88%",
+              "0.44%"
+            ],
+            [
+              "2027",
+              "0.86%",
+              "0.43%"
+            ]
+          ],
+          "caption": "Colorado paid family and medical leave insurance"
+        },
+        {
+          "markdown": "An employee earning $100,000 in covered wages would generally contribute $440 during 2026 under the standard half-share arrangement.\n\nUnder the 2027 employee rate, the equivalent contribution would be $430.\n\nFAMLI premiums are subject to applicable covered wage rules and the annual Social Security wage ceiling.\n\nSome employers pay more than the standard employer share, reducing the amount deducted from employees. Private plans and exempt employment arrangements may also produce different results.\n\nThe calculator includes an optional contribution override for these circumstances.\n\nSee the [Colorado FAMLI program](https://famli.colorado.gov/) for official requirements."
+        }
+      ]
+    },
+    {
+      "heading": "Colorado local occupational taxes",
+      "id": "colorado-local-occupational-taxes",
+      "blocks": [
+        {
+          "markdown": "Some Colorado municipalities impose occupational privilege taxes on individuals working within their jurisdictions.\n\nThese taxes are separate from Colorado state income tax.\n\nFor example, Denver generally imposes an employee occupational privilege tax of $5.75 per qualifying month when an employee earns at least $500 from services performed within the city.\n\nAn employee qualifying for the tax during all 12 months would contribute:\n\n$5.75 × 12 = $69 annually.\n\nUsing our earlier $75,000 salary example, this would reduce estimated annual income after taxes and contributions from $58,670.90 to $58,601.90.\n\nThe employer's separate occupational privilege tax should not be deducted from employee income.\n\nBecause occupational tax obligations depend on work location and jurisdiction-specific requirements, the calculator does not automatically assign taxes based solely on residential address.\n\nSee the [City and County of Denver's business tax information](https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Our-Divisions/Treasury/Business-Tax-Information/Business-Tax-FAQ)."
+        }
+      ]
+    },
+    {
+      "heading": "Colorado deductions for overtime and tips",
+      "id": "colorado-deductions-for-overtime-and-tips",
+      "blocks": [
+        {
+          "markdown": "Federal tax legislation introduced deductions for certain qualified overtime and tip income.\n\nColorado does not follow both deductions in exactly the same way.\n\nBeginning in tax year 2026, taxpayers claiming the federal qualified overtime compensation deduction generally need to add that deduction back when calculating Colorado taxable income.\n\nColorado does not require the same addback for the federal qualified tips deduction.\n\nFor example, suppose an eligible employee claims a $2,000 federal overtime deduction.\n\nAlthough that deduction may reduce federal taxable income, it must generally be added back for Colorado tax purposes.\n\nAt Colorado's 2026 statutory rate of 4.4%, the $2,000 addback increases modeled state income tax by $88 compared with a calculation that incorrectly retained the deduction.\n\nThis does not mean overtime compensation is automatically taxed at a separate state income tax rate."
+        }
+      ]
+    },
+    {
+      "heading": "Colorado deductions for higher-income taxpayers",
+      "id": "colorado-deductions-for-higher-income-taxpayers",
+      "blocks": [
+        {
+          "markdown": "Colorado limits certain federal deductions for taxpayers with adjusted gross income exceeding $300,000.\n\nBeginning in 2026, the applicable deduction limits are $1,000 for single filers and $2,000 for joint filers under the relevant state rules.\n\nFor example, consider a single taxpayer with $350,000 in adjusted gross income and a $16,100 federal standard deduction.\n\nThe modeled Colorado deduction addback would be:\n\n$16,100 − $1,000 = $15,100.\n\nAssuming no other adjustments, Colorado taxable income would therefore be $349,000 rather than $333,900.\n\nThe calculator must account for this provision instead of assuming that the full federal standard deduction remains available to every Colorado resident."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Colorado",
+      "id": "social-security-and-medicare-taxes-in-colorado",
+      "blocks": [
+        {
+          "markdown": "Colorado employees generally pay federal Social Security and Medicare taxes.\n\nSocial Security applies at 6.2% to covered wages up to the applicable annual wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling"
+            ],
+            [
+              "2026",
+              "$184,500"
+            ],
+            [
+              "2027",
+              "$192,300"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Colorado"
+        },
+        {
+          "markdown": "Regular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nAn additional Medicare tax of 0.9% applies to qualifying income above the applicable filing-status threshold.\n\nFor single filers, the threshold is $200,000. For married couples filing jointly, it is $250,000.\n\nMarried taxpayers filing separately use a $125,000 threshold, while heads of household use $200,000.\n\nSee the [IRS Social Security and Medicare tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Colorado residents should consider",
+      "id": "other-taxes-colorado-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Colorado residents may also pay sales taxes, property taxes and other charges.\n\nSales taxes vary depending on the applicable state and local jurisdiction.\n\nProperty taxes depend on property valuations, assessment rules and local tax rates.\n\nUse our Colorado mortgage calculator to estimate housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from annual employment income because they depend on individual spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Colorado income taxes for self-employed workers",
+      "id": "colorado-income-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Independent contractors and self-employed individuals generally owe applicable Colorado and federal income taxes on taxable business earnings.\n\nFederal self-employment tax may also apply.\n\nColorado FAMLI participation rules for self-employed individuals differ from ordinary employee contribution arrangements.\n\nOur default calculator is designed for W-2 employees. Independent contractors should use a dedicated self-employment tax calculator and verify their applicable state obligations."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our calculator uses separate federal income tax, Colorado income tax and employee payroll contribution calculations.\n\nColorado taxable income begins with federal taxable income, adjusted for applicable state additions and subtractions.\n\nThe 2026 model uses the statutory 4.4% income tax rate.\n\nThe 2027 model uses the graduated schedule introduced by Amendment 87 once the applicable configuration has completed legal and administrative verification.\n\nFAMLI contributions and local occupational taxes are calculated separately.\n\nThe default model excludes complex tax credits, alternative minimum tax, nonresident income allocation and specialized investment income.\n\nResults are educational estimates, not completed tax returns or exact paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Colorado?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $58,670.90 annually, or $4,889.24 per month, under our statutory-rate model. This includes federal and Colorado income taxes, Social Security, Medicare and standard employee FAMLI contributions but excludes local occupational taxes."
+    },
+    {
+      "question": "Is Colorado changing its income tax rate in 2027?",
+      "answer": "Colorado voters approved Amendment 87 in November 2026, introducing a graduated income tax structure scheduled to begin in 2027. The new marginal rates range from 3.7% to 8.4%, subject to the applicable legal and implementation requirements."
+    },
+    {
+      "question": "Does Denver have a local income tax?",
+      "answer": "Denver imposes an occupational privilege tax rather than a conventional progressive personal income tax. Qualifying employees generally pay $5.75 per month when they earn at least $500 from services performed within the city during that month."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Colorado Department of Revenue income tax guide",
+      "url": "https://tax.colorado.gov/individual-income-tax-guide"
+    },
+    {
+      "label": "IRS inflation-adjusted tax items",
+      "url": "https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year"
+    },
+    {
+      "label": "Colorado FAMLI program",
+      "url": "https://famli.colorado.gov/"
+    },
+    {
+      "label": "City and County of Denver's business tax information",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Our-Divisions/Treasury/Business-Tax-Information/Business-Tax-FAQ"
+    },
+    {
+      "label": "IRS Social Security and Medicare tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "Colorado 2027 ballot measure",
+      "url": "https://www.coloradosos.gov/pubs/elections/Initiatives/ballot/contacts/2026.html"
+    },
+    {
+      "label": "Colorado Supreme Court confirmation",
+      "url": "https://www.coloradojudicial.gov/system/files/opinions-2026-12/26SA365.pdf"
+    },
+    {
+      "label": "2026 FAMLI premium announcement",
+      "url": "https://content.govdelivery.com/accounts/CODLE/bulletins/4005988"
+    },
+    {
+      "label": "2027 FAMLI premium announcement",
+      "url": "https://content.govdelivery.com/accounts/CODLE/bulletins/42ffc1a"
+    },
+    {
+      "label": "Federal 2026 tax configuration",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Federal 2027 tax configuration",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/COLA/cbb.html"
+    }
+  ]
+}

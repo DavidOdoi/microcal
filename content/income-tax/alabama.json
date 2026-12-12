@@ -1,0 +1,293 @@
+{
+  "description": "Calculate your Alabama income tax, federal taxes, Social Security, Medicare and estimated salary after taxes with our free Alabama tax calculator.",
+  "intro": [
+    "Our Alabama income tax calculator estimates your federal income tax, state income tax, Social Security, Medicare and applicable local employment taxes. Enter your salary, filing status and tax year to understand how much of your income you could retain.",
+    "Whether you are evaluating a job offer in Birmingham, planning to relocate to Huntsville or managing your household finances in Montgomery, this calculator can help you establish a more realistic budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Alabama?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-alabama",
+      "blocks": [
+        {
+          "markdown": "Alabama has three individual income tax rates: 2%, 4% and 5%. The applicable rates depend on your Alabama taxable income and filing status.\n\nResidents also pay applicable federal income and payroll taxes."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Rate"
+            ],
+            [
+              "Alabama individual income tax",
+              "2%–5%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage limit"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Local occupational taxes",
+              "Vary by jurisdiction"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Alabama?"
+        },
+        {
+          "markdown": "Alabama permits certain deductions and exemptions that reduce state taxable income. These include an eligible federal income tax deduction, making its state income tax calculation different from that of many other states."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Alabama income tax brackets",
+      "id": "alabama-income-tax-brackets",
+      "blocks": [
+        {
+          "markdown": "Alabama uses a progressive income tax system.\n\nFor single taxpayers, married individuals filing separately and qualifying heads of family, the following brackets apply:"
+        },
+        {
+          "rows": [
+            [
+              "Alabama taxable income",
+              "Marginal rate"
+            ],
+            [
+              "First $500",
+              "2%"
+            ],
+            [
+              "$500–$3,000",
+              "4%"
+            ],
+            [
+              "Above $3,000",
+              "5%"
+            ]
+          ],
+          "caption": "Alabama income tax brackets"
+        },
+        {
+          "markdown": "For married couples filing jointly:"
+        },
+        {
+          "rows": [
+            [
+              "Alabama taxable income",
+              "Marginal rate"
+            ],
+            [
+              "First $1,000",
+              "2%"
+            ],
+            [
+              "$1,000–$6,000",
+              "4%"
+            ],
+            [
+              "Above $6,000",
+              "5%"
+            ]
+          ],
+          "caption": "Alabama income tax brackets"
+        },
+        {
+          "markdown": "These brackets apply after eligible Alabama deductions and exemptions.\n\nA single taxpayer with $10,000 in Alabama taxable income does not pay 5% on the entire amount.\n\nInstead, the calculation is:\n\n- First $500 at 2%: $10.\n- Next $2,500 at 4%: $100.\n- Remaining $7,000 at 5%: $350.\n\nEstimated Alabama income tax: $460.\n\nSee the [Alabama Department of Revenue's official income tax rates](https://www.revenue.alabama.gov/faqs/what-is-alabamas-individual-income-tax-rate/)."
+        }
+      ]
+    },
+    {
+      "heading": "Alabama standard deductions",
+      "id": "alabama-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Alabama's standard deduction depends on filing status and income.\n\nUnlike the federal standard deduction, which generally provides a specified amount according to filing status, Alabama's deduction decreases across certain income ranges."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Standard deduction range"
+            ],
+            [
+              "Single",
+              "$2,500–$3,000"
+            ],
+            [
+              "Married filing jointly",
+              "$5,000–$8,500"
+            ],
+            [
+              "Married filing separately",
+              "$2,500–$4,250"
+            ],
+            [
+              "Head of family",
+              "$2,500–$5,200"
+            ]
+          ],
+          "caption": "Alabama standard deductions"
+        },
+        {
+          "markdown": "The maximum deduction generally applies to taxpayers within the relevant lower-income ranges.\n\nAs income increases, the deduction gradually declines until it reaches the applicable minimum.\n\nThe calculator should use the official Alabama deduction schedule rather than applying the maximum deduction to every taxpayer.\n\nSee [Alabama Code Section 40-18-15](https://alison.legislature.state.al.us/code-of-alabama?section=40-18-15)."
+        }
+      ]
+    },
+    {
+      "heading": "Alabama personal exemptions",
+      "id": "alabama-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "Alabama also provides personal exemptions that can reduce taxable income."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Personal exemption"
+            ],
+            [
+              "Single",
+              "$1,500"
+            ],
+            [
+              "Married filing jointly",
+              "$3,000"
+            ],
+            [
+              "Married filing separately",
+              "$1,500"
+            ],
+            [
+              "Head of family",
+              "$3,000"
+            ]
+          ],
+          "caption": "Alabama personal exemptions"
+        },
+        {
+          "markdown": "Eligible taxpayers may also qualify for dependent exemptions. The applicable exemption amounts depend on income and state requirements.\n\nState exemptions are distinct from the federal standard deduction and should be calculated independently.\n\nSee the [Alabama individual income tax filing information](https://www.revenue.alabama.gov/individual-corporate/individual-income-tax-filing-information/)."
+        }
+      ]
+    },
+    {
+      "heading": "Alabama federal income tax deduction",
+      "id": "alabama-federal-income-tax-deduction",
+      "blocks": [
+        {
+          "markdown": "One important feature of Alabama's individual income tax system is its deduction for eligible federal income taxes paid or accrued.\n\nFor a simplified employee tax estimate, the calculator can use estimated eligible federal income tax liability as a proxy for the federal tax deduction.\n\nHowever, the actual deduction on an Alabama tax return may require adjustments based on the applicable filing instructions.\n\nFederal income tax withholding shown on a W-2 should not automatically be treated as the deductible amount.\n\nSocial Security and Medicare taxes are also not automatically included in this particular federal income tax deduction.\n\nTaxpayers should review their Alabama Form 40 instructions when preparing an actual return."
+        }
+      ]
+    },
+    {
+      "heading": "Alabama overtime income tax deduction",
+      "id": "alabama-overtime-income-tax-deduction",
+      "blocks": [
+        {
+          "markdown": "Alabama introduced an overtime premium deduction for tax years 2026 through 2028.\n\nEligible taxpayers may deduct up to $1,000 per taxpayer in qualified overtime premium compensation.\n\nThe deduction applies to the eligible premium portion of overtime pay rather than the employee's entire overtime earnings.\n\nFor example, suppose your regular hourly wage is $20 and your overtime rate is $30.\n\nThe premium portion is $10 per qualifying overtime hour.\n\nIf you work 80 eligible overtime hours, the relevant premium compensation would be $800.\n\nSubject to eligibility requirements, that amount could qualify for the Alabama deduction.\n\nAt a 5% marginal state tax rate, an $800 deduction could reduce estimated Alabama income tax by approximately $40.\n\nThis is separate from any applicable federal overtime deduction.\n\nSee the [Alabama Department of Revenue overtime premium deduction guidance](https://www.revenue.alabama.gov/individual-corporate/overtime-premium-deduction-act-2026-604/)."
+        }
+      ]
+    },
+    {
+      "heading": "Local occupational taxes in Alabama",
+      "id": "local-occupational-taxes-in-alabama",
+      "blocks": [
+        {
+          "markdown": "Some Alabama municipalities and counties impose occupational taxes on compensation earned within their jurisdictions.\n\nThese taxes can reduce employee income even after federal and state income taxes have been calculated.\n\nLocal tax obligations can depend on where you work, rather than simply where you live.\n\nFor example, an employee subject to an illustrative 1% occupational tax on $75,000 of eligible wages would incur an additional $750 annual expense.\n\nThat would reduce monthly income by approximately $62.50.\n\nLocal rates, exemptions and taxable wage rules should be verified with the relevant municipal or county authority.\n\nThe calculator includes an optional local occupational tax input so that users can account for known obligations without assuming every Alabama employee pays the same rate."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Alabama",
+      "id": "social-security-and-medicare-taxes-in-alabama",
+      "blocks": [
+        {
+          "markdown": "Alabama employees generally pay the same federal payroll taxes as employees in other states.\n\nSocial Security applies at 6.2% to covered wages up to $184,500 in 2026 and $192,300 in 2027.\n\nRegular Medicare tax applies at 1.45% to covered earnings without an ordinary wage ceiling.\n\nHigher-income taxpayers may also owe Additional Medicare tax of 0.9% above the threshold applicable to their filing status.\n\nThese taxes are calculated separately from Alabama income tax.\n\nSee the [IRS employment tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "Alabama taxes for self-employed workers",
+      "id": "alabama-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Independent contractors and freelancers may owe Alabama individual income tax, federal income tax and federal self-employment tax.\n\nSelf-employment tax uses different rules from employee Social Security and Medicare withholding.\n\nBusiness expenses, eligible deductions and estimated tax payments can also affect the final amount owed.\n\nOur default calculator is designed for W-2 employment income. Self-employed users should use the dedicated self-employment tax calculator and review applicable Alabama filing requirements."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Alabama residents should consider",
+      "id": "other-taxes-alabama-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Income taxes are only one part of the overall cost of living.\n\nResidents may also pay sales taxes, property taxes and other state or local charges.\n\nHomebuyers should consider property taxes and homeowners insurance when comparing housing expenses.\n\nOur Alabama mortgage calculator can help estimate monthly housing costs using property-specific assumptions.\n\nWhen evaluating a job offer or relocation opportunity, compare disposable income alongside housing, transportation, utilities and other household expenses."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "The Alabama income tax calculator uses separate federal and state calculation engines.\n\nFederal income tax is estimated using the applicable tax year's progressive brackets and deductions.\n\nAlabama taxable income is calculated using eligible state deductions, personal exemptions and the applicable federal income tax deduction.\n\nState income tax is then calculated progressively using Alabama's three tax brackets.\n\nEmployee payroll taxes and optional local occupational taxes are displayed separately.\n\nThe default model excludes specialized tax credits, nonresident income allocation, alternative minimum tax and other complex tax circumstances unless explicitly supported.\n\nThe results are educational estimates rather than completed tax returns."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the Alabama state income tax rate?",
+      "answer": "Alabama has progressive individual income tax rates of 2%, 4% and 5%. Your effective state income tax rate depends on taxable income, filing status, deductions and exemptions."
+    },
+    {
+      "question": "How much is $75,000 after taxes in Alabama?",
+      "answer": "Under our simplified 2026 example, a single employee earning $75,000 could retain approximately $58,466 annually after federal income tax, Alabama income tax and employee payroll taxes. Local occupational taxes and other deductions are excluded."
+    },
+    {
+      "question": "Can you deduct federal income taxes on an Alabama tax return?",
+      "answer": "Yes. Alabama permits an eligible federal income tax deduction under its state tax rules. The deductible amount is determined using applicable Alabama filing instructions and is not necessarily the amount withheld from your paycheck."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Alabama Department of Revenue's official income tax rates",
+      "url": "https://www.revenue.alabama.gov/faqs/what-is-alabamas-individual-income-tax-rate/"
+    },
+    {
+      "label": "Alabama Code Section 40-18-15",
+      "url": "https://alison.legislature.state.al.us/code-of-alabama?section=40-18-15"
+    },
+    {
+      "label": "Alabama individual income tax filing information",
+      "url": "https://www.revenue.alabama.gov/individual-corporate/individual-income-tax-filing-information/"
+    },
+    {
+      "label": "Alabama Department of Revenue overtime premium deduction guidance",
+      "url": "https://www.revenue.alabama.gov/individual-corporate/overtime-premium-deduction-act-2026-604/"
+    },
+    {
+      "label": "IRS employment tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    }
+  ]
+}

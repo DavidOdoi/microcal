@@ -1,0 +1,344 @@
+{
+  "description": "Calculate Missouri state income tax, local earnings taxes, federal taxes, Social Security and Medicare. Estimate your salary after taxes for free.",
+  "intro": [
+    "Missouri's individual income tax rates have gradually declined in recent years, helping employees retain more of their earnings. However, federal taxes, payroll contributions and local earnings taxes still affect your final take-home income.",
+    "Our free Missouri income tax calculator estimates your annual tax obligations using your salary, filing status, location and eligible deductions.",
+    "Whether you are negotiating a job offer in Kansas City, working in St. Louis or considering relocation to Springfield, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Missouri?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-missouri",
+      "blocks": [
+        {
+          "markdown": "Missouri has progressive individual income tax rates ranging from 0% to 4.7% in 2026. Eligible taxpayers can also deduct a portion of their federal income tax liability when calculating Missouri taxable income."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Missouri income tax",
+              "0%–4.7%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Kansas City earnings tax",
+              "1%"
+            ],
+            [
+              "St. Louis earnings tax",
+              "1%"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Missouri?"
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Missouri income tax brackets for 2026",
+      "id": "missouri-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "Missouri adjusts its individual income tax brackets periodically for inflation."
+        },
+        {
+          "rows": [
+            [
+              "Missouri taxable income",
+              "Marginal tax rate"
+            ],
+            [
+              "Up to $1,348",
+              "0%"
+            ],
+            [
+              "$1,348–$2,696",
+              "2%"
+            ],
+            [
+              "$2,696–$4,044",
+              "2.5%"
+            ],
+            [
+              "$4,044–$5,392",
+              "3%"
+            ],
+            [
+              "$5,392–$6,740",
+              "3.5%"
+            ],
+            [
+              "$6,740–$8,088",
+              "4%"
+            ],
+            [
+              "$8,088–$9,436",
+              "4.5%"
+            ],
+            [
+              "Above $9,436",
+              "4.7%"
+            ]
+          ],
+          "caption": "Missouri income tax brackets for 2026"
+        },
+        {
+          "markdown": "The highest marginal rate applies only to taxable income exceeding the corresponding threshold.\n\nFor taxable income above $9,436, Missouri's published calculation is:\n\nMissouri income tax = $263 + 4.7% of taxable income exceeding $9,436.\n\nFor example, a taxpayer with $50,000 in Missouri taxable income would owe approximately $2,169.51 before applicable credits.\n\nSee the [Missouri Department of Revenue annual income tax changes](https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/)."
+        }
+      ]
+    },
+    {
+      "heading": "Missouri standard deductions",
+      "id": "missouri-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Missouri generally follows federal standard deduction amounts."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026 standard deduction"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing combined",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Missouri standard deductions"
+        },
+        {
+          "markdown": "Eligible taxpayers aged 65 or older or who qualify as blind may receive additional standard deductions.\n\nIn 2026, the additional amount is generally $2,050 per qualifying condition for eligible unmarried taxpayers and $1,650 for eligible married taxpayers.\n\nTaxpayers claimed as dependents on another return may receive a restricted standard deduction.\n\nMissouri itemized deductions are subject to applicable state adjustments."
+        }
+      ]
+    },
+    {
+      "heading": "Missouri federal income tax deduction",
+      "id": "missouri-federal-income-tax-deduction",
+      "blocks": [
+        {
+          "markdown": "Missouri allows eligible taxpayers to deduct a percentage of their federal income tax liability.\n\nThe percentage depends on Missouri adjusted gross income."
+        },
+        {
+          "rows": [
+            [
+              "Missouri adjusted gross income",
+              "Deductible percentage"
+            ],
+            [
+              "Up to $25,000",
+              "35%"
+            ],
+            [
+              "$25,001–$50,000",
+              "25%"
+            ],
+            [
+              "$50,001–$100,000",
+              "15%"
+            ],
+            [
+              "$100,001–$125,000",
+              "5%"
+            ],
+            [
+              "Above $125,000",
+              "0%"
+            ]
+          ],
+          "caption": "Missouri federal income tax deduction"
+        },
+        {
+          "markdown": "The maximum deduction is generally $5,000 for individual returns and $10,000 for married taxpayers filing combined returns.\n\nFor example, a taxpayer with $75,000 in Missouri adjusted gross income and $7,670 in eligible federal income tax liability could deduct:\n\n$7,670 × 15% = $1,150.50.\n\nThis deduction reduces Missouri taxable income rather than directly reducing state income tax by the same amount.\n\nFederal tax withholding is not necessarily equal to eligible federal income tax liability.\n\nSee [Missouri Revised Statute 143.171](https://revisor.mo.gov/main/OneSection.aspx?section=143.171)."
+        }
+      ]
+    },
+    {
+      "heading": "Kansas City earnings tax",
+      "id": "kansas-city-earnings-tax",
+      "blocks": [
+        {
+          "markdown": "Kansas City, Missouri, imposes a 1% earnings tax on qualifying earned income.\n\nResidents generally pay the tax on applicable earnings regardless of where they work.\n\nNonresidents generally owe the tax on qualifying income earned within Kansas City, Missouri.\n\nFor example, an employee earning $75,000 in fully taxable local compensation would owe:\n\n$75,000 × 1% = $750.\n\nUsing our earlier salary example, annual income after the modeled federal, Missouri, payroll and Kansas City earnings taxes would be approximately $58,308.77.\n\nKansas City, Missouri, should not be confused with Kansas City, Kansas, which is located in a different state.\n\nSee the [Kansas City earnings tax guidance](https://www.kcmo.gov/city-hall/departments/finance/earnings-tax)."
+        }
+      ]
+    },
+    {
+      "heading": "St. Louis earnings tax",
+      "id": "st-louis-earnings-tax",
+      "blocks": [
+        {
+          "markdown": "The City of St. Louis also imposes a 1% earnings tax.\n\nResidents generally pay the tax on applicable earnings regardless of their employer's location. Nonresidents may owe the tax on compensation attributable to work performed within the city.\n\nSt. Louis City and St. Louis County are separate jurisdictions.\n\nLiving in St. Louis County does not automatically create city earnings tax liability."
+        },
+        {
+          "rows": [
+            [
+              "Fully taxable local wages",
+              "Earnings tax"
+            ],
+            [
+              "$30,000",
+              "$300"
+            ],
+            [
+              "$50,000",
+              "$500"
+            ],
+            [
+              "$75,000",
+              "$750"
+            ],
+            [
+              "$100,000",
+              "$1,000"
+            ]
+          ],
+          "caption": "St. Louis earnings tax"
+        },
+        {
+          "markdown": "Remote work and part-year residency may require additional income allocation.\n\nSee the [St. Louis individual earnings tax guidance](https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax-info.cfm)."
+        }
+      ]
+    },
+    {
+      "heading": "Missouri income tax for married couples",
+      "id": "missouri-income-tax-for-married-couples",
+      "blocks": [
+        {
+          "markdown": "Missouri uses separate spouse income allocations when calculating income tax on combined returns.\n\nThe federal income tax deduction percentage is generally determined using combined Missouri adjusted gross income.\n\nApplicable deductions are then allocated between spouses according to Missouri's return instructions.\n\nThis matters because each spouse's allocated taxable income is evaluated using the applicable state tax schedule.\n\nSimply doubling every Missouri tax bracket or applying a single tax calculation to combined household income may produce incorrect results.\n\nOur calculator maintains separate spouse earnings and income allocations to support accurate combined-return estimates."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Missouri",
+      "id": "social-security-and-medicare-taxes-in-missouri",
+      "blocks": [
+        {
+          "markdown": "Missouri employees generally contribute toward federal Social Security and Medicare.\n\nFor 2026, Social Security applies at 6.2% to covered wages up to $184,500.\n\nThe maximum ordinary employee contribution is $11,439.\n\nRegular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to qualifying earnings above the relevant filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Missouri income taxes",
+      "id": "how-retirement-contributions-affect-missouri-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may reduce Missouri adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nThe Missouri tax savings may differ from simply multiplying the contribution by the applicable state marginal tax rate.\n\nThis is because lower federal income tax liability can also reduce the available Missouri federal income tax deduction.\n\nOur calculator recalculates federal income tax before determining the corresponding Missouri deduction.\n\nIt also distinguishes annual income after taxes from cash available after employee retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Missouri retirement income taxation",
+      "id": "missouri-retirement-income-taxation",
+      "blocks": [
+        {
+          "markdown": "Missouri provides favorable tax treatment for certain Social Security benefits and qualifying retirement income.\n\nEligibility depends on the type of retirement income and applicable statutory provisions.\n\nOrdinary employment wages remain subject to the applicable state income tax rules even when earned by older taxpayers.\n\nRetirement distributions should not automatically be treated as employment wages subject to Social Security and Medicare."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Missouri residents should consider",
+      "id": "other-taxes-missouri-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Missouri residents may also encounter sales taxes, property taxes and other financial obligations.\n\nProperty taxes depend on property assessments, local tax rates and applicable exemptions.\n\nHomeowners can use our Missouri mortgage calculator to estimate housing expenses, including mortgage payments, property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income.\n\nFreelancers and independent contractors may also owe federal self-employment tax and applicable municipal business taxes.\n\nOur default calculator focuses on ordinary W-2 employment."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Missouri income tax calculator uses separate federal, state, local and employee payroll tax calculations.\n\nMissouri adjusted gross income incorporates applicable modifications to federal adjusted gross income.\n\nEligible standard or itemized deductions and the allowable federal income tax deduction reduce Missouri taxable income.\n\nThe applicable state tax schedule is then used to calculate Missouri income tax.\n\nLocal earnings taxes are calculated using separately established taxable compensation.\n\nThe default model assumes full-year Missouri residency and ordinary W-2 employment.\n\nComplex investment income, nonresident income allocations, alternative minimum tax and specialized credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Missouri?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $59,058.77 annually, or $4,921.56 monthly, after estimated federal income tax, Missouri income tax, Social Security and Medicare. Local earnings taxes and additional employee deductions may reduce this amount."
+    },
+    {
+      "question": "What is Missouri's income tax rate in 2026?",
+      "answer": "Missouri uses progressive individual income tax rates ranging from 0% to 4.7% in 2026. The highest marginal rate applies to Missouri taxable income exceeding $9,436."
+    },
+    {
+      "question": "Does Missouri have local income taxes?",
+      "answer": "Kansas City, Missouri, and the City of St. Louis impose a 1% earnings tax on applicable compensation. Residents and nonresidents working within these cities may owe the tax, depending on residency and income sourcing rules."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Missouri Department of Revenue annual tax changes",
+      "url": "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/"
+    },
+    {
+      "label": "Missouri 2027 withholding formula",
+      "url": "https://dor.mo.gov/forms/Withholding%20Formula_2027.pdf"
+    },
+    {
+      "label": "Missouri Revised Statute 143.171",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=143.171"
+    },
+    {
+      "label": "Kansas City earnings tax guidance",
+      "url": "https://www.kcmo.gov/city-hall/departments/finance/earnings-tax"
+    },
+    {
+      "label": "St. Louis individual earnings tax guidance",
+      "url": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax-info.cfm"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "Missouri annual return instructions",
+      "url": "https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf"
+    },
+    {
+      "label": "Federal tax configuration",
+      "url": "https://www.irs.gov/publications/p505"
+    }
+  ]
+}

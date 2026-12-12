@@ -1,0 +1,531 @@
+{
+  "description": "Calculate Michigan state and city income taxes, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes.",
+  "intro": [
+    "However, employees living or working in certain Michigan cities may face additional income tax obligations.",
+    "Our free Michigan income tax calculator estimates your annual taxes, effective tax rates and income remaining after taxes using your salary, filing status, location and eligible deductions.",
+    "Whether you are negotiating a job offer in Detroit, working in Grand Rapids or considering relocation to Ann Arbor, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Michigan?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-michigan",
+      "blocks": [
+        {
+          "markdown": "Michigan applies a flat individual income tax rate of 4.25% for 2026. Eligible taxpayers can reduce their taxable income through personal exemptions and qualifying state deductions."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Michigan individual income tax",
+              "4.25%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Municipal income tax",
+              "Varies by city and residency"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Michigan?"
+        },
+        {
+          "markdown": "Twenty-four Michigan cities impose municipal income taxes. Consequently, your residential and employment locations can affect your final take-home income."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Michigan income tax rates",
+      "id": "michigan-income-tax-rates",
+      "blocks": [
+        {
+          "markdown": "Michigan uses a flat individual income tax system rather than progressive state tax brackets."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Michigan individual income tax rate"
+            ],
+            [
+              "2022",
+              "4.25%"
+            ],
+            [
+              "2023",
+              "4.05%"
+            ],
+            [
+              "2024",
+              "4.25%"
+            ],
+            [
+              "2025",
+              "4.25%"
+            ],
+            [
+              "2026",
+              "4.25%"
+            ],
+            [
+              "2027",
+              "Pending annual determination"
+            ]
+          ],
+          "caption": "Michigan income tax rates"
+        },
+        {
+          "markdown": "Michigan's income tax rate may be reduced under a statutory formula linked to state general fund revenue growth and inflation.\n\nThe Michigan Department of Treasury confirmed on April 15, 2026, that the applicable rate remains 4.25% for 2026.\n\nMichigan income tax before credits = Michigan taxable income × 4.25%."
+        },
+        {
+          "rows": [
+            [
+              "Michigan taxable income",
+              "State income tax before credits"
+            ],
+            [
+              "$20,000",
+              "$850"
+            ],
+            [
+              "$40,000",
+              "$1,700"
+            ],
+            [
+              "$60,000",
+              "$2,550"
+            ],
+            [
+              "$80,000",
+              "$3,400"
+            ],
+            [
+              "$100,000",
+              "$4,250"
+            ]
+          ],
+          "caption": "Michigan income tax rates"
+        },
+        {
+          "markdown": "See the [Michigan Department of Treasury 2026 income tax rate announcement](https://www.michigan.gov/treasury/news/2026/04/15/state-individual-income-tax-rate-for-2026-tax-year-determined)."
+        }
+      ]
+    },
+    {
+      "heading": "Michigan personal exemptions",
+      "id": "michigan-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "Michigan does not provide an ordinary state standard deduction equivalent to the federal standard deduction.\n\nInstead, eligible taxpayers receive personal exemption allowances."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Ordinary personal exemption"
+            ],
+            [
+              "2023",
+              "$5,400"
+            ],
+            [
+              "2024",
+              "$5,600"
+            ],
+            [
+              "2025",
+              "$5,800"
+            ],
+            [
+              "2026",
+              "$5,900"
+            ]
+          ],
+          "caption": "Michigan personal exemptions"
+        },
+        {
+          "markdown": "For ordinary eligible taxpayers, the 2026 exemption produces the following amounts:"
+        },
+        {
+          "rows": [
+            [
+              "Qualifying exemptions",
+              "Total allowance"
+            ],
+            [
+              "One",
+              "$5,900"
+            ],
+            [
+              "Two",
+              "$11,800"
+            ],
+            [
+              "Three",
+              "$17,700"
+            ],
+            [
+              "Four",
+              "$23,600"
+            ]
+          ],
+          "caption": "Michigan personal exemptions"
+        },
+        {
+          "markdown": "Each fully usable $5,900 exemption reduces modeled Michigan income tax by $250.75 at the 4.25% rate.\n\nAdditional exemptions may be available to taxpayers meeting certain disability or other statutory eligibility requirements.\n\nIndividuals claimed as dependents on another taxpayer's return may be subject to different exemption rules.\n\nSee the [Michigan Treasury annual exemption information](https://www.michigan.gov/taxes/business-taxes/withholding/calendar-year-tax-information)."
+        }
+      ]
+    },
+    {
+      "heading": "Michigan city income taxes",
+      "id": "michigan-city-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Michigan permits certain municipalities to impose individual income taxes.\n\nTwenty-four cities currently impose these taxes, although their rates and exemption rules differ."
+        },
+        {
+          "rows": [
+            [
+              "City",
+              "Resident tax rate",
+              "Nonresident tax rate"
+            ],
+            [
+              "Detroit",
+              "2.40%",
+              "1.20%"
+            ],
+            [
+              "Grand Rapids",
+              "1.50%",
+              "0.75%"
+            ],
+            [
+              "Highland Park",
+              "2.00%",
+              "1.00%"
+            ],
+            [
+              "Saginaw",
+              "1.50%",
+              "0.75%"
+            ],
+            [
+              "Lansing",
+              "1.00%",
+              "0.50%"
+            ],
+            [
+              "Flint",
+              "1.00%",
+              "0.50%"
+            ],
+            [
+              "Pontiac",
+              "1.00%",
+              "0.50%"
+            ],
+            [
+              "Muskegon",
+              "1.00%",
+              "0.50%"
+            ]
+          ],
+          "caption": "Michigan city income taxes"
+        },
+        {
+          "markdown": "City residents are generally subject to municipal income tax on applicable taxable income regardless of where it is earned.\n\nNonresidents generally pay municipal income tax on qualifying income earned within the taxing city.\n\nRemote work arrangements and employment across multiple cities may require additional income allocation.\n\nSee the [Michigan Treasury list of cities imposing income tax](https://www.michigan.gov/taxes/citytax/what-cities-impose-an-income-tax)."
+        }
+      ]
+    },
+    {
+      "heading": "Detroit income tax calculator",
+      "id": "detroit-income-tax-calculator",
+      "blocks": [
+        {
+          "markdown": "Detroit has the highest municipal income tax rate among Michigan's taxing cities.\n\nThe ordinary resident rate is 2.4%, while the nonresident rate is 1.2%.\n\nDetroit provides a $600 exemption for each qualifying exemption under its municipal tax rules.\n\nConsider a single Detroit resident earning $75,000 annually with one eligible city exemption."
+        },
+        {
+          "rows": [
+            [
+              "City tax calculation",
+              "Amount"
+            ],
+            [
+              "Annual employment income",
+              "$75,000"
+            ],
+            [
+              "Detroit personal exemption",
+              "-$600"
+            ],
+            [
+              "Detroit taxable income",
+              "$74,400"
+            ],
+            [
+              "Resident tax rate",
+              "2.40%"
+            ],
+            [
+              "Detroit income tax",
+              "$1,785.60"
+            ]
+          ],
+          "caption": "Detroit income tax calculator"
+        },
+        {
+          "markdown": "Combining this with our earlier Michigan salary example:"
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Income after federal and state taxes and FICA",
+              "$58,655.75"
+            ],
+            [
+              "Detroit income tax",
+              "-$1,785.60"
+            ],
+            [
+              "Annual income after all modeled taxes",
+              "$56,870.15"
+            ],
+            [
+              "Average monthly income",
+              "$4,739.18"
+            ]
+          ],
+          "caption": "Detroit income tax calculator"
+        },
+        {
+          "markdown": "A nonresident earning the entire $75,000 through qualifying employment within Detroit would owe approximately $892.80 under the same simplified exemption assumptions.\n\nMunicipal exemption eligibility and income allocation must be assessed independently.\n\nSee the [Detroit individual income tax guidance](https://www.michigan.gov/taxes/citytax/detroit/individual)."
+        }
+      ]
+    },
+    {
+      "heading": "Michigan income tax reciprocity agreements",
+      "id": "michigan-income-tax-reciprocity-agreements",
+      "blocks": [
+        {
+          "markdown": "Michigan maintains reciprocal employee compensation agreements with:\n\n- Illinois.\n- Indiana.\n- Kentucky.\n- Minnesota.\n- Ohio.\n- Wisconsin.\n\nThese agreements generally allow qualifying employees to pay state income tax to their state of residence rather than the reciprocal employment state.\n\nFor example, a Michigan resident working in Ohio generally pays Michigan income tax on qualifying employment wages instead of Ohio state income tax.\n\nHowever, municipal income tax obligations may still apply.\n\nSee the [Michigan Treasury reciprocity guidance](https://www.michigan.gov/taxes/questions/iit/accordion/residency/are-my-wages-earned-in-another-state-taxable-in-michigan-if-i-am-a-michigan-resident-1)."
+        }
+      ]
+    },
+    {
+      "heading": "Michigan Earned Income Tax Credit",
+      "id": "michigan-earned-income-tax-credit",
+      "blocks": [
+        {
+          "markdown": "Michigan provides a refundable Earned Income Tax Credit for Working Families.\n\nThe Michigan credit generally equals 30% of the qualifying federal Earned Income Tax Credit.\n\nFor example, a taxpayer qualifying for a $2,000 federal earned income credit could receive an additional $600 Michigan credit.\n\nEligibility depends on income, filing status, qualifying children and applicable federal and Michigan requirements.\n\nBecause the credit is refundable, eligible taxpayers may receive a refund even when the credit exceeds their regular Michigan income tax liability.\n\nSee the [Michigan Earned Income Tax Credit guidance](https://www.michigan.gov/taxes/iit/tax-guidance/credits-exemptions/eitc)."
+        }
+      ]
+    },
+    {
+      "heading": "Michigan Homestead Property Tax Credit",
+      "id": "michigan-homestead-property-tax-credit",
+      "blocks": [
+        {
+          "markdown": "Eligible Michigan homeowners and renters may qualify for the Homestead Property Tax Credit.\n\nThe credit depends on several factors, including total household resources, qualifying housing expenses and residency requirements.\n\nRenters may qualify even though they do not directly pay a property tax bill.\n\nAnnual eligibility thresholds and maximum credit amounts can change.\n\nOur calculator allows users to enter independently established eligible credit amounts without automatically assuming that every renter or homeowner qualifies.\n\nSee the [Michigan Homestead Property Tax Credit guidance](https://www.michigan.gov/taxes/iit/tax-guidance/credits-exemptions/hptc)."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Michigan",
+      "id": "social-security-and-medicare-taxes-in-michigan",
+      "blocks": [
+        {
+          "markdown": "Michigan employees generally pay federal payroll taxes."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$11,922.60"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Michigan"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the applicable annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the applicable filing-status threshold.\n\nThese thresholds are $200,000 for single filers and heads of household, $250,000 for married couples filing jointly and $125,000 for married individuals filing separately.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Michigan income taxes",
+      "id": "how-retirement-contributions-affect-michigan-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may also reduce Michigan adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Retirement contribution",
+              "$5,000"
+            ],
+            [
+              "Federal adjusted gross income",
+              "$70,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Michigan taxable income",
+              "$64,100"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Michigan income tax",
+              "$2,724.25"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$59,968.25"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$54,968.25"
+            ]
+          ],
+          "caption": "How retirement contributions affect Michigan income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal and Michigan income taxes by $1,312.50.\n\nCity income tax treatment must be determined separately."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Michigan residents should consider",
+      "id": "other-taxes-michigan-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Michigan generally imposes a 6% sales tax on qualifying purchases.\n\nResidents may also pay property taxes based on taxable property values, applicable local millage rates and available exemptions.\n\nHomeowners can use our Michigan mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income.\n\nSelf-employed individuals may also owe federal self-employment tax and applicable municipal business taxes."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Michigan income tax calculator uses separate federal, state, municipal and employee payroll tax calculations.\n\nMichigan adjusted gross income begins with federal adjusted gross income and incorporates applicable state modifications.\n\nEligible personal exemptions reduce state taxable income, which is then taxed at the applicable annual rate.\n\nMunicipal income taxes use independently established city taxable income, exemptions and residency rules.\n\nThe default model assumes full-year Michigan residency and ordinary W-2 employment.\n\nComplex investment income, nonresident allocations, alternative minimum tax and specialized credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact employer withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Michigan?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $58,655.75 annually, or $4,887.98 monthly, before applicable municipal taxes. A Detroit resident under the illustrated assumptions could retain approximately $56,870.15 annually."
+    },
+    {
+      "question": "What is Michigan's income tax rate in 2026?",
+      "answer": "Michigan applies a flat individual income tax rate of 4.25% for 2026. Eligible taxpayers can reduce taxable income through the $5,900 ordinary personal exemption and other qualifying state deductions."
+    },
+    {
+      "question": "Does Michigan have local income taxes?",
+      "answer": "Yes. Twenty-four Michigan cities impose municipal income taxes. Detroit generally charges residents 2.4% and nonresidents 1.2% on applicable taxable income. Rates and exemptions vary across other taxing cities."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Michigan Department of Treasury 2026 income tax rate announcement",
+      "url": "https://www.michigan.gov/treasury/news/2026/04/15/state-individual-income-tax-rate-for-2026-tax-year-determined"
+    },
+    {
+      "label": "Michigan Treasury annual exemption information",
+      "url": "https://www.michigan.gov/taxes/business-taxes/withholding/calendar-year-tax-information"
+    },
+    {
+      "label": "Michigan Treasury list of cities imposing income tax",
+      "url": "https://www.michigan.gov/taxes/citytax/what-cities-impose-an-income-tax"
+    },
+    {
+      "label": "Detroit individual income tax guidance",
+      "url": "https://www.michigan.gov/taxes/citytax/detroit/individual"
+    },
+    {
+      "label": "Michigan Treasury reciprocity guidance",
+      "url": "https://www.michigan.gov/taxes/questions/iit/accordion/residency/are-my-wages-earned-in-another-state-taxable-in-michigan-if-i-am-a-michigan-resident-1"
+    },
+    {
+      "label": "Michigan Earned Income Tax Credit guidance",
+      "url": "https://www.michigan.gov/taxes/iit/tax-guidance/credits-exemptions/eitc"
+    },
+    {
+      "label": "Michigan Homestead Property Tax Credit guidance",
+      "url": "https://www.michigan.gov/taxes/iit/tax-guidance/credits-exemptions/hptc"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "Federal 2026 tax parameters",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Federal 2027 tax parameters",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    }
+  ]
+}

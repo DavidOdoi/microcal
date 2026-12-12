@@ -1,0 +1,429 @@
+{
+  "description": "Calculate your Florida salary after federal income tax, Social Security and Medicare with our free Florida income tax calculator for 2026 and 2027.",
+  "intro": [
+    "Florida is one of the US states that does not impose a personal income tax. However, employees still pay federal income tax, Social Security and Medicare, which can account for a substantial portion of their annual earnings.",
+    "Our free Florida income tax calculator estimates your income after taxes using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Miami, relocating to Tampa, working in Orlando or planning your household budget in Jacksonville, this calculator helps you understand how much of your salary remains available for spending and saving."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Florida?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-florida",
+      "blocks": [
+        {
+          "markdown": "Florida has a 0% individual state income tax rate. Residents generally pay federal income tax at progressive rates ranging from 10% to 37%, alongside applicable federal payroll taxes."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Florida individual income tax",
+              "0%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Local personal wage income tax",
+              "0%"
+            ],
+            [
+              "Employee reemployment tax",
+              "0%"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Florida?"
+        },
+        {
+          "markdown": "This assumes ordinary standard deduction eligibility and no additional deductions, credits or employee benefit expenses."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Does Florida have state income tax?",
+      "id": "does-florida-have-state-income-tax",
+      "blocks": [
+        {
+          "markdown": "No. Florida does not impose an individual state income tax.\n\nThis means Florida residents generally do not pay state personal income tax on ordinary wages, salaries, retirement income or investment earnings.\n\nFlorida also does not require residents to file a personal state income tax return solely because they earn employment income.\n\nHowever, residents remain subject to applicable federal taxes. Business entities operating in Florida may also have separate state tax obligations.\n\nSee the [Florida Department of Revenue personal income tax guidance](https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466).\n\nThe absence of state income tax can improve disposable income compared with an equivalent salary in a state that imposes personal income tax.\n\nNevertheless, housing, insurance, transportation and other expenses should also be considered when comparing living costs."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for Florida residents",
+      "id": "federal-income-tax-brackets-for-florida-residents",
+      "blocks": [
+        {
+          "markdown": "Florida residents are subject to the federal progressive income tax system.\n\nDifferent portions of taxable income are taxed at different rates. Reaching a higher tax bracket does not mean your entire salary is taxed at that rate.\n\n### 2026 federal income tax brackets"
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "Up to $12,400",
+              "Up to $24,800"
+            ],
+            [
+              "12%",
+              "$12,400–$50,400",
+              "$24,800–$100,800"
+            ],
+            [
+              "22%",
+              "$50,400–$105,700",
+              "$100,800–$211,400"
+            ],
+            [
+              "24%",
+              "$105,700–$201,775",
+              "$211,400–$403,550"
+            ],
+            [
+              "32%",
+              "$201,775–$256,225",
+              "$403,550–$512,450"
+            ],
+            [
+              "35%",
+              "$256,225–$640,600",
+              "$512,450–$768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Florida residents"
+        },
+        {
+          "markdown": "### 2027 federal income tax brackets"
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "Up to $12,800",
+              "Up to $25,600"
+            ],
+            [
+              "12%",
+              "$12,800–$52,025",
+              "$25,600–$104,050"
+            ],
+            [
+              "22%",
+              "$52,025–$109,125",
+              "$104,050–$218,250"
+            ],
+            [
+              "24%",
+              "$109,125–$208,325",
+              "$218,250–$416,650"
+            ],
+            [
+              "32%",
+              "$208,325–$264,550",
+              "$416,650–$529,100"
+            ],
+            [
+              "35%",
+              "$264,550–$661,375",
+              "$529,100–$793,650"
+            ],
+            [
+              "37%",
+              "Above $661,375",
+              "Above $793,650"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Florida residents"
+        },
+        {
+          "markdown": "These thresholds apply to taxable income after eligible deductions.\n\nSee the [IRS annual inflation-adjusted tax items](https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year) for official federal tax parameters."
+        }
+      ]
+    },
+    {
+      "heading": "Florida standard deduction",
+      "id": "florida-standard-deduction",
+      "blocks": [
+        {
+          "markdown": "Florida does not require a separate personal state income tax deduction because it does not impose individual income tax.\n\nHowever, eligible residents can claim the applicable federal standard deduction."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Florida standard deduction"
+        },
+        {
+          "markdown": "For example, a single employee earning $75,000 during 2026 could have federal taxable income of $58,900 after claiming the ordinary standard deduction.\n\nSome taxpayers qualify for additional deductions, while others may benefit from itemizing eligible expenses.\n\nThe standard deduction reduces taxable income. It is not money deducted from your actual salary."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Florida",
+      "id": "social-security-and-medicare-taxes-in-florida",
+      "blocks": [
+        {
+          "markdown": "Florida employees generally contribute toward federal Social Security and Medicare under the Federal Insurance Contributions Act.\n\n### Social Security tax\n\nThe employee Social Security tax rate is 6.2%.\n\nThis tax applies to covered wages up to an annual taxable maximum."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$11,922.60"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Florida"
+        },
+        {
+          "markdown": "Social Security wage limits apply independently to each employee.\n\nMarried couples should not combine both spouses' wages and apply a single wage ceiling.\n\n### Medicare tax\n\nThe ordinary employee Medicare tax rate is 1.45%.\n\nUnlike Social Security, Medicare does not have an ordinary taxable wage ceiling.\n\nHigher-income taxpayers may also owe an Additional Medicare tax of 0.9%."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Additional Medicare threshold"
+            ],
+            [
+              "Single",
+              "$200,000"
+            ],
+            [
+              "Married filing jointly",
+              "$250,000"
+            ],
+            [
+              "Married filing separately",
+              "$125,000"
+            ],
+            [
+              "Head of household",
+              "$200,000"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Florida"
+        },
+        {
+          "markdown": "For example, a single employee earning $250,000 in Medicare-covered wages would owe $450 in Additional Medicare tax on earnings exceeding $200,000.\n\nEmployers generally begin withholding Additional Medicare tax when an individual employee's wages exceed $200,000, regardless of filing status.\n\nFinal annual liability may therefore differ from employer withholding.\n\nSee the [IRS Additional Medicare tax guidance](https://www.irs.gov/taxtopics/tc560)."
+        }
+      ]
+    },
+    {
+      "heading": "Does Florida deduct unemployment insurance from your salary?",
+      "id": "does-florida-deduct-unemployment-insurance-from-your-salary",
+      "blocks": [
+        {
+          "markdown": "No. Florida's unemployment insurance program is funded through reemployment taxes paid by employers.\n\nEmployees are not responsible for Florida reemployment tax, and employers must not deduct it from employee wages for this purpose.\n\nThe calculator therefore excludes Florida reemployment tax from employee take-home income calculations.\n\nSee the [Florida Department of Revenue reemployment tax guide](https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Florida take-home income",
+      "id": "how-retirement-contributions-affect-florida-take-home-income",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages but remain subject to Social Security and Medicare.\n\nBecause Florida does not impose individual income tax, the employee does not receive an additional Florida state income tax deduction from the contribution.\n\nConsider a single employee earning $75,000 during 2026 who contributes $5,000 to a qualifying traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Federal taxable wages",
+              "$70,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$62,692.50"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$57,692.50"
+            ]
+          ],
+          "caption": "How retirement contributions affect Florida take-home income"
+        },
+        {
+          "markdown": "The retirement contribution reduces estimated federal income tax by $1,100.\n\nHowever, the contribution itself is transferred into retirement savings rather than remaining available for everyday spending.\n\nOur calculator distinguishes between income after taxes and cash take-home after employee deductions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Florida residents should consider",
+      "id": "other-taxes-florida-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Florida's lack of individual income tax does not mean residents have no other tax obligations.\n\n### Florida sales tax\n\nFlorida generally applies a 6% statewide sales tax to qualifying purchases, although exceptions apply.\n\nMany counties also impose discretionary sales surtaxes.\n\nThe combined amount depends on the transaction and applicable jurisdiction.\n\nSee the [Florida Department of Revenue tax rates](https://floridarevenue.com/taxes/taxesfees/Pages/tax_interest_rates.aspx).\n\n### Florida property taxes\n\nProperty taxes are administered locally and depend on assessed property values, applicable exemptions and local tax rates.\n\nEligible homeowners may benefit from Florida's homestead exemption and other assessment protections.\n\nUse our Florida mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\n### Business taxes\n\nCertain businesses operating in Florida may owe corporate income taxes or other business-related taxes.\n\nThe absence of individual income tax does not automatically exempt every business entity from state tax obligations."
+        }
+      ]
+    },
+    {
+      "heading": "Florida taxes for self-employed workers",
+      "id": "florida-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Freelancers, independent contractors and self-employed Florida residents generally do not owe Florida individual state income tax.\n\nHowever, they may owe federal income tax and self-employment tax.\n\nThe standard federal self-employment tax rate is generally 15.3%, subject to applicable earnings calculations and wage thresholds.\n\nSelf-employed individuals calculate these obligations differently from ordinary W-2 employees.\n\nBusiness expenses, qualifying deductions and estimated tax payments may affect their final liability.\n\nUse our self-employment tax calculator for independent contracting or business income.\n\nSee the [IRS self-employment tax guidance](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes)."
+        }
+      ]
+    },
+    {
+      "heading": "Is moving to Florida worth the income tax savings?",
+      "id": "is-moving-to-florida-worth-the-income-tax-savings",
+      "blocks": [
+        {
+          "markdown": "Moving to Florida can reduce state income tax expenses for individuals relocating from states that impose personal income taxes.\n\nSuppose you currently pay $4,000 annually in another state's personal income tax.\n\nIf your future income qualifies entirely for Florida's zero-income-tax treatment and you no longer owe tax to your previous state, you could potentially retain that additional $4,000 each year.\n\nHowever, relocation decisions should account for more than income tax.\n\nHomeowners insurance, housing expenses, property taxes and transportation costs can vary significantly.\n\nPeople working remotely for employers located outside Florida may also need to investigate other states' income sourcing and nonresident tax requirements.\n\nThe calculator assumes full-year Florida residency and ordinary Florida employment."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Florida income tax calculator uses the applicable federal progressive income tax brackets, standard deductions and employee payroll tax rules.\n\nFlorida individual and local personal income taxes are set to zero.\n\nSocial Security and Medicare are calculated separately using their applicable covered wage definitions.\n\nTraditional retirement contributions and other eligible deductions are treated according to their respective income and payroll tax rules.\n\nThe default model excludes complex investment income, alternative minimum tax, nonresident income allocation and specialized tax credits.\n\nThe results are educational financial estimates rather than completed tax returns or exact employer withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $100,000 after taxes in Florida?",
+      "answer": "A single employee earning $100,000 during 2026 could retain approximately $79,180 annually, or $6,598.33 monthly, after estimated federal income tax, Social Security and Medicare. This assumes ordinary standard deduction eligibility and no additional deductions or credits."
+    },
+    {
+      "question": "Does Florida have state or local income tax?",
+      "answer": "Florida does not impose individual state income tax, and ordinary employment wages are not subject to a separate municipal personal income tax. Federal income tax and applicable payroll taxes still apply."
+    },
+    {
+      "question": "Is Florida income tax lower than California income tax?",
+      "answer": "Florida does not impose personal state income tax, while California uses progressive individual income tax rates. Florida may therefore provide higher income after taxes for an otherwise equivalent employment situation. However, overall living expenses and other tax obligations should also be compared."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Florida Department of Revenue personal income tax guidance",
+      "url": "https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466"
+    },
+    {
+      "label": "IRS annual inflation-adjusted tax items",
+      "url": "https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year"
+    },
+    {
+      "label": "IRS Additional Medicare tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc560"
+    },
+    {
+      "label": "Florida Department of Revenue reemployment tax guide",
+      "url": "https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx"
+    },
+    {
+      "label": "Florida Department of Revenue tax rates",
+      "url": "https://floridarevenue.com/taxes/taxesfees/Pages/tax_interest_rates.aspx"
+    },
+    {
+      "label": "IRS self-employment tax guidance",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+    },
+    {
+      "label": "Federal 2026 tax parameters",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Federal 2027 tax parameters",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ]
+}

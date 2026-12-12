@@ -1,0 +1,467 @@
+{
+  "description": "Calculate Illinois income tax, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes with our free calculator.",
+  "intro": [
+    "Our free Illinois income tax calculator estimates how much of your salary remains available after taxes using your annual earnings, filing status, tax year and eligible exemptions.",
+    "Whether you are negotiating a job offer in Chicago, working in Springfield or considering relocation to Naperville, this calculator helps you understand the financial difference between your gross salary and estimated take-home income."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Illinois?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-illinois",
+      "blocks": [
+        {
+          "markdown": "Illinois has a flat individual income tax rate of 4.95%. Unlike states that use progressive income tax brackets, Illinois generally applies the same marginal rate to all taxable income.\n\nHowever, eligible personal exemptions reduce the income subject to state taxation."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Illinois individual income tax",
+              "4.95%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Local personal wage income tax",
+              "Generally none"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Illinois?"
+        },
+        {
+          "markdown": "This assumes ordinary federal standard deduction eligibility, one Illinois personal exemption and no additional deductions or credits."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "What is the Illinois income tax rate?",
+      "id": "what-is-the-illinois-income-tax-rate",
+      "blocks": [
+        {
+          "markdown": "Illinois applies a flat individual income tax rate of 4.95%.\n\nThe current rate has been effective since July 1, 2017.\n\nUnlike federal income tax, Illinois does not apply progressively higher rates as taxable income increases.\n\nIllinois income tax before credits can generally be calculated as:\n\nIllinois taxable income × 4.95%."
+        },
+        {
+          "rows": [
+            [
+              "Illinois taxable income",
+              "State income tax before credits"
+            ],
+            [
+              "$20,000",
+              "$990"
+            ],
+            [
+              "$40,000",
+              "$1,980"
+            ],
+            [
+              "$60,000",
+              "$2,970"
+            ],
+            [
+              "$80,000",
+              "$3,960"
+            ],
+            [
+              "$100,000",
+              "$4,950"
+            ]
+          ],
+          "caption": "What is the Illinois income tax rate?"
+        },
+        {
+          "markdown": "Your effective Illinois tax rate measured against gross salary may be lower because eligible exemptions and credits reduce tax liability.\n\nSee the [Illinois Department of Revenue income tax rates](https://tax.illinois.gov/research/taxrates/income)."
+        }
+      ]
+    },
+    {
+      "heading": "Illinois personal exemption allowance",
+      "id": "illinois-personal-exemption-allowance",
+      "blocks": [
+        {
+          "markdown": "Illinois does not offer an ordinary state standard deduction equivalent to the federal standard deduction.\n\nInstead, eligible taxpayers receive personal exemption allowances.\n\nFor 2026, the ordinary exemption increased from $2,850 to $2,925 per qualifying exemption."
+        },
+        {
+          "rows": [
+            [
+              "Qualifying exemptions",
+              "Total 2026 exemption allowance"
+            ],
+            [
+              "One",
+              "$2,925"
+            ],
+            [
+              "Two",
+              "$5,850"
+            ],
+            [
+              "Three",
+              "$8,775"
+            ],
+            [
+              "Four",
+              "$11,700"
+            ]
+          ],
+          "caption": "Illinois personal exemption allowance"
+        },
+        {
+          "markdown": "Eligible taxpayers aged 65 or older may receive an additional $1,000 exemption. An additional $1,000 exemption may also apply to qualifying legally blind taxpayers.\n\nPersonal exemptions reduce Illinois taxable income rather than directly reducing tax liability.\n\nAt the 4.95% state tax rate, one fully usable $2,925 exemption reduces estimated Illinois income tax by approximately $144.79.\n\nSee the [Illinois personal exemption allowance guidance](https://tax.illinois.gov/questionsandanswers/answer.851.html)."
+        }
+      ]
+    },
+    {
+      "heading": "Illinois high-income exemption restrictions",
+      "id": "illinois-high-income-exemption-restrictions",
+      "blocks": [
+        {
+          "markdown": "Not every taxpayer qualifies for Illinois personal exemptions.\n\nThe exemption allowance is unavailable when federal adjusted gross income exceeds the following thresholds:"
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Federal AGI limit"
+            ],
+            [
+              "Married filing jointly",
+              "$500,000"
+            ],
+            [
+              "Single",
+              "$250,000"
+            ],
+            [
+              "Married filing separately",
+              "$250,000"
+            ],
+            [
+              "Head of household",
+              "$250,000"
+            ]
+          ],
+          "caption": "Illinois high-income exemption restrictions"
+        },
+        {
+          "markdown": "For example, a single taxpayer with federal adjusted gross income of $250,000 may still qualify for applicable exemptions.\n\nA single taxpayer with federal adjusted gross income of $250,001 exceeds the threshold and generally loses the exemption allowance.\n\nSpecial restrictions also apply to individuals who can be claimed as dependents on another taxpayer's return.\n\nOur calculator accounts for these eligibility requirements rather than automatically applying exemptions to every taxpayer."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for Illinois residents",
+      "id": "federal-income-tax-brackets-for-illinois-residents",
+      "blocks": [
+        {
+          "markdown": "Illinois residents also pay federal income tax using progressive marginal tax brackets.\n\n### 2026 federal income tax brackets"
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "Up to $12,400",
+              "Up to $24,800"
+            ],
+            [
+              "12%",
+              "$12,400–$50,400",
+              "$24,800–$100,800"
+            ],
+            [
+              "22%",
+              "$50,400–$105,700",
+              "$100,800–$211,400"
+            ],
+            [
+              "24%",
+              "$105,700–$201,775",
+              "$211,400–$403,550"
+            ],
+            [
+              "32%",
+              "$201,775–$256,225",
+              "$403,550–$512,450"
+            ],
+            [
+              "35%",
+              "$256,225–$640,600",
+              "$512,450–$768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Illinois residents"
+        },
+        {
+          "markdown": "The federal tax calculation applies to taxable income after eligible deductions.\n\nOur calculator calculates federal and Illinois income taxes independently because their taxable income definitions differ.\n\nSee the [IRS Publication 505 tax rate schedules](https://www.irs.gov/publications/p505)."
+        }
+      ]
+    },
+    {
+      "heading": "Federal standard deductions for Illinois residents",
+      "id": "federal-standard-deductions-for-illinois-residents",
+      "blocks": [
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Federal standard deductions for Illinois residents"
+        },
+        {
+          "markdown": "These deductions reduce federal taxable income.\n\nThey should not automatically be subtracted from Illinois base income because Illinois uses a separate personal exemption system."
+        }
+      ]
+    },
+    {
+      "heading": "Illinois property tax credit",
+      "id": "illinois-property-tax-credit",
+      "blocks": [
+        {
+          "markdown": "Eligible Illinois homeowners may qualify for a state income tax credit based on property taxes paid on their principal residence.\n\nThe credit is generally calculated as 5% of qualifying Illinois property taxes paid, subject to eligibility and income restrictions.\n\nFor example, a homeowner paying $6,000 in qualifying property taxes could potentially claim a $300 Illinois income tax credit.\n\nThis credit reduces state income tax liability rather than the property's actual tax bill.\n\nHigh-income taxpayers exceeding the applicable $250,000 or $500,000 federal AGI thresholds are not eligible for the ordinary property tax credit.\n\nSee the [Illinois Schedule ICR instructions](https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-schedule-icr-instr.html).\n\nOur calculator allows users to enter verified eligible credit amounts rather than automatically assuming every homeowner qualifies."
+        }
+      ]
+    },
+    {
+      "heading": "Does Illinois have reciprocal income tax agreements?",
+      "id": "does-illinois-have-reciprocal-income-tax-agreements",
+      "blocks": [
+        {
+          "markdown": "Illinois maintains reciprocal agreements with Iowa, Kentucky, Michigan and Wisconsin for qualifying employee compensation.\n\nAn Illinois resident working in one of these states generally pays Illinois income tax on qualifying wages rather than income tax to the reciprocal employment state.\n\nFor example, an Illinois resident working in Wisconsin may remain liable for Illinois income tax on employment wages.\n\nThese agreements generally apply to employee compensation rather than every type of income.\n\nTaxpayers working in nonreciprocal states may qualify for a credit for certain income taxes paid to another state.\n\nSee the [Illinois Department of Revenue filing requirements](https://tax.illinois.gov/individuals/filingrequirements.html).\n\nOur default calculator assumes full-year Illinois residency and does not automatically calculate multistate income allocations."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Illinois",
+      "id": "social-security-and-medicare-taxes-in-illinois",
+      "blocks": [
+        {
+          "markdown": "Illinois employees generally contribute toward federal Social Security and Medicare.\n\nSocial Security applies at 6.2% to covered wages up to the applicable annual wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$11,922.60"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Illinois"
+        },
+        {
+          "markdown": "Regular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to qualifying earnings above the relevant filing-status threshold.\n\nThese thresholds are $200,000 for single filers and heads of household, $250,000 for married couples filing jointly and $125,000 for married individuals filing separately.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Illinois income taxes",
+      "id": "how-retirement-contributions-affect-illinois-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and can also reduce Illinois base income.\n\nHowever, ordinary traditional 401(k) contributions generally remain subject to Social Security and Medicare taxes.\n\nConsider a single employee earning $75,000 who contributes $5,000 to a qualifying traditional 401(k) during 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Adjusted gross income",
+              "$70,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Illinois taxable income",
+              "$67,075"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Illinois income tax",
+              "$3,320.21"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$59,372.29"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$54,372.29"
+            ]
+          ],
+          "caption": "How retirement contributions affect Illinois income taxes"
+        },
+        {
+          "markdown": "The contribution reduces estimated federal and Illinois income taxes by $1,347.50.\n\nOur calculator distinguishes income after taxes from cash available after retirement and other employee deductions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Illinois residents should consider",
+      "id": "other-taxes-illinois-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Illinois residents may encounter sales taxes, property taxes and other financial obligations.\n\nThe general statewide sales tax rate is 6.25%, with additional local taxes applying where relevant.\n\nBeginning January 1, 2026, Illinois eliminated its statewide 1% grocery tax. However, municipalities and counties can impose qualifying local grocery taxes, and certain existing transit-related taxes remain applicable.\n\nSee the [Illinois grocery tax changes bulletin](https://tax.illinois.gov/research/publications/bulletins/fy-2026-11.html).\n\nHomeowners may also face substantial property tax expenses depending on property assessments and local tax rates.\n\nUse our Illinois mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income."
+        }
+      ]
+    },
+    {
+      "heading": "Illinois income tax for self-employed workers",
+      "id": "illinois-income-tax-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Independent contractors and freelancers may owe federal income tax, Illinois income tax and federal self-employment tax.\n\nSelf-employment tax follows different rules from employee payroll taxation.\n\nBusiness expenses, qualifying deductions and estimated tax payments may affect the final liability.\n\nOur default Illinois calculator is intended for ordinary W-2 employment income.\n\nSelf-employed workers should use a dedicated self-employment tax calculator and review their state and federal estimated payment requirements."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Illinois income tax calculator uses separate federal, Illinois and employee payroll tax calculations.\n\nIllinois base income begins with federal adjusted gross income and incorporates applicable state additions and subtractions.\n\nEligible personal exemptions reduce state taxable income, which is then taxed at 4.95%.\n\nApplicable state tax credits are calculated separately.\n\nThe default model assumes full-year Illinois residency and ordinary W-2 employment.\n\nComplex investment income, nonresident income allocation, specialized refundable credits and alternative minimum tax are excluded unless explicitly supported.\n\nThe results are educational financial estimates rather than completed tax returns or exact employer withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Illinois?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $58,024.79 annually, or $4,835.40 monthly, after estimated federal income tax, Illinois income tax, Social Security and Medicare. This assumes ordinary deductions, one Illinois personal exemption and no additional tax credits."
+    },
+    {
+      "question": "Does Illinois have a flat income tax rate?",
+      "answer": "Yes. Illinois applies a flat individual income tax rate of 4.95% to taxable income. Eligible personal exemptions and tax credits can reduce the effective amount paid."
+    },
+    {
+      "question": "Does Chicago have a separate personal income tax?",
+      "answer": "Chicago does not generally impose a separate municipal personal income tax on ordinary employment wages. Residents remain subject to applicable Illinois and federal income taxes, alongside other state and local taxes."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Illinois Department of Revenue income tax rates",
+      "url": "https://tax.illinois.gov/research/taxrates/income"
+    },
+    {
+      "label": "Illinois personal exemption allowance guidance",
+      "url": "https://tax.illinois.gov/questionsandanswers/answer.851.html"
+    },
+    {
+      "label": "IRS Publication 505 tax rate schedules",
+      "url": "https://www.irs.gov/publications/p505"
+    },
+    {
+      "label": "Illinois Schedule ICR instructions",
+      "url": "https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-schedule-icr-instr.html"
+    },
+    {
+      "label": "Illinois Department of Revenue filing requirements",
+      "url": "https://tax.illinois.gov/individuals/filingrequirements.html"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "Illinois grocery tax changes bulletin",
+      "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-11.html"
+    },
+    {
+      "label": "Illinois taxable income",
+      "url": "https://tax.illinois.gov/individuals/taxableincome.html"
+    },
+    {
+      "label": "Personal exemption eligibility",
+      "url": "https://tax.illinois.gov/forms/incometax/currentyear/individual/il-1040-instr/step-4---exemptions.html"
+    },
+    {
+      "label": "Federal 2026 tax configuration",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Federal 2027 tax configuration",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "description": "Calculate Indiana state and county income taxes, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes.",
+  "intro": [
+    "When comparing salaries in Indiana, you need to consider more than the state's income tax rate. Indiana counties also impose individual income taxes, meaning two employees earning identical salaries in different counties could retain different amounts after taxes.",
+    "Our free Indiana income tax calculator estimates your federal income tax, Indiana state income tax, county income tax, Social Security and Medicare contributions.",
+    "Whether you are negotiating a job offer in Indianapolis, relocating to Fort Wayne or planning your household budget in Bloomington, this calculator helps you understand how much of your salary remains available for spending and saving."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Indiana?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-indiana",
+      "blocks": [
+        {
+          "markdown": "Indiana has a flat individual income tax rate of 2.95% for 2026, decreasing to 2.90% in 2027.\n\nResidents may also owe county income tax, depending on the applicable county and residency rules."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Indiana state income tax, 2026",
+              "2.95%"
+            ],
+            [
+              "Indiana state income tax, 2027",
+              "2.90%"
+            ],
+            [
+              "County income tax",
+              "Varies by county"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Indiana?"
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Indiana income tax rates for 2026 and 2027",
+      "id": "indiana-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Indiana has gradually reduced its individual adjusted gross income tax rate."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "State income tax rate"
+            ],
+            [
+              "2023",
+              "3.15%"
+            ],
+            [
+              "2024",
+              "3.05%"
+            ],
+            [
+              "2025",
+              "3.00%"
+            ],
+            [
+              "2026",
+              "2.95%"
+            ],
+            [
+              "2027",
+              "2.90%"
+            ]
+          ],
+          "caption": "Indiana income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "Indiana applies its flat rate to taxable income after applicable state adjustments, deductions and exemptions.\n\nFor example, $60,000 in Indiana taxable income produces a state income tax of $1,770 in 2026 and $1,740 in 2027, before applicable credits.\n\nSee the [Indiana Department of Revenue tax rates](https://secure.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/)."
+        }
+      ]
+    },
+    {
+      "heading": "Indiana personal exemptions",
+      "id": "indiana-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "Indiana does not provide an ordinary state standard deduction equivalent to the federal standard deduction. Instead, eligible taxpayers claim personal exemptions and other qualifying deductions."
+        },
+        {
+          "rows": [
+            [
+              "Exemption category",
+              "Amount"
+            ],
+            [
+              "Ordinary personal exemption",
+              "$1,000"
+            ],
+            [
+              "Married filing jointly, two taxpayers",
+              "$2,000"
+            ],
+            [
+              "Ordinary qualifying dependent exemption",
+              "$1,000"
+            ],
+            [
+              "Additional qualifying dependent child exemption",
+              "$1,500"
+            ],
+            [
+              "Qualifying adopted child exemption",
+              "$3,000"
+            ],
+            [
+              "Additional qualifying age-65 exemption",
+              "$1,000"
+            ],
+            [
+              "Additional qualifying blindness exemption",
+              "$1,000"
+            ]
+          ],
+          "caption": "Indiana personal exemptions"
+        },
+        {
+          "markdown": "Certain older taxpayers meeting applicable income requirements may qualify for an additional $500 exemption.\n\nEligibility differs between exemption categories. Adopted children and newly eligible dependents may be subject to special rules, so the calculator should not automatically combine every available exemption.\n\nSee the [Indiana Department of Revenue exemption guidance](https://www.in.gov/dor/i-am-a/individual/low-income-taxpayers/)."
+        }
+      ]
+    },
+    {
+      "heading": "Indiana county income taxes",
+      "id": "indiana-county-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Indiana imposes county-level income taxes in addition to its state income tax.\n\nThe applicable county is generally determined by your residence on January 1 of the tax year.\n\nIf you lived outside Indiana on January 1 but had your principal place of employment in an Indiana county, you may also be subject to that county's income tax.\n\nCounty rates can change, particularly in January and October.\n\nFor example, the October 2026 withholding schedule lists Hamilton County at 1.10% and Allen County at 1.59%.\n\nAssuming $74,000 in county taxable income:"
+        },
+        {
+          "rows": [
+            [
+              "Illustrative county rate",
+              "Annual county tax"
+            ],
+            [
+              "1.10%",
+              "$814"
+            ],
+            [
+              "1.59%",
+              "$1,176.60"
+            ],
+            [
+              "2.00%",
+              "$1,480"
+            ],
+            [
+              "2.50%",
+              "$1,850"
+            ],
+            [
+              "3.00%",
+              "$2,220"
+            ]
+          ],
+          "caption": "Indiana county income taxes"
+        },
+        {
+          "markdown": "Annual return rates must be checked against the applicable IT-40 instructions.\n\nSee [Indiana Departmental Notice No. 1](https://secure.in.gov/dor/files/dn01.pdf) for the current withholding schedule."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for Indiana residents",
+      "id": "federal-income-tax-brackets-for-indiana-residents",
+      "blocks": [
+        {
+          "markdown": "Indiana residents remain subject to federal progressive income taxes."
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "2026 single taxable income",
+              "2026 married filing jointly"
+            ],
+            [
+              "10%",
+              "Up to $12,400",
+              "Up to $24,800"
+            ],
+            [
+              "12%",
+              "$12,400–$50,400",
+              "$24,800–$100,800"
+            ],
+            [
+              "22%",
+              "$50,400–$105,700",
+              "$100,800–$211,400"
+            ],
+            [
+              "24%",
+              "$105,700–$201,775",
+              "$211,400–$403,550"
+            ],
+            [
+              "32%",
+              "$201,775–$256,225",
+              "$403,550–$512,450"
+            ],
+            [
+              "35%",
+              "$256,225–$640,600",
+              "$512,450–$768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Indiana residents"
+        },
+        {
+          "markdown": "Only the portion of taxable income within each bracket is taxed at the corresponding marginal rate.\n\nSee [IRS Publication 505](https://www.irs.gov/publications/p505) for federal estimated tax guidance."
+        }
+      ]
+    },
+    {
+      "heading": "Indiana renter and homeowner deductions",
+      "id": "indiana-renter-and-homeowner-deductions",
+      "blocks": [
+        {
+          "markdown": "Indiana provides certain deductions for eligible housing expenses.\n\nQualifying renters may be eligible to deduct up to $3,000 in rent paid on their principal residence, subject to applicable requirements.\n\nEligible homeowners may qualify for a deduction of up to $2,500 for qualifying Indiana residential property taxes paid.\n\nFor example, a fully eligible $3,000 renter deduction would reduce state income tax by $88.50 at the 2026 state rate.\n\nThese deductions reduce taxable income rather than directly reducing the tax bill by the full deduction amount.\n\nReview the applicable Indiana Schedule 2 instructions before claiming either deduction.\n\nOur calculator allows users to enter verified eligible deduction amounts under advanced settings."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Indiana",
+      "id": "social-security-and-medicare-taxes-in-indiana",
+      "blocks": [
+        {
+          "markdown": "Indiana employees generally contribute toward federal Social Security and Medicare.\n\nSocial Security applies at 6.2% to covered wages up to the applicable annual wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling"
+            ],
+            [
+              "2026",
+              "$184,500"
+            ],
+            [
+              "2027",
+              "$192,300"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Indiana"
+        },
+        {
+          "markdown": "Regular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to qualifying earnings exceeding the applicable filing-status threshold.\n\nThese thresholds are $200,000 for single filers and heads of household, $250,000 for married couples filing jointly and $125,000 for married taxpayers filing separately.\n\nSee the [IRS Social Security and Medicare tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "Indiana income tax reciprocity agreements",
+      "id": "indiana-income-tax-reciprocity-agreements",
+      "blocks": [
+        {
+          "markdown": "Indiana maintains reciprocal employee compensation agreements with Kentucky, Michigan, Ohio, Pennsylvania and Wisconsin.\n\nThese arrangements generally allow qualifying employees to pay state income tax to their state of residence rather than the reciprocal employment state.\n\nHowever, reciprocity does not necessarily eliminate applicable Indiana county income taxes.\n\nEmployees working across state boundaries should verify their residency, employment location and county tax requirements.\n\nOur default calculator assumes full-year Indiana residency and does not automatically calculate complex multistate income allocations."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Indiana income taxes",
+      "id": "how-retirement-contributions-affect-indiana-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and can reduce Indiana adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nFor example, a qualifying $5,000 traditional 401(k) contribution could reduce Indiana state income tax by $147.50 at the 2026 state rate, assuming the entire contribution reduces state taxable income.\n\nAdditional federal and county income tax savings may apply.\n\nOur calculator distinguishes between income after taxes and cash take-home income after retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Indiana residents should consider",
+      "id": "other-taxes-indiana-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Indiana generally imposes a 7% state sales tax on qualifying purchases.\n\nResidents may also pay property taxes based on property assessments and applicable local requirements.\n\nThese expenses are not automatically deducted from salary because they depend on individual spending and property ownership.\n\nUse our Indiana mortgage calculator to estimate housing expenses, including mortgage payments, property taxes and homeowners insurance.\n\nIndependent contractors and freelancers may also owe federal self-employment tax in addition to applicable Indiana state and county taxes.\n\nSelf-employed workers should use a dedicated self-employment tax calculator rather than relying exclusively on ordinary employee payroll estimates."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Indiana income tax calculator uses separate federal, state, county and payroll tax calculations.\n\nIndiana taxable income begins with federal adjusted gross income and incorporates applicable state adjustments, deductions and exemptions.\n\nThe state tax rate is 2.95% for 2026 and 2.90% for 2027.\n\nCounty income tax is calculated using the applicable verified annual rate and county taxable income.\n\nThe default model assumes ordinary W-2 employment and full-year Indiana residency. Complex investment income, nonresident income allocation, alternative minimum tax and specialized tax credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Indiana?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $57,914.70 annually, or $4,826.23 monthly, assuming one Indiana personal exemption and a 2.02% county income tax rate. Actual results depend on the applicable county and additional deductions."
+    },
+    {
+      "question": "What is Indiana's income tax rate in 2027?",
+      "answer": "Indiana's individual adjusted gross income tax rate decreases from 2.95% in 2026 to 2.90% in 2027. Applicable county income taxes are calculated separately."
+    },
+    {
+      "question": "Do all Indiana counties have the same income tax rate?",
+      "answer": "No. Indiana county income tax rates vary by county. The applicable rate generally depends on your county of residence on January 1 or, in certain nonresident circumstances, your principal county of employment."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Indiana Department of Revenue tax rates",
+      "url": "https://secure.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/"
+    },
+    {
+      "label": "Indiana Department of Revenue exemption guidance",
+      "url": "https://www.in.gov/dor/i-am-a/individual/low-income-taxpayers/"
+    },
+    {
+      "label": "Indiana Departmental Notice No. 1",
+      "url": "https://secure.in.gov/dor/files/dn01.pdf"
+    },
+    {
+      "label": "IRS Publication 505",
+      "url": "https://www.irs.gov/publications/p505"
+    },
+    {
+      "label": "IRS Social Security and Medicare tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "Indiana income tax calculation",
+      "url": "https://www.in.gov/dor/i-am-a/individual/first-time-filer/your-indiana-tax-return-line-by-line/"
+    },
+    {
+      "label": "Indiana deductions",
+      "url": "https://www.in.gov/dor/i-am-a/individual/deductions/"
+    },
+    {
+      "label": "Federal 2026 tax configuration",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Federal 2027 tax configuration",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ]
+}

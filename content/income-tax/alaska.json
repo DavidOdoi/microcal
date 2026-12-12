@@ -1,0 +1,371 @@
+{
+  "description": "Estimate your Alaska salary after federal income tax, Social Security, Medicare and unemployment insurance with our free Alaska income tax calculator.",
+  "intro": [
+    "Alaska is one of the US states that does not impose an individual state income tax. However, residents still pay applicable federal income taxes, Social Security, Medicare and certain employment-related contributions.",
+    "Our Alaska income tax calculator estimates your annual income after taxes using your salary, filing status, tax year and other relevant financial information.",
+    "It also accounts for Alaska's employee unemployment insurance contribution and provides an optional input for taxable Permanent Fund Dividend income.",
+    "Whether you are considering employment in Anchorage, comparing salaries in Fairbanks or planning your finances in Juneau, this calculator helps you understand the difference between gross earnings and income available after taxes."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Alaska?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-alaska",
+      "blocks": [
+        {
+          "markdown": "Alaska has a 0% individual state income tax rate. Federal income tax and employee payroll taxes still apply.\n\nEmployees covered by Alaska's unemployment insurance system also contribute a percentage of eligible wages up to the annual taxable wage limit."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Alaska individual income tax",
+              "0%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Social Security",
+              "6.2% up to the annual wage limit"
+            ],
+            [
+              "Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Alaska employee unemployment insurance, 2026",
+              "0.50% up to $54,200"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Alaska?"
+        },
+        {
+          "markdown": "The absence of state income tax does not eliminate all deductions from an employee's earnings.\n\nSee the [State of Alaska tax facts](https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts) for information about the state's tax structure."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Does Alaska have a state income tax?",
+      "id": "does-alaska-have-a-state-income-tax",
+      "blocks": [
+        {
+          "markdown": "No. Alaska does not currently impose an individual state income tax.\n\nResidents therefore generally do not owe Alaska personal income tax on ordinary wages, salaries or other personal earnings.\n\nThis can make Alaska attractive to employees moving from states with substantial personal income taxes.\n\nHowever, federal income tax continues to apply, and residents may encounter local sales taxes, property taxes and other expenses.\n\nWhen comparing employment opportunities, consider both income after taxes and the overall cost of living."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for Alaska residents",
+      "id": "federal-income-tax-brackets-for-alaska-residents",
+      "blocks": [
+        {
+          "markdown": "Alaska residents use the federal income tax system administered by the Internal Revenue Service.\n\nFederal taxes are progressive, meaning different portions of taxable income are taxed at different rates.\n\n### 2026 federal income tax brackets"
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "Up to $12,400",
+              "Up to $24,800"
+            ],
+            [
+              "12%",
+              "$12,400–$50,400",
+              "$24,800–$100,800"
+            ],
+            [
+              "22%",
+              "$50,400–$105,700",
+              "$100,800–$211,400"
+            ],
+            [
+              "24%",
+              "$105,700–$201,775",
+              "$211,400–$403,550"
+            ],
+            [
+              "32%",
+              "$201,775–$256,225",
+              "$403,550–$512,450"
+            ],
+            [
+              "35%",
+              "$256,225–$640,600",
+              "$512,450–$768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Alaska residents"
+        },
+        {
+          "markdown": "These thresholds apply to taxable income after eligible deductions.\n\nFor example, reaching the 22% bracket does not mean your entire gross salary is taxed at 22%.\n\nSee the [IRS federal tax adjustments](https://www.irs.gov/irb/2025-45_IRB)."
+        }
+      ]
+    },
+    {
+      "heading": "Federal standard deductions",
+      "id": "federal-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Eligible Alaska taxpayers can claim the federal standard deduction when calculating taxable income."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Federal standard deductions"
+        },
+        {
+          "markdown": "Alaska does not require a separate personal income tax standard deduction because it does not impose an individual state income tax.\n\nSome taxpayers may benefit from itemized deductions, while others may qualify for additional federal deductions under applicable rules."
+        }
+      ]
+    },
+    {
+      "heading": "Alaska unemployment insurance tax",
+      "id": "alaska-unemployment-insurance-tax",
+      "blocks": [
+        {
+          "markdown": "Unlike employees in most US states, employees covered by Alaska's unemployment insurance system contribute toward unemployment insurance through their wages.\n\nFor 2026:\n\n- Employee contribution rate: 0.50%.\n- Taxable wage ceiling: $54,200.\n- Maximum annual employee contribution: $271.\n\nFor example, an employee earning $40,000 in covered wages would contribute:\n\n$40,000 × 0.005 = $200.\n\nAn employee earning $75,000 would contribute:\n\n$54,200 × 0.005 = $271.\n\nThe contribution stops increasing once the applicable taxable wage ceiling is reached under the modeled single-employer arrangement.\n\nThis expense is not an Alaska individual income tax. It is displayed separately in our calculator.\n\nSee the [Alaska Department of Labor's unemployment insurance tax rates](https://labor.alaska.gov/estax/2026-experience-rates.html)."
+        }
+      ]
+    },
+    {
+      "heading": "Is the Alaska Permanent Fund Dividend taxable?",
+      "id": "is-the-alaska-permanent-fund-dividend-taxable",
+      "blocks": [
+        {
+          "markdown": "Eligible Alaska residents may receive a Permanent Fund Dividend.\n\nThe payment amount varies by year and depends on the applicable state arrangements.\n\nFor 2026, Alaska's Permanent Fund Dividend Division confirms a payment of $1,200, including the Energy Relief Payment.\n\nAlthough Alaska does not impose individual state income tax, an adult recipient's Permanent Fund Dividend generally constitutes taxable income for federal purposes.\n\nIt should not ordinarily be treated as W-2 employment wages or subjected to employee Social Security, Medicare or unemployment insurance contributions.\n\nSee the [Alaska Permanent Fund Dividend tax information](https://pfd.alaska.gov/payments/tax-information).\n\n### Permanent Fund Dividend tax example\n\nSuppose a single employee earns $75,000 in wages and receives a taxable $1,200 dividend during 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Employment income",
+              "$75,000"
+            ],
+            [
+              "Taxable dividend",
+              "$1,200"
+            ],
+            [
+              "Total modeled income",
+              "$76,200"
+            ],
+            [
+              "Federal standard deduction",
+              "$16,100"
+            ],
+            [
+              "Federal taxable income",
+              "$60,100"
+            ],
+            [
+              "Federal income tax",
+              "$7,934"
+            ],
+            [
+              "Employee Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Alaska unemployment insurance",
+              "$271"
+            ],
+            [
+              "Estimated income after taxes",
+              "$62,257.50"
+            ]
+          ],
+          "caption": "Is the Alaska Permanent Fund Dividend taxable?"
+        },
+        {
+          "markdown": "The $1,200 dividend increases estimated federal income tax by $264 under these assumptions.\n\nThe modeled after-tax financial benefit of the dividend is therefore $936.\n\nActual federal tax treatment can depend on the recipient's circumstances, including rules applicable to children.\n\nThe calculator does not assume every Alaska resident receives a dividend. Users must enter applicable taxable amounts manually."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Alaska",
+      "id": "social-security-and-medicare-taxes-in-alaska",
+      "blocks": [
+        {
+          "markdown": "Alaska employees generally contribute toward Social Security and Medicare under federal employment tax rules.\n\nFor 2026, Social Security applies at 6.2% to covered wages up to $184,500.\n\nFor 2027, the taxable wage ceiling increases to $192,300.\n\nRegular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nHigher-income individuals may also owe Additional Medicare tax.\n\nThe applicable thresholds are:"
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Additional Medicare threshold"
+            ],
+            [
+              "Single",
+              "$200,000"
+            ],
+            [
+              "Married filing jointly",
+              "$250,000"
+            ],
+            [
+              "Married filing separately",
+              "$125,000"
+            ],
+            [
+              "Head of household",
+              "$200,000"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Alaska"
+        },
+        {
+          "markdown": "The additional tax rate is 0.9% on qualifying earnings above the relevant threshold.\n\nEmployer withholding rules can differ from final annual tax liability.\n\nSee the [IRS employment tax guidance](https://www.irs.gov/taxtopics/tc751) and [Social Security Administration wage ceiling information](https://www.ssa.gov/oact/COLA/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Alaska residents should consider",
+      "id": "other-taxes-alaska-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Alaska's lack of individual state income tax does not mean residents pay no state or local taxes.\n\n### Sales taxes\n\nAlaska does not impose a statewide general sales tax.\n\nHowever, some municipalities impose local sales taxes. Applicable rates and exemptions depend on the jurisdiction.\n\nConsumers should consider these expenses when evaluating their household budgets.\n\n### Property taxes\n\nCertain local governments collect property taxes.\n\nThe amount owed depends on the location, assessed property value, applicable exemptions and local tax rates.\n\nUse our Alaska mortgage calculator to incorporate property taxes and homeowners insurance into an estimated monthly housing payment.\n\n### Business taxes\n\nBusinesses operating in Alaska can face separate state and local obligations.\n\nThe absence of an individual income tax does not automatically exempt business entities from all taxation."
+        }
+      ]
+    },
+    {
+      "heading": "Income tax for self-employed workers in Alaska",
+      "id": "income-tax-for-self-employed-workers-in-alaska",
+      "blocks": [
+        {
+          "markdown": "Independent contractors and self-employed workers generally do not pay Alaska individual state income tax.\n\nHowever, they may owe federal income tax and federal self-employment tax.\n\nSelf-employment tax follows different calculation rules from employee payroll taxes.\n\nBusiness expenses, net earnings and deductible contributions can also affect the final tax liability.\n\nOur default Alaska income tax calculator is designed for ordinary W-2 employment income.\n\nSelf-employed taxpayers should use a dedicated self-employment tax calculator and review applicable federal and business tax requirements."
+        }
+      ]
+    },
+    {
+      "heading": "Is moving to Alaska worth the income tax savings?",
+      "id": "is-moving-to-alaska-worth-the-income-tax-savings",
+      "blocks": [
+        {
+          "markdown": "The absence of state income tax can improve disposable income compared with an otherwise equivalent salary in a state that imposes personal income taxes.\n\nHowever, relocation decisions require a broader financial comparison.\n\nHousing, heating, transportation, groceries and other essential expenses can vary significantly between Alaska communities.\n\nA higher after-tax salary does not necessarily guarantee a lower overall cost of living.\n\nWhen comparing job offers, estimate annual income after taxes and subtract realistic household expenses.\n\nDo not treat potential Permanent Fund Dividend payments as guaranteed income before confirming eligibility."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Alaska income tax calculator uses official federal tax brackets, standard deductions and payroll tax thresholds.\n\nAlaska individual state income tax is set to zero.\n\nFor eligible covered employment, the calculator separately estimates employee unemployment insurance using the applicable tax year's contribution rate and wage ceiling.\n\nTaxable Permanent Fund Dividend income is included in ordinary federal taxable income when entered but excluded from employee payroll wage calculations.\n\nThe default model excludes specialized tax credits, complex investment income, alternative minimum tax and other circumstances that require a more comprehensive tax return.\n\nThe results are intended for financial planning and education."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Alaska have state income tax?",
+      "answer": "No. Alaska does not impose an individual state income tax. Residents remain subject to applicable federal income and payroll taxes, and covered employees may also pay Alaska unemployment insurance contributions."
+    },
+    {
+      "question": "How much is $75,000 after taxes in Alaska?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $61,321.50 after federal income tax, Social Security, Medicare and Alaska employee unemployment insurance. This assumes the standard deduction, one covered employer and no additional deductions or income."
+    },
+    {
+      "question": "Do you pay federal income tax on the Alaska Permanent Fund Dividend?",
+      "answer": "Adult recipients generally report their Alaska Permanent Fund Dividend as taxable federal income. The payment is not ordinarily treated as employment wages for employee payroll tax purposes."
+    }
+  ],
+  "sources": [
+    {
+      "label": "State of Alaska tax facts",
+      "url": "https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts"
+    },
+    {
+      "label": "IRS federal tax adjustments",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Alaska Department of Labor's unemployment insurance tax rates",
+      "url": "https://labor.alaska.gov/estax/2026-experience-rates.html"
+    },
+    {
+      "label": "Alaska Permanent Fund Dividend tax information",
+      "url": "https://pfd.alaska.gov/payments/tax-information"
+    },
+    {
+      "label": "IRS employment tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "Social Security Administration wage ceiling information",
+      "url": "https://www.ssa.gov/oact/COLA/cbb.html"
+    },
+    {
+      "label": "Employment Security Tax FAQs",
+      "url": "https://www.labor.alaska.gov/estax/faq/WagesDeductions.htm"
+    },
+    {
+      "label": "IRS Revenue Procedure 2026-35",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Alabama",
+      "url": "https://www.revenue.alabama.gov/faqs/what-is-alabamas-individual-income-tax-rate/"
+    },
+    {
+      "label": "www.revenue.alabama.gov tax guidance",
+      "url": "https://www.revenue.alabama.gov/individual-corporate/individual-income-tax-filing-information/"
+    },
+    {
+      "label": "alison.legislature.state.al.us tax guidance",
+      "url": "https://alison.legislature.state.al.us/code-of-alabama?section=40-18-15"
+    },
+    {
+      "label": "www.revenue.alabama.gov tax guidance",
+      "url": "https://www.revenue.alabama.gov/individual-corporate/overtime-premium-deduction-act-2026-604/"
+    }
+  ]
+}

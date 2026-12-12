@@ -1,0 +1,208 @@
+import type { FilingStatus } from './federal-tax.ts';
+import { calculateTexasIncomeTax, type TexasIncomeTaxInput } from './texas-income-tax-calculations.ts';
+
+type Matrix = Partial<Record<FilingStatus, number[]>>;
+type Rule = {
+  rates: number[];
+  ceilings?: Matrix;
+  deduction?: number | Partial<Record<FilingStatus, number>> | 'federal';
+  exemption?: number | Partial<Record<FilingStatus, number>>;
+  dependent?: number;
+  personalCredit?: number;
+  dependentCredit?: number;
+  payroll?: { label: string; rate: number; cap?: number };
+  manualLocal?: boolean;
+  notes?: string;
+};
+
+const same = (single: number, joint: number, head = single) => ({ single, separate: single, joint, head });
+const ceilings = (single: number[], joint = single, head = single, separate = single) => ({ single, joint, head, separate });
+export const stateIncomeTaxRules = {
+  alabama: { rates: [.02,.04,.05], ceilings: ceilings([500,3000],[1000,6000]), deduction: same(2500,5000), exemption: same(1500,3000,3000), manualLocal: true,
+    notes: 'The default Alabama deduction is the minimum modeled amount. Enter your eligible deduction from the official income-based schedule if it is higher. You can also enter your eligible federal income tax deduction, dependent exemptions and overtime deduction. Federal payroll taxes do not count toward the federal income tax deduction.' },
+  alaska: { rates: [0], payroll: { label: 'Alaska employee unemployment insurance', rate: .005, cap: 54200 },
+    notes: 'The default unemployment estimate assumes one covered employer per worker. Enter a different employee contribution if your coverage differs. An entered Permanent Fund Dividend is federal taxable income and does not increase payroll wages.' },
+  arizona: { rates: [.025], deduction: 'federal' },
+  arkansas: { rates: [0,.02,.03,.034,.037], ceilings: ceilings([5599,11199,15999,26399]), deduction: 2470, personalCredit: 29,
+    notes: 'This preview uses the supplied withholding deduction and credit as modeling assumptions. Confirm annual return amounts and any required table rounding against the final instructions.' },
+  california: { rates: [.01,.02,.04,.06,.08,.093,.103,.113,.123], ceilings: ceilings(
+    [11456,27157,42861,59498,75197,384109,460927,768213],
+    [22912,54314,85722,118996,150394,768218,921854,1536426],
+    [22927,54317,69998,86635,102329,522390,626866,1044777]),
+    deduction: same(5900,11800,11800), personalCredit: 158, dependentCredit: 491,
+    payroll: { label: 'California State Disability Insurance', rate: .013 },
+    notes: 'California applies an additional 1% above $1 million of taxable income. Enter your allowable total state credits from the official worksheet if exemption-credit phaseouts apply.' },
+  colorado: { rates: [.044], deduction: 'federal', manualLocal: true, payroll: { label: 'Colorado employee FAMLI contribution', rate: .0044, cap: 184500 },
+    notes: 'Colorado starts with federal taxable income and applies state adjustments. Enter any required addbacks, including qualifying federal deductions that Colorado disallows. The model uses the 2026 statutory rate.' },
+  connecticut: { rates: [.02,.045,.055,.06,.065,.069,.0699], ceilings: ceilings([10000,50000,100000,200000,250000,500000],[20000,100000,200000,400000,500000,1000000],[16000,80000,160000,320000,400000,800000],[10000,50000,100000,200000,250000,500000]),
+    payroll: { label: 'Connecticut Paid Leave', rate: .005, cap: 184500 },
+    notes: 'This preview calculates the initial tax and reduced-rate adjustment. Enter the recapture and personal tax credit from the official Connecticut worksheet. Those schedules are not automatically applied.' },
+  delaware: { rates: [0,.022,.039,.048,.052,.0555,.066], ceilings: ceilings([2000,5000,10000,20000,25000,60000]), deduction: same(3250,6500), personalCredit: 110, dependentCredit: 110, manualLocal: true,
+    payroll: { label: 'Delaware Paid Leave employee contribution', rate: .004, cap: 184500 },
+    notes: 'The default Paid Leave amount assumes full coverage at the maximum employee rate. Enter your actual employee contribution if your employer covers part of it, offers parental-only coverage or is exempt. For a separate Delaware return, run each spouse’s wages separately.' },
+  florida: { rates: [0] },
+  georgia: { rates: [.0499], deduction: same(15000,30000), dependent: 5000,
+    notes: 'Enter only eligible Georgia deductions and credits. Georgia overtime and cash tip deductions are separate from federal adjustments and eligibility rules.' },
+  hawaii: { rates: [.014,.032,.055,.064,.068,.072,.076,.079,.0825,.09,.10,.11],
+    ceilings: ceilings([9600,14400,19200,24000,36000,48000,125000,175000,225000,275000,325000],
+      [19200,28800,38400,48000,72000,96000,250000,350000,450000,550000,650000],
+      [14400,21600,28800,36000,54000,72000,187500,262500,337500,412500,487500]),
+    deduction: same(8000,16000,12000), exemption: 1144, dependent: 1144, payroll: { label: 'Hawaii employee temporary disability estimate', rate: .005 },
+    notes: 'The bracket calculation is an estimate. Hawaii may require tax-table lookups. TDI is capped per week, so the annual estimate assumes evenly distributed wages and 52 paid weeks.' },
+  idaho: { rates: [.053], deduction: 'federal',
+    notes: 'The indexed 2026 zero-tax threshold was not confirmed in the brief. Enter the published threshold in advanced settings to see an Idaho tax and take-home estimate. Enter eligible refundable food tax credits separately.' },
+  illinois: { rates: [.0495], exemption: 2925, dependent: 2925,
+    notes: 'Ordinary exemption allowances are phased out entirely above the applicable federal AGI ceiling. Enter any other eligible Illinois adjustments separately.' },
+  indiana: { rates: [.0295], exemption: 1000, dependent: 1000, manualLocal: true,
+    notes: 'Enter the applicable county rate and verify the county of residence or employment rules. Special dependent, renter, property-tax and senior deductions must be entered as eligible amounts.' },
+  iowa: { rates: [.038], deduction: 'federal', personalCredit: 40, dependentCredit: 40, manualLocal: true,
+    notes: 'Enter the applicable Iowa school district surtax percentage if it applies. The surtax is based on modeled state tax after credits, rather than wages.' },
+  kansas: { rates: [.052,.0558], ceilings: ceilings([23000],[46000]), deduction: { single:3605,joint:8240,separate:4120,head:6180 }, exemption: same(9160,18320), dependent: 2320,
+    notes: 'This uses continuous bracket calculations. Kansas may require a tax-table lookup on the return.' },
+  kentucky: { rates: [.035], deduction: 3360, manualLocal: true,
+    notes: 'The joint model uses one standard deduction. Joint filers evaluating separate calculations can run each spouse separately. Verify the locality’s taxable wage definition before entering occupational tax.' },
+  louisiana: { rates: [.03], deduction: { single:12875,separate:12875,joint:25750,head:25750 },
+    notes: 'The default deductions come from the supplied 2026 withholding schedule and are provisional for annual returns. Enter the applicable return deduction if confirmed.' },
+  maine: { rates: [.058,.0675,.0715], ceilings: ceilings([27400,64850],[54850,129750],[41100,97300]), deduction: same(15700,31400,23550),
+    exemption: same(5300,10600), payroll: { label: 'Maine employee Paid Family and Medical Leave contribution', rate: .005, cap: 184500 },
+    notes: 'This uses the supplied 2026 phaseout schedules, the modeled employee Paid Leave share and a 2% surcharge above the applicable taxable-income threshold.' },
+  maryland: { rates: [.02,.03,.04,.0475,.05,.0525,.055,.0575,.0625,.065],
+    ceilings: ceilings([1000,2000,3000,100000,125000,150000,250000,500000,1000000],[1000,2000,3000,150000,175000,225000,300000,600000,1200000],[1000,2000,3000,150000,175000,225000,300000,600000,1200000]),
+    deduction: same(3400,6800,6800), exemption: 3200, dependent:3200, manualLocal:true,
+    notes: 'The default deduction is the provisional amount in the brief. Enter the applicable annual deduction and local tax. A manual annual local amount can reflect county-specific progressive brackets. State leave withholding is excluded by default.' },
+  massachusetts: { rates: [.05], exemption: same(4400,8800,6800), dependent: 1000,
+    payroll: { label: 'Massachusetts employee Paid Family and Medical Leave contribution', rate: .0046, cap: 184500 },
+    notes: 'The model includes the capped eligible FICA deduction and the 2026 surtax. The maximum employee Paid Leave contribution is modeled by default and can be replaced with your actual employee cost.' },
+  michigan: { rates: [.0425], exemption: 5900, dependent: 5900, manualLocal: true,
+    notes: 'Enter the city tax rate and city-taxable wages after applicable local exemptions. Detroit and other taxing cities apply different exemptions and residency definitions.' },
+  minnesota: { rates: [.0535,.068,.0785,.0985], ceilings: ceilings(
+    [33310,109430,203150],[48700,193480,337930],[41010,164800,270060],[24350,96740,168965]),
+    deduction: same(15300,30600,23000), dependent: 5300,
+    payroll: { label: 'Minnesota employee Paid Leave contribution', rate: .0044, cap: 184500 },
+    notes: 'The default uses the maximum ordinary employee Paid Leave contribution. Enter the applicable state deduction and employee contribution if your circumstances differ.' },
+  mississippi: { rates: [0,.04], ceilings: ceilings([10000]), deduction: same(2300,4600,3400),
+    exemption: same(6000,12000,8000), dependent: 1500,
+    notes: 'For a combined return, the preview shows the lower estimate from a single calculation and a separate calculation using an equal split of joint deductions and exemptions. Use a taxable income override for a single combined calculation.' },
+  missouri: { rates: [0,.02,.025,.03,.035,.04,.045,.047],
+    ceilings: ceilings([1348,2696,4044,5392,6740,8088,9436]), deduction: 'federal', manualLocal: true,
+    notes: 'Kansas City and St. Louis each impose a 1% earnings tax where applicable. The default federal income tax deduction uses the latest return schedule supplied in the brief and is provisional for 2026.' },
+} satisfies Record<string, Rule>;
+
+export type StateIncomeTaxCode = keyof typeof stateIncomeTaxRules;
+export const incomeTaxStateName = (code: StateIncomeTaxCode) => code[0].toUpperCase() + code.slice(1);
+const amount = (config: number | Partial<Record<FilingStatus, number>> | undefined, status: FilingStatus) =>
+  typeof config === 'number' ? config : config?.[status] ?? 0;
+
+export function stateBracketTax(taxable: number, thresholds: number[], rates: number[]) {
+  let total = 0;
+  let lower = 0;
+  for (let i = 0; i < rates.length; i++) {
+    const upper = thresholds[i] ?? Infinity;
+    total += Math.max(0, Math.min(taxable, upper) - lower) * rates[i];
+    lower = upper;
+  }
+  return total;
+}
+
+export type StateAdjustments = {
+  dependents: number; deduction?: number; adjustments: number; addbacks: number; credits?: number;
+  refundable: number; localRate: number; localTaxable?: number; localTax?: number; payroll?: number;
+  threshold?: number; federalDeduction?: number; employeeOvertime: number; spouseOvertime: number; tips: number;
+  recapture: number; dividend: number; taxableOverride?: number; payrollRate?: number;
+};
+
+const moneyCents = (dollars: number) => Math.round(dollars * 100);
+const phase = (agi: number, start: number, range: number) => 1 - Math.max(0, Math.min(1, (agi - start) / range));
+
+export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasIncomeTaxInput, extra: StateAdjustments) {
+  const rule: Rule = stateIncomeTaxRules[code];
+  const federal = calculateTexasIncomeTax(input, extra.dividend);
+  const status = input.status;
+  const workers = [input.employee, ...(status === 'joint' && input.spouse ? [input.spouse] : [])];
+  const eligibles = status === 'joint' ? 2 : 1;
+  const agi = federal.federal.agi + extra.addbacks;
+  let deduction = rule.deduction === 'federal' ? federal.federal.deduction : amount(rule.deduction, status);
+  let exemptions = typeof rule.exemption === 'number' ? rule.exemption * eligibles : amount(rule.exemption, status);
+  exemptions += (rule.dependent ?? 0) * extra.dependents;
+  let adjustment = extra.adjustments;
+  let credit = (rule.personalCredit ?? 0) * eligibles + (rule.dependentCredit ?? 0) * extra.dependents;
+  let surtax = 0;
+
+  if (code === 'alabama') adjustment += (extra.federalDeduction ?? federal.federalTax / 100)
+    + Math.min(extra.employeeOvertime,1000) + (status === 'joint' && input.spouse ? Math.min(extra.spouseOvertime,1000) : 0);
+  if (code === 'georgia') adjustment += Math.min(extra.employeeOvertime,1750) + Math.min(extra.tips,1750);
+  if (code === 'colorado' && agi > 300000) deduction = Math.min(deduction, status === 'joint' ? 2000 : 1000);
+  if (code === 'illinois' && agi > (status === 'joint' ? 500000 : 250000)) exemptions = 0;
+  if (code === 'iowa' && status === 'head') credit += 40;
+  if (code === 'connecticut') {
+    const full = { single:15000,joint:24000,separate:12000,head:19000 }[status];
+    const start = { single:30000,joint:48000,separate:24000,head:38000 }[status];
+    exemptions = Math.max(0, full - 1000 * Math.ceil(Math.max(0, agi - start) / 1000));
+    const limits = { single:[56500,5000,50,250], joint:[100500,5000,100,500], separate:[50250,2500,25,250], head:[78500,4000,80,400] }[status];
+    const [startPhase, width, step, cap] = limits;
+    surtax = Math.min(cap, Math.ceil(Math.max(0,agi-startPhase)/width)*step) + extra.recapture;
+  }
+  if (code === 'maine') {
+    deduction *= phase(agi, {single:102250,separate:102250,joint:204550,head:153400}[status], status === 'joint' ? 150000 : 75000);
+    exemptions *= phase(agi, {single:341000,separate:204575,joint:409150,head:375100}[status], status === 'separate' ? 62500 : 125000);
+  }
+  if (code === 'maryland') {
+    const [a,b,c] = status === 'joint' || status === 'head' ? [150000,175000,200000] : [100000,125000,150000];
+    exemptions *= agi <= a ? 1 : agi <= b ? .5 : agi <= c ? .25 : 0;
+  }
+  if (code === 'minnesota') {
+    const [start, next] = status === 'separate' ? [122200,168900] : [244400,337800];
+    const reduction = .03 * Math.max(0, Math.min(agi,next) - start) + .10 * Math.max(0, agi - next);
+    deduction -= agi > 1107750 ? deduction * .8 : Math.min(reduction, deduction * .8);
+    const threshold = {single:244500,joint:366700,separate:183350,head:305600}[status];
+    exemptions *= Math.max(0, 1 - .02 * Math.ceil(Math.max(0, agi - threshold) / (status === 'separate' ? 1250 : 2500)));
+  }
+  if (code === 'missouri') {
+    const rate = agi <= 25000 ? .35 : agi <= 50000 ? .25 : agi <= 100000 ? .15 : agi <= 125000 ? .05 : 0;
+    adjustment += extra.federalDeduction ?? Math.min(status === 'joint' ? 10000 : 5000, rate * federal.federalTax / 100);
+  }
+  if (code === 'massachusetts') adjustment += workers.reduce((sum, worker) => {
+    const wages = worker.wages - worker.cafeteria;
+    return sum + Math.min(2000, .062 * Math.min(184500,wages) + .0145*wages);
+  },0);
+  deduction = extra.deduction ?? deduction;
+  const stateTaxable = extra.taxableOverride ?? Math.max(0, agi - deduction - exemptions - adjustment);
+  const taxable = code === 'delaware' && stateTaxable <= 60000 && stateTaxable > 2000 ? Math.floor(stateTaxable/50)*50+25 : stateTaxable;
+  let grossTax = stateBracketTax(taxable, rule.ceilings?.[status] ?? [], rule.rates);
+  if (code === 'arkansas' && taxable > 94700) {
+    grossTax = stateBracketTax(taxable,[4700],[.02,.037]);
+    if (taxable < 97601) grossTax -= Math.max(0,290-10*Math.floor((taxable-94701)/100));
+  }
+  if (code === 'mississippi' && status === 'joint' && input.spouse && extra.taxableOverride === undefined) {
+    const perWorker = (input.adjustments + adjustment + exemptions + deduction - extra.addbacks) / 2;
+    const splitTax = workers.reduce((sum, worker) =>
+      sum + Math.max(0, worker.wages - worker.traditional - worker.cafeteria - perWorker - 10000) * .04, 0);
+    grossTax = Math.min(grossTax, splitTax);
+  }
+  if (code === 'missouri') {
+    const cutoffs = rule.ceilings?.[status] ?? [];
+    const bracket = cutoffs.findIndex(limit => taxable <= limit);
+    const index = bracket < 0 ? cutoffs.length : bracket;
+    grossTax = [0,0,27,61,101,148,202,263][index] + Math.max(0, taxable - (cutoffs[index - 1] ?? 0)) * rule.rates[index];
+  }
+  if (code === 'idaho') grossTax = Math.max(0,stateTaxable-(extra.threshold ?? 0))*.053;
+  if (code === 'california') surtax += Math.max(0, stateTaxable - 1e6) * .01;
+  if (code === 'massachusetts') surtax += Math.max(0, stateTaxable - 1107750) * .04;
+  if (code === 'maine') surtax += Math.max(0, stateTaxable - (status === 'single' || status === 'separate' ? 750000 : 1000000)) * .02;
+
+  const stateTax = code === 'idaho' && extra.threshold === undefined ? null
+    : moneyCents(Math.max(0,grossTax + surtax-(extra.credits ?? credit))) - moneyCents(extra.refundable);
+  const localBase = code === 'iowa' ? Math.max(0,(stateTax ?? 0)/100)
+    : code === 'indiana' || code === 'maryland' ? stateTaxable : federal.gross / 100;
+  const localTax = moneyCents(extra.localTax ?? ((extra.localTaxable ?? localBase)*extra.localRate/100));
+  const modeledPayroll = rule.payroll ? workers.reduce((sum,worker) => {
+    const share = Math.min(rule.payroll!.cap ?? Infinity,worker.wages)*(extra.payrollRate === undefined ? rule.payroll!.rate : extra.payrollRate / 100);
+    return sum + (code === 'hawaii' ? Math.min(390,share) : share);
+  },0) : 0;
+  const statePayroll = moneyCents(extra.payroll ?? modeledPayroll);
+  const totalTax = stateTax === null ? null : federal.totalTax + stateTax + localTax + statePayroll;
+  const afterTax = totalTax === null ? null : federal.gross - totalTax;
+  const cash = afterTax === null ? null : afterTax - federal.deductions;
+  return { ...federal, stateTaxable, stateTax, localTax, statePayroll, totalTax, afterTax, cash, deduction, exemptions,
+    includedIncome: federal.gross, periodicCash: cash === null ? null : Math.round(cash/input.periods) };
+}

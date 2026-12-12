@@ -1,0 +1,384 @@
+{
+  "description": "Calculate Delaware income tax, federal taxes, Social Security, Medicare and applicable local taxes. Estimate your salary after taxes for free.",
+  "intro": [
+    "However, your actual income after taxes depends on your filing status, deductions, employment arrangements and whether you are subject to Wilmington's earned income tax.",
+    "Our free Delaware income tax calculator estimates these expenses using the applicable tax year's rules.",
+    "Whether you are negotiating a job offer in Wilmington, relocating to Dover or planning your household budget in Newark, this calculator helps you understand how much of your salary remains available after taxes."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Delaware?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-delaware",
+      "blocks": [
+        {
+          "markdown": "Delaware has progressive individual income tax rates ranging from 0% to 6.6%. The first $2,000 of state taxable income falls within the zero-rate bracket.\n\nResidents also pay applicable federal income tax, Social Security and Medicare contributions."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Delaware individual income tax",
+              "0%–6.6%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Wilmington earned income tax",
+              "1.25% where applicable"
+            ],
+            [
+              "Delaware Paid Leave, 2026",
+              "Up to 0.4% employee contribution for full coverage"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Delaware?"
+        },
+        {
+          "markdown": "Delaware does not impose a state or local general sales tax. However, this does not eliminate income taxes or other financial obligations."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Delaware income tax brackets",
+      "id": "delaware-income-tax-brackets",
+      "blocks": [
+        {
+          "markdown": "Delaware uses a progressive tax schedule in which different portions of taxable income are taxed at different rates."
+        },
+        {
+          "rows": [
+            [
+              "Delaware taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $2,000",
+              "0%"
+            ],
+            [
+              "$2,000–$5,000",
+              "2.2%"
+            ],
+            [
+              "$5,000–$10,000",
+              "3.9%"
+            ],
+            [
+              "$10,000–$20,000",
+              "4.8%"
+            ],
+            [
+              "$20,000–$25,000",
+              "5.2%"
+            ],
+            [
+              "$25,000–$60,000",
+              "5.55%"
+            ],
+            [
+              "Above $60,000",
+              "6.6%"
+            ]
+          ],
+          "caption": "Delaware income tax brackets"
+        },
+        {
+          "markdown": "Reaching the highest bracket does not mean your entire salary is taxed at 6.6%.\n\nFor example, Delaware taxable income of $75,000 produces an initial state income tax of approximately $3,934 before applicable personal credits.\n\nThe Delaware Division of Revenue uses specific calculation and rounding conventions, including tax-table income bands for taxable income up to $60,000.\n\nSee the [official Delaware income tax calculation schedule](https://revenue.delaware.gov/software-developer/tax-rate-changes/)."
+        }
+      ]
+    },
+    {
+      "heading": "Delaware standard deductions",
+      "id": "delaware-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Delaware provides its own standard deduction, separate from the federal standard deduction."
+        },
+        {
+          "rows": [
+            [
+              "Delaware filing status",
+              "Ordinary state standard deduction"
+            ],
+            [
+              "Single",
+              "$3,250"
+            ],
+            [
+              "Married filing jointly",
+              "$6,500"
+            ],
+            [
+              "Married filing separately",
+              "$3,250 per filer"
+            ],
+            [
+              "Head of household",
+              "$3,250"
+            ]
+          ],
+          "caption": "Delaware standard deductions"
+        },
+        {
+          "markdown": "Eligible taxpayers aged 65 or older or qualifying as blind may receive additional deductions under applicable state rules.\n\nA single employee earning $75,000 in 2026 could have federal taxable income of $58,900 but Delaware taxable income of $71,750 before other state adjustments.\n\nThis difference is why the federal taxable income figure should not automatically be used to calculate Delaware income tax.\n\nSee [Delaware Code Title 30, Section 1108](https://delcode.delaware.gov/title30/c011/sc02/) for the applicable deduction provisions."
+        }
+      ]
+    },
+    {
+      "heading": "Delaware personal exemption credits",
+      "id": "delaware-personal-exemption-credits",
+      "blocks": [
+        {
+          "markdown": "Delaware provides a $110 personal tax credit for each qualifying exemption.\n\nEligible residents aged 60 or older may also qualify for an additional $110 credit.\n\nUnlike deductions, personal credits reduce calculated income tax directly.\n\nFor example, a taxpayer with $3,500 in initial Delaware income tax and one qualifying personal credit would have an estimated state tax liability of $3,390.\n\nThe ordinary personal credit cannot reduce state income tax below zero.\n\nThe calculator applies eligible personal credits separately from the standard deduction."
+        }
+      ]
+    },
+    {
+      "heading": "Delaware Paid Leave contributions",
+      "id": "delaware-paid-leave-contributions",
+      "blocks": [
+        {
+          "markdown": "Delaware's Paid Leave program began collecting contributions in 2025, with benefits becoming available in 2026.\n\nThe program helps eligible employees receive partial wage replacement during qualifying family or medical leave.\n\nFor 2026, the contribution structure consists of:"
+        },
+        {
+          "rows": [
+            [
+              "Coverage type",
+              "Total contribution rate",
+              "Maximum employee share"
+            ],
+            [
+              "Medical leave",
+              "0.40%",
+              "0.20%"
+            ],
+            [
+              "Family caregiving leave",
+              "0.08%",
+              "0.04%"
+            ],
+            [
+              "Parental leave",
+              "0.32%",
+              "0.16%"
+            ],
+            [
+              "Combined full coverage",
+              "0.80%",
+              "0.40%"
+            ]
+          ],
+          "caption": "Delaware Paid Leave contributions"
+        },
+        {
+          "markdown": "Employers can require employees to contribute up to half of the applicable program cost.\n\nThe actual employee contribution depends on the employer's coverage requirements and contribution arrangements.\n\nMost employers with 10 to 24 employees are required to provide parental leave coverage only, while most employers with 25 or more employees are required to provide full coverage.\n\nCertain employers are exempt or participate voluntarily.\n\nFor an employee earning $75,000:"
+        },
+        {
+          "rows": [
+            [
+              "Coverage arrangement",
+              "Annual employee contribution"
+            ],
+            [
+              "Employer pays entire premium",
+              "$0"
+            ],
+            [
+              "Parental coverage with maximum employee share",
+              "$120"
+            ],
+            [
+              "Full coverage with maximum employee share",
+              "$300"
+            ]
+          ],
+          "caption": "Delaware Paid Leave contributions"
+        },
+        {
+          "markdown": "The calculator allows users to select their applicable coverage and employee contribution arrangement.\n\nContribution rates are subject to revision beginning in 2027.\n\nSee the [Delaware Department of Labor Paid Leave program](https://labor.delaware.gov/delaware-paid-leave/) and [Delaware Code Title 19, Chapter 37](https://delcode.delaware.gov/title19/c037/)."
+        }
+      ]
+    },
+    {
+      "heading": "Wilmington earned income tax",
+      "id": "wilmington-earned-income-tax",
+      "blocks": [
+        {
+          "markdown": "Wilmington imposes a 1.25% earned income tax.\n\nThe tax generally applies to residents' qualifying earnings regardless of their work location, and to nonresidents' qualifying earnings from work performed within Wilmington.\n\nFor example, an employee with $75,000 in fully taxable Wilmington earnings would owe:\n\n$75,000 × 1.25% = $937.50 annually.\n\nUsing our previous salary example, this would reduce estimated income after taxes from $57,683.50 to $56,746.\n\nThe equivalent monthly income would be approximately $4,728.83.\n\nNonresidents working partly outside Wilmington may need to allocate earnings according to applicable city rules.\n\nThe calculator therefore uses eligible Wilmington earnings rather than automatically applying the local tax to every Delaware resident.\n\nSee the official [City of Wilmington website](https://www.wilmingtonde.gov/) for local earned income tax requirements."
+        }
+      ]
+    },
+    {
+      "heading": "Filing jointly versus separately in Delaware",
+      "id": "filing-jointly-versus-separately-in-delaware",
+      "blocks": [
+        {
+          "markdown": "Married couples may have opportunities to calculate Delaware income tax separately even when they file a joint federal return.\n\nBecause Delaware's progressive tax brackets are not simply doubled for joint filers, separate state calculations may produce different results.\n\nConsider a married couple in which both spouses earn $75,000.\n\nCalculating each spouse's Delaware tax separately, with an ordinary $3,250 deduction and $110 personal credit each, produces a combined modeled state tax of $7,218.\n\nCalculating the same combined $150,000 through a joint Delaware return, with a $6,500 deduction and two $110 credits, produces a modeled state tax of $8,235.\n\nThe difference is $1,017 under these simplified assumptions.\n\nActual filing decisions must account for eligibility, income allocation, deductions and applicable credits.\n\nOur calculator should allow married taxpayers to compare supported Delaware filing arrangements rather than assume that the federal filing choice must always determine the state filing choice."
+        }
+      ]
+    },
+    {
+      "heading": "Federal standard deductions for Delaware residents",
+      "id": "federal-standard-deductions-for-delaware-residents",
+      "blocks": [
+        {
+          "markdown": "Delaware residents use the applicable federal standard deduction when calculating federal taxable income."
+        },
+        {
+          "rows": [
+            [
+              "Federal filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Federal standard deductions for Delaware residents"
+        },
+        {
+          "markdown": "These federal amounts are separate from Delaware's state deduction.\n\nSee the [IRS annual inflation-adjusted tax items](https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year)."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Delaware",
+      "id": "social-security-and-medicare-taxes-in-delaware",
+      "blocks": [
+        {
+          "markdown": "Delaware employees generally pay federal payroll taxes under the same rules as employees in other states.\n\nSocial Security applies at 6.2% to covered wages up to $184,500 in 2026 and $192,300 in 2027.\n\nRegular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to qualifying earnings exceeding the relevant filing-status threshold.\n\nMarried couples filing jointly should enter each spouse's wages separately because Social Security wage ceilings apply independently to each employee.\n\nSee the [IRS Social Security and Medicare tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "Does Delaware have sales tax?",
+      "id": "does-delaware-have-sales-tax",
+      "blocks": [
+        {
+          "markdown": "Delaware does not impose a general state or local sales tax on consumer purchases.\n\nHowever, businesses may owe gross receipts taxes and other applicable business taxes.\n\nThe absence of sales tax can reduce certain consumer expenses, but Delaware residents remain subject to income taxes, property taxes and other financial obligations.\n\nSee the [Delaware Division of Revenue gross receipts tax guide](https://revenue.delaware.gov/business-tax-forms/doing-business-in-delaware/step-4-gross-receipts-taxes/)."
+        }
+      ]
+    },
+    {
+      "heading": "Delaware taxes for retirees",
+      "id": "delaware-taxes-for-retirees",
+      "blocks": [
+        {
+          "markdown": "Delaware excludes Social Security benefits from state taxable income.\n\nEligible taxpayers aged 60 or older may qualify for an exclusion of up to $12,500 in qualifying pension and retirement income.\n\nCertain taxpayers younger than 60 may qualify for a more limited pension exclusion.\n\nRetirement income follows different tax rules from ordinary employment wages. Pension distributions should not automatically be subjected to employee Social Security or Medicare contributions.\n\nOur default calculator is designed for W-2 employees rather than comprehensive retirement income planning.\n\nSee the [Delaware personal income tax guidance](https://revenue.delaware.gov/frequently-asked-questions/personal-income-tax-faqs/)."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Delaware income tax calculator uses separate federal, Delaware and employee payroll tax calculations.\n\nDelaware taxable income is determined using applicable state income adjustments and deductions.\n\nState income tax follows the Division of Revenue's published rate schedule and tax calculation conventions.\n\nEligible personal credits are applied separately.\n\nPaid Leave contributions and Wilmington earned income tax depend on the user's employment and local tax circumstances.\n\nThe default model excludes specialized business income, complex investment income, retirement exclusions, nonresident income allocation and specialized tax credits.\n\nResults are educational financial estimates rather than completed tax returns."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Delaware?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $57,683.50 annually under our standard model. This includes federal income tax, Delaware income tax, Social Security, Medicare and a 0.4% employee Paid Leave contribution but excludes Wilmington earned income tax."
+    },
+    {
+      "question": "What is Delaware's highest income tax rate?",
+      "answer": "Delaware's highest individual income tax rate is 6.6%, applicable to taxable income exceeding $60,000. Lower portions of taxable income are taxed at lower rates."
+    },
+    {
+      "question": "Do you pay local income tax in Delaware?",
+      "answer": "Wilmington imposes a 1.25% earned income tax on applicable earnings. Eligibility depends on residency, work location and the city's income allocation rules."
+    }
+  ],
+  "sources": [
+    {
+      "label": "official Delaware income tax calculation schedule",
+      "url": "https://revenue.delaware.gov/software-developer/tax-rate-changes/"
+    },
+    {
+      "label": "Delaware Code Title 30, Section 1108",
+      "url": "https://delcode.delaware.gov/title30/c011/sc02/"
+    },
+    {
+      "label": "Delaware Department of Labor Paid Leave program",
+      "url": "https://labor.delaware.gov/delaware-paid-leave/"
+    },
+    {
+      "label": "Delaware Code Title 19, Chapter 37",
+      "url": "https://delcode.delaware.gov/title19/c037/"
+    },
+    {
+      "label": "City of Wilmington website",
+      "url": "https://www.wilmingtonde.gov/"
+    },
+    {
+      "label": "IRS annual inflation-adjusted tax items",
+      "url": "https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year"
+    },
+    {
+      "label": "IRS Social Security and Medicare tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "Delaware Division of Revenue gross receipts tax guide",
+      "url": "https://revenue.delaware.gov/business-tax-forms/doing-business-in-delaware/step-4-gross-receipts-taxes/"
+    },
+    {
+      "label": "Delaware personal income tax guidance",
+      "url": "https://revenue.delaware.gov/frequently-asked-questions/personal-income-tax-faqs/"
+    },
+    {
+      "label": "Federal 2026 tax rules",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Federal 2027 tax rules",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ]
+}

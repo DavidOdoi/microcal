@@ -1,0 +1,403 @@
+{
+  "description": "Calculate California income tax, federal taxes, Social Security, Medicare and SDI. Estimate your salary after taxes with our free California tax calculator.",
+  "intro": [
+    "Our free California income tax calculator estimates your annual tax obligations and income after taxes using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a technology salary in San Francisco, considering a job in Los Angeles or planning your household budget in Sacramento, this calculator helps you understand how much of your earnings may actually be available for spending and saving."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in California?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-california",
+      "blocks": [
+        {
+          "markdown": "California has nine progressive individual income tax brackets ranging from 1% to 12.3%. An additional 1% Behavioral Health Services Tax applies to taxable income exceeding $1 million.\n\nEmployees covered by California's State Disability Insurance program also contribute toward SDI."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "California individual income tax",
+              "1%–12.3%"
+            ],
+            [
+              "Behavioral Health Services Tax",
+              "1% above $1 million of taxable income"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "California SDI, 2026",
+              "1.3%"
+            ],
+            [
+              "California SDI, 2027",
+              "1.4%"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in California?"
+        },
+        {
+          "markdown": "Your effective tax rate depends on taxable income, filing status, deductions and credits."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "California income tax brackets for 2026",
+      "id": "california-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "California uses a progressive income tax system. Different portions of taxable income are taxed at different rates.\n\n### Single or married filing separately"
+        },
+        {
+          "rows": [
+            [
+              "Taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $11,456",
+              "1%"
+            ],
+            [
+              "$11,456–$27,157",
+              "2%"
+            ],
+            [
+              "$27,157–$42,861",
+              "4%"
+            ],
+            [
+              "$42,861–$59,498",
+              "6%"
+            ],
+            [
+              "$59,498–$75,197",
+              "8%"
+            ],
+            [
+              "$75,197–$384,109",
+              "9.3%"
+            ],
+            [
+              "$384,109–$460,927",
+              "10.3%"
+            ],
+            [
+              "$460,927–$768,213",
+              "11.3%"
+            ],
+            [
+              "Above $768,213",
+              "12.3%"
+            ]
+          ],
+          "caption": "California income tax brackets for 2026"
+        },
+        {
+          "markdown": "### Married filing jointly"
+        },
+        {
+          "rows": [
+            [
+              "Taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $22,912",
+              "1%"
+            ],
+            [
+              "$22,912–$54,314",
+              "2%"
+            ],
+            [
+              "$54,314–$85,722",
+              "4%"
+            ],
+            [
+              "$85,722–$118,996",
+              "6%"
+            ],
+            [
+              "$118,996–$150,394",
+              "8%"
+            ],
+            [
+              "$150,394–$768,218",
+              "9.3%"
+            ],
+            [
+              "$768,218–$921,854",
+              "10.3%"
+            ],
+            [
+              "$921,854–$1,536,426",
+              "11.3%"
+            ],
+            [
+              "Above $1,536,426",
+              "12.3%"
+            ]
+          ],
+          "caption": "California income tax brackets for 2026"
+        },
+        {
+          "markdown": "These brackets apply to California taxable income after eligible deductions.\n\nCalifornia publishes a separate schedule for head-of-household taxpayers.\n\nSee the [Franchise Tax Board's 2026 tax indexing announcement](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html)."
+        }
+      ]
+    },
+    {
+      "heading": "California standard deductions",
+      "id": "california-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "California has its own standard deduction amounts, which differ substantially from federal deductions."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "California 2026 deduction",
+              "Federal 2026 deduction"
+            ],
+            [
+              "Single",
+              "$5,900",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$11,800",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$5,900",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$11,800",
+              "$24,150"
+            ]
+          ],
+          "caption": "California standard deductions"
+        },
+        {
+          "markdown": "A single employee earning $75,000 could have federal taxable income of $58,900 but California taxable income of $69,100 before other adjustments.\n\nThis difference demonstrates why federal taxable income should not automatically be used to calculate California income tax.\n\nCalifornia's final 2027 standard deduction amounts will be incorporated when officially published."
+        }
+      ]
+    },
+    {
+      "heading": "California personal exemption credits",
+      "id": "california-personal-exemption-credits",
+      "blocks": [
+        {
+          "markdown": "California provides personal exemption credits that reduce eligible taxpayers' calculated income tax.\n\nFor 2026, the ordinary credit amounts are:"
+        },
+        {
+          "rows": [
+            [
+              "Credit",
+              "Amount"
+            ],
+            [
+              "Single taxpayer",
+              "$158"
+            ],
+            [
+              "Married filing jointly",
+              "$316"
+            ],
+            [
+              "Married filing separately",
+              "$158"
+            ],
+            [
+              "Head of household",
+              "$158"
+            ],
+            [
+              "Eligible dependent",
+              "$491"
+            ]
+          ],
+          "caption": "California personal exemption credits"
+        },
+        {
+          "markdown": "Unlike deductions, exemption credits directly reduce tax liability.\n\nIncome-based limitations can reduce the available exemption credits for higher-income taxpayers.\n\nThe calculator applies the ordinary credits within its supported scenarios and identifies circumstances requiring additional calculations."
+        }
+      ]
+    },
+    {
+      "heading": "California State Disability Insurance tax",
+      "id": "california-state-disability-insurance-tax",
+      "blocks": [
+        {
+          "markdown": "California's State Disability Insurance program provides eligible workers with benefits relating to qualifying disabilities and paid family leave.\n\nEmployees covered by the program contribute through payroll deductions.\n\nThe employee contribution rates are:"
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "SDI rate"
+            ],
+            [
+              "2024",
+              "1.1%"
+            ],
+            [
+              "2025",
+              "1.2%"
+            ],
+            [
+              "2026",
+              "1.3%"
+            ],
+            [
+              "2027",
+              "1.4%"
+            ]
+          ],
+          "caption": "California State Disability Insurance tax"
+        },
+        {
+          "markdown": "California removed the SDI taxable wage ceiling beginning in 2024. Consequently, the contribution continues to apply to covered wages regardless of earnings level.\n\nAn employee earning $100,000 in covered wages would contribute approximately $1,300 during 2026 and $1,400 during 2027.\n\nCertain employment arrangements may follow different coverage rules, including approved voluntary disability plans.\n\nSee the [California EDD contribution rates](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding)."
+        }
+      ]
+    },
+    {
+      "heading": "California's additional tax on high incomes",
+      "id": "california-s-additional-tax-on-high-incomes",
+      "blocks": [
+        {
+          "markdown": "California imposes a Behavioral Health Services Tax on taxable income exceeding $1 million.\n\nPreviously known as the Mental Health Services Tax, this additional charge applies at 1% to the qualifying amount above the threshold.\n\nFor example, a taxpayer with California taxable income of $1.2 million would have:\n\nTaxable income above threshold: $200,000.\n\nAdditional tax: $200,000 × 1% = $2,000.\n\nThe additional tax does not apply to the entire $1.2 million.\n\nRead the [FTB estimated tax instructions](https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html) for additional information."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect California income taxes",
+      "id": "how-retirement-contributions-affect-california-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax retirement contributions can reduce federal and California income-taxable wages when the relevant exclusion applies.\n\nHowever, traditional 401(k) contributions generally remain subject to Social Security and Medicare. California SDI wage treatment must also be calculated separately.\n\nRoth retirement contributions generally do not reduce current taxable wages.\n\nCalifornia does not adopt every federal tax deduction. For example, California does not conform to the new federal deductions for qualified tips and overtime compensation under the applicable federal legislation.\n\nOur calculator therefore maintains independent federal and California deduction calculations.\n\nSee the [California FTB federal tax conformity analysis](https://www.ftb.ca.gov/about-ftb/data-reports-plans/summary-of-federal-income-tax-changes/index.html)."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in California",
+      "id": "social-security-and-medicare-taxes-in-california",
+      "blocks": [
+        {
+          "markdown": "California employees generally pay federal payroll taxes at the same rates as employees in other states.\n\nSocial Security applies at 6.2% to covered wages up to the applicable annual wage ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary taxable wage ceiling.\n\nAdditional Medicare tax applies at 0.9% above the relevant filing-status threshold.\n\nMarried couples filing jointly should enter each spouse's wages separately because the Social Security wage limit applies independently to each employee.\n\nSee the [IRS employment tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "California income tax on bonuses",
+      "id": "california-income-tax-on-bonuses",
+      "blocks": [
+        {
+          "markdown": "Employment bonuses are generally taxable income.\n\nReceiving a bonus does not automatically mean that the bonus is subject to a separate final income tax rate.\n\nEmployers may use supplemental wage withholding methods, but the employee's final annual income tax liability depends on total taxable income, deductions and credits.\n\nInclude taxable bonuses in annual gross wages when using this calculator.\n\nThe calculator estimates annual liability rather than the exact withholding applied to a particular bonus payment."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes California residents should consider",
+      "id": "other-taxes-california-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "California residents may encounter additional expenses relating to sales taxes and property taxes.\n\nSales tax applies to qualifying purchases and varies according to the applicable jurisdiction.\n\nProperty taxes depend on assessed property values, applicable exemptions and local assessments.\n\nOur calculator does not automatically deduct these expenses from salary because they depend on individual spending and property ownership.\n\nUse our California mortgage calculator to estimate housing expenses, including property taxes and homeowners insurance."
+        }
+      ]
+    },
+    {
+      "heading": "California taxes for self-employed workers",
+      "id": "california-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Freelancers and independent contractors generally pay applicable California and federal income taxes on taxable business earnings.\n\nThey may also owe federal self-employment tax.\n\nThe employee payroll tax calculation used for ordinary W-2 workers is not directly applicable to self-employed individuals.\n\nBusiness expenses, estimated tax payments and eligible deductions can affect the final liability.\n\nUse a dedicated self-employment tax calculator when estimating independent contracting or business income."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our California income tax calculator uses separate federal, California and payroll tax engines.\n\nFederal and California income taxes are estimated using the applicable progressive rate schedules and eligible deductions.\n\nCalifornia exemption credits are applied separately from deductions.\n\nEmployee Social Security, Medicare and State Disability Insurance contributions are calculated using their respective covered wage rules.\n\nThe default model assumes full-year California residency and ordinary W-2 employment.\n\nIt excludes alternative minimum tax, complex investment income, nonresident income allocation and specialized tax credits unless explicitly supported.\n\nAll results are educational financial estimates rather than completed tax returns."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $100,000 after taxes in California?",
+      "answer": "A single employee earning $100,000 during 2026 could retain approximately $72,969.14 annually under our bracket-based model. This assumes ordinary standard deductions, one personal exemption credit, covered SDI wages and no additional deductions or credits."
+    },
+    {
+      "question": "What is the highest California income tax rate?",
+      "answer": "California's highest ordinary individual income tax rate is 12.3%. An additional 1% Behavioral Health Services Tax applies to taxable income above $1 million, producing a combined marginal state income tax rate of 13.3% where both taxes apply."
+    },
+    {
+      "question": "Does California State Disability Insurance have a wage limit?",
+      "answer": "No. California removed the SDI taxable wage ceiling beginning January 1, 2024. The employee contribution rate is 1.3% in 2026 and 1.4% in 2027 for covered wages."
+    }
+  ],
+  "sources": [
+    {
+      "label": "California FTB 2026 tax indexing announcement",
+      "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html"
+    },
+    {
+      "label": "California EDD contribution rates",
+      "url": "https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding"
+    },
+    {
+      "label": "FTB estimated tax instructions",
+      "url": "https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html"
+    },
+    {
+      "label": "California FTB federal tax conformity analysis",
+      "url": "https://www.ftb.ca.gov/about-ftb/data-reports-plans/summary-of-federal-income-tax-changes/index.html"
+    },
+    {
+      "label": "IRS employment tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "California taxable payroll wages",
+      "url": "https://edd.ca.gov/en/payroll_taxes/Determine_Taxable_Wages/"
+    },
+    {
+      "label": "Federal tax configuration",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    }
+  ]
+}

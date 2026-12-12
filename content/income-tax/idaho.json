@@ -1,0 +1,418 @@
+{
+  "description": "Calculate Idaho income tax, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes with our free calculator.",
+  "intro": [
+    "If you are considering a $75,000 job offer in Boise, your annual salary tells only part of the financial story. Federal income tax, Idaho income tax, Social Security and Medicare all affect the amount available for household expenses.",
+    "Our free Idaho income tax calculator estimates your annual tax obligations, effective tax rates and income after taxes using your earnings, filing status and eligible deductions.",
+    "Whether you work in Boise, Idaho Falls, Meridian or Coeur d'Alene, this calculator can help you compare salaries and establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Idaho?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-idaho",
+      "blocks": [
+        {
+          "markdown": "Idaho applies a 5.3% individual income tax rate to taxable income exceeding an applicable zero-tax threshold.\n\nResidents also pay federal income tax and federal payroll taxes."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Idaho individual income tax",
+              "0%–5.3%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Employee unemployment insurance",
+              "0%"
+            ],
+            [
+              "Local personal wage income tax",
+              "Generally none"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Idaho?"
+        },
+        {
+          "markdown": "Idaho also provides a refundable food tax credit that can reduce eligible residents' net state tax obligations.\n\nYour actual income after taxes depends on your filing status, taxable income, eligible deductions and tax credits."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "What is the Idaho income tax rate?",
+      "id": "what-is-the-idaho-income-tax-rate",
+      "blocks": [
+        {
+          "markdown": "Idaho reduced its individual income tax rate from 5.695% to 5.3%, effective January 1, 2025.\n\nThe state applies this rate above an inflation-adjusted taxable income threshold.\n\nThe Idaho State Tax Commission publishes the following thresholds for 2025:"
+        },
+        {
+          "rows": [
+            [
+              "Filing arrangement",
+              "Zero-tax threshold",
+              "Rate above threshold"
+            ],
+            [
+              "Single or married filing separately",
+              "$4,811",
+              "5.3%"
+            ],
+            [
+              "Married filing jointly",
+              "$9,622",
+              "5.3%"
+            ],
+            [
+              "Head of household",
+              "$9,622",
+              "5.3%"
+            ]
+          ],
+          "caption": "What is the Idaho income tax rate?"
+        },
+        {
+          "markdown": "The applicable zero-tax threshold is adjusted for inflation. Consequently, the threshold may differ in subsequent tax years.\n\nOur calculator uses separately verified annual configurations rather than automatically carrying forward older tax thresholds.\n\nSee the [Idaho State Tax Commission individual income tax schedule](https://tax.idaho.gov/taxes/income-tax/individual-income/individual-income-tax-rate-schedule/) for official figures."
+        }
+      ]
+    },
+    {
+      "heading": "Idaho standard deductions",
+      "id": "idaho-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Idaho generally follows federal standard deduction rules, subject to applicable state conformity provisions.\n\nIn February 2026, Idaho enacted House Bill 559, adopting most provisions of the relevant federal tax legislation, including the increased federal standard deductions."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Federal 2026 deduction"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Idaho standard deductions"
+        },
+        {
+          "markdown": "These are ordinary federal deduction amounts. Their application to Idaho taxable income must follow the applicable state conformity rules.\n\nAdditional federal deductions may apply to eligible older taxpayers and individuals with qualifying circumstances.\n\nSee the [Idaho State Tax Commission federal tax conformity guidance](https://tax.idaho.gov/governance/statutes/irc/)."
+        }
+      ]
+    },
+    {
+      "heading": "Idaho food tax credit",
+      "id": "idaho-food-tax-credit",
+      "blocks": [
+        {
+          "markdown": "One distinctive feature of Idaho's tax system is its refundable food tax credit.\n\nPreviously called the grocery tax credit, it helps offset sales taxes residents pay when purchasing food.\n\nMost eligible Idaho residents qualify for a $155 annual credit per person.\n\nAlternatively, eligible taxpayers may claim up to $250 using qualifying documentation of food sales taxes paid."
+        },
+        {
+          "rows": [
+            [
+              "Eligible people",
+              "Ordinary food tax credit"
+            ],
+            [
+              "One",
+              "$155"
+            ],
+            [
+              "Two",
+              "$310"
+            ],
+            [
+              "Three",
+              "$465"
+            ],
+            [
+              "Four",
+              "$620"
+            ],
+            [
+              "Five",
+              "$775"
+            ]
+          ],
+          "caption": "Idaho food tax credit"
+        },
+        {
+          "markdown": "Eligibility restrictions can apply, including residency requirements and restrictions affecting certain months.\n\nThe food tax credit is refundable. This means eligible taxpayers may receive the unused portion even when their Idaho income tax liability is lower than their available credit.\n\nFor example, a taxpayer with $100 in Idaho income tax and an eligible $155 food tax credit could receive a $55 refund before accounting for withholding and other tax-return items.\n\nThe calculator displays refundable credits separately from ordinary nonrefundable credits.\n\nSee the [Idaho State Tax Commission food tax credit guidance](https://tax.idaho.gov/taxes/income-tax/individual-income/popular-credits-and-deductions/idaho-grocery-credit/)."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for Idaho residents",
+      "id": "federal-income-tax-brackets-for-idaho-residents",
+      "blocks": [
+        {
+          "markdown": "Idaho residents remain subject to the federal progressive income tax system.\n\n### 2026 federal income tax brackets"
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "Up to $12,400",
+              "Up to $24,800"
+            ],
+            [
+              "12%",
+              "$12,400–$50,400",
+              "$24,800–$100,800"
+            ],
+            [
+              "22%",
+              "$50,400–$105,700",
+              "$100,800–$211,400"
+            ],
+            [
+              "24%",
+              "$105,700–$201,775",
+              "$211,400–$403,550"
+            ],
+            [
+              "32%",
+              "$201,775–$256,225",
+              "$403,550–$512,450"
+            ],
+            [
+              "35%",
+              "$256,225–$640,600",
+              "$512,450–$768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Idaho residents"
+        },
+        {
+          "markdown": "Only income within each bracket is subject to the corresponding marginal rate.\n\nOur calculator estimates federal income tax independently from Idaho income tax.\n\nSee the [IRS inflation-adjusted tax items](https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year)."
+        }
+      ]
+    },
+    {
+      "heading": "Idaho child tax credit changes",
+      "id": "idaho-child-tax-credit-changes",
+      "blocks": [
+        {
+          "markdown": "Idaho's previous state child tax credit expired under the applicable statutory provisions.\n\nIn July 2026, the Idaho State Tax Commission updated its withholding tables to reflect the expiration.\n\nTaxpayers should not assume that a state child tax credit available in an earlier year remains available in 2026.\n\nFederal child-related tax credits follow separate eligibility requirements and may still apply.\n\nEligible dependents may also qualify for Idaho's refundable food tax credit.\n\nSee the [Idaho State Tax Commission 2026 withholding update](https://tax.idaho.gov/pressrelease/withholding-tables-updated-for-2026/)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Idaho income taxes",
+      "id": "how-retirement-contributions-affect-idaho-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may also reduce Idaho taxable income.\n\nHowever, ordinary traditional 401(k) contributions generally remain subject to Social Security and Medicare taxes.\n\nFor example, a single employee earning $75,000 who contributes $5,000 to a qualifying traditional 401(k) during 2026 could reduce federal taxable wages to $70,000.\n\nUnder the modeled 5.3% Idaho marginal rate, the contribution could also reduce Idaho income tax by approximately $265.\n\nCombined with a modeled $1,100 federal income tax reduction, the contribution could reduce total income taxes by approximately $1,365.\n\nHowever, the $5,000 contribution is transferred into retirement savings rather than remaining available for everyday spending.\n\nOur calculator distinguishes income after taxes from cash take-home income after employee deductions."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Idaho",
+      "id": "social-security-and-medicare-taxes-in-idaho",
+      "blocks": [
+        {
+          "markdown": "Idaho employees generally pay federal payroll taxes.\n\nSocial Security applies at 6.2% to covered wages up to the relevant annual wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$11,922.60"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Idaho"
+        },
+        {
+          "markdown": "Regular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the relevant filing-status threshold:"
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Additional Medicare threshold"
+            ],
+            [
+              "Single",
+              "$200,000"
+            ],
+            [
+              "Married filing jointly",
+              "$250,000"
+            ],
+            [
+              "Married filing separately",
+              "$125,000"
+            ],
+            [
+              "Head of household",
+              "$200,000"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Idaho"
+        },
+        {
+          "markdown": "Employers may withhold Additional Medicare tax differently from the taxpayer's final annual liability.\n\nSee the [IRS Social Security and Medicare tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "Does Idaho deduct unemployment insurance from employee wages?",
+      "id": "does-idaho-deduct-unemployment-insurance-from-employee-wages",
+      "blocks": [
+        {
+          "markdown": "No. Idaho's unemployment insurance program is funded through employer taxes.\n\nEmployees do not contribute toward the state unemployment insurance fund through payroll deductions.\n\nOur calculator therefore excludes employer unemployment insurance taxes from employee take-home income.\n\nSee the [Idaho Department of Labor unemployment insurance overview](https://www.labor.idaho.gov/unemployment-benefits/program-overview/)."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Idaho residents should consider",
+      "id": "other-taxes-idaho-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Income tax represents only one part of Idaho's overall cost of living.\n\nResidents may also pay sales taxes, property taxes and other applicable charges.\n\nIdaho's food tax credit can help offset eligible food-related sales tax expenses.\n\nProperty taxes depend on local assessments, property values and applicable exemptions.\n\nHomeowners can use our Idaho mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from salary because they depend on individual spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Idaho taxes for self-employed workers",
+      "id": "idaho-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Freelancers, independent contractors and other self-employed Idaho residents may owe federal income tax, Idaho income tax and federal self-employment tax.\n\nUnlike ordinary employees, self-employed individuals calculate Social Security and Medicare obligations using the applicable self-employment tax rules.\n\nBusiness expenses, qualifying deductions and estimated tax payments can affect final liability.\n\nOur default calculator is intended for W-2 employment. Self-employed individuals should use a dedicated self-employment tax calculator."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Idaho income tax calculator uses separate federal, Idaho and employee payroll tax calculations.\n\nIdaho taxable income is determined using applicable federal income information and state-specific adjustments.\n\nThe state calculation applies the statutory 5.3% rate above the applicable indexed zero-tax threshold.\n\nEligible refundable food tax credits are displayed separately from regular income tax.\n\nThe default model assumes full-year Idaho residency and ordinary W-2 employment.\n\nComplex investment income, nonresident income allocation, alternative minimum tax and specialized tax credits are excluded unless explicitly supported.\n\nUnconfirmed tax-year parameters are identified as provisional rather than presented as final official amounts.\n\nResults are educational financial estimates rather than completed tax returns or exact employer withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is Idaho's state income tax rate?",
+      "answer": "Idaho applies a 5.3% individual income tax rate above an inflation-adjusted taxable income threshold. Eligible deductions and credits can reduce the effective amount of state income tax paid."
+    },
+    {
+      "question": "How much is $75,000 after taxes in Idaho?",
+      "answer": "Under our illustrative model combining 2026 federal rules with the published 2025 Idaho zero-tax threshold, a single employee earning $75,000 could retain approximately $58,880.78 annually. The calculation includes an eligible $155 food tax credit and excludes additional employee deductions. Final 2026 state thresholds may change the result."
+    },
+    {
+      "question": "Is the Idaho food tax credit refundable?",
+      "answer": "Yes. Eligible Idaho residents may receive the unused portion of their food tax credit as a refund when the credit exceeds their state income tax liability. The ordinary credit is $155 per eligible person, with an alternative documented-expense option of up to $250."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Idaho State Tax Commission individual income tax schedule",
+      "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/individual-income-tax-rate-schedule/"
+    },
+    {
+      "label": "Idaho State Tax Commission federal tax conformity guidance",
+      "url": "https://tax.idaho.gov/governance/statutes/irc/"
+    },
+    {
+      "label": "Idaho State Tax Commission food tax credit guidance",
+      "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/popular-credits-and-deductions/idaho-grocery-credit/"
+    },
+    {
+      "label": "IRS inflation-adjusted tax items",
+      "url": "https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year"
+    },
+    {
+      "label": "Idaho State Tax Commission 2026 withholding update",
+      "url": "https://tax.idaho.gov/pressrelease/withholding-tables-updated-for-2026/"
+    },
+    {
+      "label": "IRS Social Security and Medicare tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "Idaho Department of Labor unemployment insurance overview",
+      "url": "https://www.labor.idaho.gov/unemployment-benefits/program-overview/"
+    },
+    {
+      "label": "Idaho income tax statute",
+      "url": "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024/"
+    },
+    {
+      "label": "Idaho refundable food credit statute",
+      "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch30/sect63-3024a/"
+    },
+    {
+      "label": "Federal 2026 tax configuration",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Federal 2027 tax configuration",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ]
+}

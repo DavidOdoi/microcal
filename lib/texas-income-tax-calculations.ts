@@ -15,7 +15,7 @@ export type TexasIncomeTaxInput = {
 const cents = (amount: number) => Math.round(amount * 100);
 const valid = (amount: number) => Number.isFinite(amount) && amount >= 0 && amount <= 1e9;
 
-export function validateTexasIncomeTax(input: TexasIncomeTaxInput): string[] {
+export function validateTexasIncomeTax(input: TexasIncomeTaxInput, otherTaxableIncome = 0): string[] {
   if (input.year !== texasIncomeTaxYear) return ['Choose the available 2026 tax year.'];
   if (!Object.hasOwn(additionalMedicareThresholds, input.status)) return ['Choose a valid filing status.'];
   if (!texasPayPeriods.some(period => period === input.periods)) return ['Choose a valid pay frequency.'];
@@ -23,24 +23,24 @@ export function validateTexasIncomeTax(input: TexasIncomeTaxInput): string[] {
   const employees = [input.employee, ...(input.status === 'joint' && input.spouse ? [input.spouse] : [])];
   if (!employees.every(employee => Object.values(employee).every(valid))) return ['Enter nonnegative wages and employee deductions up to $1 billion per person.'];
   if (!employees.every(({ wages, traditional, roth, cafeteria }) => traditional + roth + cafeteria <= wages)) return ['Each employee’s retirement and cafeteria-plan contributions must fit within that employee’s wages.'];
-  const income = employees.reduce((total, { wages, traditional, cafeteria }) => total + wages - traditional - cafeteria, 0);
-  const gross = employees.reduce((total, { wages }) => total + wages, 0);
-  if (gross > 1e9) return ['Combined annual wages cannot exceed $1 billion.'];
+  const income = employees.reduce((total, { wages, traditional, cafeteria }) => total + wages - traditional - cafeteria, otherTaxableIncome);
+  const gross = employees.reduce((total, { wages }) => total + wages, otherTaxableIncome);
+  if (!valid(otherTaxableIncome) || gross > 1e9) return ['Combined annual wages cannot exceed $1 billion.'];
   if (![input.itemized, input.adjustments, input.credits, input.comparisonTax ?? 0].every(valid) || input.adjustments > income) return ['Enter nonnegative deductions and credits. Federal adjustments cannot exceed federal taxable wages.'];
   if ((input.comparisonTax ?? 0) > gross) return ['The other state’s estimated tax cannot exceed gross income in this comparison.'];
   return [];
 }
 
-export function calculateTexasIncomeTax(input: TexasIncomeTaxInput) {
-  const errors = validateTexasIncomeTax(input);
+export function calculateTexasIncomeTax(input: TexasIncomeTaxInput, otherTaxableIncome = 0) {
+  const errors = validateTexasIncomeTax(input, otherTaxableIncome);
   if (errors.length) throw new RangeError(errors.join(' '));
   const employees = [input.employee, ...(input.status === 'joint' && input.spouse ? [input.spouse] : [])];
   const bases = employees.map(({ wages, traditional, roth, cafeteria }) => payrollWageBases(wages, cafeteria, traditional, roth));
-  const gross = cents(employees.reduce((total, employee) => total + employee.wages, 0));
+  const gross = cents(employees.reduce((total, employee) => total + employee.wages, otherTaxableIncome));
   const federalWages = bases.reduce((total, item) => total + item.incomeTaxWages, 0);
   const ficaWages = bases.reduce((total, item) => total + item.ficaWages, 0);
   const federal = calculateFederalIncomeTax({
-    year: texasIncomeTaxYear, status: input.status, income: federalWages,
+    year: texasIncomeTaxYear, status: input.status, income: federalWages + otherTaxableIncome,
     adjustments: input.adjustments, deductionMode: input.deduction, itemized: input.itemized,
     nonrefundableCredits: input.credits, refundableCredits: 0, withholding: 0,
   });

@@ -1,0 +1,471 @@
+{
+  "description": "Calculate Kentucky income tax, federal taxes, Social Security, Medicare and local occupational taxes. Estimate your salary after taxes for free.",
+  "intro": [
+    "Kentucky's recent income tax reductions have improved after-tax income for many employees. However, local occupational taxes can still make a noticeable difference to your take-home pay.",
+    "Our free Kentucky income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Louisville, working in Lexington or considering relocation to Bowling Green, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Kentucky?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-kentucky",
+      "blocks": [
+        {
+          "markdown": "Kentucky applies a flat individual income tax rate of 3.5% in both 2026 and 2027. The state also provides a standard deduction that reduces taxable income."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Kentucky individual income tax",
+              "3.5%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Local occupational taxes",
+              "Varies by jurisdiction"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Kentucky?"
+        },
+        {
+          "markdown": "Your effective Kentucky income tax rate may be lower than 3.5% because eligible deductions and credits reduce your taxable income or tax liability."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Kentucky income tax rates for 2026 and 2027",
+      "id": "kentucky-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Kentucky has gradually reduced its individual income tax rate."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Kentucky individual income tax rate"
+            ],
+            [
+              "2022",
+              "5.0%"
+            ],
+            [
+              "2023",
+              "4.5%"
+            ],
+            [
+              "2024",
+              "4.0%"
+            ],
+            [
+              "2025",
+              "4.0%"
+            ],
+            [
+              "2026",
+              "3.5%"
+            ],
+            [
+              "2027",
+              "3.5%"
+            ]
+          ],
+          "caption": "Kentucky income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "Kentucky's flat-rate calculation means the same marginal state income tax rate applies to ordinary taxable income regardless of income level.\n\nKentucky income tax before credits = Kentucky taxable income × 3.5%.\n\nFor example:"
+        },
+        {
+          "rows": [
+            [
+              "Kentucky taxable income",
+              "State income tax before credits"
+            ],
+            [
+              "$20,000",
+              "$700"
+            ],
+            [
+              "$40,000",
+              "$1,400"
+            ],
+            [
+              "$60,000",
+              "$2,100"
+            ],
+            [
+              "$80,000",
+              "$2,800"
+            ],
+            [
+              "$100,000",
+              "$3,500"
+            ]
+          ],
+          "caption": "Kentucky income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "See the [Kentucky Department of Revenue payroll tax guidance](https://revenue.ky.gov/Business/Pages/Employer-Payroll-Withholding.aspx) for current tax rates."
+        }
+      ]
+    },
+    {
+      "heading": "Kentucky standard deductions",
+      "id": "kentucky-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Kentucky provides its own standard deduction, separate from the federal standard deduction.\n\nThe Department of Revenue adjusts the amount annually for inflation."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Kentucky standard deduction"
+            ],
+            [
+              "2024",
+              "$3,160"
+            ],
+            [
+              "2025",
+              "$3,270"
+            ],
+            [
+              "2026",
+              "$3,360"
+            ],
+            [
+              "2027",
+              "$3,470"
+            ]
+          ],
+          "caption": "Kentucky standard deductions"
+        },
+        {
+          "markdown": "For example, a single employee earning $75,000 during 2026 could have Kentucky taxable income of $71,640 before other state adjustments.\n\nMarried couples filing a joint Kentucky return generally receive one standard deduction. Eligible spouses filing separately on a combined return can each claim the applicable standard deduction.\n\nTaxpayers may also claim eligible Kentucky itemized deductions instead of the standard deduction.\n\nSee the official [2026 standard deduction announcement](https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx) and [2027 standard deduction announcement](https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2027-Standard-Deduction.aspx)."
+        }
+      ]
+    },
+    {
+      "heading": "Kentucky local occupational taxes",
+      "id": "kentucky-local-occupational-taxes",
+      "blocks": [
+        {
+          "markdown": "Many Kentucky cities and counties impose occupational license taxes on qualifying employment compensation.\n\nThese taxes are separate from Kentucky's 3.5% individual income tax.\n\nUnlike state income tax, occupational taxes are generally calculated using compensation taxable under the relevant local ordinance.\n\n### Louisville occupational tax\n\nLouisville Metro generally applies the following rates to applicable employment compensation:\n\n- Residents working within Louisville Metro: 2.20%.\n- Nonresidents working within Louisville Metro: 1.45%.\n\nAn employee earning $75,000 in fully taxable Louisville wages at the 2.20% rate would owe approximately $1,650 in occupational taxes.\n\nSee the [Louisville Metro Revenue Commission](https://louisvilleky.gov/government/revenue-commission/recent-updates).\n\n### Lexington occupational tax\n\nLexington-Fayette Urban County Government applies a 2.25% occupational license fee to qualifying compensation.\n\nAn employee earning $75,000 in fully taxable compensation would owe approximately $1,687.50.\n\nSee the [Lexington occupational license fee schedule](https://www.lexingtonky.gov/working/business-licensing-taxes/occupational-license-fee-rates-current-forms).\n\n### Comparing local occupational taxes\n\nUsing our earlier $75,000 salary example:"
+        },
+        {
+          "rows": [
+            [
+              "Employment scenario",
+              "Local occupational tax",
+              "Income after all modeled taxes"
+            ],
+            [
+              "No applicable local tax",
+              "$0",
+              "$59,085.10"
+            ],
+            [
+              "Louisville nonresident working locally",
+              "$1,087.50",
+              "$57,997.60"
+            ],
+            [
+              "Louisville resident working locally",
+              "$1,650",
+              "$57,435.10"
+            ],
+            [
+              "Lexington-Fayette",
+              "$1,687.50",
+              "$57,397.60"
+            ]
+          ],
+          "caption": "Kentucky local occupational taxes"
+        },
+        {
+          "markdown": "Other municipal, county or school district taxes may apply depending on the jurisdiction.\n\nOur calculator allows users to select verified local rates or enter their applicable occupational tax amounts manually."
+        }
+      ]
+    },
+    {
+      "heading": "Kentucky Family Size Tax Credit",
+      "id": "kentucky-family-size-tax-credit",
+      "blocks": [
+        {
+          "markdown": "Kentucky provides a nonrefundable Family Size Tax Credit for eligible lower-income households.\n\nThe credit depends on modified gross income and qualifying family size.\n\nUnlike a standard deduction, the Family Size Tax Credit directly reduces calculated Kentucky income tax.\n\nSome eligible households may qualify for a substantial reduction or elimination of their ordinary state income tax liability.\n\nThe applicable income thresholds and credit percentages must be determined using the relevant annual Kentucky tax instructions.\n\nOur calculator does not automatically assume that every taxpayer with dependents qualifies for this credit.\n\nSee the [Kentucky Department of Revenue individual tax guidance](https://revenue.ky.gov/Individual/Individual-Income-Tax/Pages/default.aspx)."
+        }
+      ]
+    },
+    {
+      "heading": "Kentucky personal tax credits",
+      "id": "kentucky-personal-tax-credits",
+      "blocks": [
+        {
+          "markdown": "Kentucky provides certain additional personal tax credits."
+        },
+        {
+          "rows": [
+            [
+              "Credit category",
+              "Amount"
+            ],
+            [
+              "Eligible individual aged 65 or older",
+              "$40"
+            ],
+            [
+              "Eligible legally blind individual",
+              "$40"
+            ],
+            [
+              "Eligible individual meeting both conditions",
+              "$80"
+            ],
+            [
+              "Qualifying Kentucky National Guard member",
+              "$20"
+            ]
+          ],
+          "caption": "Kentucky personal tax credits"
+        },
+        {
+          "markdown": "These amounts reduce state income tax rather than taxable income.\n\nEligible taxpayers may also qualify for other credits, including certain education-related tax credits.\n\nThe calculator allows users to include verified eligible credits without automatically assuming eligibility."
+        }
+      ]
+    },
+    {
+      "heading": "Married filing jointly versus separately in Kentucky",
+      "id": "married-filing-jointly-versus-separately-in-kentucky",
+      "blocks": [
+        {
+          "markdown": "Kentucky permits eligible married taxpayers to file separately on a combined state return, even when their federal return is filed jointly.\n\nThis can be beneficial because each qualifying spouse may receive the Kentucky standard deduction.\n\nConsider two spouses earning $75,000 each during 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Joint Kentucky return",
+              "Separate combined return"
+            ],
+            [
+              "Combined gross income",
+              "$150,000",
+              "$150,000"
+            ],
+            [
+              "Combined standard deductions",
+              "$3,360",
+              "$6,720"
+            ],
+            [
+              "Combined Kentucky taxable income",
+              "$146,640",
+              "$143,280"
+            ],
+            [
+              "Kentucky income tax",
+              "$5,132.40",
+              "$5,014.80"
+            ]
+          ],
+          "caption": "Married filing jointly versus separately in Kentucky"
+        },
+        {
+          "markdown": "Under these simplified assumptions, separate state calculations reduce Kentucky income tax by $117.60.\n\nActual filing outcomes depend on income allocation, deductions and tax credit eligibility.\n\nThe calculator should maintain independent federal and Kentucky filing arrangements where supported."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Kentucky",
+      "id": "social-security-and-medicare-taxes-in-kentucky",
+      "blocks": [
+        {
+          "markdown": "Kentucky employees generally pay federal Social Security and Medicare taxes.\n\nSocial Security applies at 6.2% to covered wages up to the annual wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$11,922.60"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Kentucky"
+        },
+        {
+          "markdown": "Regular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to qualifying earnings exceeding the applicable filing-status threshold.\n\nThese thresholds are $200,000 for single filers and heads of household, $250,000 for married couples filing jointly and $125,000 for married individuals filing separately.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html) and [IRS Medicare tax guidance](https://www.irs.gov/taxtopics/tc560)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Kentucky income taxes",
+      "id": "how-retirement-contributions-affect-kentucky-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and can reduce Kentucky adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k) during 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Retirement contribution",
+              "$5,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Kentucky taxable income",
+              "$66,640"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Kentucky income tax",
+              "$2,332.40"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$60,360.10"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$55,360.10"
+            ]
+          ],
+          "caption": "How retirement contributions affect Kentucky income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal and Kentucky income taxes by $1,275.\n\nLocal occupational tax treatment may differ from ordinary state income tax treatment.\n\nOur calculator distinguishes income after taxes from cash take-home after employee deductions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Kentucky residents should consider",
+      "id": "other-taxes-kentucky-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Kentucky residents may also encounter sales taxes, property taxes and other financial obligations.\n\nKentucky generally imposes a 6% sales tax on qualifying purchases.\n\nProperty taxes depend on assessments, local rates and applicable exemptions.\n\nHomeowners can use our Kentucky mortgage calculator to estimate monthly housing expenses, including mortgage payments, property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from salary because they depend on individual spending and property ownership.\n\nSelf-employed individuals may also owe federal self-employment tax and applicable local net profits taxes.\n\nOur default calculator focuses on ordinary W-2 employment rather than comprehensive business taxation."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Kentucky income tax calculator uses separate federal, Kentucky, local occupational and employee payroll tax calculations.\n\nKentucky adjusted gross income begins with federal adjusted gross income and incorporates applicable state additions and subtractions.\n\nEligible Kentucky deductions reduce taxable income, which is then taxed at the applicable flat rate.\n\nPersonal credits and the Family Size Tax Credit are applied separately where supported.\n\nLocal occupational taxes use independently determined taxable compensation.\n\nThe default model assumes full-year Kentucky residency and ordinary W-2 employment.\n\nComplex investment income, nonresident income allocation, alternative minimum tax and specialized tax credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Kentucky?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $59,085.10 annually, or $4,923.76 monthly, after federal income tax, Kentucky income tax, Social Security and Medicare. This excludes local occupational taxes and additional employee deductions."
+    },
+    {
+      "question": "What is Kentucky's income tax rate in 2027?",
+      "answer": "Kentucky's individual income tax rate remains 3.5% in 2027. The state standard deduction increases to $3,470, compared with $3,360 in 2026."
+    },
+    {
+      "question": "Does Kentucky have local income taxes?",
+      "answer": "Yes. Many Kentucky cities and counties impose occupational license taxes. Louisville Metro generally charges 2.20% for residents working locally and 1.45% for nonresidents working locally, while Lexington-Fayette charges 2.25% on applicable compensation."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Kentucky Department of Revenue payroll tax guidance",
+      "url": "https://revenue.ky.gov/Business/Pages/Employer-Payroll-Withholding.aspx"
+    },
+    {
+      "label": "2026 standard deduction announcement",
+      "url": "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx"
+    },
+    {
+      "label": "2027 standard deduction announcement",
+      "url": "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2027-Standard-Deduction.aspx"
+    },
+    {
+      "label": "Louisville Metro Revenue Commission",
+      "url": "https://louisvilleky.gov/government/revenue-commission/recent-updates"
+    },
+    {
+      "label": "Lexington occupational license fee schedule",
+      "url": "https://www.lexingtonky.gov/working/business-licensing-taxes/occupational-license-fee-rates-current-forms"
+    },
+    {
+      "label": "Kentucky Department of Revenue individual tax guidance",
+      "url": "https://revenue.ky.gov/Individual/Individual-Income-Tax/Pages/default.aspx"
+    },
+    {
+      "label": "IRS 2027 inflation adjustments",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "IRS Medicare tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc560"
+    },
+    {
+      "label": "Federal 2026 tax configuration",
+      "url": "https://www.irs.gov/publications/p505"
+    }
+  ]
+}

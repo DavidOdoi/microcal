@@ -1,0 +1,317 @@
+{
+  "description": "Estimate your 2026 Arizona income tax, federal taxes, Social Security, Medicare and take-home pay.",
+  "intro": [
+    "Our free Arizona income tax calculator estimates these obligations using your annual earnings, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a salary in Phoenix, considering a job in Scottsdale or planning your household budget in Tucson, this calculator can help you understand what your income is worth after taxes."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Arizona?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-arizona",
+      "blocks": [
+        {
+          "markdown": "Arizona has a flat individual income tax rate of 2.5%. Unlike states with progressive income tax brackets, Arizona generally applies the same marginal state income tax rate regardless of how much taxable income you earn.\n\nHowever, the 2.5% rate applies to Arizona taxable income after applicable deductions and adjustments, rather than automatically applying to your entire gross salary."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Arizona individual income tax",
+              "2.5%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Arizona?"
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "What is the Arizona income tax rate?",
+      "id": "what-is-the-arizona-income-tax-rate",
+      "blocks": [
+        {
+          "markdown": "Arizona applies a flat 2.5% individual income tax rate.\n\nThe current flat-rate structure took effect in 2023, replacing the state's previous progressive individual income tax structure.\n\nFor ordinary taxable income, the calculation is relatively straightforward.\n\nArizona income tax before credits = Arizona taxable income × 2.5%.\n\nFor example:"
+        },
+        {
+          "rows": [
+            [
+              "Arizona taxable income",
+              "State income tax before credits"
+            ],
+            [
+              "$20,000",
+              "$500"
+            ],
+            [
+              "$40,000",
+              "$1,000"
+            ],
+            [
+              "$60,000",
+              "$1,500"
+            ],
+            [
+              "$80,000",
+              "$2,000"
+            ],
+            [
+              "$100,000",
+              "$2,500The effective state tax rate measured against gross salary is often lower than 2.5% because eligible deductions reduce taxable income."
+            ]
+          ],
+          "caption": "What is the Arizona income tax rate?"
+        },
+        {
+          "markdown": "See the Arizona Department of Revenue withholding and tax rate guidance."
+        }
+      ]
+    },
+    {
+      "heading": "Arizona standard deductions for 2026 and 2027",
+      "id": "arizona-standard-deductions-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "The standard deduction reduces the income used to calculate your state income tax.\n\nArizona legislation enacted in 2026 provides for annual inflation adjustments using the federal standard deduction adjustment mechanism."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Arizona standard deductions for 2026 and 2027"
+        },
+        {
+          "markdown": "Some taxpayers may qualify for additional state deductions, exemptions or adjustments. Others may find itemizing more beneficial.\n\nSee Arizona Revised Statutes Section 43-1041."
+        }
+      ]
+    },
+    {
+      "heading": "Arizona federal income tax brackets",
+      "id": "arizona-federal-income-tax-brackets",
+      "blocks": [
+        {
+          "markdown": "Arizona residents remain subject to the federal progressive income tax system.\n\nThe applicable federal rate depends on taxable income and filing status.\n\nFor 2026, single taxpayers and married couples filing jointly use the following federal brackets:"
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "Up to $12,400",
+              "Up to $24,800"
+            ],
+            [
+              "12%",
+              "Over $12,400 to $50,400",
+              "Over $24,800 to $100,800"
+            ],
+            [
+              "22%",
+              "Over $50,400 to $105,700",
+              "Over $100,800 to $211,400"
+            ],
+            [
+              "24%",
+              "Over $105,700 to $201,775",
+              "Over $211,400 to $403,550"
+            ],
+            [
+              "32%",
+              "Over $201,775 to $256,225",
+              "Over $403,550 to $512,450"
+            ],
+            [
+              "35%",
+              "Over $256,225 to $640,600",
+              "Over $512,450 to $768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700Our calculator automatically applies the relevant federal schedule for the selected tax year and filing status."
+            ]
+          ],
+          "caption": "Arizona federal income tax brackets"
+        },
+        {
+          "markdown": "Review the IRS annual inflation-adjusted tax items for official federal thresholds."
+        }
+      ]
+    },
+    {
+      "heading": "How Arizona tax deductions affect your salary",
+      "id": "how-arizona-tax-deductions-affect-your-salary",
+      "blocks": [
+        {
+          "markdown": "Federal and Arizona deductions must be evaluated separately, even when their amounts happen to match.\n\nTraditional pretax 401(k) contributions generally reduce federal taxable wages and may reduce Arizona taxable income.\n\nHowever, ordinary traditional 401(k) contributions remain subject to Social Security and Medicare taxes.\n\nFor example, consider a single Arizona employee earning $75,000 who makes $5,000 in qualifying traditional 401(k) contributions during 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross salary",
+              "$75,000"
+            ],
+            [
+              "Traditional retirement contribution",
+              "$5,000"
+            ],
+            [
+              "Estimated federal and Arizona taxable wages",
+              "$70,000"
+            ],
+            [
+              "Taxable income after ordinary standard deductions",
+              "$53,900"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Arizona income tax",
+              "$1,347.50"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$61,345"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$56,345The retirement contribution reduces modeled federal and state income taxes by $1,225."
+            ]
+          ],
+          "caption": "How Arizona tax deductions affect your salary"
+        },
+        {
+          "markdown": "However, it also transfers $5,000 into the employee's retirement account. That money is not immediately available for ordinary spending.\n\nOur calculator distinguishes income after taxes from cash remaining after retirement and employee benefit contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Arizona charitable deductions and tax credits",
+      "id": "arizona-charitable-deductions-and-tax-credits",
+      "blocks": [
+        {
+          "markdown": "Arizona provides certain charitable deduction and tax credit opportunities.\n\nUnder current law, eligible taxpayers claiming the Arizona standard deduction may qualify for an additional deduction for qualifying charitable contributions, subject to applicable limits.\n\nArizona also administers separate tax credit programs for certain qualifying contributions.\n\nA deduction reduces taxable income. A tax credit reduces tax liability directly, subject to the program's requirements.\n\nFor example, a $500 eligible deduction at Arizona's 2.5% tax rate could reduce state income tax by $12.50.\n\nAn eligible $500 nonrefundable tax credit could reduce state income tax by up to $500, provided sufficient tax liability and the relevant eligibility conditions exist.\n\nDo not assume every donation qualifies for both benefits.\n\nReview the applicable rules through the Arizona Department of Revenue tax credits resource."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Arizona",
+      "id": "social-security-and-medicare-taxes-in-arizona",
+      "blocks": [
+        {
+          "markdown": "Arizona employees generally pay federal payroll taxes.\n\nThe employee Social Security tax rate is 6.2%, subject to the annual wage ceiling.\n\nFor 2026, the ceiling is $184,500. For 2027, it increases to $192,300.\n\nRegular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nAn additional 0.9% Medicare tax applies to qualifying earnings exceeding the applicable filing-status threshold.\n\nThe thresholds are $200,000 for single and head-of-household taxpayers, $250,000 for married couples filing jointly and $125,000 for married taxpayers filing separately.\n\nEmployers may withhold Additional Medicare tax differently from the employee's final annual liability.\n\nSee the IRS Social Security and Medicare tax guidance."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Arizona residents should consider",
+      "id": "other-taxes-arizona-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Income tax is not the only tax affecting household finances.\n\nArizona imposes a transaction privilege tax on businesses conducting specified taxable activities. Businesses may pass applicable costs on to customers, making the tax function similarly to a sales tax from the consumer's perspective.\n\nState, county and municipal rates can differ depending on the taxable activity and location.\n\nHomeowners may also face property taxes based on applicable property valuations, assessment rules and local tax rates.\n\nUse our Arizona mortgage calculator to include estimated property taxes and insurance in your monthly housing budget.\n\nOur income tax calculator does not automatically deduct sales-related taxes or property taxes from salary because these obligations depend on spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Arizona income taxes for self-employed workers",
+      "id": "arizona-income-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Independent contractors and self-employed Arizona residents generally pay applicable federal and Arizona income taxes on taxable business income.\n\nThey may also owe federal self-employment tax.\n\nBusiness expenses, eligible retirement contributions and deductions can affect the amount owed.\n\nThe calculation differs from employee payroll taxation because self-employed individuals generally account for both components of Social Security and Medicare through the applicable self-employment tax rules.\n\nOur Arizona calculator is primarily designed for ordinary W-2 employment.\n\nSelf-employed workers should use our dedicated self-employment tax calculator and review their federal and state estimated payment obligations."
+        }
+      ]
+    },
+    {
+      "heading": "Arizona income tax calculator methodology",
+      "id": "arizona-income-tax-calculator-methodology",
+      "blocks": [
+        {
+          "markdown": "The calculator estimates federal income tax using the selected year's progressive brackets.\n\nArizona income tax is calculated separately using the 2.5% state rate and applicable state taxable income.\n\nSocial Security and Medicare use their respective covered wage rules.\n\nArizona-specific additions, subtractions, deductions and credits are included only when supported by verified rules or manually entered by the user.\n\nThe ordinary wage-only model excludes specialized tax circumstances such as nonresident income allocation, alternative minimum tax and complex investment income.\n\nThe results support budgeting and financial planning rather than preparing an official tax return."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Arizona?",
+      "answer": "A single employee earning $75,000 in 2026 could retain approximately $60,120 annually, or $5,010 per month, after estimated federal income tax, Arizona income tax, Social Security and Medicare. This assumes ordinary standard deductions and no additional credits or employee benefit deductions."
+    },
+    {
+      "question": "Does Arizona have a flat income tax rate?",
+      "answer": "Yes. Arizona applies a flat individual income tax rate of 2.5% to taxable income. The amount actually paid depends on applicable deductions, income adjustments and tax credits."
+    },
+    {
+      "question": "Do Phoenix and Tucson have separate personal income taxes?",
+      "answer": "Ordinary employment income is not generally subject to a separate municipal personal income tax in Phoenix or Tucson. Residents still pay applicable Arizona and federal income taxes, while local sales-related taxes and property taxes may affect household expenses."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Arizona Department of Revenue individual income tax guidance",
+      "url": "https://azdor.gov/individuals"
+    },
+    {
+      "label": "Arizona Revised Statutes § 43-1041 standard deduction",
+      "url": "https://www.azleg.gov/ars/43/01041.htm"
+    }
+  ]
+}

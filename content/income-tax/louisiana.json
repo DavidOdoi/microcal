@@ -1,0 +1,478 @@
+{
+  "description": "Calculate Louisiana income tax, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes with our free calculator.",
+  "intro": [
+    "Louisiana's transition to a flat 3% individual income tax has changed how residents calculate their annual tax obligations. However, federal income tax, Social Security and Medicare still account for a significant portion of employee earnings.",
+    "Our free Louisiana income tax calculator estimates your annual taxes and income remaining after taxes using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in New Orleans, working in Baton Rouge or planning to relocate to Lafayette, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Louisiana?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-louisiana",
+      "blocks": [
+        {
+          "markdown": "Louisiana applies a flat individual income tax rate of 3% to taxable income. The state also provides its own standard deduction, which reduces the income subject to taxation."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Louisiana individual income tax",
+              "3%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Louisiana?"
+        },
+        {
+          "markdown": "This estimate uses Louisiana's published 2026 withholding deduction amount as a provisional annual deduction."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Louisiana income tax rates for 2026 and 2027",
+      "id": "louisiana-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Louisiana previously used progressive individual income tax brackets. Tax reforms introduced a flat 3% rate beginning January 1, 2025."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Individual income tax rate"
+            ],
+            [
+              "2022",
+              "1.85%–4.25%"
+            ],
+            [
+              "2023",
+              "1.85%–4.25%"
+            ],
+            [
+              "2024",
+              "1.85%–4.25%"
+            ],
+            [
+              "2025",
+              "3%"
+            ],
+            [
+              "2026",
+              "3%"
+            ],
+            [
+              "2027",
+              "3% under current law"
+            ]
+          ],
+          "caption": "Louisiana income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "The flat-rate structure simplifies ordinary state income tax calculations.\n\nLouisiana income tax before credits = Louisiana taxable income × 3%.\n\nFor example:"
+        },
+        {
+          "rows": [
+            [
+              "Louisiana taxable income",
+              "State income tax before credits"
+            ],
+            [
+              "$20,000",
+              "$600"
+            ],
+            [
+              "$40,000",
+              "$1,200"
+            ],
+            [
+              "$60,000",
+              "$1,800"
+            ],
+            [
+              "$80,000",
+              "$2,400"
+            ],
+            [
+              "$100,000",
+              "$3,000"
+            ]
+          ],
+          "caption": "Louisiana income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "Your effective Louisiana tax rate measured against gross salary may be lower because eligible deductions reduce taxable income.\n\nSee the [Louisiana Department of Revenue income tax guidance](https://revenue.louisiana.gov/individuals/general-resources/individual-income-tax/)."
+        }
+      ]
+    },
+    {
+      "heading": "Louisiana standard deductions",
+      "id": "louisiana-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Louisiana provides a state standard deduction that differs from the federal standard deduction.\n\nThe state substantially increased its deduction amounts beginning in 2025 and introduced annual inflation adjustments beginning in 2026."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2025 statutory deduction",
+              "2026 withholding deduction\\*"
+            ],
+            [
+              "Single",
+              "$12,500",
+              "$12,875"
+            ],
+            [
+              "Married filing jointly",
+              "$25,000",
+              "$25,750"
+            ],
+            [
+              "Married filing separately",
+              "$12,500",
+              "$12,875"
+            ],
+            [
+              "Head of household",
+              "$25,000",
+              "$25,750"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$25,000",
+              "$25,750"
+            ]
+          ],
+          "caption": "Louisiana standard deductions"
+        },
+        {
+          "markdown": "\\*The 2026 amounts are published withholding parameters. Final annual return amounts may differ.\n\nLouisiana's deduction for heads of household is particularly noteworthy because it equals the joint-filer deduction rather than the federal head-of-household deduction.\n\nThe state deduction reduces taxable income. It is not money deducted from your actual paycheck.\n\nSee [Louisiana Revised Statute 47:294](https://legis.la.gov/Legis/Law.aspx?d=101761) and the [2026 withholding guidance](https://revenue.louisiana.gov/tax-policy/rules-regulations/lac-61-1-1501/)."
+        }
+      ]
+    },
+    {
+      "heading": "Louisiana personal exemption changes",
+      "id": "louisiana-personal-exemption-changes",
+      "blocks": [
+        {
+          "markdown": "Before the 2025 tax reform, Louisiana provided additional exemptions for certain dependents, older taxpayers and legally blind taxpayers.\n\nThe reform repealed these additional exemptions while increasing the ordinary standard deduction.\n\nConsequently, taxpayers should not automatically subtract former dependent exemption amounts when estimating current Louisiana income tax.\n\nFederal child-related credits and Louisiana-specific tax credits follow separate eligibility rules.\n\nOur calculator uses independently verified deduction and credit configurations to avoid applying outdated tax benefits."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for Louisiana residents",
+      "id": "federal-income-tax-brackets-for-louisiana-residents",
+      "blocks": [
+        {
+          "markdown": "Louisiana residents remain subject to federal progressive income taxes."
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "2026 single taxable income",
+              "2026 married filing jointly"
+            ],
+            [
+              "10%",
+              "Up to $12,400",
+              "Up to $24,800"
+            ],
+            [
+              "12%",
+              "$12,400–$50,400",
+              "$24,800–$100,800"
+            ],
+            [
+              "22%",
+              "$50,400–$105,700",
+              "$100,800–$211,400"
+            ],
+            [
+              "24%",
+              "$105,700–$201,775",
+              "$211,400–$403,550"
+            ],
+            [
+              "32%",
+              "$201,775–$256,225",
+              "$403,550–$512,450"
+            ],
+            [
+              "35%",
+              "$256,225–$640,600",
+              "$512,450–$768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Louisiana residents"
+        },
+        {
+          "markdown": "Unlike Louisiana's flat tax, federal income tax applies different marginal rates to different portions of taxable income.\n\nSee [IRS Revenue Procedure 2025-32](https://www.irs.gov/irb/2025-45_IRB)."
+        }
+      ]
+    },
+    {
+      "heading": "Federal standard deductions for Louisiana residents",
+      "id": "federal-standard-deductions-for-louisiana-residents",
+      "blocks": [
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Federal standard deductions for Louisiana residents"
+        },
+        {
+          "markdown": "These deductions reduce federal taxable income and are calculated independently from Louisiana's standard deductions.\n\nSpecial federal deduction rules may apply to older taxpayers, dependent taxpayers and individuals with qualifying expenses."
+        }
+      ]
+    },
+    {
+      "heading": "Louisiana retirement income exclusions",
+      "id": "louisiana-retirement-income-exclusions",
+      "blocks": [
+        {
+          "markdown": "Louisiana provides favorable income tax treatment for certain retirement income.\n\nBeginning in 2025, the ordinary annual retirement income exclusion increased from $6,000 to $12,000 for eligible taxpayers aged 65 or older.\n\nThis exclusion is subject to annual inflation adjustments.\n\nEligible married couples filing jointly may each claim the applicable exclusion when both spouses satisfy the requirements and receive qualifying retirement income.\n\nCertain government and military retirement benefits may qualify for separate exclusions.\n\nThe retirement income exclusion does not automatically apply to ordinary employment wages simply because the employee is aged 65 or older.\n\nRetirement income should also not automatically be subjected to employee Social Security and Medicare taxes.\n\nSee the [Louisiana Department of Revenue retirement income exclusion guidance](https://revenue.louisiana.gov/tax-education-and-faqs/faqs/individual-income-tax/is-there-a-list-of-retirement-system-benefits-that-may-be-excluded-from-louisiana-income-tax/)."
+        }
+      ]
+    },
+    {
+      "heading": "Can Louisiana residents deduct federal income taxes?",
+      "id": "can-louisiana-residents-deduct-federal-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Louisiana previously allowed taxpayers to deduct certain federal income taxes paid when calculating state income tax.\n\nThat deduction was repealed for tax periods beginning January 1, 2022.\n\nConsequently, the federal income tax calculated by our calculator is not automatically subtracted from Louisiana taxable income.\n\nLouisiana also has specific rules governing excess federal itemized medical expense deductions.\n\nTaxpayers with substantial qualifying medical expenses should review the applicable annual state return instructions.\n\nSee the [Louisiana Department of Revenue deduction guidance](https://revenue.louisiana.gov/tax-education-and-faqs/faqs/individual-income-tax/why-isn-t-the-deduction-for-federal-income-taxes-paid-available-for-2022/)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Louisiana income taxes",
+      "id": "how-retirement-contributions-affect-louisiana-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may consequently reduce Louisiana adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Adjusted gross income",
+              "$70,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Provisional Louisiana taxable income",
+              "$57,125"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Louisiana income tax",
+              "$1,713.75"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$60,978.75"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$55,978.75"
+            ]
+          ],
+          "caption": "How retirement contributions affect Louisiana income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal and Louisiana income taxes by $1,250.\n\nHowever, the contribution itself is allocated to retirement savings rather than remaining available for everyday expenses."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Louisiana",
+      "id": "social-security-and-medicare-taxes-in-louisiana",
+      "blocks": [
+        {
+          "markdown": "Louisiana employees generally contribute toward federal Social Security and Medicare."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$11,922.60"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Louisiana"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to qualifying earnings exceeding the relevant filing-status threshold.\n\nThese thresholds are $200,000 for single filers and heads of household, $250,000 for married couples filing jointly and $125,000 for married individuals filing separately.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "Louisiana income taxes for nonresidents",
+      "id": "louisiana-income-taxes-for-nonresidents",
+      "blocks": [
+        {
+          "markdown": "People living outside Louisiana may still owe Louisiana income tax on income earned from Louisiana sources.\n\nPart-year residents and nonresidents generally use different return calculations from full-year residents.\n\nFor example, someone living in Texas but working in Louisiana may still have Louisiana income tax obligations despite Texas not imposing individual state income tax.\n\nOur default calculator assumes full-year Louisiana residency and ordinary W-2 employment.\n\nComplex income allocation and credits for taxes paid to other states are outside the default calculation scope."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Louisiana residents should consider",
+      "id": "other-taxes-louisiana-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Louisiana residents may encounter sales taxes, property taxes and other financial obligations.\n\nSales taxes vary according to the applicable state and local rates.\n\nProperty taxes depend on property assessments, local millage rates and available exemptions.\n\nHomeowners can use our Louisiana mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income because they depend on individual spending and property ownership.\n\nIndependent contractors may also owe federal self-employment tax and applicable Louisiana business-related taxes."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Louisiana income tax calculator uses separate federal, Louisiana and employee payroll tax calculations.\n\nLouisiana taxable income begins with federal adjusted gross income, adjusted for applicable state additions, subtractions and deductions.\n\nThe state calculation applies the flat 3% income tax rate.\n\nAnnual deduction amounts are versioned by tax year. Where final annual deduction figures have not been confirmed, results are explicitly identified as provisional.\n\nThe default model excludes complex investment income, nonresident allocations, alternative minimum tax and specialized tax credits.\n\nResults are educational financial estimates rather than completed tax returns or exact employer paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Louisiana?",
+      "answer": "Under our illustrative 2026 model, a single employee earning $75,000 could retain approximately $59,728.75 annually, or $4,977.40 monthly. This uses a provisional Louisiana standard deduction of $12,875 and excludes additional employee deductions and credits."
+    },
+    {
+      "question": "What is Louisiana's income tax rate in 2026?",
+      "answer": "Louisiana applies a flat individual income tax rate of 3%. The state introduced this rate beginning January 1, 2025, replacing its previous progressive income tax brackets."
+    },
+    {
+      "question": "Does Louisiana tax retirement income?",
+      "answer": "Some retirement income is taxable in Louisiana, but eligible taxpayers aged 65 or older can claim a retirement income exclusion. Certain government and military retirement benefits may also qualify for separate exclusions. The applicable annual exclusion amount and eligibility requirements depend on the tax year."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Louisiana Department of Revenue income tax guidance",
+      "url": "https://revenue.louisiana.gov/individuals/general-resources/individual-income-tax/"
+    },
+    {
+      "label": "Louisiana Revised Statute 47:294",
+      "url": "https://legis.la.gov/Legis/Law.aspx?d=101761"
+    },
+    {
+      "label": "2026 withholding guidance",
+      "url": "https://revenue.louisiana.gov/tax-policy/rules-regulations/lac-61-1-1501/"
+    },
+    {
+      "label": "IRS Revenue Procedure 2025-32",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Louisiana Department of Revenue retirement income exclusion guidance",
+      "url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/individual-income-tax/is-there-a-list-of-retirement-system-benefits-that-may-be-excluded-from-louisiana-income-tax/"
+    },
+    {
+      "label": "Louisiana Department of Revenue deduction guidance",
+      "url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/individual-income-tax/why-isn-t-the-deduction-for-federal-income-taxes-paid-available-for-2022/"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "Louisiana income tax reform bulletin",
+      "url": "https://dam.ldr.la.gov/lawspolicies/RIB-25-012-Louisiana-Individual-Income-Tax-Reform-1.pdf"
+    },
+    {
+      "label": "USDA confirmation of revised 2026 withholding deductions",
+      "url": "https://help.nfc.usda.gov/bulletins/2026/1767639939.htm"
+    },
+    {
+      "label": "Federal 2027 tax parameters",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "description": "Calculate Arkansas income tax, federal taxes, Social Security, Medicare and estimated take-home income with our free Arkansas tax calculator.",
+  "intro": [
+    "If you earn $75,000 annually in Arkansas, your actual take-home income depends on federal taxes, Arkansas income tax and employee payroll contributions.",
+    "Our free Arkansas income tax calculator estimates these expenses using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are considering a job offer in Little Rock, relocating to Fayetteville or managing your household finances in Bentonville, this calculator helps you understand how much income remains available after taxes."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Arkansas?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-arkansas",
+      "blocks": [
+        {
+          "markdown": "Arkansas individual income tax rates range from 0% to 3.7% for tax year 2026. The state reduced its highest individual income tax rate from 3.9% to 3.7%, effective January 1, 2026."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Rate"
+            ],
+            [
+              "Arkansas individual income tax",
+              "0%–3.7%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Local personal wage income tax",
+              "Generally none"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Arkansas?"
+        },
+        {
+          "markdown": "Your effective tax rate depends on your taxable income, filing status, deductions and eligible credits."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Arkansas income tax brackets",
+      "id": "arkansas-income-tax-brackets",
+      "blocks": [
+        {
+          "markdown": "Arkansas uses different income tax schedules depending on the taxpayer's net taxable income.\n\n### Standard income schedule\n\nFor taxable income of $94,700 or less, the 2026 rates are:"
+        },
+        {
+          "rows": [
+            [
+              "Arkansas taxable income",
+              "Rate"
+            ],
+            [
+              "$0–$5,599",
+              "0%"
+            ],
+            [
+              "$5,600–$11,199",
+              "2%"
+            ],
+            [
+              "$11,200–$15,999",
+              "3%"
+            ],
+            [
+              "$16,000–$26,399",
+              "3.4%"
+            ],
+            [
+              "$26,400–$94,700",
+              "3.7%"
+            ]
+          ],
+          "caption": "Arkansas income tax brackets"
+        },
+        {
+          "markdown": "### Upper income schedule\n\nFor taxable income exceeding $94,700:"
+        },
+        {
+          "rows": [
+            [
+              "Taxable income portion",
+              "Rate"
+            ],
+            [
+              "First $4,700",
+              "2%"
+            ],
+            [
+              "Above $4,700",
+              "3.7%"
+            ]
+          ],
+          "caption": "Arkansas income tax brackets"
+        },
+        {
+          "markdown": "A transitional adjustment reduces the tax calculated under the upper income schedule for taxable income between $94,701 and $97,600.\n\nThis adjustment helps reduce the abrupt difference between the two schedules.\n\nSee the [Arkansas Economic Development Commission's official income tax rates](https://www.arkansasedc.com/why-arkansas/business-climate/tax-structure/personal-income-tax)."
+        }
+      ]
+    },
+    {
+      "heading": "Arkansas standard deduction and personal tax credits",
+      "id": "arkansas-standard-deduction-and-personal-tax-credits",
+      "blocks": [
+        {
+          "markdown": "Arkansas provides a separate state standard deduction.\n\nThe Department of Finance and Administration's 2026 withholding formula uses a standard deduction of $2,470 and a personal tax credit of $29 for each qualifying withholding exemption.\n\nThese amounts provide the basis for our simplified employee tax estimates.\n\nFinal annual return calculations may involve different filing-status rules, low-income tax provisions and other adjustments.\n\nImportantly, the federal standard deduction should not automatically be substituted for the Arkansas standard deduction.\n\nA deduction reduces taxable income, while a credit reduces the calculated tax liability.\n\nReview the [Arkansas Department of Finance and Administration's tax formula](https://www.dfa.arkansas.gov/wp-content/uploads/Withholding-Tax-Formula.pdf) for the applicable calculation parameters."
+        }
+      ]
+    },
+    {
+      "heading": "Arkansas income tax rate reduction",
+      "id": "arkansas-income-tax-rate-reduction",
+      "blocks": [
+        {
+          "markdown": "Arkansas reduced its highest individual income tax rate from 3.9% to 3.7% beginning in 2026.\n\nThe legislation also revised the transitional tax adjustments associated with the upper income schedule.\n\nFor taxpayers with sufficient taxable income, the reduction can lower state tax liability compared with the previous rate structure.\n\nHowever, taxpayers should not calculate the savings simply by multiplying their entire gross salary by 0.2%.\n\nThe applicable tax schedule, deductions and credits must also be considered.\n\nOur calculator uses tax-year-specific configurations to prevent outdated rates from affecting current estimates."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Arkansas taxes",
+      "id": "how-retirement-contributions-affect-arkansas-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions can reduce federal income-taxable wages and generally reduce Arkansas taxable wages where the applicable exclusion is recognized.\n\nHowever, ordinary traditional 401(k) contributions remain subject to Social Security and Medicare taxes.\n\nRoth 401(k) contributions generally do not reduce current federal taxable wages.\n\nFor example, an employee contributing $5,000 annually to an eligible traditional retirement account may reduce their taxable income.\n\nThe resulting tax savings depend on the employee's federal and state tax circumstances.\n\nThe calculator distinguishes between income after taxes and cash take-home income after employee retirement contributions.\n\nSee the [IRS retirement contribution guidance](https://www.irs.gov/taxtopics/tc424)."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Arkansas",
+      "id": "social-security-and-medicare-taxes-in-arkansas",
+      "blocks": [
+        {
+          "markdown": "Arkansas employees remain subject to applicable federal payroll taxes.\n\nSocial Security applies at 6.2% to covered employee wages up to the annual taxable wage ceiling.\n\nThe wage ceiling is $184,500 for 2026.\n\nRegular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nHigher-income taxpayers may also owe Additional Medicare tax of 0.9% above the applicable filing-status threshold."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Additional Medicare threshold"
+            ],
+            [
+              "Single",
+              "$200,000"
+            ],
+            [
+              "Married filing jointly",
+              "$250,000"
+            ],
+            [
+              "Married filing separately",
+              "$125,000"
+            ],
+            [
+              "Head of household",
+              "$200,000"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Arkansas"
+        },
+        {
+          "markdown": "See the [IRS Social Security and Medicare tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Arkansas residents should consider",
+      "id": "other-taxes-arkansas-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Arkansas income tax is only one component of the overall cost of living.\n\nResidents may also encounter state and local sales taxes, property taxes and other charges.\n\nSales taxes depend on taxable purchases and applicable jurisdictional rates.\n\nProperty taxes depend on property assessments, local tax rates and available exemptions.\n\nHomeowners can use our Arkansas mortgage calculator to estimate monthly mortgage payments, property taxes and homeowners insurance.\n\nOur income tax calculator does not automatically subtract these expenses because they depend on individual spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Arkansas taxes for self-employed workers",
+      "id": "arkansas-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Freelancers and independent contractors may owe Arkansas income tax, federal income tax and federal self-employment tax.\n\nUnlike ordinary employees, self-employed workers generally calculate Social Security and Medicare obligations using federal self-employment tax rules.\n\nEligible business expenses and deductions can reduce taxable earnings.\n\nSelf-employed workers may also need to make estimated tax payments throughout the year.\n\nOur default calculator is intended for W-2 employment income. Use a dedicated self-employment tax calculator for independent contracting or business income."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Arkansas income tax calculator uses a centralized federal tax engine and a separate Arkansas tax configuration.\n\nThe federal calculation applies progressive income tax brackets and eligible deductions.\n\nThe state calculation identifies the appropriate Arkansas income schedule and applies the relevant bracket adjustments and modeled personal credits.\n\nFor the simplified 2026 employment estimate, the calculator uses published Arkansas withholding parameters.\n\nThe applicable annual return instructions should be consulted for exact tax liability, especially when specialized low-income schedules or additional credits apply.\n\nThe default model excludes complex investment income, nonresident income allocation, alternative minimum tax and specialized tax circumstances.\n\nResults are educational estimates intended for budgeting and financial planning."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the Arkansas income tax rate in 2026?",
+      "answer": "Arkansas individual income tax rates range from 0% to 3.7% in 2026. The highest rate was reduced from 3.9%, effective January 1, 2026."
+    },
+    {
+      "question": "How much is $75,000 after taxes in Arkansas?",
+      "answer": "Under our simplified 2026 example, a single employee earning $75,000 could retain approximately $59,304.50 annually, or $4,942.04 monthly, after estimated federal income tax, Arkansas income tax and employee payroll taxes."
+    },
+    {
+      "question": "Does Arkansas have local income taxes?",
+      "answer": "Ordinary wages are not generally subject to separate municipal personal income taxes in Arkansas. However, residents may encounter local sales taxes, property taxes and other charges."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Arkansas Economic Development Commission's official income tax rates",
+      "url": "https://www.arkansasedc.com/why-arkansas/business-climate/tax-structure/personal-income-tax"
+    },
+    {
+      "label": "Arkansas Department of Finance and Administration's tax formula",
+      "url": "https://www.dfa.arkansas.gov/wp-content/uploads/Withholding-Tax-Formula.pdf"
+    },
+    {
+      "label": "IRS retirement contribution guidance",
+      "url": "https://www.irs.gov/taxtopics/tc424"
+    },
+    {
+      "label": "IRS Social Security and Medicare tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "help.nfc.usda.gov tax guidance",
+      "url": "https://help.nfc.usda.gov/bulletins/2026/1781190112.htm"
+    }
+  ]
+}

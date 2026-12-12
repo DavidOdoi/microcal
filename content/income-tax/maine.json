@@ -1,0 +1,450 @@
+{
+  "description": "Calculate Maine income tax, federal taxes, Social Security, Medicare and paid leave contributions. Estimate your annual and monthly salary after taxes.",
+  "intro": [
+    "Maine uses progressive income tax rates, meaning your state tax liability depends on your taxable income, filing status and eligible deductions. Recent legislative changes have also increased standard deductions and introduced an additional tax on high-income taxpayers.",
+    "Our free Maine income tax calculator helps you estimate these obligations and understand how much of your salary remains available for everyday expenses.",
+    "Whether you are negotiating a job offer in Portland, working in Bangor or planning to relocate to Augusta, this calculator provides a practical starting point for managing your finances."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Maine?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-maine",
+      "blocks": [
+        {
+          "markdown": "Maine has three ordinary individual income tax brackets ranging from 5.8% to 7.15%. Beginning in 2026, an additional 2% surcharge applies to taxable income exceeding specified high-income thresholds."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Maine individual income tax",
+              "5.8%–7.15%"
+            ],
+            [
+              "High-income surcharge",
+              "Additional 2% where applicable"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Employee Paid Family and Medical Leave",
+              "Up to 0.5%"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Maine?"
+        },
+        {
+          "markdown": "Your effective tax rate depends on eligible deductions, personal exemptions, tax credits and employment arrangements."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Maine income tax brackets for 2026",
+      "id": "maine-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "Maine Revenue Services revised its 2026 income tax schedules on May 20, 2026.\n\n### Single or married filing separately"
+        },
+        {
+          "rows": [
+            [
+              "Maine taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $27,400",
+              "5.8%"
+            ],
+            [
+              "$27,400–$64,850",
+              "6.75%"
+            ],
+            [
+              "Above $64,850",
+              "7.15%"
+            ]
+          ],
+          "caption": "Maine income tax brackets for 2026"
+        },
+        {
+          "markdown": "### Married filing jointly"
+        },
+        {
+          "rows": [
+            [
+              "Maine taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $54,850",
+              "5.8%"
+            ],
+            [
+              "$54,850–$129,750",
+              "6.75%"
+            ],
+            [
+              "Above $129,750",
+              "7.15%"
+            ]
+          ],
+          "caption": "Maine income tax brackets for 2026"
+        },
+        {
+          "markdown": "### Head of household"
+        },
+        {
+          "rows": [
+            [
+              "Maine taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $41,100",
+              "5.8%"
+            ],
+            [
+              "$41,100–$97,300",
+              "6.75%"
+            ],
+            [
+              "Above $97,300",
+              "7.15%"
+            ]
+          ],
+          "caption": "Maine income tax brackets for 2026"
+        },
+        {
+          "markdown": "Reaching the highest ordinary tax bracket does not mean your entire salary is taxed at 7.15%.\n\nOnly the portion of taxable income within the applicable bracket is taxed at that marginal rate.\n\nSee the [Maine Revenue Services 2026 individual income tax forms and schedules](https://www.maine.gov/revenue/tax-return-forms/individual-income-tax-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Maine standard deductions",
+      "id": "maine-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Maine increased its ordinary standard deductions for 2026."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Maine 2026 standard deduction"
+            ],
+            [
+              "Single",
+              "$15,700"
+            ],
+            [
+              "Married filing jointly",
+              "$31,400"
+            ],
+            [
+              "Married filing separately",
+              "$15,700"
+            ],
+            [
+              "Head of household",
+              "$23,550"
+            ]
+          ],
+          "caption": "Maine standard deductions"
+        },
+        {
+          "markdown": "These amounts differ from the ordinary federal standard deductions for 2026.\n\nEligible unmarried taxpayers aged 65 or older or qualifying as blind receive an additional $2,050 per qualifying condition.\n\nEligible married taxpayers generally receive an additional $1,650 per qualifying condition, subject to applicable filing and spouse eligibility requirements.\n\nMaine's standard deduction is reduced for certain higher-income taxpayers.\n\nConsequently, the calculator must determine the allowable deduction rather than automatically granting the maximum amount to every taxpayer."
+        }
+      ]
+    },
+    {
+      "heading": "Maine personal exemptions",
+      "id": "maine-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "Maine provides an ordinary personal exemption of $5,300 per qualifying taxpayer in 2026."
+        },
+        {
+          "rows": [
+            [
+              "Filing arrangement",
+              "Ordinary personal exemption"
+            ],
+            [
+              "Eligible single taxpayer",
+              "$5,300"
+            ],
+            [
+              "Eligible married couple filing jointly",
+              "$10,600"
+            ],
+            [
+              "Eligible married taxpayer filing separately",
+              "$5,300"
+            ],
+            [
+              "Eligible head-of-household taxpayer",
+              "$5,300"
+            ]
+          ],
+          "caption": "Maine personal exemptions"
+        },
+        {
+          "markdown": "Unlike some other states, Maine does not provide an ordinary $5,300 personal exemption for every dependent.\n\nEligible taxpayers with qualifying dependents may instead receive a separate dependent exemption tax credit.\n\nPersonal exemptions are also subject to income-based limitations.\n\nThe calculator distinguishes deductions, personal exemptions and tax credits to avoid double-counting tax benefits."
+        }
+      ]
+    },
+    {
+      "heading": "Maine's new high-income tax surcharge",
+      "id": "maine-s-new-high-income-tax-surcharge",
+      "blocks": [
+        {
+          "markdown": "Beginning January 1, 2026, Maine applies an additional 2% income tax surcharge to taxable income exceeding specified thresholds."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026 surcharge threshold"
+            ],
+            [
+              "Single",
+              "$1,000,000"
+            ],
+            [
+              "Married filing separately",
+              "$750,000"
+            ],
+            [
+              "Married filing jointly",
+              "$1,500,000"
+            ],
+            [
+              "Head of household",
+              "$1,500,000"
+            ]
+          ],
+          "caption": "Maine's new high-income tax surcharge"
+        },
+        {
+          "markdown": "For example, a single taxpayer with $1.2 million in Maine taxable income would owe an additional surcharge of:\n\n($1,200,000 − $1,000,000) × 2% = $4,000.\n\nThe surcharge applies only to the amount exceeding the relevant threshold.\n\nThe combined highest marginal state income tax rate can therefore reach 9.15%.\n\nThese thresholds are subject to inflation adjustments beginning in 2027.\n\nSee [Maine Revised Statutes, Title 36, Section 5111](https://legislature.maine.gov/statutes/36/title36sec5111.html)."
+        }
+      ]
+    },
+    {
+      "heading": "Maine Paid Family and Medical Leave contributions",
+      "id": "maine-paid-family-and-medical-leave-contributions",
+      "blocks": [
+        {
+          "markdown": "Maine's Paid Family and Medical Leave program provides eligible workers with benefits during qualifying family and medical leave.\n\nEmployers may require employees to contribute up to 0.5% of covered wages.\n\nContributions are limited by the applicable annual Social Security taxable wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Annual covered wages",
+              "Maximum modeled 2026 employee contribution"
+            ],
+            [
+              "$30,000",
+              "$150"
+            ],
+            [
+              "$50,000",
+              "$250"
+            ],
+            [
+              "$75,000",
+              "$375"
+            ],
+            [
+              "$100,000",
+              "$500"
+            ],
+            [
+              "$150,000",
+              "$750"
+            ],
+            [
+              "$200,000",
+              "$922.50"
+            ]
+          ],
+          "caption": "Maine Paid Family and Medical Leave contributions"
+        },
+        {
+          "markdown": "Some employers pay the entire contribution, while others deduct the permitted employee share.\n\nApproved private plans may also have different contribution arrangements.\n\nOur calculator allows users to enter their actual contribution rate or select an employer-funded arrangement.\n\nSee the [Maine Paid Family and Medical Leave program](https://www.maine.gov/paidleave/)."
+        }
+      ]
+    },
+    {
+      "heading": "Maine deductions for higher-income taxpayers",
+      "id": "maine-deductions-for-higher-income-taxpayers",
+      "blocks": [
+        {
+          "markdown": "Maine gradually reduces its standard deduction for certain higher-income taxpayers.\n\nFor example, the 2026 standard deduction phaseout begins above $102,250 of Maine income for single taxpayers and $204,550 for married taxpayers filing jointly.\n\nPersonal exemptions are subject to separate income-based phaseout rules.\n\nThese provisions can increase taxable income for higher earners.\n\nOur calculator uses the applicable annual Maine Revenue Services worksheets to determine the available deductions and exemptions."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for Maine residents",
+      "id": "federal-income-tax-brackets-for-maine-residents",
+      "blocks": [
+        {
+          "markdown": "Maine residents remain subject to federal progressive income tax rates."
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "2026 single taxable income",
+              "2026 married filing jointly"
+            ],
+            [
+              "10%",
+              "Up to $12,400",
+              "Up to $24,800"
+            ],
+            [
+              "12%",
+              "$12,400–$50,400",
+              "$24,800–$100,800"
+            ],
+            [
+              "22%",
+              "$50,400–$105,700",
+              "$100,800–$211,400"
+            ],
+            [
+              "24%",
+              "$105,700–$201,775",
+              "$211,400–$403,550"
+            ],
+            [
+              "32%",
+              "$201,775–$256,225",
+              "$403,550–$512,450"
+            ],
+            [
+              "35%",
+              "$256,225–$640,600",
+              "$512,450–$768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Maine residents"
+        },
+        {
+          "markdown": "Federal and Maine taxable income are calculated independently.\n\nSee [IRS Revenue Procedure 2025-32](https://www.irs.gov/irb/2025-45_IRB)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Maine income taxes",
+      "id": "how-retirement-contributions-affect-maine-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may also reduce Maine adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare taxes.\n\nConsider an employee earning $75,000 who makes a qualifying $5,000 traditional 401(k) contribution.\n\nAssuming the entire contribution reduces Maine taxable income and the employee remains in the 6.75% marginal bracket, estimated Maine income tax decreases by $337.50.\n\nCombined with an estimated $1,100 federal income tax reduction, the contribution reduces modeled income taxes by $1,437.50.\n\nThe contribution itself is transferred into retirement savings rather than remaining available for daily expenses.\n\nThe calculator distinguishes annual income after taxes from cash take-home after employee deductions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Maine residents should consider",
+      "id": "other-taxes-maine-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Maine residents may encounter sales taxes, property taxes and other financial obligations.\n\nThe general statewide sales tax rate is 5.5%, although different rates apply to certain transactions.\n\nProperty taxes depend on municipal assessments, property values and applicable exemptions.\n\nHomeowners can use our Maine mortgage calculator to estimate housing expenses, including mortgage payments, property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income because they depend on individual spending and property ownership.\n\nSelf-employed individuals may also owe federal self-employment tax and have different paid leave participation arrangements."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Maine income tax calculator uses separate federal, Maine and employee payroll tax calculations.\n\nMaine adjusted gross income is determined using federal adjusted gross income and applicable state modifications.\n\nEligible deductions and personal exemptions reduce state taxable income, which is then taxed using the applicable annual Maine rate schedule.\n\nThe additional high-income surcharge and employee paid leave contributions are calculated separately.\n\nThe default model assumes full-year Maine residency and ordinary W-2 employment.\n\nComplex investment income, nonresident income allocations, alternative minimum tax and specialized tax credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Maine?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $57,833 annually, or $4,819.42 monthly, after estimated federal income tax, Maine income tax, Social Security, Medicare and a 0.5% employee paid leave contribution."
+    },
+    {
+      "question": "What is Maine's highest income tax rate?",
+      "answer": "Maine's highest ordinary individual income tax rate is 7.15%. Beginning in 2026, an additional 2% surcharge applies to taxable income exceeding the applicable high-income threshold, producing a combined top marginal rate of 9.15%."
+    },
+    {
+      "question": "Does Maine deduct paid family leave contributions from employee wages?",
+      "answer": "Covered employees may contribute up to 0.5% of eligible wages toward Maine's Paid Family and Medical Leave program, subject to the annual Social Security wage ceiling. Employers may pay some or all of the employee contribution."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Maine Revenue Services 2026 individual income tax forms and schedules",
+      "url": "https://www.maine.gov/revenue/tax-return-forms/individual-income-tax-2026"
+    },
+    {
+      "label": "Maine Revised Statutes, Title 36, Section 5111",
+      "url": "https://legislature.maine.gov/statutes/36/title36sec5111.html"
+    },
+    {
+      "label": "Maine Paid Family and Medical Leave program",
+      "url": "https://www.maine.gov/paidleave/"
+    },
+    {
+      "label": "IRS Revenue Procedure 2025-32",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Deduction phaseout worksheet",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_item_stand_%20ded_phaseout_wksht_0.pdf"
+    },
+    {
+      "label": "Revised 2026 Maine tax schedule",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf"
+    },
+    {
+      "label": "Maine personal exemption phaseout",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_pers_exempt_phaseout_wksht.pdf"
+    },
+    {
+      "label": "Maine dependent exemption tax credit",
+      "url": "https://legislature.maine.gov/statutes/36/title36sec5219-SS.html"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ]
+}

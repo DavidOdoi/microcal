@@ -1,0 +1,491 @@
+{
+  "description": "Calculate Maryland state and county income taxes, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes.",
+  "intro": [
+    "A $75,000 salary in Maryland can produce different take-home income depending on where you live. In addition to federal and state income taxes, Maryland residents generally pay local income tax to their county or Baltimore City.",
+    "Our free Maryland income tax calculator estimates your annual tax obligations, effective tax rates and income remaining after taxes using your salary, filing status, county and eligible deductions.",
+    "Whether you are negotiating a job offer in Baltimore, working in Rockville or considering relocation to Annapolis, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Maryland?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-maryland",
+      "blocks": [
+        {
+          "markdown": "Maryland applies progressive individual income tax rates ranging from 2% to 6.5%. County income taxes apply separately and depend on the taxpayer's residential jurisdiction."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Maryland individual income tax",
+              "2%–6.5%"
+            ],
+            [
+              "Local income tax",
+              "2.25%–3.30%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Employee paid family leave contribution, 2026",
+              "None"
+            ],
+            [
+              "Employee paid family leave contribution, 2027",
+              "Up to 0.45%"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Maryland?"
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Maryland income tax brackets for 2026 and 2027",
+      "id": "maryland-income-tax-brackets-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Maryland uses a progressive individual income tax system. Recent legislative changes introduced two higher tax brackets of 6.25% and 6.5%."
+        },
+        {
+          "rows": [
+            [
+              "Marginal rate",
+              "Single or married separately",
+              "Married jointly or head of household"
+            ],
+            [
+              "2%",
+              "First $1,000",
+              "First $1,000"
+            ],
+            [
+              "3%",
+              "$1,000–$2,000",
+              "$1,000–$2,000"
+            ],
+            [
+              "4%",
+              "$2,000–$3,000",
+              "$2,000–$3,000"
+            ],
+            [
+              "4.75%",
+              "$3,000–$100,000",
+              "$3,000–$150,000"
+            ],
+            [
+              "5%",
+              "$100,000–$125,000",
+              "$150,000–$175,000"
+            ],
+            [
+              "5.25%",
+              "$125,000–$150,000",
+              "$175,000–$225,000"
+            ],
+            [
+              "5.5%",
+              "$150,000–$250,000",
+              "$225,000–$300,000"
+            ],
+            [
+              "5.75%",
+              "$250,000–$500,000",
+              "$300,000–$600,000"
+            ],
+            [
+              "6.25%",
+              "$500,000–$1,000,000",
+              "$600,000–$1,200,000"
+            ],
+            [
+              "6.5%",
+              "Above $1,000,000",
+              "Above $1,200,000"
+            ]
+          ],
+          "caption": "Maryland income tax brackets for 2026 and 2027"
+        },
+        {
+          "markdown": "Only the portion of taxable income falling within each bracket is taxed at the corresponding rate.\n\nSee [Maryland Tax-General Section 10-105](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-105.pdf) for the statutory tax schedules."
+        }
+      ]
+    },
+    {
+      "heading": "Maryland standard deductions",
+      "id": "maryland-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Maryland provides its own standard deduction, separate from the federal standard deduction.\n\nThe state increased its ordinary deduction amounts beginning in 2025 and introduced inflation adjustments beginning in 2026."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2025 deduction",
+              "Illustrative 2026 deduction"
+            ],
+            [
+              "Single",
+              "$3,350",
+              "$3,400"
+            ],
+            [
+              "Married filing separately",
+              "$3,350",
+              "$3,400"
+            ],
+            [
+              "Married filing jointly",
+              "$6,700",
+              "$6,800"
+            ],
+            [
+              "Head of household",
+              "$6,700",
+              "$6,800"
+            ]
+          ],
+          "caption": "Maryland standard deductions"
+        },
+        {
+          "markdown": "The $3,400 amount appears in official 2026 withholding guidance. The annual examples use it as a provisional state deduction, with $6,800 assumed for qualifying joint and head-of-household returns.\n\nFinal annual amounts must be confirmed against Maryland Form 502 instructions.\n\nEligible taxpayers may also claim Maryland itemized deductions instead of the standard deduction."
+        }
+      ]
+    },
+    {
+      "heading": "Maryland personal exemptions",
+      "id": "maryland-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "Maryland provides an ordinary personal exemption of up to $3,200 for each qualifying exemption."
+        },
+        {
+          "rows": [
+            [
+              "Qualifying exemptions",
+              "Maximum ordinary allowance"
+            ],
+            [
+              "One",
+              "$3,200"
+            ],
+            [
+              "Two",
+              "$6,400"
+            ],
+            [
+              "Three",
+              "$9,600"
+            ],
+            [
+              "Four",
+              "$12,800"
+            ]
+          ],
+          "caption": "Maryland personal exemptions"
+        },
+        {
+          "markdown": "The available exemption depends on federal adjusted gross income and filing status.\n\nFor single taxpayers, the ordinary exemption generally begins to decrease when federal adjusted gross income exceeds $100,000 and is eliminated when income exceeds $150,000.\n\nMarried couples filing jointly have higher applicable income thresholds.\n\nAdditional $1,000 exemptions may apply to qualifying age-65 or blindness conditions.\n\nPersonal exemptions reduce Maryland taxable income rather than directly reducing tax liability.\n\nThe calculator determines the applicable exemption using the relevant official income-based exemption schedule."
+        }
+      ]
+    },
+    {
+      "heading": "Maryland county income taxes",
+      "id": "maryland-county-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Maryland's 23 counties and Baltimore City impose local income taxes that are collected through the state income tax return.\n\nUnlike occupational taxes in certain other states, Maryland local income tax generally depends on where the taxpayer resides rather than where the employer is located.\n\nSelected published 2026 local rates include:"
+        },
+        {
+          "rows": [
+            [
+              "Jurisdiction",
+              "Local income tax rate"
+            ],
+            [
+              "Allegany County",
+              "3.20%"
+            ],
+            [
+              "Baltimore City",
+              "3.20%"
+            ],
+            [
+              "Baltimore County",
+              "3.20%"
+            ],
+            [
+              "Calvert County",
+              "3.20%"
+            ],
+            [
+              "Carroll County",
+              "3.03%"
+            ],
+            [
+              "Cecil County",
+              "2.74%"
+            ],
+            [
+              "Charles County",
+              "3.03%"
+            ],
+            [
+              "Anne Arundel County",
+              "Progressive: 2.70%–3.20%"
+            ],
+            [
+              "Frederick County",
+              "Progressive: 2.25%–3.20%"
+            ]
+          ],
+          "caption": "Maryland county income taxes"
+        },
+        {
+          "markdown": "Certain jurisdictions use progressive local tax schedules rather than a single flat rate.\n\nFor example, Anne Arundel County applies different marginal rates based on taxable income and filing status.\n\nOur calculator applies the selected jurisdiction's applicable annual tax schedule.\n\nSee the [Comptroller of Maryland](https://www.marylandcomptroller.gov/) for official state and local income tax guidance."
+        }
+      ]
+    },
+    {
+      "heading": "Maryland Paid Family and Medical Leave contributions",
+      "id": "maryland-paid-family-and-medical-leave-contributions",
+      "blocks": [
+        {
+          "markdown": "Maryland's Family and Medical Leave Insurance program begins collecting contributions on January 1, 2027.\n\nThe total contribution rate for 2027 is 0.9% of covered wages up to the applicable Social Security wage ceiling.\n\nEmployers may require employees to contribute up to half that amount, equivalent to 0.45% of covered wages."
+        },
+        {
+          "rows": [
+            [
+              "Annual covered wages",
+              "Maximum employee contribution"
+            ],
+            [
+              "$30,000",
+              "$135"
+            ],
+            [
+              "$50,000",
+              "$225"
+            ],
+            [
+              "$75,000",
+              "$337.50"
+            ],
+            [
+              "$100,000",
+              "$450"
+            ],
+            [
+              "$150,000",
+              "$675"
+            ]
+          ],
+          "caption": "Maryland Paid Family and Medical Leave contributions"
+        },
+        {
+          "markdown": "Employers may cover some or all of the employee contribution.\n\nThe calculator treats paid leave contributions separately from federal and Maryland income taxes.\n\nNo Maryland FAMLI employee contribution is included for 2026.\n\nSee the [Maryland Department of Labor contribution guidance](https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/contributions/)."
+        }
+      ]
+    },
+    {
+      "heading": "Federal standard deductions for Maryland residents",
+      "id": "federal-standard-deductions-for-maryland-residents",
+      "blocks": [
+        {
+          "markdown": "Maryland residents remain subject to federal income tax."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026 federal standard deduction"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Federal standard deductions for Maryland residents"
+        },
+        {
+          "markdown": "The federal standard deduction reduces federal taxable income but must not automatically be subtracted from Maryland adjusted gross income.\n\nFederal and Maryland deductions are calculated independently.\n\nSee the [IRS federal tax adjustments](https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Maryland income taxes",
+      "id": "how-retirement-contributions-affect-maryland-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may also reduce Maryland adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single Baltimore City resident earning $75,000 who contributes $5,000 to a qualifying traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Retirement contribution",
+              "$5,000"
+            ],
+            [
+              "Federal adjusted gross income",
+              "$70,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Maryland taxable income",
+              "$63,400"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Maryland state income tax",
+              "$2,959"
+            ],
+            [
+              "Baltimore City income tax",
+              "$2,028.80"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$57,704.70"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$52,704.70"
+            ]
+          ],
+          "caption": "How retirement contributions affect Maryland income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal, state and local income taxes by a combined $1,497.50.\n\nOur calculator distinguishes income remaining after taxes from cash available after employee retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Maryland income tax reciprocity agreements",
+      "id": "maryland-income-tax-reciprocity-agreements",
+      "blocks": [
+        {
+          "markdown": "Maryland maintains reciprocal employee compensation arrangements with certain neighboring jurisdictions, including Pennsylvania, Virginia, West Virginia and the District of Columbia.\n\nThese arrangements may allow qualifying employees to pay income tax to their jurisdiction of residence rather than their employment jurisdiction.\n\nHowever, local income tax obligations and income sourcing rules require separate consideration.\n\nThe default calculator assumes full-year Maryland residency and ordinary W-2 employment.\n\nComplex multistate tax allocations are outside its default scope."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Maryland residents should consider",
+      "id": "other-taxes-maryland-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Maryland generally imposes a 6% sales tax on qualifying purchases, although different rates and rules apply to certain transactions.\n\nResidents may also pay property taxes based on assessed property values and applicable local tax rates.\n\nHomeowners can use our Maryland mortgage calculator to estimate housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from salary because they depend on individual spending and property ownership.\n\nSelf-employed workers may also owe federal self-employment tax and should use a dedicated calculator for those obligations."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Maryland income tax calculator uses separate federal, Maryland, local and employee payroll tax calculations.\n\nMaryland adjusted gross income is determined using federal adjusted gross income and applicable state modifications.\n\nEligible state deductions and personal exemptions reduce Maryland taxable income.\n\nThe calculator applies the relevant progressive state tax brackets and the selected local tax schedule.\n\nEmployee paid leave contributions are included beginning in 2027 where applicable.\n\nThe default model assumes full-year Maryland residency and ordinary W-2 employment.\n\nSpecialized tax credits, complex investment income, alternative minimum tax and nonresident allocations are excluded unless explicitly supported.\n\nUnconfirmed annual parameters are identified as provisional.\n\nResults are educational financial estimates rather than completed tax returns or exact employer withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Maryland?",
+      "answer": "Under our illustrative 2026 model, a single Baltimore City resident earning $75,000 could retain approximately $56,207.20 annually, or $4,683.93 monthly. This assumes ordinary deductions, one personal exemption, no additional credits and a 3.2% local income tax rate."
+    },
+    {
+      "question": "What is Maryland's highest state income tax rate?",
+      "answer": "Maryland's highest ordinary individual income tax rate is 6.5%. Local income taxes apply separately and can increase the combined marginal state and local tax rate."
+    },
+    {
+      "question": "Does Maryland have county income taxes?",
+      "answer": "Yes. Maryland's 23 counties and Baltimore City impose local income taxes. Rates vary by jurisdiction, and certain counties use progressive tax brackets. Your residential location generally determines which local tax schedule applies."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Maryland Tax-General Section 10-105",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-105.pdf"
+    },
+    {
+      "label": "Comptroller of Maryland",
+      "url": "https://www.marylandcomptroller.gov/"
+    },
+    {
+      "label": "Maryland Department of Labor contribution guidance",
+      "url": "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/contributions/"
+    },
+    {
+      "label": "IRS federal tax adjustments",
+      "url": "https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year"
+    },
+    {
+      "label": "Maryland state and local tax rates",
+      "url": "https://services.marylandcomptroller.gov/taxes/en/maryland-income-tax-rates-and-brackets?id=kb_article_view\\&sysparm_article=KB0010014"
+    },
+    {
+      "label": "Maryland 2026 withholding deduction update",
+      "url": "https://help.nfc.usda.gov/bulletins/2026/1783003892.htm"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import { calculateTexasIncomeTax, texasIncomeTaxYear, validateTexasIncomeTax, type TexasIncomeTaxInput } from '@/lib/texas-income-tax-calculations';
+import { estimateStateIncomeTax, incomeTaxStateName, stateIncomeTaxRules, type StateIncomeTaxCode } from '@/lib/state-income-tax-estimates';
 import { PaycheckDistribution } from './PaycheckDistribution';
 import { ScenarioCalculator, scenarioMoney as money, type ScenarioField, type ScenarioValues } from './ScenarioCalculator';
 
@@ -39,7 +40,7 @@ function parse(values: ScenarioValues): TexasIncomeTaxInput {
     employee: employee(), spouse: joint(values) ? employee('spouse-') : undefined,
     deduction: values.deduction as TexasIncomeTaxInput['deduction'], itemized: values.deduction === 'itemized' ? Number(values.itemized) : 0,
     adjustments: Number(values.adjustments), credits: Number(values.credits),
-    comparisonTax: values.comparison.trim() ? Number(values.comparison) : undefined,
+    comparisonTax: values.comparison?.trim() ? Number(values.comparison) : undefined,
   };
 }
 
@@ -98,6 +99,110 @@ export function TexasIncomeTaxCalculator() {
             percent(row.rate * 100), money(row.taxable), money(row.tax),
           ]),
         },
+      };
+    }} />;
+}
+
+const optionalDollars = (key: string, label: string, help?: string): ScenarioField =>
+  ({ key, label, prefix: '$', value: '', optional: true, advanced: true, help });
+const optionalNumber = (values: ScenarioValues, key: string) =>
+  values[key]?.trim() ? Number(values[key]) : undefined;
+
+type StateSettings = { rates: number[]; notes?: string; manualLocal?: boolean; payroll?: { label: string; rate: number } };
+const stateSettings: Record<StateIncomeTaxCode, StateSettings> = stateIncomeTaxRules;
+
+function stateFields(code: StateIncomeTaxCode) {
+  const settings = stateSettings[code];
+  const hasIncomeTax = code !== 'alaska' && code !== 'florida';
+  return [
+    ...fields.filter(field => field.key !== 'comparison'),
+    ...(hasIncomeTax ? [
+      { key: 'dependents', label: 'Qualifying state dependents', value: '0', max: 100, step: '1', advanced: true },
+      optionalDollars('state-deduction', 'Eligible state deduction override'),
+      optionalDollars('state-addbacks', 'Required state income additions'),
+      optionalDollars('state-adjustments', 'Other eligible state deductions or exemptions'),
+      optionalDollars('state-taxable', 'State taxable income override', 'Enter the amount from your state worksheet to replace the modeled taxable income.'),
+      optionalDollars('state-credits', 'Eligible state nonrefundable credits (total)', 'Replaces any automatic state credits.'),
+      optionalDollars('state-refundable', 'Eligible state refundable credits'),
+    ] : []),
+    ...(settings.manualLocal ? [
+      { key: 'local-rate', label: code === 'iowa' ? 'School district surtax rate' : 'Local income tax rate', unit: '%', value: '0', max: 100, advanced: true },
+      optionalDollars('local-taxable', code === 'iowa' ? 'School district surtax base override' : 'Local taxable income override'),
+      optionalDollars('local-tax', 'Annual local income tax override'),
+    ] : []),
+    ...(settings.payroll || code === 'maryland' ? [optionalDollars('state-payroll', 'Annual employee state payroll contribution override')] : []),
+    ...(code === 'minnesota' ? [{ key: 'state-payroll-rate', label: 'Minnesota employee Paid Leave rate', unit: '%', value: '', optional: true, max: 0.44, advanced: true }] : []),
+    ...(code === 'alaska' ? [optionalDollars('dividend', 'Taxable Alaska Permanent Fund Dividend')] : []),
+    ...(code === 'idaho' ? [optionalDollars('threshold', 'Official Idaho zero-rate threshold for 2026')] : []),
+    ...(code === 'alabama' || code === 'missouri' ? [optionalDollars('federal-state-deduction', 'Eligible federal income tax deduction for the state return')] : []),
+    ...(code === 'alabama' || code === 'georgia' ? [optionalDollars('state-overtime', 'Eligible overtime for the state deduction')] : []),
+    ...(code === 'alabama' ? [{ ...optionalDollars('spouse-state-overtime', 'Spouse eligible overtime for the state deduction'), visibleWhen: joint }] : []),
+    ...(code === 'georgia' ? [optionalDollars('state-tips', 'Eligible tips for the state deduction')] : []),
+    ...(code === 'connecticut' ? [optionalDollars('state-recapture', 'Connecticut tax recapture from state worksheet')] : []),
+  ];
+}
+
+export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode }) {
+  const name = incomeTaxStateName(code);
+  const settings = stateSettings[code];
+  const display = (cents: number | null) => cents === null ? 'Requires 2026 threshold' : usd(cents);
+  return <ScenarioCalculator id={`${code}-income-tax`} title={`Your ${name} Income Tax Estimate`}
+    action="Calculate Tax" fields={stateFields(code)} copyResults shareInputs copySuccessMessage={`${name} income tax results copied.`}
+    validate={values => validateTexasIncomeTax(parse(values), Number(values.dividend ?? 0))}
+    compute={values => {
+      const result = estimateStateIncomeTax(code, parse(values), {
+        dependents: Number(values.dependents ?? 0), deduction: optionalNumber(values, 'state-deduction'),
+        adjustments: Number(values['state-adjustments'] ?? 0), addbacks: Number(values['state-addbacks'] ?? 0),
+        credits: optionalNumber(values, 'state-credits'), refundable: Number(values['state-refundable'] ?? 0),
+        localRate: Number(values['local-rate'] ?? 0), localTaxable: optionalNumber(values, 'local-taxable'),
+        localTax: optionalNumber(values, 'local-tax'), payroll: optionalNumber(values, 'state-payroll'),
+        payrollRate: optionalNumber(values, 'state-payroll-rate'), taxableOverride: optionalNumber(values, 'state-taxable'),
+        threshold: optionalNumber(values, 'threshold'), federalDeduction: optionalNumber(values, 'federal-state-deduction'),
+        employeeOvertime: Number(values['state-overtime'] ?? 0), spouseOvertime: Number(values['spouse-state-overtime'] ?? 0),
+        tips: Number(values['state-tips'] ?? 0), recapture: Number(values['state-recapture'] ?? 0),
+        dividend: Number(values.dividend ?? 0),
+      });
+      const summary = { label: 'Estimated annual cash take-home', amount: display(result.cash), period: 'Per year' };
+      const effective = result.totalTax === null ? 'Unavailable' : percent(result.gross ? result.totalTax / result.gross * 100 : 0);
+      return {
+        summary,
+        summaryVisual: result.cash === null ? undefined : <>
+          <div className="finance-income-tax-summary">
+            <span>{summary.label}</span><strong>{summary.amount}</strong>
+            <span>{display(result.periodicCash)} average per pay period · {effective} effective combined rate</span>
+          </div>
+          {result.gross > 0 && result.cash >= 0 && (result.stateTax ?? 0) + result.localTax >= 0 &&
+            <PaycheckDistribution period="Per year" gross={result.gross} net={result.cash} federal={result.federalTax}
+              stateAndLocal={(result.stateTax ?? 0) + result.localTax}
+              fica={result.socialSecurity + result.medicare + result.additionalMedicare}
+              other={result.statePayroll + result.deductions} />}
+        </>,
+        metrics: [
+          ['Gross annual income included', usd(result.gross)],
+          ['Federal taxable income', money(result.federal.taxableIncome)],
+          ['Federal income tax', usd(result.federalTax)],
+          ['Employee Social Security', usd(result.socialSecurity)],
+          ['Regular Medicare', usd(result.medicare)],
+          ['Additional Medicare tax', usd(result.additionalMedicare)],
+          ...(code === 'alaska' || code === 'florida' ? [] : [
+            ['State deduction used', money(result.deduction)] as [string, string],
+            ['State exemptions', money(result.exemptions)] as [string, string],
+            ['State taxable income before bracket-specific adjustments', money(result.stateTaxable)] as [string, string],
+          ]),
+          [`${name} individual income tax`, display(result.stateTax)],
+          ['Local personal income tax', usd(result.localTax)],
+          [settings.payroll?.label ?? 'Employee state payroll contributions', usd(result.statePayroll)],
+          ['Total taxes and mandatory contributions', display(result.totalTax)],
+          ['Annual income after taxes and mandatory contributions', display(result.afterTax)],
+          ['Employee retirement and benefit deductions', usd(result.deductions)],
+          ['Annual cash take-home after employee deductions', display(result.cash)],
+          ['Average cash take-home per selected pay period', display(result.periodicCash)],
+          ['Effective combined rate', effective],
+        ],
+        notes: [
+          'This 2026 planning estimate uses ordinary W-2 income and shows average pay-period take-home. Employer withholding and tax returns can differ.',
+          ...(settings.notes ? [settings.notes] : []),
+        ],
       };
     }} />;
 }

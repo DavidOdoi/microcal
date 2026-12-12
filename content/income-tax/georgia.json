@@ -1,0 +1,470 @@
+{
+  "description": "Calculate Georgia income tax, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes with our free calculator.",
+  "intro": [
+    "Georgia recently reduced its individual income tax rate and increased its standard deductions, making it particularly important to use an updated calculator when estimating your earnings.",
+    "Our free Georgia income tax calculator helps you understand your annual tax obligations, effective tax rate and estimated income after taxes.",
+    "Whether you are negotiating a salary in Atlanta, considering employment in Savannah or planning your household budget in Augusta, this calculator provides a practical starting point."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Georgia?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-georgia",
+      "blocks": [
+        {
+          "markdown": "Georgia has a flat individual income tax rate of 4.99% for 2026. The rate applies to Georgia taxable income after eligible deductions and adjustments, rather than automatically applying to your entire salary."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Georgia individual income tax",
+              "4.99%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Local personal wage income tax",
+              "Generally none"
+            ],
+            [
+              "Employee unemployment insurance tax",
+              "0%"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Georgia?"
+        },
+        {
+          "markdown": "Georgia's income tax rate is scheduled to decrease further beginning in 2027, subject to statutory revenue conditions.\n\nYour actual tax liability depends on your filing status, taxable income, deductions and eligible credits."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Georgia income tax rates for 2026 and 2027",
+      "id": "georgia-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Georgia previously used a progressive income tax structure before transitioning to a flat-rate system.\n\nRecent legislation has accelerated the state's income tax reductions."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Georgia individual income tax rate"
+            ],
+            [
+              "2023",
+              "Progressive, with a top rate of 5.75%"
+            ],
+            [
+              "2024",
+              "5.39%"
+            ],
+            [
+              "2025",
+              "5.19%"
+            ],
+            [
+              "2026",
+              "4.99%"
+            ],
+            [
+              "2027",
+              "4.865%, scheduled and conditional"
+            ]
+          ],
+          "caption": "Georgia income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "House Bill 463 introduced further annual reductions of 0.125 percentage points beginning in 2027, subject to statutory requirements, until the rate reaches 3.99%.\n\nFor 2026, calculating ordinary Georgia income tax is relatively straightforward:\n\nGeorgia income tax before credits = Georgia taxable income × 4.99%.\n\nFor example, a taxpayer with $60,000 in Georgia taxable income would owe approximately $2,994 before applicable credits.\n\nSee the [Georgia Department of Revenue's important tax updates](https://dor.georgia.gov/taxes/important-tax-updates)."
+        }
+      ]
+    },
+    {
+      "heading": "Georgia standard deductions",
+      "id": "georgia-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Georgia provides its own standard deduction, separate from the federal standard deduction.\n\nHouse Bill 463 increased these amounts beginning in 2026."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2025",
+              "2026"
+            ],
+            [
+              "Single",
+              "$12,000",
+              "$15,000"
+            ],
+            [
+              "Married filing jointly",
+              "$24,000",
+              "$30,000"
+            ],
+            [
+              "Married filing separately",
+              "$12,000",
+              "$15,000"
+            ],
+            [
+              "Head of household",
+              "$12,000",
+              "$15,000"
+            ]
+          ],
+          "caption": "Georgia standard deductions"
+        },
+        {
+          "markdown": "The scheduled 2027 increases depend on statutory revenue conditions.\n\nThe state standard deduction reduces Georgia taxable income. It does not reduce the amount of cash you receive from your employer.\n\nFor example, a single employee earning $75,000 in 2026 would generally have $60,000 in Georgia taxable income before other adjustments and deductions."
+        }
+      ]
+    },
+    {
+      "heading": "Georgia dependent deductions",
+      "id": "georgia-dependent-deductions",
+      "blocks": [
+        {
+          "markdown": "Georgia increased its deduction for qualifying dependents from $4,000 to $5,000 beginning in 2026.\n\nConsider a single taxpayer with $60,000 in Georgia taxable income before dependent deductions."
+        },
+        {
+          "rows": [
+            [
+              "Qualifying dependents",
+              "Total dependent deduction",
+              "Adjusted taxable income",
+              "State tax before credits"
+            ],
+            [
+              "None",
+              "$0",
+              "$60,000",
+              "$2,994"
+            ],
+            [
+              "One",
+              "$5,000",
+              "$55,000",
+              "$2,744.50"
+            ],
+            [
+              "Two",
+              "$10,000",
+              "$50,000",
+              "$2,495"
+            ],
+            [
+              "Three",
+              "$15,000",
+              "$45,000",
+              "$2,245.50"
+            ]
+          ],
+          "caption": "Georgia dependent deductions"
+        },
+        {
+          "markdown": "At the 2026 state income tax rate, each fully usable $5,000 dependent deduction can reduce Georgia income tax by $249.50.\n\nEligibility must be established under Georgia's applicable tax rules.\n\nThe state dependent deduction is separate from federal child-related tax credits."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for Georgia residents",
+      "id": "federal-income-tax-brackets-for-georgia-residents",
+      "blocks": [
+        {
+          "markdown": "Georgia residents remain subject to the federal progressive income tax system.\n\nFor 2026, the applicable federal brackets include:"
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "Up to $12,400",
+              "Up to $24,800"
+            ],
+            [
+              "12%",
+              "$12,400–$50,400",
+              "$24,800–$100,800"
+            ],
+            [
+              "22%",
+              "$50,400–$105,700",
+              "$100,800–$211,400"
+            ],
+            [
+              "24%",
+              "$105,700–$201,775",
+              "$211,400–$403,550"
+            ],
+            [
+              "32%",
+              "$201,775–$256,225",
+              "$403,550–$512,450"
+            ],
+            [
+              "35%",
+              "$256,225–$640,600",
+              "$512,450–$768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Georgia residents"
+        },
+        {
+          "markdown": "Only the portion of taxable income within each bracket is subject to that bracket's rate.\n\nOur calculator uses the relevant federal schedule independently from Georgia's flat-rate calculation.\n\nSee [IRS Publication 505](https://www.irs.gov/publications/p505) for federal estimated tax guidance."
+        }
+      ]
+    },
+    {
+      "heading": "Georgia income tax on overtime and tips",
+      "id": "georgia-income-tax-on-overtime-and-tips",
+      "blocks": [
+        {
+          "markdown": "Georgia introduced temporary state tax relief for qualifying overtime compensation and cash tips.\n\nEligible taxpayers may exclude up to $1,750 in each category from Georgia taxable net income, subject to applicable requirements.\n\nFor example, an employee with a fully eligible $1,750 overtime deduction could reduce Georgia income tax by approximately:\n\n$1,750 × 4.99% = $87.33.\n\nIf the employee also qualifies for the full $1,750 cash tips deduction, the combined $3,500 deduction could reduce modeled state tax by $174.65.\n\nThese deductions are separate from federal overtime and tips deductions.\n\nGeorgia does not automatically adopt the federal deduction amounts or eligibility limits.\n\nThe calculator requires users to enter qualifying amounts and applies the verified state limits."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Georgia",
+      "id": "social-security-and-medicare-taxes-in-georgia",
+      "blocks": [
+        {
+          "markdown": "Georgia employees generally contribute toward federal Social Security and Medicare.\n\nSocial Security applies at 6.2% to covered wages up to the annual wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling"
+            ],
+            [
+              "2026",
+              "$184,500"
+            ],
+            [
+              "2027",
+              "$192,300"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Georgia"
+        },
+        {
+          "markdown": "Regular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to qualifying earnings above these thresholds:"
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Threshold"
+            ],
+            [
+              "Single",
+              "$200,000"
+            ],
+            [
+              "Married filing jointly",
+              "$250,000"
+            ],
+            [
+              "Married filing separately",
+              "$125,000"
+            ],
+            [
+              "Head of household",
+              "$200,000"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Georgia"
+        },
+        {
+          "markdown": "Employers generally begin withholding Additional Medicare tax when wages paid to an individual employee exceed $200,000.\n\nFinal annual tax liability can differ from the amount withheld.\n\nSee the [IRS payroll tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "Does Georgia deduct unemployment insurance from employee wages?",
+      "id": "does-georgia-deduct-unemployment-insurance-from-employee-wages",
+      "blocks": [
+        {
+          "markdown": "Georgia's unemployment insurance program is funded by employers.\n\nEmployees are not responsible for paying Georgia unemployment insurance tax through payroll deductions.\n\nOur calculator therefore does not subtract state unemployment insurance contributions from employee earnings.\n\nSee the [Georgia Department of Labor unemployment tax guidance](https://dol.georgia.gov/learn-about-unemployment-taxes-and-benefits)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Georgia income taxes",
+      "id": "how-retirement-contributions-affect-georgia-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may also reduce Georgia taxable income.\n\nHowever, traditional 401(k) contributions generally remain subject to Social Security and Medicare taxes.\n\nConsider a single employee earning $75,000 who contributes $5,000 to a qualifying traditional 401(k) during 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross salary",
+              "$75,000"
+            ],
+            [
+              "Retirement contribution",
+              "$5,000"
+            ],
+            [
+              "Adjusted taxable wages",
+              "$70,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Georgia taxable income",
+              "$55,000"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Georgia income tax",
+              "$2,744.50"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$59,948"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$54,948"
+            ]
+          ],
+          "caption": "How retirement contributions affect Georgia income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal and state income taxes by $1,349.50.\n\nHowever, the $5,000 contribution is transferred into retirement savings rather than remaining available for ordinary spending.\n\nOur calculator displays income after taxes and cash take-home income separately."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Georgia residents should consider",
+      "id": "other-taxes-georgia-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Georgia residents may encounter sales taxes, property taxes and other financial obligations.\n\nSales taxes depend on taxable purchases and applicable local rates.\n\nProperty taxes depend on property assessments, local tax rates and available exemptions.\n\nHomeowners can use our Georgia mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income because they depend on individual spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Georgia taxes for self-employed workers",
+      "id": "georgia-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Freelancers, independent contractors and other self-employed Georgia residents may owe federal income tax, Georgia income tax and federal self-employment tax.\n\nSelf-employment tax follows different rules from ordinary employee payroll taxation.\n\nBusiness expenses and qualifying deductions can affect taxable earnings.\n\nOur default calculator is designed for ordinary W-2 employment income. Self-employed workers should use a dedicated self-employment tax calculator."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Georgia income tax calculator uses separate federal, Georgia and employee payroll tax calculations.\n\nGeorgia taxable income is determined using federal adjusted gross income, applicable Georgia adjustments, state deductions and eligible dependent deductions.\n\nThe 2026 state tax calculation uses the confirmed 4.99% rate.\n\nThe scheduled 2027 configuration is activated only after applicable revenue conditions and official implementation guidance are confirmed.\n\nFederal payroll contributions are calculated independently using the relevant covered wage definitions.\n\nThe default model excludes complex investment income, nonresident income allocation, alternative minimum tax and specialized tax credits.\n\nResults are educational financial estimates rather than completed tax returns or exact employer withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Georgia?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $58,598.50 annually, or $4,883.21 monthly, after estimated federal income tax, Georgia income tax, Social Security and Medicare. This assumes ordinary standard deductions and no dependents or additional credits."
+    },
+    {
+      "question": "What is Georgia's income tax rate in 2026?",
+      "answer": "Georgia applies a flat individual income tax rate of 4.99% for 2026. The rate applies to taxable income after eligible state deductions and adjustments."
+    },
+    {
+      "question": "Is Georgia reducing its income tax rate in 2027?",
+      "answer": "Georgia law schedules a reduction to 4.865% for 2027, together with higher standard deductions. These adjustments are subject to statutory revenue conditions, so taxpayers should check the final applicable tax-year guidance."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Georgia Department of Revenue's important tax updates",
+      "url": "https://dor.georgia.gov/taxes/important-tax-updates"
+    },
+    {
+      "label": "IRS Publication 505",
+      "url": "https://www.irs.gov/publications/p505"
+    },
+    {
+      "label": "IRS payroll tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "Georgia Department of Labor unemployment tax guidance",
+      "url": "https://dol.georgia.gov/learn-about-unemployment-taxes-and-benefits"
+    },
+    {
+      "label": "House Bill 463 — signed legislation",
+      "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download"
+    },
+    {
+      "label": "Georgia income tax legislation announcement",
+      "url": "https://gov.georgia.gov/press-releases/2026-05-11/gov-kemp-signs-legislation-lowering-taxes-and-supporting-economic-growth"
+    },
+    {
+      "label": "Federal 2026 tax configuration",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Federal 2027 tax configuration",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ]
+}

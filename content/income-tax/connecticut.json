@@ -1,0 +1,366 @@
+{
+  "description": "Calculate Connecticut income tax, federal taxes, Social Security, Medicare and Paid Leave contributions. Estimate your annual salary after taxes.",
+  "intro": [
+    "A $75,000 salary in Connecticut can leave you with considerably less than $6,250 to spend each month. Federal income tax, Connecticut income tax, Social Security, Medicare and state Paid Leave contributions all affect your disposable income.",
+    "Our free Connecticut income tax calculator estimates these obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are evaluating a job offer in Stamford, relocating to Hartford or planning your household budget in New Haven, this calculator helps you understand how much of your earnings remains available after taxes."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Connecticut?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-connecticut",
+      "blocks": [
+        {
+          "markdown": "Connecticut has seven progressive individual income tax brackets ranging from 2% to 6.99%. The state also provides income-dependent personal exemptions and tax credits that can reduce the amount owed by eligible taxpayers.\n\nEmployees covered by Connecticut's Paid Leave program generally contribute 0.5% of eligible wages up to the applicable annual wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Connecticut individual income tax",
+              "2%–6.99%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Connecticut Paid Leave",
+              "0.5%"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Connecticut?"
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Connecticut income tax brackets for 2026",
+      "id": "connecticut-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "Connecticut uses a progressive income tax structure. Different portions of taxable income are subject to different marginal rates."
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "Single or married separately",
+              "Married filing jointly"
+            ],
+            [
+              "2%",
+              "Up to $10,000",
+              "Up to $20,000"
+            ],
+            [
+              "4.5%",
+              "$10,000–$50,000",
+              "$20,000–$100,000"
+            ],
+            [
+              "5.5%",
+              "$50,000–$100,000",
+              "$100,000–$200,000"
+            ],
+            [
+              "6%",
+              "$100,000–$200,000",
+              "$200,000–$400,000"
+            ],
+            [
+              "6.5%",
+              "$200,000–$250,000",
+              "$400,000–$500,000"
+            ],
+            [
+              "6.9%",
+              "$250,000–$500,000",
+              "$500,000–$1,000,000"
+            ],
+            [
+              "6.99%",
+              "Above $500,000",
+              "Above $1,000,000"
+            ]
+          ],
+          "caption": "Connecticut income tax brackets for 2026"
+        },
+        {
+          "markdown": "Connecticut publishes a separate bracket schedule for head-of-household taxpayers.\n\nThe initial bracket calculation is only one component of the state's income tax system. Income-dependent adjustments may increase or decrease the final tax liability.\n\nSee the [Connecticut Department of Revenue Services tax calculation schedule](https://portal.ct.gov/-/media/drs/forms/2026/income/ct-1040-tcs_1226.pdf)."
+        }
+      ]
+    },
+    {
+      "heading": "Connecticut personal exemptions",
+      "id": "connecticut-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "Connecticut does not use the federal standard deduction when calculating state taxable income.\n\nInstead, qualifying taxpayers receive a state personal exemption based on filing status and Connecticut adjusted gross income."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Maximum personal exemption"
+            ],
+            [
+              "Single",
+              "$15,000"
+            ],
+            [
+              "Married filing jointly",
+              "$24,000"
+            ],
+            [
+              "Married filing separately",
+              "$12,000"
+            ],
+            [
+              "Head of household",
+              "$19,000"
+            ]
+          ],
+          "caption": "Connecticut personal exemptions"
+        },
+        {
+          "markdown": "These exemptions decrease as Connecticut adjusted gross income increases.\n\nFor example, a single taxpayer with $30,000 in Connecticut adjusted gross income may qualify for the full $15,000 personal exemption.\n\nAt $40,000 of adjusted gross income, the exemption decreases to $5,000.\n\nHigher-income taxpayers may not qualify for any personal exemption.\n\nThis means two employees with different salaries may face substantially different effective state income tax rates even when they fall within similar marginal brackets."
+        }
+      ]
+    },
+    {
+      "heading": "Connecticut personal tax credits",
+      "id": "connecticut-personal-tax-credits",
+      "blocks": [
+        {
+          "markdown": "Connecticut provides an income-dependent personal tax credit.\n\nUnlike a personal exemption, which reduces taxable income, this credit reduces the calculated state income tax.\n\nFor example, a single taxpayer earning $50,000 in Connecticut adjusted gross income qualifies for a 10% personal tax credit under the 2026 schedule.\n\nIf the initial state income tax is $2,000 and no additional adjustments apply, the credit reduces the tax by $200.\n\nEstimated Connecticut income tax would therefore be $1,800.\n\nThe percentage decreases or disappears at higher income levels.\n\nThe calculator automatically determines the applicable percentage from the official tax-year schedule."
+        }
+      ]
+    },
+    {
+      "heading": "Connecticut Paid Leave contributions",
+      "id": "connecticut-paid-leave-contributions",
+      "blocks": [
+        {
+          "markdown": "Connecticut's Paid Leave program provides benefits to eligible workers taking qualifying family or medical leave.\n\nCovered employees contribute toward the program through payroll deductions."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Contribution rate",
+              "Taxable wage ceiling",
+              "Maximum contribution"
+            ],
+            [
+              "2026",
+              "0.5%",
+              "$184,500",
+              "$922.50"
+            ],
+            [
+              "2027",
+              "0.5%",
+              "$192,300",
+              "$961.50"
+            ]
+          ],
+          "caption": "Connecticut Paid Leave contributions"
+        },
+        {
+          "markdown": "For example, an employee earning $100,000 in covered wages contributes approximately $500 annually.\n\nAn employee earning $250,000 during 2026 would reach the standard contribution ceiling of $922.50 under a single-employer arrangement.\n\nEmployees working for multiple employers may experience excess contributions and can investigate the applicable refund process.\n\nSee the [Connecticut Paid Leave Authority contribution guidance](https://www.ctpaidleave.org/how-ct-paid-leave-works/contributions)."
+        }
+      ]
+    },
+    {
+      "heading": "Connecticut tax phaseouts and recapture",
+      "id": "connecticut-tax-phaseouts-and-recapture",
+      "blocks": [
+        {
+          "markdown": "Connecticut's income tax calculation includes adjustments that affect taxpayers at certain income levels.\n\nThe reduced-rate phaseout adjustment gradually removes the benefit of the lowest marginal tax bracket for qualifying higher-income taxpayers.\n\nA separate tax recapture adjustment applies across designated higher-income bands.\n\nFor example, a single taxpayer earning $75,000 in Connecticut adjusted gross income has an applicable reduced-rate phaseout adjustment of $100 during 2026.\n\nA single taxpayer earning $150,000 has a $250 reduced-rate phaseout adjustment and a $225 recapture adjustment.\n\nIgnoring these adjustments would underestimate the individual's state income tax.\n\nOur calculator includes these components separately within its detailed tax calculation breakdown."
+        }
+      ]
+    },
+    {
+      "heading": "Federal standard deductions for Connecticut residents",
+      "id": "federal-standard-deductions-for-connecticut-residents",
+      "blocks": [
+        {
+          "markdown": "Although Connecticut uses its own personal exemption system, residents can claim the applicable federal standard deduction when calculating federal taxable income."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Federal standard deductions for Connecticut residents"
+        },
+        {
+          "markdown": "Additional federal deduction rules may apply depending on age, disability, dependency status and other circumstances.\n\nSee the [IRS inflation-adjusted tax items](https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year)."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Connecticut",
+      "id": "social-security-and-medicare-taxes-in-connecticut",
+      "blocks": [
+        {
+          "markdown": "Connecticut employees generally contribute toward federal Social Security and Medicare.\n\nSocial Security applies at 6.2% to covered wages up to the applicable annual wage ceiling.\n\nRegular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nHigher-income taxpayers may also owe Additional Medicare tax of 0.9%."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Additional Medicare threshold"
+            ],
+            [
+              "Single",
+              "$200,000"
+            ],
+            [
+              "Married filing jointly",
+              "$250,000"
+            ],
+            [
+              "Married filing separately",
+              "$125,000"
+            ],
+            [
+              "Head of household",
+              "$200,000"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Connecticut"
+        },
+        {
+          "markdown": "Employers may withhold Additional Medicare tax using different thresholds from those applicable to final annual tax liability.\n\nSee the [IRS Social Security and Medicare tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Connecticut income taxes",
+      "id": "how-retirement-contributions-affect-connecticut-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and can reduce Connecticut adjusted gross income.\n\nHowever, ordinary traditional 401(k) contributions generally remain subject to Social Security and Medicare taxes.\n\nRoth 401(k) contributions generally do not reduce current federal taxable wages.\n\nReducing Connecticut adjusted gross income can also affect eligibility for personal exemptions and credits.\n\nThe tax benefit of a retirement contribution may therefore involve more than simply multiplying the contribution by the taxpayer's marginal state tax rate.\n\nOur calculator distinguishes between income after taxes and cash take-home income after employee retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Connecticut residents should consider",
+      "id": "other-taxes-connecticut-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Income tax is only one component of Connecticut's overall cost of living.\n\nResidents may also pay sales taxes, property taxes and other charges.\n\nConnecticut property taxes vary by municipality and can affect the financial cost of homeownership.\n\nUse our Connecticut mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nSome taxpayers may qualify for Connecticut's property tax credit, subject to applicable eligibility and income restrictions.\n\nThe default income tax estimate excludes this credit unless an eligible amount is entered.\n\nOur calculator does not automatically subtract sales or property taxes from salary because these expenses depend on individual spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Connecticut taxes for self-employed workers",
+      "id": "connecticut-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Independent contractors and freelancers generally pay applicable Connecticut and federal income taxes on taxable business earnings.\n\nThey may also owe federal self-employment tax.\n\nConnecticut Paid Leave participation rules for self-employed individuals differ from ordinary employee contribution arrangements.\n\nOur calculator primarily supports W-2 employment income. Self-employed users should use a dedicated self-employment tax calculator and review applicable estimated payment requirements."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Connecticut income tax calculator uses a centralized federal tax engine and a separate Connecticut tax configuration.\n\nThe state calculation follows five stages:\n\n1. Determine the applicable personal exemption.\n2. Calculate the initial progressive state tax.\n3. Apply the reduced-rate phaseout adjustment.\n4. Apply applicable tax recapture.\n5. Subtract the income-dependent personal tax credit.\n\nFederal payroll taxes and Connecticut Paid Leave contributions are calculated independently.\n\nThe default model assumes full-year Connecticut residency and ordinary W-2 employment.\n\nComplex investment income, nonresident income allocation, alternative minimum tax and specialized tax credits are excluded unless explicitly supported.\n\nThe results are educational financial estimates rather than completed tax returns."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Connecticut?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $57,742.50 annually, or $4,811.88 monthly, after estimated federal income tax, Connecticut income tax, Social Security, Medicare and Paid Leave contributions."
+    },
+    {
+      "question": "Does Connecticut have a standard deduction?",
+      "answer": "Connecticut uses income-dependent personal exemptions rather than an ordinary state standard deduction equivalent to the federal deduction. The available exemption depends on filing status and Connecticut adjusted gross income."
+    },
+    {
+      "question": "Is Connecticut Paid Leave deducted from your salary?",
+      "answer": "Yes, covered employees generally contribute 0.5% of eligible wages up to the applicable Social Security wage ceiling. The contribution rate remains 0.5% for both 2026 and 2027."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Connecticut Department of Revenue Services tax calculation schedule",
+      "url": "https://portal.ct.gov/-/media/drs/forms/2026/income/ct-1040-tcs_1226.pdf"
+    },
+    {
+      "label": "Connecticut Paid Leave Authority contribution guidance",
+      "url": "https://www.ctpaidleave.org/how-ct-paid-leave-works/contributions"
+    },
+    {
+      "label": "IRS inflation-adjusted tax items",
+      "url": "https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year"
+    },
+    {
+      "label": "IRS Social Security and Medicare tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "Connecticut resident tax information",
+      "url": "https://portal.ct.gov/drs/individuals/resident-income-tax/tax-information"
+    },
+    {
+      "label": "Paid Leave wage definitions",
+      "url": "https://www.ctpaidleave.org/remit-contributions"
+    },
+    {
+      "label": "Social Security annual wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "Federal 2027 tax configuration",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    }
+  ]
+}

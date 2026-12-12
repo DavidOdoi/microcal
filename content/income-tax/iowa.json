@@ -1,0 +1,469 @@
+{
+  "description": "Calculate Iowa income tax, federal taxes, Social Security, Medicare and applicable school district surtaxes. Estimate your salary after taxes for free.",
+  "intro": [
+    "Iowa's transition to a flat income tax system has simplified the way residents calculate their ordinary state tax obligations. However, federal deductions, personal exemption credits and school district surtaxes still affect the final amount.",
+    "Our free Iowa income tax calculator helps you estimate your annual tax obligations and understand how much of your salary remains available for spending and saving.",
+    "Whether you are negotiating a job offer in Des Moines, working in Cedar Rapids or relocating to Iowa City, this calculator provides a practical starting point for financial planning."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Iowa?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-iowa",
+      "blocks": [
+        {
+          "markdown": "Iowa applies a flat individual income tax rate of 3.8% to taxable income. Eligible deductions and tax credits can reduce the amount you owe."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Iowa individual income tax",
+              "3.8%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "School district income surtax",
+              "Up to 20% of applicable state tax liability"
+            ],
+            [
+              "County emergency medical services surtax",
+              "Where applicable"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Iowa?"
+        },
+        {
+          "markdown": "Unlike ordinary income taxes, Iowa's school district surtax is calculated as a percentage of the applicable state income tax liability rather than gross salary."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Iowa income tax rates for 2026 and 2027",
+      "id": "iowa-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Iowa previously used progressive income tax brackets before transitioning to a flat income tax structure."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Iowa individual income tax"
+            ],
+            [
+              "2023",
+              "Progressive, top rate of 6%"
+            ],
+            [
+              "2024",
+              "Progressive, top rate of 5.7%"
+            ],
+            [
+              "2025",
+              "Flat rate of 3.8%"
+            ],
+            [
+              "2026",
+              "Flat rate of 3.8%"
+            ],
+            [
+              "2027",
+              "3.8% under current law"
+            ]
+          ],
+          "caption": "Iowa income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "The flat-rate calculation is relatively straightforward for ordinary employment income.\n\nIowa income tax before credits = Iowa taxable income × 3.8%.\n\nFor example:"
+        },
+        {
+          "rows": [
+            [
+              "Iowa taxable income",
+              "State income tax before credits"
+            ],
+            [
+              "$20,000",
+              "$760"
+            ],
+            [
+              "$40,000",
+              "$1,520"
+            ],
+            [
+              "$60,000",
+              "$2,280"
+            ],
+            [
+              "$80,000",
+              "$3,040"
+            ],
+            [
+              "$100,000",
+              "$3,800"
+            ]
+          ],
+          "caption": "Iowa income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "See the [Iowa Department of Revenue's 2026 income tax announcement](https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates)."
+        }
+      ]
+    },
+    {
+      "heading": "Iowa standard deductions",
+      "id": "iowa-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Iowa generally begins its income tax calculation with federal taxable income.\n\nConsequently, the applicable federal standard deduction can also reduce the amount subject to Iowa income tax."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "Iowa standard deductions"
+        },
+        {
+          "markdown": "Iowa requires certain additions and allows certain subtractions when determining state taxable income.\n\nTherefore, federal taxable income and Iowa taxable income are not necessarily identical.\n\nThe federal standard deduction must not be subtracted twice when calculating Iowa income tax.\n\nSee the [IRS annual inflation-adjusted tax items](https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year)."
+        }
+      ]
+    },
+    {
+      "heading": "Iowa personal exemption credits",
+      "id": "iowa-personal-exemption-credits",
+      "blocks": [
+        {
+          "markdown": "Iowa provides personal exemption credits that reduce calculated state income tax."
+        },
+        {
+          "rows": [
+            [
+              "Credit category",
+              "Amount"
+            ],
+            [
+              "Single taxpayer",
+              "$40"
+            ],
+            [
+              "Married filing jointly",
+              "$80"
+            ],
+            [
+              "Married filing separately",
+              "$40"
+            ],
+            [
+              "Head of household",
+              "$80"
+            ],
+            [
+              "Each qualifying dependent",
+              "$40"
+            ],
+            [
+              "Additional qualifying age-65 credit",
+              "$20"
+            ],
+            [
+              "Additional qualifying blindness credit",
+              "$20"
+            ]
+          ],
+          "caption": "Iowa personal exemption credits"
+        },
+        {
+          "markdown": "For example, a married couple filing jointly with two qualifying dependents could receive $160 in ordinary Iowa personal exemption credits.\n\nUnlike a deduction, which reduces taxable income, a tax credit directly reduces the amount owed.\n\nThese ordinary exemption credits are nonrefundable.\n\nSee [Iowa Code Chapter 422](https://www.legis.iowa.gov/docs/code/2026/422.html) and the [Iowa Department of Revenue exemption credit instructions](https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/exemption-credits)."
+        }
+      ]
+    },
+    {
+      "heading": "Iowa school district income surtax",
+      "id": "iowa-school-district-income-surtax",
+      "blocks": [
+        {
+          "markdown": "Certain Iowa school districts impose an income surtax to support local education funding.\n\nThe applicable district is generally determined by where you reside on the last day of the tax year.\n\nThis is not necessarily the school district your children attend. Individuals without children may also be subject to the surtax.\n\nThe surtax is calculated using the applicable Iowa state income tax balance, not gross salary.\n\nConsider the employee earning $75,000 in our earlier example, with an applicable state tax balance of $2,198.20."
+        },
+        {
+          "rows": [
+            [
+              "Illustrative school district rate",
+              "Annual surtax",
+              "Income after all modeled taxes"
+            ],
+            [
+              "0%",
+              "$0",
+              "$59,394.30"
+            ],
+            [
+              "5%",
+              "$109.91",
+              "$59,284.39"
+            ],
+            [
+              "10%",
+              "$219.82",
+              "$59,174.48"
+            ],
+            [
+              "15%",
+              "$329.73",
+              "$59,064.57"
+            ],
+            [
+              "20%",
+              "$439.64",
+              "$58,954.66"
+            ]
+          ],
+          "caption": "Iowa school district income surtax"
+        },
+        {
+          "markdown": "These are illustrative rates rather than rates assigned to specific school districts.\n\nSome Iowa counties also impose an emergency medical services income surtax. This may already be included in the applicable official district surtax table.\n\nUse the [Iowa Tax Mapper](https://tax-mapper.iowa.gov/) to identify your district and consult the applicable [Iowa surtax instructions](https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/school-district-surtaxemergency)."
+        }
+      ]
+    },
+    {
+      "heading": "Iowa low-income tax exemptions",
+      "id": "iowa-low-income-tax-exemptions",
+      "blocks": [
+        {
+          "markdown": "Certain lower-income taxpayers may qualify for an exemption from Iowa income tax or an alternative calculation that reduces their state tax liability.\n\nEligibility depends on filing status, income, age, dependency status and other applicable requirements.\n\nThe income measure used to determine eligibility can differ from ordinary Iowa taxable income. Certain deductions must be added back before determining whether a taxpayer qualifies.\n\nConsequently, simply applying 3.8% to taxable income may overestimate the liability of some lower-income taxpayers.\n\nOur calculator evaluates supported low-income scenarios using the applicable official worksheets rather than relying exclusively on the flat tax formula."
+        }
+      ]
+    },
+    {
+      "heading": "Iowa tax deductions for overtime and tips",
+      "id": "iowa-tax-deductions-for-overtime-and-tips",
+      "blocks": [
+        {
+          "markdown": "Iowa generally conforms to federal taxable income rules, including certain recent federal deductions for eligible overtime compensation, qualified tips, qualifying car loan interest and eligible senior taxpayers.\n\nThese deductions may reduce Iowa taxable income when the relevant eligibility requirements are satisfied.\n\nFor example, a fully eligible $2,000 deduction that reduces both federal and Iowa taxable income could reduce Iowa income tax by $76 at the 3.8% state rate.\n\nHowever, special Iowa rules may apply when determining eligibility for low-income exemptions and alternative tax calculations.\n\nSee the [Iowa Department of Revenue federal tax conformity guidance](https://revenue.iowa.gov/taxes/tax-guidance/withholding-tax/impact-one-big-beautiful-bill-act-employee-withholding)."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Iowa",
+      "id": "social-security-and-medicare-taxes-in-iowa",
+      "blocks": [
+        {
+          "markdown": "Iowa employees generally pay federal payroll taxes.\n\nSocial Security applies at 6.2% to covered wages up to the annual wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling"
+            ],
+            [
+              "2026",
+              "$184,500"
+            ],
+            [
+              "2027",
+              "$192,300"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Iowa"
+        },
+        {
+          "markdown": "Regular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to qualifying income exceeding the applicable filing-status threshold.\n\nThese thresholds are $200,000 for single filers and heads of household, $250,000 for married couples filing jointly and $125,000 for married taxpayers filing separately.\n\nSee the [IRS Social Security and Medicare tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Iowa income taxes",
+      "id": "how-retirement-contributions-affect-iowa-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may consequently reduce Iowa taxable income.\n\nHowever, ordinary traditional 401(k) contributions remain subject to Social Security and Medicare taxes.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k) during 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross salary",
+              "$75,000"
+            ],
+            [
+              "Retirement contribution",
+              "$5,000"
+            ],
+            [
+              "Adjusted taxable wages",
+              "$70,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Iowa income tax after personal credit",
+              "$2,008.20"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$60,684.30"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$55,684.30"
+            ]
+          ],
+          "caption": "How retirement contributions affect Iowa income taxes"
+        },
+        {
+          "markdown": "The contribution reduces estimated federal and Iowa income taxes by $1,290 before any applicable local surtax savings.\n\nOur calculator distinguishes income after taxes from cash available after employee retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Iowa residents should consider",
+      "id": "other-taxes-iowa-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Iowa residents may encounter sales taxes, property taxes and other financial obligations.\n\nSales taxes depend on qualifying purchases and applicable local rates.\n\nProperty taxes depend on property assessments, exemptions and local tax requirements.\n\nHomeowners can use our Iowa mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income because they depend on individual spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Iowa income tax for self-employed workers",
+      "id": "iowa-income-tax-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Freelancers, independent contractors and self-employed Iowa residents may owe federal income tax, Iowa income tax and federal self-employment tax.\n\nSelf-employment tax follows different rules from ordinary employee payroll taxation.\n\nBusiness expenses, qualifying deductions and estimated tax payments may affect the final liability.\n\nOur default calculator supports ordinary W-2 employment. Self-employed workers should use a dedicated self-employment tax calculator."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Iowa income tax calculator uses separate federal, Iowa, local surtax and employee payroll tax calculations.\n\nIowa taxable income starts with federal taxable income and incorporates applicable state additions and subtractions.\n\nRegular state income tax is calculated using the 3.8% rate, with applicable personal exemption credits and supported low-income adjustments.\n\nSchool district and emergency medical services surtaxes are calculated using the applicable state tax balance.\n\nThe default model assumes ordinary W-2 employment and full-year Iowa residency.\n\nComplex investment income, nonresident income allocation, alternative minimum tax and specialized tax credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Iowa?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $59,394.30 annually, or $4,949.53 monthly, after estimated federal income tax, Iowa income tax, Social Security and Medicare. This excludes local surtaxes and additional employee deductions."
+    },
+    {
+      "question": "What is Iowa's income tax rate in 2026?",
+      "answer": "Iowa applies a flat individual income tax rate of 3.8% in 2026. Eligible deductions, personal exemption credits and low-income tax provisions can reduce the effective amount paid."
+    },
+    {
+      "question": "Does Iowa have local income taxes?",
+      "answer": "Certain Iowa school districts impose an income surtax, and some counties impose an emergency medical services surtax. These taxes are calculated using the applicable state income tax balance rather than gross employment income."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Iowa Department of Revenue's 2026 income tax announcement",
+      "url": "https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates"
+    },
+    {
+      "label": "IRS annual inflation-adjusted tax items",
+      "url": "https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year"
+    },
+    {
+      "label": "Iowa Code Chapter 422",
+      "url": "https://www.legis.iowa.gov/docs/code/2026/422.html"
+    },
+    {
+      "label": "Iowa Department of Revenue exemption credit instructions",
+      "url": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/exemption-credits"
+    },
+    {
+      "label": "Iowa Tax Mapper",
+      "url": "https://tax-mapper.iowa.gov/"
+    },
+    {
+      "label": "Iowa surtax instructions",
+      "url": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/school-district-surtaxemergency"
+    },
+    {
+      "label": "Iowa Department of Revenue federal tax conformity guidance",
+      "url": "https://revenue.iowa.gov/taxes/tax-guidance/withholding-tax/impact-one-big-beautiful-bill-act-employee-withholding"
+    },
+    {
+      "label": "IRS Social Security and Medicare tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "Iowa low-income exemptions",
+      "url": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/iowa-taxable-income"
+    },
+    {
+      "label": "Iowa alternate tax",
+      "url": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/iowa-tax"
+    },
+    {
+      "label": "2027 federal adjustments",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ]
+}

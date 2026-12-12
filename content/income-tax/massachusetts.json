@@ -1,0 +1,449 @@
+{
+  "description": "Calculate Massachusetts income tax, federal taxes, Social Security, Medicare and paid leave contributions. Estimate your salary after taxes.",
+  "intro": [
+    "Although Massachusetts uses a relatively straightforward 5% income tax rate for ordinary employment income, personal exemptions, eligible deductions and payroll contributions affect your final take-home income.",
+    "Our free Massachusetts income tax calculator helps you estimate these obligations and understand how much of your salary remains available for everyday expenses.",
+    "Whether you are negotiating a job offer in Boston, working in Cambridge or considering relocation to Worcester, this calculator provides a practical starting point for managing your finances."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Massachusetts?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-massachusetts",
+      "blocks": [
+        {
+          "markdown": "Massachusetts generally applies a 5% individual income tax rate to ordinary employment income. An additional 4% surtax applies to taxable income exceeding the annual high-income threshold."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Massachusetts ordinary income tax",
+              "5%"
+            ],
+            [
+              "High-income surtax",
+              "Additional 4%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Employee Paid Family and Medical Leave",
+              "Up to 0.46%"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Massachusetts?"
+        },
+        {
+          "markdown": "Massachusetts also provides personal exemptions and eligible deductions that can reduce your effective state income tax rate."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Massachusetts income tax rates for 2026",
+      "id": "massachusetts-income-tax-rates-for-2026",
+      "blocks": [
+        {
+          "markdown": "Massachusetts applies a flat 5% rate to most ordinary employment income."
+        },
+        {
+          "rows": [
+            [
+              "Massachusetts taxable income",
+              "Ordinary state income tax"
+            ],
+            [
+              "$20,000",
+              "$1,000"
+            ],
+            [
+              "$40,000",
+              "$2,000"
+            ],
+            [
+              "$60,000",
+              "$3,000"
+            ],
+            [
+              "$80,000",
+              "$4,000"
+            ],
+            [
+              "$100,000",
+              "$5,000"
+            ]
+          ],
+          "caption": "Massachusetts income tax rates for 2026"
+        },
+        {
+          "markdown": "These figures exclude applicable credits and the additional high-income surtax.\n\nCertain investment income categories are subject to different tax treatment. Our calculator focuses on ordinary W-2 employment income.\n\nSee the [Massachusetts Department of Revenue tax rates](https://www.mass.gov/info-details/tax-rates)."
+        }
+      ]
+    },
+    {
+      "heading": "Massachusetts millionaire tax",
+      "id": "massachusetts-millionaire-tax",
+      "blocks": [
+        {
+          "markdown": "Massachusetts introduced an additional 4% surtax on high taxable incomes beginning in 2023.\n\nThe threshold increases annually with inflation."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Surtax threshold"
+            ],
+            [
+              "2023",
+              "$1,000,000"
+            ],
+            [
+              "2024",
+              "$1,053,750"
+            ],
+            [
+              "2025",
+              "$1,083,150"
+            ],
+            [
+              "2026",
+              "$1,107,750"
+            ]
+          ],
+          "caption": "Massachusetts millionaire tax"
+        },
+        {
+          "markdown": "For example, a taxpayer with $1.2 million in ordinary Massachusetts taxable income during 2026 would owe:\n\nOrdinary income tax:\n\n$1,200,000 × 5% = $60,000.\n\nAdditional surtax:\n\n($1,200,000 − $1,107,750) × 4% = $3,690.\n\nCombined Massachusetts income tax before credits: $63,690.\n\nThe additional 4% does not apply to the taxpayer's entire income.\n\nSee the [Massachusetts 4% surtax guidance](https://www.mass.gov/info-details/massachusetts-4-surtax-on-taxable-income)."
+        }
+      ]
+    },
+    {
+      "heading": "Massachusetts personal exemptions",
+      "id": "massachusetts-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "Massachusetts does not offer an ordinary state standard deduction equivalent to the federal standard deduction.\n\nInstead, eligible taxpayers receive personal exemptions based on their filing status."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Personal exemption"
+            ],
+            [
+              "Single",
+              "$4,400"
+            ],
+            [
+              "Married filing jointly",
+              "$8,800"
+            ],
+            [
+              "Married filing separately",
+              "$4,400"
+            ],
+            [
+              "Head of household",
+              "$6,800"
+            ]
+          ],
+          "caption": "Massachusetts personal exemptions"
+        },
+        {
+          "markdown": "Additional exemptions may include:\n\n- $1,000 per qualifying dependent.\n- $700 per eligible taxpayer aged 65 or older.\n- $2,200 per eligible legally blind taxpayer.\n\nPersonal exemptions reduce taxable income rather than directly reducing the tax bill.\n\nFor example, a fully usable $4,400 single-filer exemption reduces ordinary Massachusetts income tax by $220.\n\nSee the [Massachusetts personal income tax exemptions](https://www.mass.gov/info-details/personal-income-tax-exemptions)."
+        }
+      ]
+    },
+    {
+      "heading": "Massachusetts Social Security and Medicare deduction",
+      "id": "massachusetts-social-security-and-medicare-deduction",
+      "blocks": [
+        {
+          "markdown": "Massachusetts allows eligible taxpayers to deduct qualifying Social Security and Medicare contributions up to $2,000 annually.\n\nThis deduction is separate from the federal payroll taxes themselves.\n\nMarried couples filing jointly may each deduct up to $2,000 of their own eligible contributions.\n\nUnused deduction capacity cannot automatically be transferred between spouses.\n\nFor example:"
+        },
+        {
+          "rows": [
+            [
+              "Employee FICA contributions",
+              "Eligible modeled deduction"
+            ],
+            [
+              "$765",
+              "$765"
+            ],
+            [
+              "$1,500",
+              "$1,500"
+            ],
+            [
+              "$2,000",
+              "$2,000"
+            ],
+            [
+              "$5,000",
+              "$2,000"
+            ]
+          ],
+          "caption": "Massachusetts Social Security and Medicare deduction"
+        },
+        {
+          "markdown": "At the ordinary 5% Massachusetts income tax rate, a fully usable $2,000 deduction reduces state income tax by $100.\n\nSee the [Massachusetts FICA deduction guidance](https://www.mass.gov/info-details/social-security-fica-and-medicare-deduction)."
+        }
+      ]
+    },
+    {
+      "heading": "Massachusetts rental deduction",
+      "id": "massachusetts-rental-deduction",
+      "blocks": [
+        {
+          "markdown": "Eligible Massachusetts residents may deduct 50% of qualifying rent paid for their principal residence, up to $4,000."
+        },
+        {
+          "rows": [
+            [
+              "Annual qualifying rent",
+              "Potential state deduction"
+            ],
+            [
+              "$4,000",
+              "$2,000"
+            ],
+            [
+              "$6,000",
+              "$3,000"
+            ],
+            [
+              "$8,000",
+              "$4,000"
+            ],
+            [
+              "$18,000",
+              "$4,000"
+            ]
+          ],
+          "caption": "Massachusetts rental deduction"
+        },
+        {
+          "markdown": "A fully usable $4,000 rental deduction can reduce ordinary Massachusetts income tax by $200.\n\nFor the employee earning $75,000 in our earlier example, this would reduce estimated state income tax from $3,430 to $3,230.\n\nThe deduction is subject to residency, payment and filing-status requirements.\n\nSee the [Massachusetts rental deduction guidance](https://www.mass.gov/info-details/deductions-on-rent-paid-in-massachusetts)."
+        }
+      ]
+    },
+    {
+      "heading": "Massachusetts Paid Family and Medical Leave contributions",
+      "id": "massachusetts-paid-family-and-medical-leave-contributions",
+      "blocks": [
+        {
+          "markdown": "Massachusetts provides qualifying workers with paid family and medical leave benefits.\n\nEmployers may require employees to contribute toward the program through payroll deductions."
+        },
+        {
+          "rows": [
+            [
+              "Employee contribution",
+              "2026"
+            ],
+            [
+              "Family leave",
+              "0.18%"
+            ],
+            [
+              "Medical leave",
+              "0.28%"
+            ],
+            [
+              "Total maximum employee contribution rate",
+              "0.46%"
+            ]
+          ],
+          "caption": "Massachusetts Paid Family and Medical Leave contributions"
+        },
+        {
+          "markdown": "Although the allocation changes beginning in 2027, the combined maximum employee contribution rate remains unchanged.\n\nContributions are limited by the applicable annual Social Security wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Covered wage ceiling",
+              "Maximum modeled employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$848.70"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$884.58"
+            ]
+          ],
+          "caption": "Massachusetts Paid Family and Medical Leave contributions"
+        },
+        {
+          "markdown": "Employers may cover some or all of the employee contribution. Approved private plans may also have different arrangements.\n\nSee the [Massachusetts PFML contribution guidelines](https://www.mass.gov/info-details/paid-family-and-medical-leave-employer-contribution-rates-and-calculator)."
+        }
+      ]
+    },
+    {
+      "heading": "Massachusetts low-income tax relief",
+      "id": "massachusetts-low-income-tax-relief",
+      "blocks": [
+        {
+          "markdown": "Massachusetts provides No Tax Status and a Limited Income Credit to eligible lower-income taxpayers.\n\n### No Tax Status"
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Massachusetts AGI limit"
+            ],
+            [
+              "Single",
+              "$8,000"
+            ],
+            [
+              "Married filing jointly",
+              "$16,400 plus $1,000 per qualifying dependent"
+            ],
+            [
+              "Head of household",
+              "$14,400 plus $1,000 per qualifying dependent"
+            ]
+          ],
+          "caption": "Massachusetts low-income tax relief"
+        },
+        {
+          "markdown": "### Limited Income Credit"
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Massachusetts AGI limit"
+            ],
+            [
+              "Single",
+              "$14,000"
+            ],
+            [
+              "Married filing jointly",
+              "$28,700 plus $1,750 per qualifying dependent"
+            ],
+            [
+              "Head of household",
+              "$25,200 plus $1,750 per qualifying dependent"
+            ]
+          ],
+          "caption": "Massachusetts low-income tax relief"
+        },
+        {
+          "markdown": "Married taxpayers filing separately do not generally qualify for these provisions.\n\nThe applicable Massachusetts AGI definition differs from taxable income after personal exemptions.\n\nThese provisions can substantially reduce or eliminate state income tax for eligible households.\n\nSee the [Massachusetts No Tax Status and Limited Income Credit guidance](https://www.mass.gov/info-details/no-tax-status-and-limited-income-credit)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Massachusetts income taxes",
+      "id": "how-retirement-contributions-affect-massachusetts-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and can reduce Massachusetts taxable employment income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nFor example, a qualifying $5,000 traditional 401(k) contribution could reduce federal income tax by $1,100 and Massachusetts income tax by $250 for a single employee earning $75,000.\n\nThe combined modeled income tax savings would be $1,350.\n\nHowever, the retirement contribution itself is transferred into savings rather than remaining available for ordinary spending.\n\nOur calculator distinguishes income after taxes from cash take-home after employee deductions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Massachusetts residents should consider",
+      "id": "other-taxes-massachusetts-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Massachusetts generally imposes a 6.25% sales tax on qualifying purchases.\n\nResidents may also pay property taxes based on local assessments, municipal rates and applicable exemptions.\n\nMassachusetts municipalities do not generally impose a separate personal wage income tax.\n\nHomeowners can use our Massachusetts mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from salary because they depend on personal spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Massachusetts income tax calculator uses separate federal, state and employee payroll tax calculations.\n\nMassachusetts taxable employment income is determined using applicable state income rules, eligible deductions and personal exemptions.\n\nThe calculator applies the ordinary 5% income tax rate and the additional 4% surtax where applicable.\n\nPaid leave contributions are calculated separately using the relevant covered wage definitions and annual limits.\n\nThe default model assumes full-year Massachusetts residency and ordinary W-2 employment.\n\nComplex investment income, nonresident allocations, alternative minimum tax and specialized credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact employer withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Massachusetts?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $57,817.50 annually, or $4,818.13 monthly, after estimated federal income tax, Massachusetts income tax, Social Security, Medicare and maximum employee paid leave contributions."
+    },
+    {
+      "question": "What is the Massachusetts income tax rate?",
+      "answer": "Massachusetts generally applies a 5% income tax rate to ordinary employment income. An additional 4% surtax applies to taxable income exceeding $1,107,750 in 2026."
+    },
+    {
+      "question": "Does Massachusetts have a state standard deduction?",
+      "answer": "No. Massachusetts instead provides personal exemptions and specific eligible deductions. These include filing-status-based personal exemptions, an eligible FICA deduction of up to $2,000 per taxpayer and a qualifying rental deduction of up to $4,000."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Massachusetts Department of Revenue tax rates",
+      "url": "https://www.mass.gov/info-details/tax-rates"
+    },
+    {
+      "label": "Massachusetts 4% surtax guidance",
+      "url": "https://www.mass.gov/info-details/massachusetts-4-surtax-on-taxable-income"
+    },
+    {
+      "label": "Massachusetts personal income tax exemptions",
+      "url": "https://www.mass.gov/info-details/personal-income-tax-exemptions"
+    },
+    {
+      "label": "Massachusetts FICA deduction guidance",
+      "url": "https://www.mass.gov/info-details/social-security-fica-and-medicare-deduction"
+    },
+    {
+      "label": "Massachusetts rental deduction guidance",
+      "url": "https://www.mass.gov/info-details/deductions-on-rent-paid-in-massachusetts"
+    },
+    {
+      "label": "Massachusetts PFML contribution guidelines",
+      "url": "https://www.mass.gov/info-details/paid-family-and-medical-leave-employer-contribution-rates-and-calculator"
+    },
+    {
+      "label": "Massachusetts No Tax Status and Limited Income Credit guidance",
+      "url": "https://www.mass.gov/info-details/no-tax-status-and-limited-income-credit"
+    },
+    {
+      "label": "Federal 2026 tax rules",
+      "url": "https://www.irs.gov/publications/p505"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/COLA/cbb.html"
+    }
+  ]
+}

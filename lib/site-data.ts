@@ -1,3 +1,4 @@
+import { incomeTaxStateName, stateIncomeTaxRules, type StateIncomeTaxCode } from './state-income-tax-estimates';
 import { stateMortgageGuides } from './state-mortgage-guides';
 import { paycheckGuideDescription, paycheckGuides } from './paycheck-guides';
 import {
@@ -147,7 +148,9 @@ export const categories: Category[] = [
   },
 ];
 
+const stateIncomeTaxCodes = Object.keys(stateIncomeTaxRules) as StateIncomeTaxCode[];
 const liveCalculatorSlugs = new Set([
+  ...stateIncomeTaxCodes.map(code => `${code}-income-tax-calculator`),
   ...stateMortgageGuides.map(guide => guide.slug),
   ...paycheckGuides.map(guide => guide.slug),
   'mortgage-extra-payment-calculator',
@@ -228,6 +231,8 @@ export const calculators: Calculator[] = [
   makeCalculator('retirement', '401k-calculator', '401(k) Calculator', 'Project your 401(k) balance at retirement.'),
   makeCalculator('retirement', 'retirement-calculator', 'Retirement Calculator', 'Find out if you are on track to retire.'),
   makeCalculator('retirement', 'roth-ira-calculator', 'Roth IRA Calculator', 'Estimate tax-free growth in a Roth IRA.'),
+  ...stateIncomeTaxCodes.map(code => makeCalculator('taxes', `${code}-income-tax-calculator`, `${incomeTaxStateName(code)} Income Tax Calculator`,
+    `Estimate annual ${incomeTaxStateName(code)} take-home income after state, federal and employee payroll taxes.`)),
   makeCalculator('taxes', 'texas-income-tax-calculator', 'Texas Income Tax Calculator', 'Estimate annual Texas take-home income after federal income tax and employee payroll taxes.'),
   makeCalculator('taxes', 'income-tax-calculator', 'Federal Income Tax Calculator', 'Estimate federal income tax, deductions, credits, and refunds using 2025 or 2026 rules.'),
   makeCalculator('taxes', 'paycheck-calculator', 'Paycheck Calculator', 'Estimate US take-home pay from salary or hourly wages after payroll taxes and the deductions you enter.'),

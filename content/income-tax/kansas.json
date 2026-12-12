@@ -1,0 +1,411 @@
+{
+  "description": "Calculate Kansas income tax, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes with our free calculator.",
+  "intro": [
+    "However, your actual income after taxes depends on your filing status, eligible deductions, personal exemptions and employee benefit contributions.",
+    "Our free Kansas income tax calculator estimates these obligations and helps you understand how much of your earnings remains available for everyday expenses.",
+    "Whether you are negotiating a job offer in Wichita, working in Overland Park or planning to relocate to Topeka, this calculator provides a practical starting point for managing your finances."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Kansas?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-kansas",
+      "blocks": [
+        {
+          "markdown": "Kansas has two individual income tax brackets, with marginal rates of 5.2% and 5.58%.\n\nThe applicable rate depends on your taxable income and filing status. Kansas also provides state-specific standard deductions and personal exemptions that reduce taxable income."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Kansas individual income tax",
+              "5.2%–5.58%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Kansas?"
+        },
+        {
+          "markdown": "Your effective Kansas income tax rate may be considerably lower than the statutory marginal rates because these rates apply to taxable income rather than your entire salary."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Kansas income tax brackets for 2026 and 2027",
+      "id": "kansas-income-tax-brackets-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Kansas replaced its previous three-bracket individual income tax structure with a two-bracket system beginning in 2024.\n\n### Single, married filing separately and head of household"
+        },
+        {
+          "rows": [
+            [
+              "Kansas taxable income",
+              "Marginal rate"
+            ],
+            [
+              "First $23,000",
+              "5.2%"
+            ],
+            [
+              "Above $23,000",
+              "5.58%"
+            ]
+          ],
+          "caption": "Kansas income tax brackets for 2026 and 2027"
+        },
+        {
+          "markdown": "### Married filing jointly"
+        },
+        {
+          "rows": [
+            [
+              "Kansas taxable income",
+              "Marginal rate"
+            ],
+            [
+              "First $46,000",
+              "5.2%"
+            ],
+            [
+              "Above $46,000",
+              "5.58%"
+            ]
+          ],
+          "caption": "Kansas income tax brackets for 2026 and 2027"
+        },
+        {
+          "markdown": "For example, a single taxpayer with $50,000 in Kansas taxable income would pay approximately:\n\nFirst $23,000 × 5.2% = $1,196.\n\nRemaining $27,000 × 5.58% = $1,506.60.\n\nTotal modeled Kansas income tax = $2,702.60.\n\nThe higher marginal rate applies only to the income exceeding the lower bracket threshold.\n\nSee the [Kansas Department of Revenue 2026 income tax instructions](https://ksrevenue.gov/incomebook26.html) and the [2027 estimated tax worksheet](https://ksrevenue.gov/pdf/k-40es27.pdf)."
+        }
+      ]
+    },
+    {
+      "heading": "Kansas standard deductions",
+      "id": "kansas-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Kansas provides its own standard deduction, separate from the federal standard deduction.\n\nFor 2026, the ordinary deduction amounts are:"
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Kansas standard deduction",
+              "Federal standard deduction"
+            ],
+            [
+              "Single",
+              "$3,605",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$8,240",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$4,120",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$6,180",
+              "$24,150"
+            ]
+          ],
+          "caption": "Kansas standard deductions"
+        },
+        {
+          "markdown": "The Kansas Department of Revenue's 2027 estimated tax instructions retain these state deduction amounts.\n\nKansas taxpayers may also choose eligible itemized deductions when doing so provides a better result.\n\nThe calculator maintains independent federal and Kansas deduction calculations."
+        }
+      ]
+    },
+    {
+      "heading": "Kansas personal exemptions",
+      "id": "kansas-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "In addition to standard or itemized deductions, Kansas provides substantial personal exemption allowances."
+        },
+        {
+          "rows": [
+            [
+              "Exemption category",
+              "2026 amount"
+            ],
+            [
+              "Single taxpayer",
+              "$9,160"
+            ],
+            [
+              "Married filing jointly",
+              "$18,320"
+            ],
+            [
+              "Married filing separately",
+              "$9,160"
+            ],
+            [
+              "Head of household",
+              "$9,160"
+            ],
+            [
+              "Each qualifying dependent",
+              "$2,320"
+            ]
+          ],
+          "caption": "Kansas personal exemptions"
+        },
+        {
+          "markdown": "For example, an eligible single taxpayer receives a combined ordinary standard deduction and personal exemption of:\n\n$3,605 + $9,160 = $12,765.\n\nA married couple filing jointly with two qualifying dependents could receive:\n\nStandard deduction: $8,240.\n\nPersonal exemption: $18,320.\n\nDependent exemptions: $4,640.\n\nCombined deductions and exemptions: $31,200.\n\nThese amounts reduce Kansas taxable income rather than directly reducing the tax bill.\n\nAdditional exemptions may be available for qualifying newborn children, stillbirths and eligible disabled veterans."
+        }
+      ]
+    },
+    {
+      "heading": "Kansas dependent exemption tax savings",
+      "id": "kansas-dependent-exemption-tax-savings",
+      "blocks": [
+        {
+          "markdown": "Kansas provides a $2,320 exemption for each qualifying dependent in 2026.\n\nFor taxpayers whose income remains within the 5.58% marginal bracket, each fully usable dependent exemption can reduce modeled state income tax by approximately $129.46.\n\nConsider a taxpayer earning $75,000 with a single filing status."
+        },
+        {
+          "rows": [
+            [
+              "Qualifying dependents",
+              "Kansas taxable income",
+              "Estimated state income tax"
+            ],
+            [
+              "None",
+              "$62,235",
+              "$3,385.31"
+            ],
+            [
+              "One",
+              "$59,915",
+              "$3,255.86"
+            ],
+            [
+              "Two",
+              "$57,595",
+              "$3,126.40"
+            ]
+          ],
+          "caption": "Kansas dependent exemption tax savings"
+        },
+        {
+          "markdown": "Dependent exemptions are separate from federal child-related tax credits.\n\nEligibility should be established independently for federal and Kansas purposes."
+        }
+      ]
+    },
+    {
+      "heading": "Kansas additional deductions for seniors and blind taxpayers",
+      "id": "kansas-additional-deductions-for-seniors-and-blind-taxpayers",
+      "blocks": [
+        {
+          "markdown": "Qualifying taxpayers aged 65 or older or who are blind may receive higher Kansas standard deductions.\n\nFor 2026, the additional deduction generally equals $850 per qualifying condition for single taxpayers and heads of household.\n\nMarried taxpayers generally receive an additional $700 per qualifying condition under the applicable worksheet.\n\nFor example, an eligible single taxpayer aged 65 or older would ordinarily receive a Kansas standard deduction of $4,455 instead of $3,605.\n\nTaxpayers qualifying under both age and blindness conditions may receive further deductions.\n\nSee the applicable worksheet in the [Kansas individual income tax booklet](https://ksrevenue.gov/incomebook26.html)."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Kansas",
+      "id": "social-security-and-medicare-taxes-in-kansas",
+      "blocks": [
+        {
+          "markdown": "Kansas employees generally contribute toward federal Social Security and Medicare.\n\nSocial Security applies at 6.2% to covered wages up to the annual taxable wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$11,922.60"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Kansas"
+        },
+        {
+          "markdown": "Regular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to qualifying earnings exceeding the applicable filing-status threshold.\n\nThese thresholds are $200,000 for single filers and heads of household, $250,000 for married couples filing jointly and $125,000 for married individuals filing separately.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html) and [IRS Medicare tax guidance](https://www.irs.gov/taxtopics/tc560)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Kansas income taxes",
+      "id": "how-retirement-contributions-affect-kansas-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may reduce Kansas adjusted gross income.\n\nHowever, these contributions generally remain subject to Social Security and Medicare taxes.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross salary",
+              "$75,000"
+            ],
+            [
+              "Retirement contribution",
+              "$5,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Kansas taxable income",
+              "$57,235"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Kansas income tax",
+              "$3,106.31"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$59,586.19"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$54,586.19"
+            ]
+          ],
+          "caption": "How retirement contributions affect Kansas income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal and Kansas income taxes by $1,379.\n\nHowever, the $5,000 contribution is transferred into retirement savings rather than remaining available for ordinary spending.\n\nOur calculator distinguishes income after taxes from cash take-home after employee deductions."
+        }
+      ]
+    },
+    {
+      "heading": "Kansas income tax and cross-border employment",
+      "id": "kansas-income-tax-and-cross-border-employment",
+      "blocks": [
+        {
+          "markdown": "Employees living near the Kansas-Missouri border may have additional state income tax considerations.\n\nFor example, a Kansas resident working in Missouri may need to file returns in both states and determine eligibility for credits relating to income taxes paid to another state.\n\nCertain employment locations may also impose local earnings taxes.\n\nThe default Kansas calculator assumes full-year Kansas residency and ordinary Kansas employment.\n\nIt does not automatically calculate Missouri income taxes, Kansas City earnings taxes or complex multistate tax credits.\n\nEmployees with cross-border employment should review the applicable nonresident and resident credit instructions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Kansas residents should consider",
+      "id": "other-taxes-kansas-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Income taxes represent only one component of the overall cost of living in Kansas.\n\nResidents may also pay sales taxes, property taxes and other applicable charges.\n\nKansas municipalities generally do not impose a conventional local income tax on ordinary employee wages. However, certain local taxes can apply to specified intangible income.\n\nProperty taxes depend on local assessments, property values and available exemptions.\n\nHomeowners can use our Kansas mortgage calculator to estimate housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income because they depend on individual spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Kansas income taxes for self-employed workers",
+      "id": "kansas-income-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Freelancers and independent contractors may owe federal income tax, Kansas income tax and federal self-employment tax.\n\nSelf-employment taxes follow different rules from ordinary employee payroll taxation.\n\nBusiness expenses, qualifying deductions and estimated tax payments may affect the final liability.\n\nOur default Kansas calculator is designed for ordinary W-2 employment.\n\nSelf-employed individuals should use a dedicated self-employment tax calculator and review applicable state estimated payment requirements."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Kansas income tax calculator uses separate federal, Kansas and employee payroll tax calculations.\n\nKansas adjusted gross income begins with federal adjusted gross income and incorporates applicable state additions and subtractions.\n\nEligible Kansas standard or itemized deductions and personal exemptions reduce state taxable income.\n\nThe calculator applies the 5.2% and 5.58% marginal tax rates independently from federal income tax.\n\nOfficial Kansas tax returns require tax-table lookups for taxable income of $100,000 or less. Our continuous marginal calculations are intended for educational financial estimates.\n\nThe default model excludes complex investment income, nonresident allocations, alternative minimum tax and specialized tax credits unless explicitly supported."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Kansas?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $58,207.19 annually, or $4,850.60 monthly, after estimated federal income tax, Kansas income tax, Social Security and Medicare. This assumes ordinary deductions and exemptions with no additional credits."
+    },
+    {
+      "question": "What is the Kansas income tax rate in 2026?",
+      "answer": "Kansas uses two marginal individual income tax rates of 5.2% and 5.58%. The lower rate applies to the first $23,000 of taxable income for single filers and the first $46,000 for married couples filing jointly."
+    },
+    {
+      "question": "Does Kansas have a standard deduction and personal exemption?",
+      "answer": "Yes. In 2026, eligible single taxpayers receive a $3,605 ordinary state standard deduction and a $9,160 personal exemption. Married couples filing jointly receive an $8,240 ordinary standard deduction and an $18,320 personal exemption."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Kansas Department of Revenue 2026 income tax instructions",
+      "url": "https://ksrevenue.gov/incomebook26.html"
+    },
+    {
+      "label": "2027 estimated tax worksheet",
+      "url": "https://ksrevenue.gov/pdf/k-40es27.pdf"
+    },
+    {
+      "label": "IRS 2027 inflation adjustments",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "IRS Medicare tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc560"
+    },
+    {
+      "label": "Kansas 2026 official tax tables and worksheets",
+      "url": "https://ksrevenue.gov/pdf/ip26.pdf"
+    },
+    {
+      "label": "Kansas Department of Revenue tax calculator",
+      "url": "https://www.ksrevenue.gov/taxcalc.html"
+    },
+    {
+      "label": "Federal 2026 tax configuration",
+      "url": "https://www.irs.gov/publications/p505"
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "description": "Calculate Minnesota income tax, federal taxes, Social Security, Medicare and Paid Leave contributions. Estimate your annual and monthly take-home income.",
+  "intro": [
+    "Minnesota uses progressive income tax rates, meaning higher portions of taxable income are subject to higher marginal rates. Eligible deductions and dependent exemptions can reduce the amount you owe.",
+    "Our free Minnesota income tax calculator estimates your annual tax obligations and helps you understand how much of your salary remains available for spending and saving.",
+    "Whether you are negotiating a job offer in Minneapolis, working in Saint Paul or relocating to Rochester, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Minnesota?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-minnesota",
+      "blocks": [
+        {
+          "markdown": "Minnesota has four individual income tax brackets, with marginal rates ranging from 5.35% to 9.85%."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Minnesota income tax",
+              "5.35%–9.85%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Employee Minnesota Paid Leave",
+              "Up to 0.44% under the ordinary 2026 premium"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Minnesota?"
+        },
+        {
+          "markdown": "Your effective Minnesota income tax rate depends on your taxable income, filing status, eligible deductions and tax credits."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Minnesota income tax brackets for 2026",
+      "id": "minnesota-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "Minnesota adjusts its income tax brackets annually for inflation."
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "Single",
+              "Married jointly",
+              "Married separately",
+              "Head of household"
+            ],
+            [
+              "5.35%",
+              "First $33,310",
+              "First $48,700",
+              "First $24,350",
+              "First $41,010"
+            ],
+            [
+              "6.80%",
+              "Up to $109,430",
+              "Up to $193,480",
+              "Up to $96,740",
+              "Up to $164,800"
+            ],
+            [
+              "7.85%",
+              "Up to $203,150",
+              "Up to $337,930",
+              "Up to $168,965",
+              "Up to $270,060"
+            ],
+            [
+              "9.85%",
+              "Above $203,150",
+              "Above $337,930",
+              "Above $168,965",
+              "Above $270,060"
+            ]
+          ],
+          "caption": "Minnesota income tax brackets for 2026"
+        },
+        {
+          "markdown": "Each marginal rate applies only to the corresponding portion of taxable income.\n\nFor example, a single taxpayer with $50,000 in Minnesota taxable income pays 5.35% on the first $33,310 and 6.8% on the remaining $16,690.\n\nThe taxpayer does not pay 6.8% on their entire income.\n\nSee the [Minnesota Department of Revenue income tax brackets](https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets)."
+        }
+      ]
+    },
+    {
+      "heading": "Minnesota standard deductions",
+      "id": "minnesota-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Minnesota provides its own standard deduction, separate from the federal standard deduction."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026 Minnesota deduction",
+              "2026 federal deduction"
+            ],
+            [
+              "Single",
+              "$15,300",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$30,600",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$15,300",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$23,000",
+              "$24,150"
+            ]
+          ],
+          "caption": "Minnesota standard deductions"
+        },
+        {
+          "markdown": "Eligible unmarried taxpayers aged 65 or older or qualifying as blind can receive an additional $2,000 per qualifying condition in 2026.\n\nEligible married taxpayers generally receive an additional $1,600 per qualifying condition.\n\nMinnesota also allows eligible taxpayers to claim state itemized deductions even if they used the federal standard deduction.\n\nHigher-income taxpayers may receive reduced deductions.\n\nSee the [Minnesota Department of Revenue](https://www.revenue.state.mn.us/) for applicable annual deduction instructions."
+        }
+      ]
+    },
+    {
+      "heading": "Minnesota dependent exemptions",
+      "id": "minnesota-dependent-exemptions",
+      "blocks": [
+        {
+          "markdown": "Minnesota provides a $5,300 exemption for each qualifying dependent in 2026."
+        },
+        {
+          "rows": [
+            [
+              "Qualifying dependents",
+              "Potential exemption allowance"
+            ],
+            [
+              "One",
+              "$5,300"
+            ],
+            [
+              "Two",
+              "$10,600"
+            ],
+            [
+              "Three",
+              "$15,900"
+            ],
+            [
+              "Four",
+              "$21,200"
+            ]
+          ],
+          "caption": "Minnesota dependent exemptions"
+        },
+        {
+          "markdown": "These exemptions reduce Minnesota taxable income rather than directly reducing the tax bill.\n\nMinnesota does not provide the same ordinary exemption for the taxpayer or spouse.\n\nAt the 6.8% marginal income tax rate, a fully usable $5,300 dependent exemption could reduce state income tax by $360.40.\n\nDependent exemptions are subject to income-based limitations.\n\nSee [Minnesota dependent exemption guidance](https://www.revenue.state.mn.us/dependent-exemptions)."
+        }
+      ]
+    },
+    {
+      "heading": "Minnesota Paid Leave contributions",
+      "id": "minnesota-paid-leave-contributions",
+      "blocks": [
+        {
+          "markdown": "Minnesota's Paid Leave program began in January 2026.\n\nThe ordinary total program premium is 0.88% of eligible wages. Employers generally cover at least half of the premium and may deduct up to 0.44% from employee wages."
+        },
+        {
+          "rows": [
+            [
+              "Annual covered wages",
+              "Employee contribution at 0.44%"
+            ],
+            [
+              "$30,000",
+              "$132"
+            ],
+            [
+              "$50,000",
+              "$220"
+            ],
+            [
+              "$75,000",
+              "$330"
+            ],
+            [
+              "$100,000",
+              "$440"
+            ],
+            [
+              "$150,000",
+              "$660"
+            ],
+            [
+              "$200,000",
+              "$811.80"
+            ]
+          ],
+          "caption": "Minnesota Paid Leave contributions"
+        },
+        {
+          "markdown": "Contributions are limited by the applicable Social Security annual wage ceiling.\n\nCertain qualifying small employers may pay a reduced total premium. Employers may also cover more than their required share.\n\nOur calculator allows users to enter their actual employee contribution rate.\n\nSee the official [Minnesota Paid Leave program](https://paidleave.mn.gov/)."
+        }
+      ]
+    },
+    {
+      "heading": "Minnesota deduction limitations for higher-income taxpayers",
+      "id": "minnesota-deduction-limitations-for-higher-income-taxpayers",
+      "blocks": [
+        {
+          "markdown": "Higher-income Minnesota taxpayers may not receive the full standard deduction.\n\nUnder the published 2026 draft return instructions, the deduction limitation begins when adjusted gross income exceeds $244,400, or $122,200 for married taxpayers filing separately.\n\nThe deduction reduction may reach 80% of the otherwise available amount.\n\nDependent exemptions are subject to separate income-based limitations."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026 dependent exemption reduction begins above"
+            ],
+            [
+              "Single",
+              "$244,500"
+            ],
+            [
+              "Married filing jointly",
+              "$366,700"
+            ],
+            [
+              "Married filing separately",
+              "$183,350"
+            ],
+            [
+              "Head of household",
+              "$305,600"
+            ]
+          ],
+          "caption": "Minnesota deduction limitations for higher-income taxpayers"
+        },
+        {
+          "markdown": "These limitations must be calculated independently."
+        }
+      ]
+    },
+    {
+      "heading": "Minnesota Child Tax Credit and Working Family Credit",
+      "id": "minnesota-child-tax-credit-and-working-family-credit",
+      "blocks": [
+        {
+          "markdown": "Minnesota provides tax credits to qualifying households, including the Child Tax Credit and Working Family Credit.\n\nThese credits can substantially reduce the final state tax liability of eligible lower-income households.\n\nEligibility depends on qualifying children, household income, filing status and applicable annual requirements.\n\nBecause certain credits are refundable, eligible taxpayers may receive a refund even when the credit exceeds their regular state income tax liability.\n\nOur basic salary examples exclude these specialized credits. Users can enter independently determined eligible credit amounts where supported.\n\nVisit the [Minnesota Department of Revenue](https://www.revenue.state.mn.us/) for current credit eligibility requirements."
+        }
+      ]
+    },
+    {
+      "heading": "Minnesota marriage credit",
+      "id": "minnesota-marriage-credit",
+      "blocks": [
+        {
+          "markdown": "Certain married couples filing jointly may qualify for Minnesota's marriage credit.\n\nThe credit is intended to reduce the additional tax burden that may arise when two spouses with taxable earnings file a joint Minnesota income tax return.\n\nEligibility and credit amounts depend on the spouses' respective incomes and the applicable annual calculation schedule.\n\nOur calculator maintains separate spouse income inputs to support this calculation when the relevant worksheet has been validated."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Minnesota",
+      "id": "social-security-and-medicare-taxes-in-minnesota",
+      "blocks": [
+        {
+          "markdown": "Minnesota employees generally pay federal payroll taxes."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling"
+            ],
+            [
+              "2026",
+              "$184,500"
+            ],
+            [
+              "2027",
+              "$192,300"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Minnesota"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the annual ceiling.\n\nRegular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the applicable filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Minnesota income taxes",
+      "id": "how-retirement-contributions-affect-minnesota-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may reduce Minnesota adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Retirement contribution",
+              "$5,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Minnesota taxable income",
+              "$54,700"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Minnesota income tax",
+              "$3,236.61"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Paid Leave contribution",
+              "$330"
+            ],
+            [
+              "Income after taxes and contributions",
+              "$59,125.90"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$54,125.90"
+            ]
+          ],
+          "caption": "How retirement contributions affect Minnesota income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal and Minnesota income taxes by $1,440.\n\nOur calculator distinguishes income after taxes from cash available after employee retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Minnesota residents should consider",
+      "id": "other-taxes-minnesota-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Minnesota residents may also pay sales taxes, property taxes and other applicable charges.\n\nMunicipalities generally do not impose a separate personal income tax on ordinary employment wages.\n\nProperty taxes depend on local assessments, applicable rates and available exemptions.\n\nHomeowners can use our Minnesota mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income because they depend on individual spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Minnesota income tax calculator uses separate federal, Minnesota and employee payroll tax calculations.\n\nMinnesota taxable income is determined using federal adjusted gross income, applicable state modifications, eligible deductions and qualifying dependent exemptions.\n\nState income tax is calculated using progressive marginal rates. Paid Leave contributions are calculated separately.\n\nThe default model assumes full-year Minnesota residency and ordinary W-2 employment.\n\nSpecialized credits, alternative minimum tax, complex investment income and nonresident allocations are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact employer paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Minnesota?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $57,685.90 annually, or $4,807.16 monthly, after estimated federal income tax, Minnesota income tax, Social Security, Medicare and a 0.44% employee Paid Leave contribution."
+    },
+    {
+      "question": "What is Minnesota's highest income tax rate?",
+      "answer": "Minnesota's highest ordinary individual income tax rate is 9.85%. In 2026, this rate applies to taxable income above $203,150 for single filers and $337,930 for married couples filing jointly."
+    },
+    {
+      "question": "Does Minnesota have a state standard deduction?",
+      "answer": "Yes. Minnesota's 2026 ordinary standard deduction is $15,300 for single filers, $30,600 for married couples filing jointly and $23,000 for heads of household. Higher-income taxpayers may receive reduced deductions."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Minnesota Department of Revenue income tax brackets",
+      "url": "https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets"
+    },
+    {
+      "label": "Minnesota Department of Revenue",
+      "url": "https://www.revenue.state.mn.us/"
+    },
+    {
+      "label": "Minnesota dependent exemption guidance",
+      "url": "https://www.revenue.state.mn.us/dependent-exemptions"
+    },
+    {
+      "label": "Minnesota Paid Leave program",
+      "url": "https://paidleave.mn.gov/"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "2026 Minnesota income tax instructions",
+      "url": "https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_0.pdf"
+    },
+    {
+      "label": "2027 inflation-adjusted amounts",
+      "url": "https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf"
+    },
+    {
+      "label": "Federal 2026 tax parameters",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    }
+  ]
+}

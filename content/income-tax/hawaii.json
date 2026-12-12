@@ -1,0 +1,378 @@
+{
+  "description": "Calculate Hawaii income tax, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes with our free calculator.",
+  "intro": [
+    "Our free Hawaii income tax calculator estimates these expenses using your annual salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a salary in Honolulu, considering employment in Hilo or planning to relocate to Maui, this calculator helps you understand how much of your earnings remains available for household expenses and savings."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Hawaii?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-hawaii",
+      "blocks": [
+        {
+          "markdown": "Hawaii has progressive individual income tax rates ranging from 1.4% to 11% for 2026. The amount you owe depends on your taxable income, filing status, deductions and applicable exemptions."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Hawaii individual income tax, 2026",
+              "1.4%–11%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Employee Temporary Disability Insurance",
+              "Up to 0.5%, subject to weekly limits"
+            ],
+            [
+              "Local personal wage income tax",
+              "Generally none"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Hawaii?"
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Hawaii income tax brackets for 2026",
+      "id": "hawaii-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "Hawaii uses a progressive income tax structure. Different portions of taxable income are taxed at different marginal rates."
+        },
+        {
+          "rows": [
+            [
+              "Rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "1.4%",
+              "Up to $9,600",
+              "Up to $19,200"
+            ],
+            [
+              "3.2%",
+              "$9,600–$14,400",
+              "$19,200–$28,800"
+            ],
+            [
+              "5.5%",
+              "$14,400–$19,200",
+              "$28,800–$38,400"
+            ],
+            [
+              "6.4%",
+              "$19,200–$24,000",
+              "$38,400–$48,000"
+            ],
+            [
+              "6.8%",
+              "$24,000–$36,000",
+              "$48,000–$72,000"
+            ],
+            [
+              "7.2%",
+              "$36,000–$48,000",
+              "$72,000–$96,000"
+            ],
+            [
+              "7.6%",
+              "$48,000–$125,000",
+              "$96,000–$250,000"
+            ],
+            [
+              "7.9%",
+              "$125,000–$175,000",
+              "$250,000–$350,000"
+            ],
+            [
+              "8.25%",
+              "$175,000–$225,000",
+              "$350,000–$450,000"
+            ],
+            [
+              "9%",
+              "$225,000–$275,000",
+              "$450,000–$550,000"
+            ],
+            [
+              "10%",
+              "$275,000–$325,000",
+              "$550,000–$650,000"
+            ],
+            [
+              "11%",
+              "Above $325,000",
+              "Above $650,000"
+            ]
+          ],
+          "caption": "Hawaii income tax brackets for 2026"
+        },
+        {
+          "markdown": "Hawaii publishes a separate tax schedule for heads of household.\n\nThe highest applicable marginal rate does not apply to your entire salary. Only the income within each corresponding bracket is taxed at that rate.\n\nSee the [Hawaii Department of Taxation's individual tax tables and rate schedules](https://tax.hawaii.gov/forms/d_25table-on/)."
+        }
+      ]
+    },
+    {
+      "heading": "Hawaii standard deductions",
+      "id": "hawaii-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Hawaii substantially increased its standard deductions beginning in 2026."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2025",
+              "2026"
+            ],
+            [
+              "Single",
+              "$4,400",
+              "$8,000"
+            ],
+            [
+              "Married filing jointly",
+              "$8,800",
+              "$16,000"
+            ],
+            [
+              "Married filing separately",
+              "$4,400",
+              "$8,000"
+            ],
+            [
+              "Head of household",
+              "$6,424",
+              "$12,000"
+            ]
+          ],
+          "caption": "Hawaii standard deductions"
+        },
+        {
+          "markdown": "These amounts are separate from the federal standard deduction.\n\nFor example, an eligible single taxpayer earning $75,000 can subtract an $8,000 Hawaii standard deduction before accounting for personal exemptions and other eligible state adjustments.\n\nThe increase can reduce state taxable income substantially compared with the previous year.\n\nSee the [Hawaii Department of Taxation frequently asked questions](https://tax.hawaii.gov/faq/) for the official deduction amounts."
+        }
+      ]
+    },
+    {
+      "heading": "Hawaii personal exemptions",
+      "id": "hawaii-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "Hawaii provides an ordinary personal exemption of $1,144 for each qualifying exemption.\n\nEligible dependents and certain taxpayers aged 65 or older may qualify for additional exemptions.\n\nQualifying individuals with certified disabilities may be eligible for a separate $7,000 disability exemption in place of the ordinary personal exemption.\n\nFor example:"
+        },
+        {
+          "rows": [
+            [
+              "Eligible ordinary exemptions",
+              "Total exemption amount"
+            ],
+            [
+              "One",
+              "$1,144"
+            ],
+            [
+              "Two",
+              "$2,288"
+            ],
+            [
+              "Three",
+              "$3,432"
+            ],
+            [
+              "Four",
+              "$4,576"
+            ]
+          ],
+          "caption": "Hawaii personal exemptions"
+        },
+        {
+          "markdown": "Personal exemptions reduce Hawaii taxable income rather than directly reducing the calculated tax.\n\nOur calculator distinguishes state personal exemptions from federal deductions and tax credits."
+        }
+      ]
+    },
+    {
+      "heading": "Hawaii Temporary Disability Insurance",
+      "id": "hawaii-temporary-disability-insurance",
+      "blocks": [
+        {
+          "markdown": "Hawaii requires qualifying employers to provide Temporary Disability Insurance coverage for eligible employees.\n\nThe program provides partial wage replacement during qualifying non-work-related disabilities.\n\nEmployers may pay the entire premium or require an eligible employee to contribute toward the cost.\n\nThe employee contribution cannot exceed half the insurance premium, 0.5% of weekly wages or the applicable maximum weekly deduction."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Maximum weekly wage base",
+              "Maximum weekly employee deduction"
+            ],
+            [
+              "2026",
+              "$1,500.21",
+              "$7.50"
+            ],
+            [
+              "2027",
+              "$1,564.18",
+              "$7.82"
+            ]
+          ],
+          "caption": "Hawaii Temporary Disability Insurance"
+        },
+        {
+          "markdown": "For an eligible employee working 52 weeks with sufficiently high weekly wages and insurance premium costs, the modeled maximum annual contributions are $390 in 2026 and $406.64 in 2027.\n\nHowever, the actual amount depends on weekly earnings and the employer's insurance arrangement.\n\nThe calculator allows you to select an employer-funded plan, enter your actual contribution or estimate the maximum permitted employee deduction.\n\nSee the [Hawaii Disability Compensation Division guidelines](https://labor.hawaii.gov/dcd/forms/guidelines/) for official annual limits."
+        }
+      ]
+    },
+    {
+      "heading": "Hawaii Prepaid Health Care deductions",
+      "id": "hawaii-prepaid-health-care-deductions",
+      "blocks": [
+        {
+          "markdown": "Hawaii also has distinctive employer-sponsored health coverage requirements under its Prepaid Health Care law.\n\nUnder applicable rules, an employer may require eligible employees to contribute toward qualifying health insurance premiums.\n\nFor the relevant employee coverage arrangement, the employee's contribution is generally limited to half the premium cost or 1.5% of wages, whichever is lower.\n\nFor example, 1.5% of a $75,000 annual salary is $1,125.\n\nHowever, this does not mean every employee pays that amount. Actual contributions depend on insurance costs, eligibility and coverage arrangements.\n\nHealth insurance contributions are not individual income taxes.\n\nOur calculator displays these expenses separately when users enter their actual employee deductions."
+        }
+      ]
+    },
+    {
+      "heading": "Federal payroll taxes in Hawaii",
+      "id": "federal-payroll-taxes-in-hawaii",
+      "blocks": [
+        {
+          "markdown": "Hawaii employees generally pay Social Security and Medicare taxes.\n\nSocial Security applies at 6.2% to eligible wages, up to an annual wage ceiling."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling"
+            ],
+            [
+              "2026",
+              "$184,500"
+            ],
+            [
+              "2027",
+              "$192,300"
+            ]
+          ],
+          "caption": "Federal payroll taxes in Hawaii"
+        },
+        {
+          "markdown": "Regular Medicare tax applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to qualifying earnings above the relevant filing-status threshold.\n\nThese thresholds are $200,000 for single filers and heads of household, $250,000 for married couples filing jointly and $125,000 for married individuals filing separately.\n\nSee the [IRS employment tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Hawaii residents should consider",
+      "id": "other-taxes-hawaii-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Hawaii does not use a conventional statewide retail sales tax. Instead, it imposes a General Excise Tax on specified business activities.\n\nBusinesses may pass applicable costs on to customers, affecting the prices residents pay for goods and services.\n\nHomeowners also pay property taxes based on property assessments and applicable county tax rules.\n\nOur Hawaii income tax calculator does not automatically deduct General Excise Tax or property taxes from employment income because these expenses depend on individual spending and property ownership.\n\nUse our Hawaii mortgage calculator to estimate monthly housing expenses."
+        }
+      ]
+    },
+    {
+      "heading": "Hawaii taxes for self-employed workers",
+      "id": "hawaii-taxes-for-self-employed-workers",
+      "blocks": [
+        {
+          "markdown": "Independent contractors and freelancers may owe federal income tax, Hawaii income tax and federal self-employment tax.\n\nDepending on their business activities, they may also have General Excise Tax registration and reporting obligations.\n\nThese obligations differ from ordinary W-2 employment taxes.\n\nSelf-employed individuals should use a dedicated self-employment tax calculator and review their applicable Hawaii business tax requirements."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Hawaii income tax calculator uses separate federal, state and employee payroll tax calculations.\n\nHawaii taxable income is determined using applicable state income adjustments, deductions and personal exemptions.\n\nThe calculator applies the relevant state marginal tax schedule.\n\nTemporary Disability Insurance contributions are modeled separately using annual statutory weekly deduction limits and the selected employee premium arrangement.\n\nThe default model assumes full-year Hawaii residency and ordinary W-2 employment.\n\nComplex investment income, nonresident income allocation, specialized tax credits and alternative minimum tax are excluded unless explicitly supported.\n\nThe results are educational financial estimates rather than completed tax returns or exact paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Hawaii?",
+      "answer": "Under our continuous-bracket 2026 model, a single employee earning $75,000 could retain approximately $57,321.24 annually, or $4,776.77 monthly. This assumes standard deductions, one personal exemption, no additional credits and a modeled $375 employee TDI contribution."
+    },
+    {
+      "question": "What is Hawaii's highest income tax rate?",
+      "answer": "Hawaii's highest individual income tax rate for 2026 is 11%. The Department of Taxation identifies a new maximum rate of 13% beginning in 2027. The highest rate applies only to income within the relevant top tax bracket."
+    },
+    {
+      "question": "Does Hawaii deduct disability insurance from employee wages?",
+      "answer": "Employers may require eligible employees to contribute toward Temporary Disability Insurance, subject to premium-sharing restrictions, a 0.5% weekly wage limit and the applicable maximum weekly deduction. The weekly maximum is $7.50 in 2026 and $7.82 in 2027."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Hawaii Department of Taxation rate schedules",
+      "url": "https://tax.hawaii.gov/forms/d_25table-on/d_25table-on_p13/0/"
+    },
+    {
+      "label": "Hawaii Department of Taxation's individual tax tables and rate schedules",
+      "url": "https://tax.hawaii.gov/forms/d_25table-on/"
+    },
+    {
+      "label": "Hawaii Department of Taxation frequently asked questions",
+      "url": "https://tax.hawaii.gov/faq/"
+    },
+    {
+      "label": "Hawaii Disability Compensation Division guidelines",
+      "url": "https://labor.hawaii.gov/dcd/forms/guidelines/"
+    },
+    {
+      "label": "IRS employment tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "Hawaii enacted 2026 income tax legislation, Governor's Message 1124",
+      "url": "https://data.capitol.hawaii.gov/sessions/session2026/bills/GM1124_.PDF"
+    },
+    {
+      "label": "Hawaii tax system outline",
+      "url": "https://files.hawaii.gov/tax/news/pubs/26outline.pdf"
+    },
+    {
+      "label": "Federal 2026 tax configuration",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Federal 2027 tax configuration",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/COLA/cbb.html"
+    }
+  ]
+}
