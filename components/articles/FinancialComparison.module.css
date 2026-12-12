@@ -170,3 +170,7 @@
   .premium { padding-top: 1.4rem; }
   .featureScrollCue { display: block; font-size: .875rem; color: var(--muted); }
 }
+
+.workforceCosts .table { min-width: 34rem; }
+
+.accountingCapability { display: block; margin: .35rem 0; }

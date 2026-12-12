@@ -15,7 +15,7 @@ type Cost = { name: string; monthly: number; annual: number };
 type Mode = 'domestic' | 'contractors' | 'employment';
 const cost = (name: string, monthly: number, setup = 0): Cost => ({ name, monthly, annual: firstYear(monthly, setup) });
 
-function CostResults({ rows, caption, annualLabel = 'Annual cost' }: { rows: Cost[]; caption: string; annualLabel?: string }) {
+export function CostResults({ rows, caption, annualLabel = 'Annual cost' }: { rows: Cost[]; caption: string; annualLabel?: string }) {
   const highest = Math.max(1, ...rows.map(row => row.annual));
   return <>
     <div className={styles.costTable} role="region" tabIndex={0} aria-label={caption}>

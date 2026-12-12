@@ -1,3 +1,5 @@
+import { workforceRates } from './international-workforce.ts';
+
 export type PayrollProvider = 'adp' | 'paychex' | 'onpay' | 'rippling' | 'deel';
 export type PayrollRate = { base: number; perEmployee: number };
 
@@ -14,9 +16,11 @@ export const onPayExtensions = [
   { name: 'HR', base: 1500, perEmployee: 200 },
   { name: 'HR and time tracking bundle', base: 2100, perEmployee: 400 },
 ] as const;
-export const deelCore = { base: 0, perEmployee: 2200 };
-export const deelContractor = 4900;
-export const deelEor = 59900;
+export const deelCore = { base: 0, perEmployee: workforceRates.deel.usCore.cents ?? 0 };
+export const squarePayroll = { base: 3500, perEmployee: 600 };
+export const squareContractors = { base: 0, perEmployee: 600 };
+export const deelContractor = workforceRates.deel.contractors[0].cents ?? 0;
+export const deelEor = workforceRates.deel.eor[0].cents ?? 0;
 
 export const contractorMethods = [
   { id: 'local', label: 'Eligible local-currency bank transfer', low: 150, high: 200, fixed: 0 },

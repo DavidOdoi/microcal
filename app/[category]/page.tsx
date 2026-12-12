@@ -12,6 +12,9 @@ import { RetirementGuideDirectory } from '@/components/retirement/RetirementGuid
 import { RetirementGuide, retirementMetadata } from '@/components/retirement/RetirementGuide';
 import { getRelocationGuide, publishedRelocationGuides, relocationDirectoryPath } from '@/lib/relocation-guides';
 import { comparisonsPath, publishedComparisons } from '@/content/comparisons/registry';
+import { getAccountingComparison } from '@/content/comparisons/accounting/articles';
+import { getClusterComparison } from '@/content/comparisons/cluster/articles';
+import { getWorkforceComparison } from '@/content/comparisons/workforce/articles';
 import { getPayrollComparison } from '@/content/comparisons/payroll/articles';
 import { getBatchComparison } from '@/content/comparisons/batch/articles';
 import { comparisonMetadata, FinancialComparisonTemplate } from '@/components/articles/FinancialComparisonTemplate';
@@ -25,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params;
   const guide = getRetirementGuide(category) ?? getRelocationGuide(category);
   if (guide) return retirementMetadata(guide);
-  const comparison = getBatchComparison(category) ?? getPayrollComparison(category);
+  const comparison = getBatchComparison(category) ?? getPayrollComparison(category) ?? getWorkforceComparison(category) ?? getClusterComparison(category) ?? getAccountingComparison(category);
   if (comparison) return comparisonMetadata(comparison);
   const roundup = getBestRoundup(category);
   if (roundup) return bestRoundupMetadata(roundup);
@@ -39,7 +42,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const { category } = await params;
   const guide = getRetirementGuide(category) ?? getRelocationGuide(category);
   if (guide) return <RetirementGuide guide={guide} />;
-  const comparison = getBatchComparison(category) ?? getPayrollComparison(category);
+  const comparison = getBatchComparison(category) ?? getPayrollComparison(category) ?? getWorkforceComparison(category) ?? getClusterComparison(category) ?? getAccountingComparison(category);
   if (comparison) return <FinancialComparisonTemplate guide={comparison} />;
   const roundup = getBestRoundup(category);
   if (roundup) return <RoundupArticle article={roundup} />;

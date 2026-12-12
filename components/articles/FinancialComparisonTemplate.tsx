@@ -7,13 +7,17 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
+import { publishedComparisons } from '@/content/comparisons/registry';
 import { calculatorPath } from '@/lib/calculator-path';
 import { getCalculator } from '@/lib/site-data';
-import { comparisonDollars, type ComparisonTableData, type EditorialParagraph, type FinancialComparison, type ProviderPair, type ProviderProfile } from '@/lib/financial-comparison';
+import { comparisonDollars, type ComparisonTableData, type EditorialParagraph, type FinancialComparison, type ProviderProfile } from '@/lib/financial-comparison';
 import { rateReviewStatus } from '@/lib/financial-comparison-calculations';
 import { CommercialProductComparison } from './CommercialProductComparison';
 import { FinancialComparisonMatrix } from './FinancialComparisonMatrix';
 import { ComparisonScorecard, PaymentFeeComparison, displayComparisonProducts, FinalComparisonCTA, PricingComparison, ProductComparisonTable, ProductEvidenceGallery, ProsConsComparison, QuickVerdict } from './CommercialComparison';
+import { AccountingCostCalculator } from './AccountingCostCalculator';
+import { PayrollClusterTools } from './PayrollClusterTools';
+import { InternationalWorkforceCalculator } from './InternationalWorkforceCalculator';
 import { PayrollComparisonCalculator } from './PayrollComparisonCalculator';
 import { RecommendationSelector } from './RecommendationSelector';
 import styles from './FinancialComparison.module.css';
@@ -110,18 +114,36 @@ function EditorialTable({ table, inlineLinks }: { table: ComparisonTableData; in
   </div>;
 }
 
+const connectedGuides: Record<string, string[]> = {
+  'gusto-vs-deel': ['deel-review', 'deel-alternatives', 'deel-vs-remote', 'deel-vs-oyster', 'deel-vs-multiplier'],
+  'gusto-vs-rippling': ['best-payroll-software-for-startups', 'deel-vs-remote'],
+  'gusto-vs-onpay': ['best-payroll-software-for-startups'],
+  'deel-vs-remote': ['deel-review', 'deel-alternatives', 'deel-vs-oyster', 'deel-vs-multiplier'],
+  'deel-vs-oyster': ['deel-review', 'deel-alternatives', 'deel-vs-remote', 'deel-vs-multiplier'],
+  'deel-vs-multiplier': ['deel-review', 'deel-alternatives', 'deel-vs-remote', 'deel-vs-oyster'],
+  'freshbooks-vs-quickbooks': ['freshbooks-vs-xero', 'freshbooks-vs-zoho-books'],
+  'freshbooks-vs-xero': ['freshbooks-vs-quickbooks', 'freshbooks-vs-zoho-books'],
+  'freshbooks-vs-zoho-books': ['freshbooks-vs-quickbooks', 'freshbooks-vs-xero'],
+};
+
 function RelatedComparisons({ guide }: { guide: FinancialComparison }) {
   const tools = guide.tools.flatMap(slug => {
     const entry = getCalculator(slug);
     return entry?.status === 'live' ? [{ label: entry.name, href: calculatorPath(entry) }] : [];
   });
+  const linked = (connectedGuides[guide.slug] ?? []).flatMap(slug => {
+    const entry = publishedComparisons.find(article => article.slug === slug);
+    return entry ? [{ label: entry.comparisonName ?? entry.title, href: `/${slug}/` }] : [];
+  });
+  const items = [...guide.related, ...linked, ...tools, ...(guide.status === 'published' ? [{ label: 'Browse all comparisons', href: '/comparisons/' }] : [])];
+  const unique = items.filter((item, index) => items.findIndex(other => other.href === item.href) === index);
   return <nav aria-label="Related tools and guides" className={styles.related}>
-    {[...guide.related, ...tools, ...(guide.status === 'published' ? [{ label: 'Browse all comparisons', href: '/comparisons/' }] : [])].map(item => <Link href={item.href} key={item.href}>{item.label}<ArrowRight size={16} aria-hidden="true" /></Link>)}
+    {unique.map(item => <Link href={item.href} key={item.href}>{item.label}<ArrowRight size={16} aria-hidden="true" /></Link>)}
   </nav>;
 }
 
 export function FinancialComparisonTemplate({ guide }: { guide: FinancialComparison }) {
-  const pair = <T,>(get: (provider: ProviderProfile) => T): ProviderPair<T> => [get(guide.providers[0]), get(guide.providers[1])];
+  const pair = <T,>(get: (provider: ProviderProfile) => T) => [get(guide.providers[0]), guide.providers[1] && get(guide.providers[1])] as const;
   const category = guide.category ?? investmentCategory;
   const affiliate = guide.providers.some(provider => provider.affiliateUrl);
   const editorial: EditorialDetails = {
@@ -156,9 +178,11 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
       { id: 'quick-answer', title: 'Quick verdict' },
       { id: 'pros-and-cons', title: 'Pros and cons' },
       { id: 'pricing', title: 'Pricing' },
+      ...(commercial.commercial.workforceCalculator ? [{ id: 'workforce-cost', title: 'Workforce cost calculator' }] : []),
       ...(commercial.commercial.payrollCalculator ? [{ id: 'payroll-cost', title: 'Cost calculator' }] : []),
       ...(commercial.commercial.paymentFees?.comparisonRows.length ? [{ id: 'payment-processing', title: 'Payment processing' }] : []),
-      { id: 'features', title: 'Features' },
+      ...(commercial.commercial.accountingCalculator ? [{ id: 'accounting-cost', title: 'Accounting cost calculator' }] : []),
+      ...(commercial.commercial.clusterCalculator ? [{ id: 'cluster-cost', title: 'Cost calculators' }] : [{ id: 'features', title: 'Features' }]),
     ] : [{ id: 'quick-answer', title: 'Quick answer' }, { id: 'at-a-glance', title: 'At a glance' }]),
     ...(hasProductSelector ? [{ id: 'compare-products', title: 'Compare side by side' }] : []),
     ...(commercial ? editorialSections.filter(section => section.navigationLabel).map(section => ({ id: section.id, title: section.navigationLabel! }))
@@ -188,7 +212,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
     </header>
     {affiliate && <p className={styles.notice}>MicroFinancePost may earn a commission through affiliate links on this page.</p>}
     {(guide.economicNotice ?? rateNotice) && <p className={styles.notice}>{guide.economicNotice ?? rateNotice}</p>}
-    {commercial?.commercial.payrollCalculator && guide.status === 'draft' && <p className={styles.notice}>Editorial preview</p>}
+    {commercial && guide.status === 'draft' && <p className={styles.notice}>Editorial preview</p>}
     {guide.intro.split('\n\n').map(paragraph => <p className={styles.intro} key={paragraph}>{paragraph}</p>)}
     {!commercial && guide.introDetails?.map(item => <Paragraph item={item} guide={guide} key={item.text} />)}
     {commercial
@@ -206,14 +230,17 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
         {commercial && <ProsConsComparison products={products} slug={guide.slug} />}
         {commercial && <>
           <PricingComparison guide={commercial} products={products} />
+          {commercial.commercial.accountingCalculator && <AccountingCostCalculator opponent={commercial.commercial.accountingCalculator} />}
+          {commercial.commercial.workforceCalculator && <InternationalWorkforceCalculator opponent={commercial.commercial.workforceCalculator} />}
           {commercial.commercial.payrollCalculator && <PayrollComparisonCalculator provider={commercial.commercial.payrollCalculator} />}
           <PaymentFeeComparison guide={commercial} products={products} />
+          {commercial.commercial.clusterCalculator && <PayrollClusterTools variant={commercial.commercial.clusterCalculator} />}
         </>}
-        <section id={commercial ? 'features' : 'at-a-glance'}><h2>{commercial ? 'Features compared' : `${comparisonName} at a Glance`}</h2>
+        {guide.matrix.length > 0 && <section id={commercial ? 'features' : 'at-a-glance'}><h2>{commercial ? 'Features compared' : `${comparisonName} at a Glance`}</h2>
           {commercial && <p className={styles.featureScrollCue}>Scroll horizontally to see all product features.</p>}
           <FinancialComparisonMatrix names={names} rows={matrix} sources={guide.sources} />
           {guide.matrixNote && <p>{guide.matrixNote.text}</p>}
-        </section>
+        </section>}
         {hasProductSelector && <CommercialProductComparison attributes={comparisonAttributes} products={guide.providers.map((provider, productIndex) => ({
           id: provider.id,
           name: provider.name,
@@ -236,7 +263,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
           {section.blocks?.map(block => {
             if ('markdown' in block) return <Markdown key={block.markdown} skipHtml>{block.markdown}</Markdown>;
             if ('estimator' in block) return <ScenarioComparisonCalculator key={block.estimator.title} config={block.estimator} />;
-            return <EditorialTable key={block.caption} table={block} inlineLinks={Boolean(commercial?.commercial.payrollCalculator)} />;
+            return <EditorialTable key={block.caption} table={block} inlineLinks={Boolean(commercial?.commercial.payrollCalculator ?? commercial?.commercial.workforceCalculator ?? commercial?.commercial.clusterCalculator ?? commercial?.commercial.accountingCalculator)} />;
           })}
           {section.tables?.map(table => <EditorialTable key={table.caption} table={table} />)}
           {section.prosCons && <div className={styles.prosCons}>

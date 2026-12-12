@@ -107,3 +107,5 @@
 }
 
 .researchSources summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 650; }
+
+.overviewTable[data-count='5'] { min-width: 58rem; }

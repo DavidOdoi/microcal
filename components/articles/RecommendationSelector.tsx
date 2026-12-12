@@ -38,9 +38,10 @@ export function RecommendationSelector({ config, products, slug }: {
       </div>
       <div className={styles.result} role="status">
         {answered === total ? <>
-          <strong>{winner ? `Explore ${winner.name} first` : conflict ? 'Compare separate services' : 'Compare equivalent packages'}</strong>
+          <strong>{winner ? (products.length === 1 ? `Evaluate ${winner.name}’s services` : `Explore ${winner.name} first`) : conflict ? (conflict.heading ?? 'Compare separate services') : 'Compare equivalent packages'}</strong>
           <p>{result}</p>
-          {reasons.length > 0 && <ul>{reasons.map((choice, index) => <li key={index}>{choice.label}</li>)}</ul>}
+          {config.guidance && <p>{config.guidance}</p>}
+          {reasons.length > 0 && <ul>{reasons.map((choice, index) => <li key={index}>{choice.note ?? choice.label}</li>)}</ul>}
         </> : 'Answer all questions to see a recommendation.'}
       </div>
       <div className={styles.resultActions}>

@@ -59,7 +59,7 @@ export type FinancialComparison = {
   reviewer?: string;
   reviewerProfile?: EditorialDetails['reviewer'];
   rateReviewDays: number;
-  providers: readonly [ProviderProfile, ProviderProfile, ...ProviderProfile[]];
+  providers: readonly [ProviderProfile, ...ProviderProfile[]];
   sources: Record<string, SourceReference>;
   quickAnswer: EditorialParagraph[];
   matrix: { label: string; cells: readonly ComparisonCell[]; equivalent?: boolean }[];

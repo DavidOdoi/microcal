@@ -28,6 +28,8 @@ const cell = z.object({
 const provider = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   bestFor: z.string(),
+  ctaLabel: z.string().optional(),
+  detailId: z.string().regex(/^[a-z0-9-]+$/).optional(),
   reviewHref: internalPath.optional(),
   decision: z.array(z.string()).min(1),
   benefits: z.array(z.string()),
@@ -47,7 +49,7 @@ const provider = z.object({
 
 const question = z.object({
   prompt: z.string(),
-  choices: z.array(z.object({ label: z.string(), providerId: z.string().optional(), weight: z.number().int().positive().optional(), required: z.boolean().optional() })).min(2),
+  choices: z.array(z.object({ label: z.string(), providerId: z.string().optional(), providerIds: z.array(z.string()).min(1).optional(), weight: z.number().int().positive().optional(), required: z.boolean().optional(), note: z.string().optional() })).min(2),
 });
 
 const evidence = z.object({
@@ -82,13 +84,17 @@ const paymentFees = z.object({
 const verdict = z.discriminatedUnion('state', [
   z.object({ state: z.literal('winner'), providerId: z.string(), category: z.string(), reason: z.string() }),
   z.object({ state: z.literal('conditional'), providerId: z.string().optional(), category: z.string(), reason: z.string() }),
-  z.object({ state: z.enum(['tie', 'insufficient-evidence']), category: z.string(), reason: z.string() }),
+  z.object({ state: z.enum(['tie', 'insufficient-evidence', 'assessment']), category: z.string(), reason: z.string() }),
 ]);
 
 const commercialSchema = z.object({
-  providers: z.array(provider).min(2).max(3),
+  providers: z.array(provider).min(1).max(5),
   metrics: z.array(z.object({ id: z.string(), label: z.string() })),
   pricingNote: z.string(),
+  accountingCalculator: z.enum(['quickbooks', 'xero', 'zoho-books']).optional(),
+  pricingHeading: z.string().optional(),
+  clusterCalculator: z.enum(['alternatives', 'review', 'startup']).optional(),
+  workforceCalculator: z.enum(['remote', 'oyster', 'multiplier']).optional(),
   payrollCalculator: z.enum(['adp', 'paychex', 'onpay', 'rippling', 'deel']).optional(),
   overview: z.array(z.object({ id: z.string(), label: z.string(), cells: z.array(cell) })).optional(),
   expandableSources: z.boolean().optional(),
@@ -106,7 +112,8 @@ const commercialSchema = z.object({
     questions: z.array(question).min(1),
     recommendations: z.record(z.string(), z.string()),
     tie: z.string(),
-    conflicts: z.array(z.object({ answers: z.array(z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()])).min(1), message: z.string() })).optional(),
+    guidance: z.string().optional(),
+    conflicts: z.array(z.object({ answers: z.array(z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()])).min(1), message: z.string(), heading: z.string().optional() })).optional(),
   }).optional(),
 });
 
@@ -154,7 +161,7 @@ export function adaptCommercialComparison(article: FinancialComparison, input: u
   }
   if (commercial.selector) {
     const { questions, recommendations } = commercial.selector;
-    if (questions.some(({ choices }) => choices.some(choice => choice.providerId && !providerIds.includes(choice.providerId))) ||
+    if (questions.some(({ choices }) => choices.some(choice => [choice.providerId, ...(choice.providerIds ?? [])].some(id => id && !providerIds.includes(id)))) ||
       providerIds.some(id => !Object.hasOwn(recommendations, id))) {
       throw new Error(`Invalid selector provider in ${article.slug}`);
     }
