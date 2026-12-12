@@ -1,20 +1,40 @@
 'use client';
 
-import { useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Calculator, RotateCcw } from 'lucide-react';
 import { CalculatorLayout, CalculatorNumberField, PaymentSummary } from './CalculatorDesign';
 
 export type ScenarioValues = Record<string, string>;
-export type ScenarioField = { key: string; label: string; value: string; type?: 'number' | 'date'; optional?: boolean; unit?: string; prefix?: string; min?: number; max?: number; step?: string; help?: string; advanced?: boolean; section?: string; options?: [string, string][] };
+export type ScenarioField = { key: string; label: string; value: string; type?: 'number' | 'date'; optional?: boolean; unit?: string; prefix?: string; min?: number; max?: number; step?: string; help?: string; advanced?: boolean; visibleWhen?: (values: ScenarioValues) => boolean; section?: string; options?: [string, string][] };
 export type ScenarioResult = { summary: { label: string; amount: string; period: string }; secondarySummary?: { label: string; amount: string; period: string }; metrics: [string, string][]; notes?: string[]; summaryVisual?: ReactNode; schedule?: { caption: string; headers: string[]; rows: string[][] } };
 export const scenarioMoney = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
 
+function validateScenario(fields: ScenarioField[], values: ScenarioValues, validate?: (values: ScenarioValues) => string[]) {
+  const invalid = fields.flatMap((field) => {
+    if (field.visibleWhen && !field.visibleWhen(values)) return [];
+    const raw = values[field.key];
+    if (field.optional && raw.trim() === '') return [];
+    if (field.type === 'date') {
+      const parsed = new Date(`${raw}T00:00:00Z`);
+      return /^\d{4}-\d{2}-\d{2}$/.test(raw) && Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === raw ? [] : [{ field, message: `${field.label}: enter a valid calendar date.` }];
+    }
+    if (field.options) return field.options.some(([value]) => value === raw) ? [] : [{ field, message: `Choose a valid ${field.label.toLowerCase()}.` }];
+    const number = Number(raw);
+    return raw.trim() === '' || !Number.isFinite(number) || number < (field.min ?? 0) || number > (field.max ?? 1e9) || (field.step === '1' && !Number.isInteger(number))
+      ? [{ field, message: `${field.label}: enter ${field.step === '1' ? 'a whole number' : 'a number'} from ${field.min ?? 0} to ${field.max ?? 1e9}.` }] : [];
+  });
+  const errors = invalid.length ? invalid.map(({ message }) => message) : validate?.(values) ?? [];
+  return { invalid, errors };
+}
+
 /** Shared explicit-submit form for planning calculators; math stays in lib. */
-export function ScenarioCalculator({ id, title, action = 'Calculate', fields, compute, validate, copyResults = false, emptyMessage }: {
+export function ScenarioCalculator({ id, title, action = 'Calculate', fields, compute, validate, copyResults = false, shareInputs = false, copySuccessMessage = 'Paycheck results copied.', emptyMessage }: {
   id: string; title: string; action?: string; fields: ScenarioField[];
   compute: (values: ScenarioValues) => ScenarioResult;
   validate?: (values: ScenarioValues) => string[];
   copyResults?: boolean;
+  shareInputs?: boolean;
+  copySuccessMessage?: string;
   emptyMessage?: string;
 }) {
   const defaults = Object.fromEntries(fields.map((field) => [field.key, field.value]));
@@ -28,21 +48,18 @@ export function ScenarioCalculator({ id, title, action = 'Calculate', fields, co
   const hasTabs = sections.length > 1;
   const result = submitted ? compute(submitted) : null;
   const changed = submitted !== null && JSON.stringify(values) !== JSON.stringify(submitted);
+  useEffect(() => {
+    if (!shareInputs || !window.location.hash.startsWith(`#${id}?`)) return;
+    const params = new URLSearchParams(window.location.hash.slice(id.length + 2));
+    const next = Object.fromEntries(fields.map(field => [field.key, params.get(field.key) ?? field.value]));
+    const { errors } = validateScenario(fields, next, validate);
+    if (errors.length) return;
+    setValues(next);
+    setSubmitted(next);
+  }, [fields, id, shareInputs, validate]);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const invalid = fields.flatMap((field) => {
-      const raw = values[field.key];
-      if (field.optional && raw.trim() === '') return [];
-      if (field.type === 'date') {
-        const parsed = new Date(`${raw}T00:00:00Z`);
-        return /^\d{4}-\d{2}-\d{2}$/.test(raw) && Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === raw ? [] : [{ field, message: `${field.label}: enter a valid calendar date.` }];
-      }
-      if (field.options) return field.options.some(([value]) => value === raw) ? [] : [{ field, message: `Choose a valid ${field.label.toLowerCase()}.` }];
-      const number = Number(raw);
-      return raw.trim() === '' || !Number.isFinite(number) || number < (field.min ?? 0) || number > (field.max ?? 1e9) || (field.step === '1' && !Number.isInteger(number))
-        ? [{ field, message: `${field.label}: enter ${field.step === '1' ? 'a whole number' : 'a number'} from ${field.min ?? 0} to ${field.max ?? 1e9}.` }] : [];
-    });
-    const allErrors = invalid.length ? invalid.map(({ message }) => message) : validate?.(values) ?? [];
+    const { invalid, errors: allErrors } = validateScenario(fields, values, validate);
     if (hasTabs) setInvalidField(invalid[0]?.field.key ?? null);
     if (hasTabs && invalid.length) setActiveSection(sections.indexOf(invalid[0].field.section ?? 'Details'));
     setErrors(allErrors);
@@ -71,9 +88,10 @@ export function ScenarioCalculator({ id, title, action = 'Calculate', fields, co
       {field.help && <p className="finance-note">{field.help}</p>}</div>;
   }
   function renderFields(sectionFields: ScenarioField[]) {
-    const advanced = sectionFields.filter(field => field.advanced);
+    const visible = sectionFields.filter(field => !field.visibleWhen || field.visibleWhen(values));
+    const advanced = visible.filter(field => field.advanced);
     return <div className="finance-fields">
-      {sectionFields.filter(field => !field.advanced).map(renderField)}
+      {visible.filter(field => !field.advanced).map(renderField)}
       {advanced.length > 0 && <details className="finance-advanced" open={advanced.some(field => field.key === invalidField) || undefined}>
         <summary>Advanced settings</summary><div className="finance-fields">{advanced.map(renderField)}</div>
       </details>}
@@ -85,9 +103,22 @@ export function ScenarioCalculator({ id, title, action = 'Calculate', fields, co
     const lines = [title, `${summary.label}: ${summary.amount} ${summary.period.toLowerCase()}`, ...metrics.map(([label, value]) => `${label}: ${value}`), ...(notes ?? [])];
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
-      setCopyStatus('Paycheck results copied.');
+      setCopyStatus(copySuccessMessage);
     } catch {
       setCopyStatus('Clipboard access was unavailable. You can select and copy the results.');
+    }
+  }
+  async function copyShareLink() {
+    if (!submitted) return;
+    const url = new URL(window.location.pathname, window.location.origin);
+    const params = new URLSearchParams(fields.filter(field => !field.visibleWhen || field.visibleWhen(submitted))
+      .map(field => [field.key, submitted[field.key]]));
+    url.hash = `${id}?${params}`;
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setCopyStatus('Link copied. Anyone with the link can see the included financial inputs.');
+    } catch {
+      setCopyStatus('Clipboard access was unavailable.');
     }
   }
   return <CalculatorLayout id={id}>
@@ -117,7 +148,12 @@ export function ScenarioCalculator({ id, title, action = 'Calculate', fields, co
       {result.notes?.map((note) => <p className="finance-note" key={note}>{note}</p>)}
       {copyResults && <div className="calculator-form-actions">
         <button className="calculator-reset" type="button" disabled={changed} onClick={copy}>Copy results</button>
-        {copyStatus && <p className="finance-note">{copyStatus}</p>}
+        {shareInputs && <details className="finance-advanced">
+          <summary>Share this estimate</summary>
+          <p className="finance-note">The link contains the financial inputs used for this calculation. Anyone with the link can see them.</p>
+          <button className="calculator-reset" type="button" disabled={changed} onClick={copyShareLink}>Copy link with inputs</button>
+        </details>}
+        {copyStatus && <p className="finance-note" role="status">{copyStatus}</p>}
       </div>}
       {result.schedule && <details className="finance-schedule"><summary>View calculation details</summary><div className="finance-table-wrap"><table><caption>{result.schedule.caption}</caption><thead><tr>{result.schedule.headers.map((header) => <th scope="col" key={header}>{header}</th>)}</tr></thead><tbody>{result.schedule.rows.map((row, index) => <tr key={index}>{row.map((cell, column) => <td key={column}>{cell}</td>)}</tr>)}</tbody></table></div></details>}
       </> : <p>{emptyMessage}</p>}

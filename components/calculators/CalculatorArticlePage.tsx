@@ -1,6 +1,6 @@
 import { CalculatorEditorialInformation } from '@/components/site/EditorialInformation';
 import { JsonLd } from '@/components/site/EditorialSchema';
-import { publisherId, schemaAuthor } from '@/lib/editorial';
+import { publisherId, schemaAuthor, type EditorialAuthor } from '@/lib/editorial';
 import Image from 'next/image';
 import Link from 'next/link';
 import stateMapData from '@/content/paycheck-map-cities.json';
@@ -33,14 +33,14 @@ export function calculatorArticleMetadata(slug: string, title: string, descripti
   };
 }
 
-export function CalculatorArticlePage({ slug, name, heading, category, categoryName, intro, description, calculator, article, pageDetails }: {
-  slug: string; name: string; heading?: string; category: string; categoryName: string; intro: string | readonly string[]; description: string; calculator: ReactNode; article: ReactNode; pageDetails?: { dateModified: string; publisher: string };
+export function CalculatorArticlePage({ slug, name, heading, category, categoryName, intro, description, calculator, article, pageDetails, author }: {
+  slug: string; name: string; heading?: string; category: string; categoryName: string; intro: string | readonly string[]; description: string; calculator: ReactNode; article: ReactNode; author?: EditorialAuthor; pageDetails?: { dateModified: string; publisher: string };
 }) {
   const canonical = `https://microfinancepost.com/calculators/${slug}/`;
   const map = getStatePaycheckMap(slug);
   const schema = { '@context': 'https://schema.org', '@graph': [
     ...(pageDetails ? [{ '@type': 'WebPage', name, description, url: canonical, dateModified: pageDetails.dateModified, publisher: { '@id': publisherId, '@type': 'Organization', name: pageDetails.publisher } }] : []),
-    { '@type': 'WebApplication', author: schemaAuthor(), name, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', url: canonical, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'WebApplication', author: schemaAuthor(author), name, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', url: canonical, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://microfinancepost.com/' },
       { '@type': 'ListItem', position: 2, name: categoryName, item: `https://microfinancepost.com/${category}/` },
@@ -49,7 +49,7 @@ export function CalculatorArticlePage({ slug, name, heading, category, categoryN
   ] };
   return <>
     <JsonLd data={schema} />
-    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${category}/`}>{categoryName}</Link><span>›</span><span>{name}</span></nav><h1>{heading ?? name}</h1>{typeof intro === 'string' ? <p>{intro}</p> : intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}<CalculatorEditorialInformation updatedOn={pageDetails?.dateModified} /></div></header>
+    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${category}/`}>{categoryName}</Link><span>›</span><span>{name}</span></nav><h1>{heading ?? name}</h1>{typeof intro === 'string' ? <p>{intro}</p> : intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}<CalculatorEditorialInformation author={author} updatedOn={pageDetails?.dateModified} /></div></header>
     <div className="finance-page container-site">
       {calculator}
       <article className="finance-article">

@@ -60,6 +60,7 @@ import { FarmLoanCalculatorPage, farmLoanMetadata } from './FarmLoanCalculatorPa
 import { IdahoPaycheckCalculatorPage, idahoPaycheckMetadata } from './IdahoPaycheckCalculatorPage';
 import { SalaryToHourlyCalculatorPage, salaryToHourlyMetadata } from './SalaryToHourlyCalculatorPage';
 import { NewYorkPaycheckCalculatorPage, newYorkPaycheckMetadata } from './NewYorkPaycheckCalculatorPage';
+import { TexasIncomeTaxCalculatorPage, texasIncomeTaxMetadata } from './TexasIncomeTaxCalculatorPage';
 import { FederalIncomeTaxCalculatorPage, FederalIncomeTaxAliasPage, federalIncomeTaxMetadata } from './FederalIncomeTaxCalculatorPage';
 import { EarlyWithdrawalCalculatorPage, earlyWithdrawalMetadata } from './EarlyWithdrawalCalculatorPage';
 import { SocialSecurityBenefitsCalculatorPage, socialSecurityBenefitsMetadata } from './SocialSecurityBenefitsCalculatorPage';
@@ -87,6 +88,8 @@ const pages = {
   'salary-to-hourly-calculator': { category: 'taxes', metadata: salaryToHourlyMetadata, Component: SalaryToHourlyCalculatorPage },
   'paycheck-calculator': { category: 'taxes', metadata: paycheckMetadata, Component: PaycheckCalculatorPage },
   'new-york-paycheck-calculator': { category: 'taxes', metadata: newYorkPaycheckMetadata, Component: NewYorkPaycheckCalculatorPage },
+  'texas-income-tax-calculator': { category: 'taxes', metadata: texasIncomeTaxMetadata, Component: TexasIncomeTaxCalculatorPage,
+    categoryRedirect: '/calculators/texas-income-tax-calculator/' },
   'income-tax-calculator': { category: 'taxes', metadata: federalIncomeTaxMetadata, Component: FederalIncomeTaxCalculatorPage },
   'federal-income-tax-calculator': { category: 'taxes', metadata: federalIncomeTaxMetadata, Component: FederalIncomeTaxAliasPage },
   '401k-early-withdrawal-calculator': { category: 'retirement', metadata: earlyWithdrawalMetadata, Component: EarlyWithdrawalCalculatorPage },

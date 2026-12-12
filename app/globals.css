@@ -1662,3 +1662,14 @@ body > main :is(p, li, h1, h2, h3, h4, dt, dd, label, legend, small, summary, ca
 .commercial-methodology { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #dbe3d8; scroll-margin-top: 7rem; }
 
 .hero-shell .editorial-information a { color: inherit; }
+
+.finance-income-tax-summary {
+  display: grid;
+  gap: .4rem;
+  padding: 1rem;
+  border-radius: .85rem;
+  background: #174b2f;
+  color: #fff;
+}
+.finance-income-tax-summary strong { font-size: var(--type-result); line-height: 1.1; overflow-wrap: anywhere; }
+.finance-income-tax-summary span { color: #edf7ef; font-size: var(--type-ui); }

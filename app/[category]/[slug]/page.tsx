@@ -58,6 +58,7 @@ async function CategoryContentPage({ params }: { params: Promise<RouteParams> })
   const customPage = getCustomCalculatorPage(slug);
   if (customPage) {
     if (category !== customPage.category) notFound();
+    if ('categoryRedirect' in customPage && typeof customPage.categoryRedirect === 'string') permanentRedirect(customPage.categoryRedirect);
     const Page = customPage.Component;
     return <Page />;
   }
