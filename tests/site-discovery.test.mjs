@@ -161,6 +161,31 @@ test('the new roundup batch renders its comparisons, editorial metadata, FAQs an
   }
 });
 
+test('Texas income tax estimates annual liability at one canonical calculator route', async () => {
+  const path = '/calculators/texas-income-tax-calculator/';
+  const response = await fetch(new URL(path, baseUrl), { redirect: 'manual' });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
+  assert.match(html, /Texas Income Tax Calculator 2026/);
+  assert.match(html, /"@type":"WebApplication"/);
+  assert.match(html, /"@type":"BreadcrumbList"/);
+  assert.match(html, /\$61,592\.50/);
+  assert.match(html, /href="\/calculators\/texas-paycheck-calculator\/"/);
+  assert.match(html, /href="https:\/\/www\.ssa\.gov\/oact\/COLA\/cbb\.html"/);
+  const faqs = html.match(/<section[^>]*id="faq">([\s\S]*?)<\/section>/)?.[1] ?? '';
+  assert.equal((faqs.match(/<summary>/g) ?? []).length, 3);
+  const alias = await fetch(new URL('/taxes/texas-income-tax-calculator/', baseUrl), { redirect: 'manual' });
+  assert.equal(alias.status, 308);
+  assert.equal(alias.headers.get('location'), path);
+  assert.equal((await fetch(new URL('/mortgages/texas-income-tax-calculator/', baseUrl))).status, 404);
+  for (const listing of ['/taxes/', '/calculators/', '/calculators/texas-paycheck-calculator/']) {
+    assert.ok((await (await fetch(new URL(listing, baseUrl))).text()).includes(`href="${path}"`), listing);
+  }
+  const sitemap = await (await fetch(new URL('/sitemap.xml', baseUrl))).text();
+  assert.equal(sitemap.split(`<loc>${origin}${path}</loc>`).length, 2);
+});
+
 test('Dubsado vs HoneyBook serves the canonical comparison, pricing and exactly three FAQs in HTML', async () => {
   const path = '/dubsado-vs-honeybook/';
   const response = await fetch(new URL(path, baseUrl), { redirect: 'manual' });

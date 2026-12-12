@@ -2,8 +2,8 @@ import { scenarioMoney } from './ScenarioCalculator';
 
 const money = (cents: number) => scenarioMoney(cents / 100);
 
-export function PaycheckDistribution({ gross, net, federal, stateAndLocal, fica, other }: {
-  gross: number; net: number; federal: number; stateAndLocal: number; fica: number; other: number;
+export function PaycheckDistribution({ gross, net, federal, stateAndLocal, fica, other, period = 'Per paycheck' }: {
+  gross: number; net: number; federal: number; stateAndLocal: number; fica: number; other: number; period?: string;
 }) {
   const categories = [
     { label: 'Take-home pay', amount: net, color: '#25643e' },
@@ -24,7 +24,7 @@ export function PaycheckDistribution({ gross, net, federal, stateAndLocal, fica,
       <div className="finance-paycheck-ring-center">
         <span>Take-home pay</span>
         <strong>{money(net)}</strong>
-        <span>Per paycheck</span>
+        <span>{period}</span>
       </div>
     </div>
     <ul>{categories.map(({ label, amount, color }) => <li key={label}>
