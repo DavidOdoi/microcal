@@ -8,41 +8,56 @@ export type MortgageInput = {
   annualFloodInsurance?: number; annualPmiRate?: number; extraPrincipal?: number; firstPaymentDate?: string;
 };
 
+export function fixedMortgagePayment(principal: number, monthlyRate: number, months: number) {
+  return monthlyRate === 0 ? principal / months : principal * monthlyRate / -Math.expm1(-months * Math.log1p(monthlyRate));
+}
+
+export function amortizeMortgage(principal: number, monthlyRate: number, months: number, extraPrincipal: number | ((month: number) => number) = 0, paymentOverride?: number) {
+  const payment = paymentOverride ?? fixedMortgagePayment(principal, monthlyRate, months);
+  const limit = paymentOverride === undefined ? months : 1200;
+  const growth = Math.log1p(monthlyRate);
+  let balance = principal;
+  let totalInterest = 0;
+  const schedule = [];
+  for (let month = 1; month <= limit && balance > 0; month++) {
+    const extra = typeof extraPrincipal === 'function' ? extraPrincipal(month) : extraPrincipal;
+    const openingBalance = balance;
+    const interest = openingBalance * monthlyRate;
+    const scheduledPrincipal = Math.max(0, Math.min(openingBalance, payment - interest));
+    if (paymentOverride === undefined && extraPrincipal === 0) {
+      balance = month === months ? 0 : monthlyRate === 0
+        ? principal * (1 - month / months)
+        : principal * Math.expm1((month - months) * growth) / Math.expm1(-months * growth);
+    } else {
+      balance = Math.max(0, openingBalance - scheduledPrincipal - extra);
+      if (balance <= Math.max(1e-8, principal * Number.EPSILON * 8) || (paymentOverride === undefined && month === months)) balance = 0;
+    }
+    const principalPaid = openingBalance - balance;
+    schedule.push({
+      month, openingBalance, payment: principalPaid + interest, interest, principalPaid, balance,
+      scheduledPrincipal: Math.min(scheduledPrincipal, principalPaid),
+      extraPrincipalPaid: Math.min(extra, Math.max(0, principalPaid - scheduledPrincipal)),
+    });
+    totalInterest += interest;
+  }
+  return { payment, schedule, totalInterest, balance };
+}
+
 export function calculateMortgage(input: MortgageInput) {
   const homePrice = mortgageAmount(input.homePrice);
   const downPayment = Math.min(homePrice, mortgageAmount(input.downPayment));
   const principal = homePrice - downPayment;
   const months = Math.max(1, Math.round(mortgageAmount(input.years, 50) * 12));
   const rate = mortgageAmount(input.annualRate, 100) / 1200;
-  const growth = Math.log1p(rate);
-  const denominator = -Math.expm1(-months * growth);
-  const monthlyPrincipalInterest = rate === 0 ? principal / months : principal * rate / denominator;
   const monthlyTax = mortgageAmount(input.annualTax) / 12;
   const monthlyInsurance = mortgageAmount(input.annualInsurance) / 12;
   const monthlyPmi = principal === 0 ? 0 : input.annualPmiRate === undefined ? mortgageAmount(input.monthlyPmi)
     : principal > homePrice * .8 ? principal * mortgageAmount(input.annualPmiRate, 100) / 1200 : 0;
   const monthlyFloodInsurance = mortgageAmount(input.annualFloodInsurance ?? 0) / 12;
   const monthlyHoa = mortgageAmount(input.monthlyHoa);
-  const monthlyTotal = monthlyPrincipalInterest + monthlyTax + monthlyInsurance + monthlyFloodInsurance + monthlyPmi + monthlyHoa;
   const extraPrincipal = mortgageAmount(input.extraPrincipal ?? 0);
-  let balance = principal;
-  let totalInterest = 0;
-  const schedule = [];
-  for (let month = 1; month <= months && balance > 0; month++) {
-    const interest = balance * rate;
-    const openingBalance = balance;
-    if (month === months || balance + interest <= monthlyPrincipalInterest + extraPrincipal) {
-      balance = 0;
-    } else {
-      const baseline = rate === 0 ? principal * (1 - month / months)
-        : principal * -Math.expm1((month - months) * growth) / denominator;
-      const reduction = rate === 0 ? extraPrincipal * month : extraPrincipal * Math.expm1(month * growth) / rate;
-      balance = Math.max(0, baseline - reduction);
-    }
-    const principalPaid = openingBalance - balance;
-    schedule.push({ month, payment: principalPaid + interest, interest, principalPaid, balance });
-    totalInterest += interest;
-  }
+  const { payment: monthlyPrincipalInterest, totalInterest, schedule } = amortizeMortgage(principal, rate, months, extraPrincipal);
+  const monthlyTotal = monthlyPrincipalInterest + monthlyTax + monthlyInsurance + monthlyFloodInsurance + monthlyPmi + monthlyHoa;
   const payoffMonths = schedule.length;
   const payoffDate = payoffMonths && input.firstPaymentDate
     ? mortgagePaymentDate(input.firstPaymentDate, payoffMonths - 1) : undefined;

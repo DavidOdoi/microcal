@@ -63,7 +63,7 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
     {wide && <p className={styles.scrollCue}>Scroll horizontally to compare all products.</p>}
     <div className={styles.scroller} role="region" aria-labelledby="comparison-summary" tabIndex={0}>
       <table className={styles.overviewTable} data-wide={wide} data-count={products.length}>
-        <caption className={styles.srOnly}>Product features and pricing at a glance</caption>
+        <caption className={styles.srOnly}>{guide.mortgageTool ? 'Mortgage options at a glance' : 'Product features and pricing at a glance'}</caption>
         <thead>
           <tr>{products.map(({ profile, content }) => <th id={`overview-${profile.id}`} scope="col" key={profile.id}>
             <ProductName profile={profile} />
@@ -75,9 +75,9 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
             </Link>}
           </th>)}</tr>
         </thead>
-        <tbody className={styles.ctaRow}><tr>{products.map(({ destination }) => <td key={destination.id} headers={`overview-${destination.id}`}>
+        {!guide.mortgageTool && <tbody className={styles.ctaRow}><tr>{products.map(({ destination }) => <td key={destination.id} headers={`overview-${destination.id}`}>
           <CommercialProviderLink product={destination} placement="table" slug={slug} />
-        </td>)}</tr></tbody>
+        </td>)}</tr></tbody>}
         {metricRows.map(({ id, label, cells }) => <tbody className={styles.metric} key={id}>
           <tr><th id={`metric-${id}`} scope="rowgroup" colSpan={products.length}>{label}</th></tr>
           <tr>{cells.map((cell, index) => <td key={products[index].profile.id} headers={`metric-${id} overview-${products[index].profile.id}`}>
@@ -178,7 +178,7 @@ export function ProductEvidenceGallery({ images = [], products, sectionId }: {
   </section>;
 }
 
-export function ProsConsComparison({ products, slug }: { products: DisplayProduct[]; slug: string }) {
+export function ProsConsComparison({ products, slug, showLinks = true }: { products: DisplayProduct[]; slug: string; showLinks?: boolean }) {
   return <section id="pros-and-cons">
     <h2>Pros and cons</h2>
     <div className={`${styles.decisionGrid} ${styles.prosCards}`}>{products.map(({ profile, content, destination }) => <div key={profile.id} id={`${profile.id}-details`}>
@@ -189,7 +189,7 @@ export function ProsConsComparison({ products, slug }: { products: DisplayProduc
           <ul>{items.map(item => <li key={item}><Icon size={17} aria-hidden="true" /><span>{item}</span></li>)}</ul>
         </div>,
       )}
-      <CommercialProviderLink product={destination} slug={slug} placement="pros-cons" />
+      {showLinks && <CommercialProviderLink product={destination} slug={slug} placement="pros-cons" />}
     </div>)}</div>
   </section>;
 }
@@ -209,9 +209,10 @@ export function FinalComparisonCTA({ products, slug }: { products: DisplayProduc
   </div>)}</div>;
 }
 
-export function ComparisonScorecard({ items, products }: {
+export function ComparisonScorecard({ items, products, mortgage }: {
   items: CategoryVerdict[];
   products: DisplayProduct[];
+  mortgage?: boolean;
 }) {
   const outcomes = {
     winner: 'Category pick',
@@ -221,8 +222,8 @@ export function ComparisonScorecard({ items, products }: {
     'insufficient-evidence': 'Needs hands-on testing',
   };
   return <section id="scorecard" aria-labelledby="scorecard-heading">
-    <h2 id="scorecard-heading">{products.length === 2 ? 'Which platform has the edge?' : 'Editorial assessments'}</h2>
-    <p>Editorial judgments based on the cited plan information and supplied pricing figures.</p>
+    <h2 id="scorecard-heading">{mortgage ? 'Mortgage comparison scorecard' : products.length === 2 ? 'Which platform has the edge?' : 'Editorial assessments'}</h2>
+    <p>{mortgage ? 'Compare what each option changes and which costs matter for your decision.' : 'Editorial judgments based on the cited plan information and supplied pricing figures.'}</p>
     <dl className={styles.scorecard}>{items.map(item => {
       const name = 'providerId' in item
         ? products.find(({ profile }) => profile.id === item.providerId)?.profile.name

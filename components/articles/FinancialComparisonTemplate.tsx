@@ -10,7 +10,7 @@ import { ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
 import { publishedComparisons } from '@/content/comparisons/registry';
 import { calculatorPath } from '@/lib/calculator-path';
 import { getCalculator } from '@/lib/site-data';
-import { comparisonDollars, type ComparisonTableData, type EditorialParagraph, type FinancialComparison, type ProviderProfile } from '@/lib/financial-comparison';
+import { comparisonDollars, financialComparisonPath, type ComparisonTableData, type EditorialParagraph, type FinancialComparison, type ProviderProfile } from '@/lib/financial-comparison';
 import { rateReviewStatus } from '@/lib/financial-comparison-calculations';
 import { CommercialProductComparison } from './CommercialProductComparison';
 import { FinancialComparisonMatrix } from './FinancialComparisonMatrix';
@@ -20,6 +20,7 @@ import { PayrollClusterTools } from './PayrollClusterTools';
 import { InternationalWorkforceCalculator } from './InternationalWorkforceCalculator';
 import { PayrollComparisonCalculator } from './PayrollComparisonCalculator';
 import { RecommendationSelector } from './RecommendationSelector';
+import { MortgageComparisonCalculator } from './MortgageComparisonCalculator';
 import styles from './FinancialComparison.module.css';
 
 const SavingsComparisonCalculator = dynamic(() => import('./FinancialComparisonTools').then(module => module.SavingsComparisonCalculator));
@@ -37,7 +38,7 @@ const dollars = (value: number) => comparisonDollars.format(value).replace(/\.00
 const percent = (value: number) => `${value.toFixed(2)}%`;
 
 export function comparisonMetadata(guide: FinancialComparison): Metadata {
-  const url = `${site}/${guide.slug}/`;
+  const url = site + financialComparisonPath(guide);
   const images = guide.socialImage ? [guide.socialImage] : undefined;
   return { title: guide.seoTitle, description: guide.description, alternates: { canonical: url },
     openGraph: { title: guide.seoTitle, description: guide.description, url, type: 'article', publishedTime: guide.publishedOn, modifiedTime: guide.updatedOn, images },
@@ -150,6 +151,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
     author: { ...guide.author, type: guide.author.name === publisher.name ? 'Organization' : (guide.author.type ?? 'Person') },
     publishedOn: guide.publishedOn, updatedOn: guide.updatedOn, verifiedOn: guide.reviewedOn,
     reviewer: guide.reviewerProfile ?? (guide.reviewer ? { name: guide.reviewer } : undefined), affiliate,
+    methodologyHref: guide.mortgageTool ? '#calculation-methodology' : undefined,
   };
   const commercial = guide.commercial && { ...guide, commercial: guide.commercial };
   const products = commercial ? displayComparisonProducts(commercial) : [];
@@ -166,7 +168,8 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
   const rateStatuses = rateSources.map(id => rateReviewStatus(guide.sources[id].verifiedOn, guide.rateReviewDays, today));
   const rateNotice = rateStatuses.includes('unverified') ? 'Rates shown are illustrative assumptions from the research snapshot. Check each provider for its current rate and eligibility requirements.'
     : rateStatuses.includes('stale') ? 'Some rates have passed their review interval. Check current provider terms before relying on them.' : undefined;
-  const editorialSections = guide.sections.filter(section => section.id !== 'methodology');
+  const methodSection = guide.mortgageTool ? guide.sections.find(section => section.id === 'calculation-methodology') : undefined;
+  const editorialSections = guide.sections.filter(section => section.id !== 'methodology' && section !== methodSection);
   const words = [guide.intro, ...(guide.introDetails ?? []).map(item => item.text), ...editorialSections.flatMap(section => [section.markdown, section.afterModuleMarkdown, ...(section.blocks ?? []).flatMap(block => 'markdown' in block ? [block.markdown] : []), ...section.paragraphs.map(item => item.text)]), ...guide.quickAnswer.map(item => item.text), ...guide.faqs.map(item => item.answer.text), ...guide.verdict.map(item => item.text)].join(' ').split(/\s+/).length;
   const hasProductSelector = !commercial && guide.providers.length > 2;
   const matrix = guide.matrix.filter(row => row.cells.some(cell => cell.text.trim()));
@@ -174,15 +177,18 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
   const sections = [
     ...(commercial ? [
       { id: 'at-a-glance', title: 'Comparison table' },
-      ...(commercial.commercial.scorecard?.length ? [{ id: 'scorecard', title: 'Category scorecard' }] : []),
+      ...(!guide.mortgageTool && commercial.commercial.scorecard?.length ? [{ id: 'scorecard', title: 'Category scorecard' }] : []),
       { id: 'quick-answer', title: 'Quick verdict' },
+      ...(guide.mortgageTool && commercial.commercial.scorecard?.length ? [{ id: 'scorecard', title: 'Category scorecard' }] : []),
       { id: 'pros-and-cons', title: 'Pros and cons' },
+      ...(guide.mortgageTool ? [{ id: 'mortgage-comparison-calculator', title: 'Mortgage calculator' }] : [
       { id: 'pricing', title: 'Pricing' },
       ...(commercial.commercial.workforceCalculator ? [{ id: 'workforce-cost', title: 'Workforce cost calculator' }] : []),
       ...(commercial.commercial.payrollCalculator ? [{ id: 'payroll-cost', title: 'Cost calculator' }] : []),
       ...(commercial.commercial.paymentFees?.comparisonRows.length ? [{ id: 'payment-processing', title: 'Payment processing' }] : []),
       ...(commercial.commercial.accountingCalculator ? [{ id: 'accounting-cost', title: 'Accounting cost calculator' }] : []),
       ...(commercial.commercial.clusterCalculator ? [{ id: 'cluster-cost', title: 'Cost calculators' }] : [{ id: 'features', title: 'Features' }]),
+      ]),
     ] : [{ id: 'quick-answer', title: 'Quick answer' }, { id: 'at-a-glance', title: 'At a glance' }]),
     ...(hasProductSelector ? [{ id: 'compare-products', title: 'Compare side by side' }] : []),
     ...(commercial ? editorialSections.filter(section => section.navigationLabel).map(section => ({ id: section.id, title: section.navigationLabel! }))
@@ -191,14 +197,41 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
       ...(commercial.commercial.evidence?.some(image => !image.sectionId) ? [{ id: 'evidence', title: 'Product screenshots' }] : []),
       ...(commercial.commercial.selector ? [{ id: 'recommendation', title: 'Find your fit' }] : []),
     ] : []),
+    ...(methodSection ? [{ id: methodSection.id, title: 'Methodology and sources' }] : []),
     { id: 'faq', title: 'FAQs' },
     { id: 'verdict', title: 'Final verdict' },
   ];
   const nav = <ul>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ul>;
   const paragraphs = (items: EditorialParagraph[]) => items.map(item => <Paragraph key={item.text} item={item} guide={guide} />);
 
+  const renderEditorialSection = (section: FinancialComparison['sections'][number]) => <section key={section.id} id={section.id}>
+    <h2>{section.title}</h2>
+    {paragraphs(section.paragraphs)}
+    {section.markdown && <Markdown skipHtml>{section.markdown}</Markdown>}
+    {section.blocks?.map(block => {
+      if ('markdown' in block) return <Markdown key={block.markdown} skipHtml>{block.markdown}</Markdown>;
+      if ('estimator' in block) return <ScenarioComparisonCalculator key={block.estimator.title} config={block.estimator} />;
+      return <EditorialTable key={block.caption} table={block} inlineLinks={Boolean(guide.mortgageTool ?? commercial?.commercial.payrollCalculator ?? commercial?.commercial.workforceCalculator ?? commercial?.commercial.clusterCalculator ?? commercial?.commercial.accountingCalculator)} />;
+    })}
+    {section.tables?.map(table => <EditorialTable key={table.caption} table={table} />)}
+    {section.prosCons && <div className={styles.prosCons}>
+      {([['Advantages', section.prosCons.benefits], ['Limitations', section.prosCons.limitations]] as const).map(([label, list]) => <div key={label}><h3>{label}</h3><ul>{list.map(item => <li key={item}>{item}</li>)}</ul></div>)}
+    </div>}
+    {section.module === 'savings' && cash && <SavingsComparisonCalculator providers={cash} membership={membership} />}
+    {section.module === 'membership' && cash && membership && <MembershipBreakEvenCalculator providers={cash} membership={membership} />}
+    {section.module === 'fees' && fee && <InvestmentFeeComparison providers={fee} />}
+    {section.module === 'contracts' && guide.tradingContracts && <TradingContractFeeComparison config={guide.tradingContracts} />}
+    {section.module === 'ira-match' && guide.retirementMatch && <RetirementMatchComparison config={guide.retirementMatch} />}
+    {section.module === 'business-cost' && guide.businessCost && <BusinessSoftwareCostComparison providers={guide.businessCost} />}
+    {section.module === 'estimate' && section.estimator && <ScenarioComparisonCalculator config={section.estimator} />}
+    {section.afterModuleMarkdown && <Markdown skipHtml>{section.afterModuleMarkdown}</Markdown>}
+    {commercial && <ProductEvidenceGallery products={products} images={commercial.commercial.evidence} sectionId={section.id} />}
+    {section.providerLinks && <div className={styles.verdictLinks}>{section.providerLinks.map(link =>
+      <a key={link.source} href={guide.sources[link.source].url} className={styles.inlineLink}>{link.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div>}
+  </section>;
+
   return <article className={commercial ? `container-site ${styles.page} ${styles.premium}` : styles.page} aria-labelledby="financial-comparison-title">
-    <ArticleSchema title={guide.title} description={guide.description} path={`/${guide.slug}/`} category={{ label: category.name, href: `/${category.slug}/` }} editorial={editorial} image={guide.socialImage?.url} />
+    <ArticleSchema title={guide.title} description={guide.description} path={financialComparisonPath(guide)} category={{ label: category.name, href: `/${category.slug}/` }} editorial={editorial} image={guide.socialImage?.url} />
     <header className={styles.hero}>
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={14} aria-hidden="true" /><Link href={`/${category.slug}/`}>{category.name}</Link><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">{comparisonName}</span></nav>
       <p className={styles.eyebrow}>{guide.categoryLabel ?? 'Financial platform comparison'}</p>
@@ -221,14 +254,19 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
     <div className={styles.layout}>
       <div className={styles.body}>
         <details className={styles.mobileToc}><summary>On this page</summary><nav aria-label="Table of contents">{nav}</nav></details>
-        {commercial?.commercial.scorecard?.length ? <ComparisonScorecard items={commercial.commercial.scorecard} products={products} /> : null}
+        {!guide.mortgageTool && commercial?.commercial.scorecard?.length ? <ComparisonScorecard items={commercial.commercial.scorecard} products={products} /> : null}
         <section id="quick-answer" className={styles.quick}>
           <h2>{commercial ? 'Which should you choose?' : `${comparisonName}: The Quick Answer`}</h2>
           {commercial && <QuickVerdict products={products} />}
           {paragraphs(guide.quickAnswer)}
         </section>
-        {commercial && <ProsConsComparison products={products} slug={guide.slug} />}
-        {commercial && <>
+        {guide.mortgageTool && commercial?.commercial.scorecard?.length ? <ComparisonScorecard items={commercial.commercial.scorecard} products={products} mortgage /> : null}
+        {commercial && <ProsConsComparison products={products} slug={guide.slug} showLinks={!guide.mortgageTool} />}
+        {guide.mortgageTool && <section id="mortgage-comparison-calculator">
+          <h2>Interactive mortgage comparison calculator</h2>
+          <MortgageComparisonCalculator tool={guide.mortgageTool} />
+        </section>}
+        {commercial && !guide.mortgageTool && <>
           <PricingComparison guide={commercial} products={products} />
           {commercial.commercial.accountingCalculator && <AccountingCostCalculator opponent={commercial.commercial.accountingCalculator} />}
           {commercial.commercial.workforceCalculator && <InternationalWorkforceCalculator opponent={commercial.commercial.workforceCalculator} />}
@@ -236,7 +274,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
           <PaymentFeeComparison guide={commercial} products={products} />
           {commercial.commercial.clusterCalculator && <PayrollClusterTools variant={commercial.commercial.clusterCalculator} />}
         </>}
-        {guide.matrix.length > 0 && <section id={commercial ? 'features' : 'at-a-glance'}><h2>{commercial ? 'Features compared' : `${comparisonName} at a Glance`}</h2>
+        {!guide.mortgageTool && guide.matrix.length > 0 && <section id={commercial ? 'features' : 'at-a-glance'}><h2>{commercial ? 'Features compared' : `${comparisonName} at a Glance`}</h2>
           {commercial && <p className={styles.featureScrollCue}>Scroll horizontally to see all product features.</p>}
           <FinancialComparisonMatrix names={names} rows={matrix} sources={guide.sources} />
           {guide.matrixNote && <p>{guide.matrixNote.text}</p>}
@@ -256,42 +294,22 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
           })),
         }))} />}
         {!commercial && guide.useCases.length > 0 && <section id="best-fit"><h2>Best Fit by Reader Priority</h2><UseCaseComparison guide={guide} /></section>}
-        {editorialSections.map(section => <section key={section.id} id={section.id}>
-          <h2>{section.title}</h2>
-          {paragraphs(section.paragraphs)}
-          {section.markdown && <Markdown skipHtml>{section.markdown}</Markdown>}
-          {section.blocks?.map(block => {
-            if ('markdown' in block) return <Markdown key={block.markdown} skipHtml>{block.markdown}</Markdown>;
-            if ('estimator' in block) return <ScenarioComparisonCalculator key={block.estimator.title} config={block.estimator} />;
-            return <EditorialTable key={block.caption} table={block} inlineLinks={Boolean(commercial?.commercial.payrollCalculator ?? commercial?.commercial.workforceCalculator ?? commercial?.commercial.clusterCalculator ?? commercial?.commercial.accountingCalculator)} />;
-          })}
-          {section.tables?.map(table => <EditorialTable key={table.caption} table={table} />)}
-          {section.prosCons && <div className={styles.prosCons}>
-            {([['Advantages', section.prosCons.benefits], ['Limitations', section.prosCons.limitations]] as const).map(([label, list]) => <div key={label}><h3>{label}</h3><ul>{list.map(item => <li key={item}>{item}</li>)}</ul></div>)}
-          </div>}
-          {section.module === 'savings' && cash && <SavingsComparisonCalculator providers={cash} membership={membership} />}
-          {section.module === 'membership' && cash && membership && <MembershipBreakEvenCalculator providers={cash} membership={membership} />}
-          {section.module === 'fees' && fee && <InvestmentFeeComparison providers={fee} />}
-          {section.module === 'contracts' && guide.tradingContracts && <TradingContractFeeComparison config={guide.tradingContracts} />}
-          {section.module === 'ira-match' && guide.retirementMatch && <RetirementMatchComparison config={guide.retirementMatch} />}
-          {section.module === 'business-cost' && guide.businessCost && <BusinessSoftwareCostComparison providers={guide.businessCost} />}
-          {section.module === 'estimate' && section.estimator && <ScenarioComparisonCalculator config={section.estimator} />}
-          {section.afterModuleMarkdown && <Markdown skipHtml>{section.afterModuleMarkdown}</Markdown>}
-          {commercial && <ProductEvidenceGallery products={products} images={commercial.commercial.evidence} sectionId={section.id} />}
-          {section.providerLinks && <div className={styles.verdictLinks}>{section.providerLinks.map(link =>
-            <a key={link.source} href={guide.sources[link.source].url} className={styles.inlineLink}>{link.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div>}
-        </section>)}
+        {editorialSections.map(renderEditorialSection)}
         {commercial && <>
           <ProductEvidenceGallery products={products} images={commercial.commercial.evidence} />
           {guide.useCases.length > 0 && <section id="best-fit"><h2>Best fit by business type</h2><UseCaseComparison guide={guide} /></section>}
-          {commercial.commercial.selector && <RecommendationSelector config={commercial.commercial.selector} products={products.map(({ destination }) => destination)} slug={guide.slug} />}
+          {commercial.commercial.selector && <RecommendationSelector config={commercial.commercial.selector}
+            products={guide.mortgageTool ? [...products.map(({ destination }) => destination), ...(guide.mortgageTool === 'recast' ? [{
+              id: 'extra-principal', name: 'principal payments without recasting', href: '#mortgage-comparison-calculator', affiliate: false, position: 3,
+            }] : [])] : products.map(({ destination }) => destination)} slug={guide.slug} mortgage={Boolean(guide.mortgageTool)} />}
         </>}
+        {methodSection && renderEditorialSection(methodSection)}
         <section id="faq"><h2>Frequently Asked Questions</h2>
           {guide.faqs.map(faq => <details className={styles.faq} key={faq.question}><summary>{faq.question}</summary><Paragraph item={faq.answer} guide={guide} /></details>)}
         </section>
         <section id="verdict" className={styles.final}><h2>{guide.verdictTitle ?? 'Final Verdict'}</h2>
           {paragraphs(guide.verdict)}
-          {commercial
+          {guide.mortgageTool ? null : commercial
             ? <FinalComparisonCTA products={products} slug={guide.slug} />
             : <div className={styles.verdictLinks}>{guide.providers.map(provider => <ProviderLink key={provider.id} provider={provider} compact />)}</div>}
           <h3>Related comparisons and calculators</h3>

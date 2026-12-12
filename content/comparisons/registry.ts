@@ -8,6 +8,8 @@ import { clusterComparisons } from './cluster/articles';
 import { workforceComparisons } from './workforce/articles';
 import { payrollComparisons } from './payroll/articles';
 
+import { mortgageComparisons } from './mortgages/articles';
+
 export const comparisonsPath = '/comparisons/';
-export const publishedComparisons = [sofiVsWealthfront, moomooVsRobinhood, dubsadoVsHoneyBook, ...batchComparisons, ...payrollComparisons, ...workforceComparisons, ...clusterComparisons, ...accountingComparisons]
+export const publishedComparisons = [sofiVsWealthfront, moomooVsRobinhood, dubsadoVsHoneyBook, ...batchComparisons, ...payrollComparisons, ...workforceComparisons, ...clusterComparisons, ...accountingComparisons, ...mortgageComparisons]
   .filter(comparison => comparison.status === 'published');

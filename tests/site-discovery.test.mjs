@@ -187,6 +187,30 @@ test('Texas income tax estimates annual liability at one canonical calculator ro
   assert.equal(sitemap.split(`<loc>${origin}${path}</loc>`).length, 2);
 });
 
+test('mortgage comparison batch has canonical pages, mortgage tools and exactly three FAQs', async () => {
+  const articles = JSON.parse(readFileSync(new URL('../content/comparisons/mortgages/articles.json', import.meta.url), 'utf8'));
+  const sitemap = await (await fetch(new URL('/sitemap.xml', baseUrl))).text();
+  const directory = await (await fetch(new URL('/mortgages/', baseUrl))).text();
+  assert.equal(articles.length, 6);
+  for (const { path, references } of articles) {
+    const response = await fetch(new URL(path, baseUrl), { redirect: 'manual' });
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+    assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), path);
+    assert.ok(directory.includes(`href="${path}"`), path);
+    for (const id of ['at-a-glance', 'quick-answer', 'scorecard', 'pros-and-cons', 'mortgage-comparison-calculator', 'recommendation', 'calculation-methodology', 'verdict']) {
+      assert.ok(html.includes(`id="${id}"`), `${path} ${id}`);
+    }
+    assert.match(html, /"@type":"Article"/, path);
+    assert.match(html, /"@type":"BreadcrumbList"/, path);
+    const faq = html.match(/<section id="faq">([\s\S]*?)<\/section>/)?.[1];
+    assert.equal((faq?.match(/<summary>/g) ?? []).length, 3, path);
+    assert.ok(references.every(({ url }) => html.includes(`href="${url}"`)), path);
+    assert.doesNotMatch(html, /<section id="pricing"|rel="sponsored"/, path);
+  }
+});
+
 test('Dubsado vs HoneyBook serves the canonical comparison, pricing and exactly three FAQs in HTML', async () => {
   const path = '/dubsado-vs-honeybook/';
   const response = await fetch(new URL(path, baseUrl), { redirect: 'manual' });
