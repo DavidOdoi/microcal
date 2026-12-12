@@ -1,0 +1,2949 @@
+[
+  {
+    "slug": "mortgage-apr-vs-interest-rate",
+    "path": "/mortgage-apr-vs-interest-rate/",
+    "title": "APR vs Interest Rate on a Mortgage: Which Matters More?",
+    "seoTitle": "Mortgage APR vs Interest Rate: What's the Difference?",
+    "description": "Understand the difference between mortgage APR and interest rate. Compare monthly payments, lender fees, borrowing costs and mortgage offers.",
+    "intro": "A mortgage lender offers you a 6% interest rate, while another offers 6.25%. The first offer looks cheaper, but what if it requires $9,000 in upfront financing charges while the second requires only $2,000?\n\nThat is where the annual percentage rate, commonly called APR, becomes useful.\n\nYour mortgage interest rate determines the interest charged on your outstanding loan balance. APR provides a broader measure of borrowing costs by incorporating certain financing charges into an annualized percentage.\n\nBoth numbers matter, but they answer different questions.\n\nUnderstanding the difference can help you compare mortgage offers, avoid unnecessary fees and determine whether paying more upfront for a lower interest rate makes financial sense.",
+    "quickAnswer": [
+      {
+        "text": "Use the interest rate to understand your scheduled mortgage payment. Use APR to compare annualized borrowing costs, while also reviewing upfront fees and how long you expect to keep the mortgage."
+      }
+    ],
+    "matrix": [
+      [
+        "Feature",
+        "Mortgage interest rate",
+        "Mortgage APR"
+      ],
+      [
+        "What it measures",
+        "Interest charged on borrowed principal",
+        "Annualized cost of credit, including applicable finance charges"
+      ],
+      [
+        "Includes discount points",
+        "No",
+        "Generally yes"
+      ],
+      [
+        "Includes eligible origination fees",
+        "No",
+        "Yes"
+      ],
+      [
+        "Includes every closing expense",
+        "No",
+        "No"
+      ],
+      [
+        "Determines scheduled principal and interest payments",
+        "Yes",
+        "No"
+      ],
+      [
+        "Useful for comparing lender offers",
+        "Yes",
+        "Yes, especially comparable loan structures"
+      ],
+      [
+        "Usually higher than the other figure",
+        "No",
+        "Yes"
+      ]
+    ],
+    "scorecard": [],
+    "sections": [
+      {
+        "id": "what-is-a-mortgage-interest-rate",
+        "title": "What is a mortgage interest rate?",
+        "navigationLabel": "What is a mortgage interest rate?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A mortgage interest rate is the percentage used to calculate interest on the amount you owe your lender.\n\nIf you borrow $300,000 through a conventional fixed-rate mortgage at 6%, the initial monthly interest charge under a standard monthly amortization model is $1,500.\n\nThe calculation is:\n\n$300,000 × 6% ÷ 12 = $1,500.\n\nHowever, your mortgage payment also includes repayment of principal.\n\nFor a 30-year mortgage under these assumptions, the monthly principal and interest payment would be approximately $1,798.65.\n\nDuring the first month, approximately $298.65 reduces your outstanding balance.\n\nAs the loan balance decreases, a greater share of the scheduled payment generally goes toward principal.\n\nThe interest rate remains unchanged throughout a typical fixed-rate mortgage, although the total payment may change if taxes, insurance or other escrow expenses change."
+          }
+        ]
+      },
+      {
+        "id": "what-is-mortgage-apr",
+        "title": "What is mortgage APR?",
+        "navigationLabel": "What is mortgage APR?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "APR expresses the cost of credit as an annualized percentage that accounts for the loan's interest and applicable financing charges.\n\nThe Consumer Financial Protection Bureau explains that mortgage APR incorporates costs such as discount points, [mortgage broker](/mortgage-broker-vs-loan-officer/) fees and certain other charges associated with obtaining a loan.\n\nSee the [CFPB's explanation of mortgage interest rates and APR](https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/).\n\nBecause APR generally incorporates additional borrowing expenses, it is usually higher than the advertised interest rate.\n\nHowever, APR does not include every expense associated with buying a property.\n\nProperty taxes, homeowners insurance and certain third-party closing expenses may be excluded from the APR calculation, depending on their nature and the applicable regulatory rules."
+          }
+        ]
+      },
+      {
+        "id": "which-number-matters-most",
+        "title": "Which number matters most?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "caption": "Which number matters most?",
+            "rows": [
+              [
+                "Your objective",
+                "More relevant metric"
+              ],
+              [
+                "Estimate monthly principal and interest",
+                "Interest rate"
+              ],
+              [
+                "Compare comparable mortgage offers",
+                "APR alongside fees"
+              ],
+              [
+                "Understand upfront cash requirements",
+                "Closing costs and cash to close"
+              ],
+              [
+                "Evaluate discount points",
+                "Interest savings and break-even period"
+              ],
+              [
+                "Compare loans before selling in five years",
+                "Five-year borrowing costs"
+              ],
+              [
+                "Compare fixed and adjustable-rate mortgages",
+                "Full loan terms and potential rate changes"
+              ]
+            ]
+          },
+          {
+            "markdown": "Neither number provides a complete picture by itself.\n\nA borrower who focuses exclusively on the advertised interest rate could overlook expensive upfront financing charges.\n\nSomeone who focuses exclusively on APR could overlook differences in loan terms, cash requirements or the costs of selling or refinancing earlier than expected."
+          }
+        ]
+      },
+      {
+        "id": "interest-rate-vs-apr-a-practical-mortgage-example",
+        "title": "Interest rate vs APR: a practical mortgage example",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Assume two lenders offer a $300,000 fixed-rate mortgage with a 30-year repayment term.\n\nLender A provides a lower interest rate but requires higher upfront finance charges.\n\nLender B charges a higher interest rate but requires less money at closing."
+          },
+          {
+            "caption": "Interest rate vs APR: a practical mortgage example",
+            "rows": [
+              [
+                "Loan detail",
+                "Lender A",
+                "Lender B"
+              ],
+              [
+                "Loan amount",
+                "$300,000",
+                "$300,000"
+              ],
+              [
+                "Interest rate",
+                "6.00%",
+                "6.25%"
+              ],
+              [
+                "Loan term",
+                "30 years",
+                "30 years"
+              ],
+              [
+                "Assumed prepaid finance charges",
+                "$9,000",
+                "$2,000"
+              ],
+              [
+                "Monthly principal and interest",
+                "$1,798.65",
+                "$1,847.15"
+              ],
+              [
+                "Estimated APR",
+                "6.287%",
+                "6.313%"
+              ],
+              [
+                "Total scheduled interest",
+                "$347,514.57",
+                "$364,974.58"
+              ],
+              [
+                "Interest plus assumed finance charges",
+                "$356,514.57",
+                "$366,974.58"
+              ]
+            ]
+          },
+          {
+            "markdown": "Lender A provides the lower estimated APR and lower monthly payment.\n\nIf the borrower keeps the mortgage for its full scheduled term, Lender A also produces lower modeled borrowing expenses.\n\nHowever, the borrower needs an additional $7,000 upfront.\n\nSomeone planning to sell or refinance relatively soon may not retain the loan long enough to recover that additional expense.\n\nThese examples assume regular monthly payments, finance charges paid upfront and no early repayment. They are hypothetical offers, not current advertised mortgage rates."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-interest-rate-vs-apr-calculator",
+        "title": "Mortgage interest rate vs APR calculator",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Use an interactive comparison calculator to evaluate two mortgage offers.\n\nThe calculator should allow you to enter:\n\n- Loan amount.\n- Interest rate for each offer.\n- Loan term.\n- Discount points.\n- Additional APR-eligible prepaid finance charges.\n- Expected ownership or loan holding period.\n\nThe results should show monthly principal and interest, estimated APR, total scheduled interest, remaining loan balance and modeled borrowing costs during the selected period.\n\nComparing these results can help you identify whether a lower advertised rate is worth its additional upfront cost.\n\nUse our [mortgage calculator](https://microfinancepost.com/calculators/mortgage-calculator/) for additional payment estimates."
+          }
+        ]
+      },
+      {
+        "id": "what-happens-if-you-sell-after-five-years",
+        "title": "What happens if you sell after five years?",
+        "navigationLabel": "What happens if you sell after five years?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The full-term APR comparison may be less useful when you do not intend to keep the loan for 30 years.\n\nUsing the previous example:"
+          },
+          {
+            "caption": "What happens if you sell after five years?",
+            "rows": [
+              [
+                "Five-year metric",
+                "Lender A",
+                "Lender B"
+              ],
+              [
+                "Remaining principal balance",
+                "$279,163.07",
+                "$280,011.72"
+              ],
+              [
+                "Interest paid during five years",
+                "$87,082.16",
+                "$90,840.82"
+              ],
+              [
+                "Assumed upfront finance charges",
+                "$9,000",
+                "$2,000"
+              ],
+              [
+                "Modeled five-year borrowing cost",
+                "$96,082.16",
+                "$92,840.82"
+              ]
+            ]
+          },
+          {
+            "markdown": "Although Lender A has the lower estimated APR, Lender B produces approximately $3,241 less in modeled borrowing expenses over the first five years.\n\nThat is because the additional upfront charges associated with Lender A exceed the interest savings achieved during that period.\n\nThis comparison excludes taxes, insurance, other transaction expenses and potential investment returns on retained cash.\n\nThe example illustrates why borrowers should consider their expected loan holding period alongside APR."
+          }
+        ]
+      },
+      {
+        "id": "what-fees-are-included-in-mortgage-apr",
+        "title": "What fees are included in mortgage APR?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "APR generally incorporates charges that qualify as finance charges under applicable lending disclosure rules.\n\nThese can include:\n\n### Discount points\n\nDiscount points are upfront charges that may reduce the mortgage interest rate.\n\nOne point generally represents 1% of the loan amount.\n\nFor a $300,000 mortgage, one point costs $3,000.\n\nThe rate reduction available for that payment depends on the lender and loan offer.\n\n### Origination charges\n\nLenders may charge fees for arranging or originating a mortgage.\n\nApplicable origination charges can affect the disclosed APR.\n\n### Mortgage broker fees\n\nCertain fees associated with mortgage brokerage services are included in the annualized borrowing-cost calculation.\n\n### Other applicable financing charges\n\nSome mortgage insurance premiums and additional credit-related charges may also affect APR, depending on the loan structure and regulatory requirements.\n\nDo not simply add every closing expense to an APR calculator.\n\nThe correct treatment depends on whether a charge qualifies as a finance charge and how it is paid."
+          }
+        ]
+      },
+      {
+        "id": "how-mortgage-apr-is-calculated",
+        "title": "How mortgage APR is calculated",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "For a simplified fixed-rate mortgage with equal monthly payments and applicable financing charges paid upfront, the estimated APR can be calculated using the relationship between the amount financed and the scheduled payments.\n\nThe regular mortgage payment formula is:\n\nMonthly payment = P × r ÷ [1 − (1 + r)^−n]\n\nWhere:\n\nP = original loan principal.\n\nr = monthly contractual interest rate.\n\nn = total number of monthly payments.\n\nThe simplified amount financed is:\n\nAmount financed = original principal − qualifying prepaid finance charges.\n\nTo estimate APR, solve for the monthly rate that makes the present value of scheduled payments equal to the amount financed.\n\nMultiply that monthly rate by 12 to obtain the nominal annualized percentage.\n\nActual regulatory APR calculations may require additional adjustments for irregular payment periods, mortgage insurance and other applicable charges.\n\nSee [Regulation Z, Appendix J](https://www.consumerfinance.gov/rules-policy/regulations/1026/2026-04-08/j/) for the actuarial calculation requirements.\n\nThe [mortgage comparison calculator](#mortgage-comparison-calculator) provides an educational estimate rather than a legally compliant lender disclosure."
+          }
+        ]
+      },
+      {
+        "id": "are-mortgage-discount-points-worth-paying-for",
+        "title": "Are mortgage discount points worth paying for?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Discount points can reduce your scheduled mortgage payment when the lender offers a lower rate in exchange for an upfront charge.\n\nWhether that arrangement is worthwhile depends partly on the time needed to recover the additional expense.\n\nFor example:"
+          },
+          {
+            "caption": "Are mortgage discount points worth paying for?",
+            "rows": [
+              [
+                "Metric",
+                "Illustrative amount"
+              ],
+              [
+                "Additional upfront expense",
+                "$3,000"
+              ],
+              [
+                "Monthly payment savings",
+                "$75"
+              ],
+              [
+                "Simple cash-flow break-even",
+                "40 months"
+              ]
+            ]
+          },
+          {
+            "markdown": "Under this simplified comparison, recovering the additional upfront cost requires approximately three years and four months.\n\nHowever, a cash-flow break-even calculation does not account for differences in remaining principal balances, the time value of money or potential refinancing expenses.\n\nFor a more complete comparison, evaluate interest paid and outstanding loan balances over your expected holding period."
+          }
+        ]
+      },
+      {
+        "id": "apr-vs-interest-rate-on-adjustable-rate-mortgages",
+        "title": "APR vs interest rate on adjustable-rate mortgages",
+        "navigationLabel": "APR vs interest rate on adjustable-rate mortgages",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Comparing adjustable-rate mortgages requires additional care.\n\nAn adjustable-rate mortgage may begin with a fixed introductory rate before changing according to the loan's adjustment rules.\n\nIts disclosed APR does not establish the highest interest rate the borrower could eventually pay.\n\nBefore comparing an adjustable-rate mortgage with a fixed-rate mortgage, review:\n\n- The initial rate period.\n- The index used for future adjustments.\n- The lender's margin.\n- Adjustment frequency.\n- Initial and subsequent adjustment caps.\n- Lifetime interest rate limitations.\n\nA lower introductory interest rate does not guarantee lower long-term borrowing expenses."
+          }
+        ]
+      },
+      {
+        "id": "where-to-find-apr-on-your-loan-estimate",
+        "title": "Where to find APR on your Loan Estimate",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The standardized US [Loan Estimate](https://www.consumerfinance.gov/owning-a-home/loan-estimate/) helps borrowers evaluate mortgage offers.\n\nThe interest rate appears on page one under Loan Terms.\n\nAPR appears on page three under Comparisons.\n\nThe document also provides information about scheduled payments, closing expenses and other loan characteristics.\n\nThe CFPB recommends comparing multiple Loan Estimates for similar loan amounts and loan types.\n\nSee its guide to [comparing and negotiating mortgage offers](https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/).\n\nRequesting comparable estimates can help you distinguish genuine financing savings from differences in how offers are structured."
+          }
+        ]
+      },
+      {
+        "id": "common-mistakes-when-comparing-mortgage-offers",
+        "title": "Common mistakes when comparing mortgage offers",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Choosing the lowest interest rate automatically\n\nAn attractive interest rate can require substantial upfront charges.\n\nReview discount points, financing fees and cash-to-close requirements before deciding.\n\n### Using APR to calculate the monthly payment\n\nScheduled principal and interest payments are generally based on the contractual interest rate, not the disclosed APR.\n\n### Assuming every closing expense is included\n\nAPR covers applicable credit costs rather than every expense associated with purchasing a home.\n\n### Ignoring the expected holding period\n\nA lower APR may not compensate for expensive upfront charges if you sell or refinance early.\n\n### Comparing fundamentally different loans\n\nA fixed-rate mortgage and an adjustable-rate mortgage may expose borrowers to different risks. Comparing APR alone cannot capture those differences."
+          }
+        ]
+      },
+      {
+        "id": "calculation-methodology",
+        "title": "How we evaluated these mortgage scenarios",
+        "navigationLabel": "Methodology and sources",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Our comparison uses official CFPB explanations, Regulation Z and standard fixed-rate mortgage amortization calculations.\n\nAll financial examples use hypothetical rates and finance charges. Calculations retain full precision internally before rounding displayed results.\n\nWe have not collected personalized mortgage quotations, evaluated a particular borrower's eligibility or included all possible financing expenses.\n\nSee our [research methodology](https://microfinancepost.com/methodology/) and [editorial policy](https://microfinancepost.com/editorial-policy/)."
+          },
+          {
+            "markdown": "### Official sources\n\n- [CFPB mortgage APR explanation](https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/)\n- [CFPB Loan Estimate comparison](https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/)\n- [Regulation Z, Appendix J](https://www.consumerfinance.gov/rules-policy/regulations/1026/2026-04-08/j/)\n- [CFPB payment calculation guidance](https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/)"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is APR more important than the mortgage interest rate?",
+        "answer": {
+          "text": "APR is useful when comparing the annualized cost of similar mortgage offers. The interest rate is more directly relevant to your scheduled principal and interest payment. Review both alongside upfront fees and your expected loan holding period."
+        }
+      },
+      {
+        "question": "Why is my mortgage APR higher than my interest rate?",
+        "answer": {
+          "text": "Mortgage APR generally incorporates applicable borrowing expenses such as discount points and certain origination or brokerage fees. These additional financing charges usually make APR higher than the contractual interest rate."
+        }
+      },
+      {
+        "question": "Should I choose the mortgage with the lowest APR?",
+        "answer": {
+          "text": "Not automatically. A lower APR may involve higher upfront expenses that take years to recover. Compare the full loan terms, cash requirements and expected borrowing costs over the period you intend to keep the mortgage."
+        }
+      }
+    ],
+    "verdict": [
+      {
+        "text": "The interest rate helps you understand how your mortgage payment is calculated. APR provides a broader measure of financing expenses."
+      },
+      {
+        "text": "For borrowers comparing similar mortgage offers and intending to retain the loan for a long period, APR is particularly useful."
+      },
+      {
+        "text": "For borrowers expecting to sell or refinance sooner, upfront charges and holding-period borrowing costs deserve additional attention."
+      },
+      {
+        "text": "Request multiple official Loan Estimates, compare their terms and use a mortgage calculator to evaluate the financial differences before making a decision."
+      }
+    ],
+    "references": [
+      {
+        "claim": "Mortgage APR definition",
+        "title": "CFPB mortgage APR explanation",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/"
+      },
+      {
+        "claim": "Comparing mortgage offers",
+        "title": "CFPB Loan Estimate comparison",
+        "url": "https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/"
+      },
+      {
+        "claim": "APR calculation",
+        "title": "Regulation Z, Appendix J",
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/2026-04-08/j/"
+      },
+      {
+        "claim": "Monthly mortgage payments",
+        "title": "CFPB payment calculation guidance",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/"
+      }
+    ]
+  },
+  {
+    "slug": "20-year-vs-30-year-mortgage",
+    "path": "/20-year-vs-30-year-mortgage/",
+    "title": "20-Year vs 30-Year Mortgage: Which Loan Term Is Better?",
+    "seoTitle": "20-Year vs 30-Year Mortgage: Payments & Interest Compared",
+    "description": "Compare 20-year and 30-year mortgages using monthly payments, total interest, home equity and repayment flexibility. Calculate which term fits your budget.",
+    "intro": "Choosing a 20-year mortgage instead of a 30-year mortgage could save you more than $130,000 in interest on a $300,000 loan at a hypothetical fixed rate of 6%.\n\nThe trade-off is a higher required monthly payment.\n\nIn that example, the 20-year mortgage costs approximately $351 more per month. For some households, that is an affordable expense that could substantially reduce long-term borrowing costs. For others, it could leave too little money for emergencies, retirement contributions or unexpected home repairs.\n\nA 20-year mortgage offers a middle ground between aggressive repayment and monthly affordability. A 30-year mortgage provides more room in the household budget.\n\nThe better choice depends on your income stability, financial obligations and ability to maintain the required payments.",
+    "quickAnswer": [
+      {
+        "text": "A 20-year mortgage can reduce total interest considerably, while a 30-year mortgage offers a lower contractual payment. Compare actual lender quotations and ensure the required payment remains manageable."
+      }
+    ],
+    "matrix": [
+      [
+        "Feature",
+        "20-year mortgage",
+        "30-year mortgage"
+      ],
+      [
+        "Repayment period",
+        "240 months",
+        "360 months"
+      ],
+      [
+        "Required monthly payment",
+        "Higher at the same rate",
+        "Lower at the same rate"
+      ],
+      [
+        "Lifetime interest",
+        "Lower at the same rate",
+        "Higher at the same rate"
+      ],
+      [
+        "Principal repayment",
+        "Faster",
+        "Slower"
+      ],
+      [
+        "Home equity accumulation",
+        "Generally faster through principal repayment",
+        "Generally slower through principal repayment"
+      ],
+      [
+        "Monthly budget flexibility",
+        "Lower",
+        "Higher"
+      ],
+      [
+        "Interest rate",
+        "May qualify for a lower rate",
+        "Depends on lender and borrower"
+      ],
+      [
+        "Best suited to",
+        "Borrowers prioritizing faster repayment",
+        "Borrowers prioritizing monthly flexibility"
+      ]
+    ],
+    "scorecard": [
+      [
+        "Lower monthly principal and interest",
+        "30-year mortgage"
+      ],
+      [
+        "Lower lifetime interest at the same rate",
+        "20-year mortgage"
+      ],
+      [
+        "Faster scheduled debt repayment",
+        "20-year mortgage"
+      ],
+      [
+        "Faster principal-based equity accumulation",
+        "20-year mortgage"
+      ],
+      [
+        "Greater flexibility during income interruptions",
+        "30-year mortgage"
+      ],
+      [
+        "Ability to make voluntary extra payments",
+        "Both, subject to loan terms"
+      ],
+      [
+        "Overall suitability",
+        "Depends on household finances"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "what-the-scorecard-assumes",
+        "title": "What the scorecard assumes",
+        "navigationLabel": "What the scorecard assumes",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The comparison assumes standard fully amortizing fixed-rate mortgages. Actual interest rates and closing costs may differ between terms."
+          }
+        ]
+      },
+      {
+        "id": "when-to-consider-each-mortgage",
+        "title": "When to consider each mortgage",
+        "navigationLabel": "When to consider each mortgage",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Consider a 20-year mortgage if:\n\n- Your income is stable and comfortably covers the higher payment.\n- You want to repay your mortgage before retirement.\n- You have adequate emergency savings.\n- You prioritize reducing total borrowing expenses.\n- You have already accounted for other important financial obligations.\n\n### Consider a 30-year mortgage if:\n\n- Lower required payments are important to your budget.\n- Your household income varies.\n- You want more flexibility for repairs, emergencies and other expenses.\n- You prefer making voluntary [extra principal payments](/mortgages/mortgage-extra-payment-calculator/) when affordable.\n- The higher contractual payment on a shorter mortgage would create financial pressure."
+          }
+        ]
+      },
+      {
+        "id": "pros-and-cons",
+        "title": "Pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### 20-year mortgage\n\n**Pros**\n\n- Lower total interest under equivalent rate assumptions.\n- Mortgage repayment completed ten years earlier.\n- Faster reduction of outstanding principal.\n- May be available at a lower interest rate than a longer-term loan.\n\n**Cons**\n\n- Higher required monthly payment.\n- Reduced flexibility during income interruptions.\n- More household cash committed to mortgage repayment.\n- Not every lender offers the same range of mortgage terms.\n\n### 30-year mortgage\n\n**Pros**\n\n- Lower scheduled monthly payment.\n- More room for other household expenses.\n- Potential flexibility to make additional principal payments.\n- Longer repayment period can improve monthly affordability.\n\n**Cons**\n\n- Higher total interest at an equivalent rate.\n- Slower scheduled principal reduction.\n- Mortgage obligations continue for an additional decade.\n- Voluntary extra payments require consistent discipline."
+          }
+        ]
+      },
+      {
+        "id": "20-year-vs-30-year-mortgage-payment-comparison",
+        "title": "20-year vs 30-year mortgage payment comparison",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Assume you borrow $300,000 at a fixed annual interest rate of 6%.\n\nHolding the interest rate constant isolates the effect of the repayment term."
+          },
+          {
+            "caption": "20-year vs 30-year mortgage payment comparison",
+            "rows": [
+              [
+                "Mortgage detail",
+                "20-year mortgage",
+                "30-year mortgage"
+              ],
+              [
+                "Loan amount",
+                "$300,000",
+                "$300,000"
+              ],
+              [
+                "Illustrative interest rate",
+                "6.00%",
+                "6.00%"
+              ],
+              [
+                "Monthly principal and interest",
+                "$2,149.29",
+                "$1,798.65"
+              ],
+              [
+                "Number of payments",
+                "240",
+                "360"
+              ],
+              [
+                "Total scheduled interest",
+                "$215,830.36",
+                "$347,514.57"
+              ],
+              [
+                "Total principal and interest",
+                "$515,830.36",
+                "$647,514.57"
+              ]
+            ]
+          },
+          {
+            "markdown": "The 20-year mortgage requires approximately $350.64 more per month but saves approximately $131,684 in scheduled interest over the full repayment period.\n\nThese figures exclude property taxes, homeowners insurance, mortgage insurance, HOA fees and closing costs.\n\nThey assume no additional principal payments or refinancing."
+          }
+        ]
+      },
+      {
+        "id": "20-year-vs-30-year-mortgage-calculator",
+        "title": "20-year vs 30-year mortgage calculator",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Use the [mortgage comparison calculator](#mortgage-comparison-calculator) to compare both mortgage terms using your own financial information.\n\nEnter your:\n\n- Home purchase price.\n- Down payment.\n- Interest rate for each mortgage term.\n- Annual property taxes.\n- Annual homeowners insurance.\n- Monthly mortgage insurance and HOA fees, where applicable.\n- Optional monthly extra principal payments.\n\nThe calculator should display each mortgage's scheduled payment, estimated total housing payment, total interest, payoff period and remaining balance over time.\n\nThe interest rates should be independently adjustable because lenders may offer different rates for different mortgage terms."
+          }
+        ]
+      },
+      {
+        "id": "how-your-loan-amount-affects-the-payment-difference",
+        "title": "How your loan amount affects the payment difference",
+        "navigationLabel": "How your loan amount affects the payment difference",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The difference between the two mortgages becomes more significant as the borrowed amount increases.\n\nAssuming both mortgages carry a fixed rate of 6%:"
+          },
+          {
+            "caption": "How your loan amount affects the payment difference",
+            "rows": [
+              [
+                "Loan amount",
+                "20-year monthly P&I",
+                "30-year monthly P&I",
+                "Monthly difference"
+              ],
+              [
+                "$200,000",
+                "$1,432.86",
+                "$1,199.10",
+                "$233.76"
+              ],
+              [
+                "$300,000",
+                "$2,149.29",
+                "$1,798.65",
+                "$350.64"
+              ],
+              [
+                "$400,000",
+                "$2,865.72",
+                "$2,398.20",
+                "$467.52"
+              ],
+              [
+                "$500,000",
+                "$3,582.16",
+                "$2,997.75",
+                "$584.41"
+              ]
+            ]
+          },
+          {
+            "markdown": "The table demonstrates why a shorter mortgage term may be manageable on a relatively inexpensive property but become more challenging on a larger loan.\n\nUse the actual loan amount after your down payment rather than the home's full purchase price when calculating principal and interest."
+          }
+        ]
+      },
+      {
+        "id": "how-much-interest-could-you-save",
+        "title": "How much interest could you save?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A shorter repayment period reduces the time during which interest accumulates.\n\nUsing the same hypothetical 6% fixed rate:"
+          },
+          {
+            "caption": "How much interest could you save?",
+            "rows": [
+              [
+                "Loan amount",
+                "Approximate lifetime interest savings with a 20-year mortgage"
+              ],
+              [
+                "$200,000",
+                "$87,789"
+              ],
+              [
+                "$300,000",
+                "$131,684"
+              ],
+              [
+                "$400,000",
+                "$175,579"
+              ],
+              [
+                "$500,000",
+                "$219,474"
+              ]
+            ]
+          },
+          {
+            "markdown": "These figures assume both loans are held until their scheduled maturity dates.\n\nSelling the property, refinancing or making additional principal payments changes the actual interest savings.\n\nThe dollar amount also depends on the interest rates offered for each term."
+          }
+        ]
+      },
+      {
+        "id": "which-mortgage-builds-equity-faster",
+        "title": "Which mortgage builds equity faster?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A mortgage payment generally includes interest and repayment of principal.\n\nThe portion applied to principal reduces your outstanding debt and increases your ownership interest in the property, assuming its market value remains unchanged.\n\nFor our $300,000 mortgage example:"
+          },
+          {
+            "caption": "Which mortgage builds equity faster?",
+            "rows": [
+              [
+                "After five years",
+                "20-year mortgage",
+                "30-year mortgage"
+              ],
+              [
+                "Outstanding loan balance",
+                "$254,698.80",
+                "$279,163.07"
+              ],
+              [
+                "Principal repaid",
+                "$45,301.20",
+                "$20,836.93"
+              ]
+            ]
+          },
+          {
+            "markdown": "After five years, the 20-year borrower has repaid approximately $24,464 more in principal.\n\nHowever, the borrower has also made higher monthly payments during that period.\n\nHome equity is not determined by principal repayment alone. Property values can rise or fall, and additional borrowing secured against the property can affect net equity.\n\nFor this reason, faster mortgage repayment does not guarantee that a property's market value will increase."
+          }
+        ]
+      },
+      {
+        "id": "is-a-20-year-mortgage-rate-lower-than-a-30-year-rate",
+        "title": "Is a 20-year mortgage rate lower than a 30-year rate?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Shorter-term mortgages may be offered at lower interest rates, but this is not guaranteed.\n\nRates depend on several factors, including the lender, loan type, borrower credit profile, property characteristics and market conditions.\n\nA borrower should request actual Loan Estimates for both terms rather than assume the 20-year rate will always be lower.\n\nThe Consumer Financial Protection Bureau explains the general relationship between loan terms, borrowing costs and payment affordability in its [mortgage loan options guide](https://www.consumerfinance.gov/owning-a-home/explore/understand-the-different-kinds-of-loans-available/).\n\nIf the 20-year mortgage is available at a lower rate, the monthly payment difference may become smaller while the potential interest savings increase.\n\nHowever, compare the applicable APR and upfront finance charges as well.\n\nRead our [mortgage APR vs interest rate comparison](https://microfinancepost.com/mortgage-apr-vs-interest-rate/) for additional information."
+          }
+        ]
+      },
+      {
+        "id": "how-property-taxes-and-insurance-affect-affordability",
+        "title": "How property taxes and insurance affect affordability",
+        "navigationLabel": "How property taxes and insurance affect affordability",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Mortgage calculators often emphasize principal and interest, but homeowners usually need to budget for additional housing expenses.\n\nAssume the property requires:\n\n- Annual property taxes of $3,600.\n- Annual homeowners insurance of $1,800.\n- No mortgage insurance or HOA fees."
+          },
+          {
+            "caption": "How property taxes and insurance affect affordability",
+            "rows": [
+              [
+                "Monthly housing expense",
+                "20-year mortgage",
+                "30-year mortgage"
+              ],
+              [
+                "Principal and interest",
+                "$2,149.29",
+                "$1,798.65"
+              ],
+              [
+                "Property taxes",
+                "$300",
+                "$300"
+              ],
+              [
+                "Homeowners insurance",
+                "$150",
+                "$150"
+              ],
+              [
+                "Estimated monthly housing payment",
+                "$2,599.29",
+                "$2,248.65"
+              ]
+            ]
+          },
+          {
+            "markdown": "The additional $450 monthly expense does not appear in the standard principal and interest calculation.\n\nBorrowers should use actual property-specific estimates, including mortgage insurance and HOA fees where applicable.\n\nHome maintenance and utility expenses also need to be included in a complete household budget, even though they are not ordinarily part of the lender's mortgage payment."
+          }
+        ]
+      },
+      {
+        "id": "can-you-take-a-30-year-mortgage-and-pay-it-off-in-20-years",
+        "title": "Can you take a 30-year mortgage and pay it off in 20 years?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Yes, provided the loan permits the relevant additional principal payments and they are applied correctly.\n\nConsider our $300,000 loan at 6%.\n\nThe required monthly principal and interest payment on the 30-year mortgage is approximately $1,798.65.\n\nThe equivalent payment on the 20-year mortgage is approximately $2,149.29.\n\nMaking approximately $350.64 in additional monthly principal payments on the 30-year loan would produce a repayment schedule close to the 20-year mortgage under identical rate and payment assumptions.\n\nThe important difference is that the contractual payment on the 30-year loan remains lower.\n\nIf you experience an unexpected financial difficulty, you can generally stop making voluntary additional payments while continuing to meet the required mortgage payment.\n\nHowever, this approach depends on consistency.\n\nA borrower who intends to pay extra but regularly spends the money elsewhere may retain the mortgage for considerably longer.\n\nAlso check the loan's prepayment provisions and the servicer's instructions for applying additional principal."
+          }
+        ]
+      },
+      {
+        "id": "choosing-a-mortgage-when-your-income-varies",
+        "title": "Choosing a mortgage when your income varies",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A shorter mortgage term may appear financially attractive during periods of strong earnings.\n\nHowever, households with seasonal income, freelance earnings or variable compensation should consider how the higher contractual payment would affect them during a weaker month.\n\nSuppose your mortgage payment increases by $350.64 each month when choosing a 20-year term.\n\nThat represents approximately $4,208 in additional required payments annually.\n\nThe higher commitment may be reasonable if your household maintains sufficient savings and reliable income.\n\nIf you have limited emergency reserves, the lower required payment on a 30-year mortgage could provide valuable flexibility.\n\nThe decision should reflect your ability to manage unexpected expenses rather than just your income during a particularly successful year."
+          }
+        ]
+      },
+      {
+        "id": "15-year-vs-20-year-vs-30-year-mortgage",
+        "title": "15-year vs 20-year vs 30-year mortgage",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The 20-year mortgage sits between two commonly discussed mortgage terms.\n\nAssuming a $300,000 loan at the same hypothetical 6% fixed interest rate:"
+          },
+          {
+            "caption": "15-year vs 20-year vs 30-year mortgage",
+            "rows": [
+              [
+                "Loan term",
+                "Monthly principal and interest",
+                "Total scheduled interest"
+              ],
+              [
+                "15 years",
+                "$2,531.57",
+                "$155,682.69"
+              ],
+              [
+                "20 years",
+                "$2,149.29",
+                "$215,830.36"
+              ],
+              [
+                "30 years",
+                "$1,798.65",
+                "$347,514.57"
+              ]
+            ]
+          },
+          {
+            "markdown": "The 15-year mortgage produces the greatest interest savings but requires the largest monthly payment.\n\nA 20-year mortgage may offer a more manageable compromise for borrowers seeking faster repayment.\n\nThe 30-year mortgage remains the most flexible of the three in terms of minimum required payments under these assumptions."
+          }
+        ]
+      },
+      {
+        "id": "how-to-choose-the-right-mortgage-term",
+        "title": "How to choose the right mortgage term",
+        "navigationLabel": "How to choose the right mortgage term",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Start by establishing a realistic household budget.\n\nInclude the complete expected housing payment, transportation expenses, other debts, groceries, insurance and essential savings contributions.\n\nThen compare actual lender offers.\n\nAsk yourself whether the shorter-term mortgage would leave sufficient cash for unexpected expenses.\n\nConsider how long you intend to own the property and when you would like the mortgage to be repaid.\n\nFinally, assess whether a longer mortgage with voluntary additional payments could provide an appropriate balance between interest savings and financial flexibility.\n\nA lower lifetime interest figure is valuable, but it should not come at the expense of sustainable monthly affordability."
+          }
+        ]
+      },
+      {
+        "id": "calculation-methodology",
+        "title": "How we calculated these mortgage comparisons",
+        "navigationLabel": "Methodology and sources",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "All examples use the standard fully amortizing fixed-rate mortgage payment formula.\n\nThe illustrative 6% rate is held constant where the purpose is to isolate differences between repayment terms.\n\nInterest and remaining balances are calculated using full-precision monthly payments before displaying rounded results.\n\nTaxes, insurance and other housing expenses are included only in specifically identified scenarios.\n\nThe examples do not represent current lender offers or personalized borrowing recommendations.\n\nSee our [editorial policy](https://microfinancepost.com/editorial-policy/) and [research methodology](https://microfinancepost.com/methodology/)."
+          },
+          {
+            "markdown": "### Official sources\n\n- [CFPB mortgage loan options](https://www.consumerfinance.gov/owning-a-home/explore/understand-the-different-kinds-of-loans-available/)\n- [CFPB mortgage payment guidance](https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/)\n- [CFPB interest rate resources](https://www.consumerfinance.gov/owning-a-home/explore-rates/)"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is a 20-year mortgage better than a 30-year mortgage?",
+        "answer": {
+          "text": "A 20-year mortgage generally produces lower total interest and faster principal repayment when the loan amount and interest rate are equivalent. A 30-year mortgage provides lower required monthly payments, which can be valuable for borrowers prioritizing affordability and flexibility."
+        }
+      },
+      {
+        "question": "How much more does a 20-year mortgage cost per month?",
+        "answer": {
+          "text": "The difference depends on the loan amount and interest rates. For a hypothetical $300,000 loan at 6%, the 20-year monthly principal and interest payment is approximately $2,149.29, compared with $1,798.65 for a 30-year mortgage."
+        }
+      },
+      {
+        "question": "Can I pay off a 30-year mortgage in 20 years?",
+        "answer": {
+          "text": "Yes, if your loan terms permit the necessary additional principal payments. Under identical interest-rate assumptions, paying approximately the equivalent 20-year payment on a 30-year loan can substantially accelerate repayment."
+        }
+      }
+    ],
+    "verdict": [
+      {
+        "text": "A 20-year mortgage can provide substantial interest savings while avoiding the higher required payment of a 15-year mortgage."
+      },
+      {
+        "text": "A 30-year mortgage is particularly relevant when monthly financial flexibility matters more than accelerated debt repayment."
+      },
+      {
+        "text": "Compare both terms using your actual loan amount, lender quotations, housing expenses and household budget."
+      },
+      {
+        "text": "Choose a repayment structure that remains affordable even when unexpected expenses arise."
+      }
+    ],
+    "references": [
+      {
+        "claim": "Mortgage term and interest cost differences",
+        "title": "CFPB mortgage loan options",
+        "url": "https://www.consumerfinance.gov/owning-a-home/explore/understand-the-different-kinds-of-loans-available/"
+      },
+      {
+        "claim": "Monthly payment calculations",
+        "title": "CFPB mortgage payment guidance",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/"
+      },
+      {
+        "claim": "Comparing lender rates",
+        "title": "CFPB interest rate resources",
+        "url": "https://www.consumerfinance.gov/owning-a-home/explore-rates/"
+      }
+    ]
+  },
+  {
+    "slug": "mortgage-recast-vs-refinance",
+    "path": "/mortgage-recast-vs-refinance/",
+    "title": "Mortgage Recast vs Refinance: Which Option Saves More Money?",
+    "seoTitle": "Mortgage Recast vs Refinance: Costs, Payments & Savings",
+    "description": "Compare mortgage recasting and refinancing on monthly payments, interest savings, eligibility, closing costs and break-even periods using practical examples.",
+    "intro": "Suppose you receive $50,000 from an inheritance, the sale of another property or years of accumulated savings.\n\nYou could apply that money toward your mortgage and ask your lender to reduce your required monthly payment through a recast.\n\nAlternatively, you could refinance into a new mortgage, potentially obtaining a lower interest rate or different repayment term.\n\nBoth approaches can reduce monthly mortgage payments, but they operate differently.\n\nA mortgage recast generally preserves your existing interest rate and remaining repayment term. Refinancing replaces the existing mortgage with a new loan.\n\nThe right approach depends on your current rate, available cash, refinancing expenses and financial objectives.",
+    "quickAnswer": [
+      {
+        "text": "Recasting is particularly relevant when you have a competitive existing mortgage rate and sufficient cash to reduce your principal. Refinancing deserves consideration when new loan terms could provide meaningful financial improvements after accounting for closing costs."
+      }
+    ],
+    "matrix": [
+      [
+        "Feature",
+        "Mortgage recast",
+        "Mortgage refinance"
+      ],
+      [
+        "Existing mortgage",
+        "Retained",
+        "Replaced"
+      ],
+      [
+        "Interest rate",
+        "Generally unchanged",
+        "Determined by the new loan"
+      ],
+      [
+        "Remaining repayment term",
+        "Generally unchanged",
+        "Can change"
+      ],
+      [
+        "Large principal payment",
+        "Typically associated with recasting",
+        "Not always required"
+      ],
+      [
+        "Credit assessment",
+        "Often unnecessary; confirm servicer rules",
+        "Generally required under applicable loan program"
+      ],
+      [
+        "Property appraisal",
+        "Often unnecessary",
+        "May be required"
+      ],
+      [
+        "Closing costs",
+        "Possible administrative fee",
+        "New loan expenses generally apply"
+      ],
+      [
+        "Cash-out option",
+        "No",
+        "Available through eligible cash-out refinancing"
+      ],
+      [
+        "Primary benefit",
+        "Lower required payment while preserving existing loan terms",
+        "Potentially better rate, different term or access to equity"
+      ]
+    ],
+    "scorecard": [
+      [
+        "Keeping your existing interest rate",
+        "Recast"
+      ],
+      [
+        "Obtaining a new interest rate",
+        "Refinance"
+      ],
+      [
+        "Reducing payments after a large principal reduction",
+        "Recast"
+      ],
+      [
+        "Changing the contractual loan term",
+        "Refinance"
+      ],
+      [
+        "Accessing home equity through new borrowing",
+        "Eligible cash-out refinance"
+      ],
+      [
+        "Avoiding a new mortgage underwriting process",
+        "Recast, subject to eligibility"
+      ],
+      [
+        "Lowest total borrowing expense",
+        "Depends on actual rates, fees and repayment behavior"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "what-the-scorecard-assumes",
+        "title": "What the scorecard assumes",
+        "navigationLabel": "What the scorecard assumes",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Neither approach automatically produces the greatest savings.\n\nA homeowner who only wants to reduce lifetime interest may benefit from making additional principal payments without recasting or refinancing."
+          }
+        ]
+      },
+      {
+        "id": "when-to-consider-each-option",
+        "title": "When to consider each option",
+        "navigationLabel": "When to consider each option",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Consider mortgage recasting if:\n\n- Your current mortgage interest rate is competitive.\n- You have sufficient cash to reduce the outstanding balance.\n- Your servicer permits recasting.\n- You want a lower required monthly payment.\n- You prefer to retain the existing mortgage term and rate.\n\n### Consider refinancing if:\n\n- You qualify for a materially lower interest rate.\n- You want to change your repayment term.\n- You expect to retain the new loan long enough to justify refinancing expenses.\n- You need to change your loan structure.\n- You are considering an eligible cash-out refinance and understand the additional borrowing risks."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-recasting-pros-and-cons",
+        "title": "Mortgage recasting pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n\n- Preserves an existing fixed interest rate.\n- Reduces the required principal and interest payment.\n- Generally avoids replacing the existing mortgage.\n- Can involve a simpler administrative process.\n- Allows homeowners to convert a principal reduction into lower required payments.\n\n### Cons\n\n- Requires available cash or sufficient previous principal reductions.\n- Not available for every mortgage.\n- Does not ordinarily reduce the contractual interest rate.\n- Money applied toward principal becomes less liquid.\n- Reducing monthly payments can sacrifice some accelerated-repayment interest savings."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-refinancing-pros-and-cons",
+        "title": "Mortgage refinancing pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n\n- Can provide a lower interest rate.\n- Allows borrowers to change the repayment term.\n- May reduce monthly mortgage payments without a large principal contribution.\n- Can replace an unsuitable loan structure.\n- Eligible cash-out arrangements provide access to home equity.\n\n### Cons\n\n- Generally involves new loan expenses.\n- Borrowers may need to satisfy new underwriting requirements.\n- An appraisal or other documentation may be required.\n- Restarting a longer loan term can increase total interest.\n- Financing closing costs increases the new loan balance."
+          }
+        ]
+      },
+      {
+        "id": "what-is-a-mortgage-recast",
+        "title": "What is a mortgage recast?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Mortgage recasting, also called re-amortization, involves recalculating the required mortgage payment after the outstanding principal has been reduced.\n\nThe existing mortgage generally retains its interest rate and remaining repayment term.\n\nFor example, consider a homeowner with:\n\n- An outstanding mortgage balance of $300,000.\n- A fixed interest rate of 6.5%.\n- Twenty-five years remaining.\n\nIf the homeowner applies $50,000 toward principal, the outstanding balance falls to $250,000.\n\nAn approved recast would recalculate the required payment using that lower balance and the remaining 25-year term.\n\nFannie Mae's servicing guidance describes how eligible mortgages can be re-amortized following a substantial principal reduction.\n\nSee [Fannie Mae's recast mortgage overview](https://singlefamily.fanniemae.com/job-aid/loan-delivery/topic/recast_mortgage.htm).\n\nRecasting is not automatic. Borrowers must confirm that their loan and servicer permit it."
+          }
+        ]
+      },
+      {
+        "id": "what-is-mortgage-refinancing",
+        "title": "What is mortgage refinancing?",
+        "navigationLabel": "What is mortgage refinancing?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Refinancing involves taking out a new mortgage to repay and replace an existing mortgage.\n\nThe new loan can have a different interest rate, repayment period, balance or loan structure.\n\nA borrower might refinance from a 6.5% fixed-rate mortgage into a 5.5% fixed-rate mortgage.\n\nThat could reduce interest expenses, provided the new loan's fees and repayment term do not outweigh the potential savings.\n\nRefinancing can also be used to move between loan types or access equity through an eligible cash-out transaction.\n\nThese objectives involve different financial considerations.\n\nThis article focuses primarily on rate-and-term refinancing rather than additional cash-out borrowing."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-recast-vs-refinance-calculation",
+        "title": "Mortgage recast vs refinance calculation",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Assume the following hypothetical existing mortgage:"
+          },
+          {
+            "caption": "Mortgage recast vs refinance calculation",
+            "rows": [
+              [
+                "Mortgage detail",
+                "Amount"
+              ],
+              [
+                "Outstanding principal",
+                "$300,000"
+              ],
+              [
+                "Interest rate",
+                "6.50%"
+              ],
+              [
+                "Remaining term",
+                "25 years"
+              ],
+              [
+                "Current monthly principal and interest",
+                "$2,025.62"
+              ],
+              [
+                "Remaining scheduled interest",
+                "$307,686.45"
+              ]
+            ]
+          },
+          {
+            "markdown": "The homeowner has $50,000 available and wants to compare two strategies.\n\n### Option A: Recast the mortgage\n\nThe homeowner makes a $50,000 principal payment and requests a recast."
+          },
+          {
+            "caption": "Mortgage recast vs refinance calculation (2)",
+            "rows": [
+              [
+                "Recast detail",
+                "Amount"
+              ],
+              [
+                "Principal contribution",
+                "$50,000"
+              ],
+              [
+                "New outstanding balance",
+                "$250,000"
+              ],
+              [
+                "Interest rate",
+                "6.50%"
+              ],
+              [
+                "Remaining term",
+                "25 years"
+              ],
+              [
+                "New monthly principal and interest",
+                "$1,688.02"
+              ],
+              [
+                "Monthly payment reduction",
+                "$337.60"
+              ],
+              [
+                "Remaining scheduled interest",
+                "$256,405.37"
+              ],
+              [
+                "Illustrative recast fee",
+                "$250"
+              ]
+            ]
+          },
+          {
+            "markdown": "The modeled interest savings compared with the original remaining schedule are approximately $51,281 before the assumed recast fee.\n\nMost of those savings result from reducing the outstanding principal.\n\nRecasting itself allows that principal reduction to translate into a lower required monthly payment.\n\n### Option B: Refinance with the same principal contribution\n\nThe homeowner applies the same $50,000 toward the mortgage and refinances the remaining $250,000 into a hypothetical new 25-year mortgage at 5.5%.\n\nAssume [refinancing costs](/calculators/refinance-calculator/) of $5,000 are paid separately upfront."
+          },
+          {
+            "caption": "Mortgage recast vs refinance calculation (3)",
+            "rows": [
+              [
+                "Refinance detail",
+                "Amount"
+              ],
+              [
+                "Principal contribution",
+                "$50,000"
+              ],
+              [
+                "New loan amount",
+                "$250,000"
+              ],
+              [
+                "New interest rate",
+                "5.50%"
+              ],
+              [
+                "New term",
+                "25 years"
+              ],
+              [
+                "New monthly principal and interest",
+                "$1,535.22"
+              ],
+              [
+                "Monthly payment reduction",
+                "$490.40"
+              ],
+              [
+                "Scheduled interest on new loan",
+                "$210,565.62"
+              ],
+              [
+                "Illustrative refinancing expense",
+                "$5,000"
+              ]
+            ]
+          },
+          {
+            "markdown": "Under these assumptions, refinancing provides a larger reduction in the required monthly payment and lower scheduled interest.\n\nHowever, the homeowner must pay substantially higher upfront transaction expenses.\n\nNeither the rates nor fees represent actual lender offers."
+          }
+        ]
+      },
+      {
+        "id": "recast-vs-refinance-side-by-side-comparison",
+        "title": "Recast vs refinance side-by-side comparison",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "caption": "Recast vs refinance side-by-side comparison",
+            "rows": [
+              [
+                "Metric",
+                "Existing mortgage",
+                "Recast",
+                "Refinance"
+              ],
+              [
+                "Balance after transaction",
+                "$300,000",
+                "$250,000",
+                "$250,000"
+              ],
+              [
+                "Interest rate",
+                "6.50%",
+                "6.50%",
+                "5.50%"
+              ],
+              [
+                "Remaining term",
+                "25 years",
+                "25 years",
+                "25 years"
+              ],
+              [
+                "Monthly P&I",
+                "$2,025.62",
+                "$1,688.02",
+                "$1,535.22"
+              ],
+              [
+                "Remaining interest",
+                "$307,686.45",
+                "$256,405.37",
+                "$210,565.62"
+              ],
+              [
+                "Assumed transaction fee",
+                "$0",
+                "$250",
+                "$5,000"
+              ],
+              [
+                "Interest plus transaction fee",
+                "$307,686.45",
+                "$256,655.37",
+                "$215,565.62"
+              ]
+            ]
+          },
+          {
+            "markdown": "The principal contribution is identical in the recast and refinance scenarios, making their financing costs easier to compare.\n\nThe refinance scenario produces approximately $41,090 less in scheduled interest and assumed transaction fees than the recast scenario over the full remaining repayment period.\n\nThat advantage depends on obtaining the hypothetical lower interest rate and keeping the loan long enough to realize the savings."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-recast-vs-refinance-calculator",
+        "title": "Mortgage recast vs refinance calculator",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Use the [mortgage comparison calculator](#mortgage-comparison-calculator) to compare your existing mortgage with alternative repayment arrangements.\n\nEnter:\n\n- Outstanding mortgage balance.\n- Current contractual interest rate.\n- Remaining mortgage term.\n- Available principal contribution.\n- Expected refinancing rate.\n- Proposed refinance term.\n- Recast administrative fee.\n- Refinancing closing costs.\n- Expected remaining loan holding period.\n\nThe calculator should estimate monthly payments, total scheduled interest, upfront cash requirements, remaining balances and potential refinancing break-even periods.\n\nIt should also include the option to make a principal payment without recasting.\n\nThis additional scenario helps distinguish the benefits of reducing principal from the benefits of lowering the required payment."
+          }
+        ]
+      },
+      {
+        "id": "how-long-does-refinancing-take-to-break-even",
+        "title": "How long does refinancing take to break even?",
+        "navigationLabel": "How long does refinancing take to break even?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Refinancing may provide a lower monthly payment, but the borrower needs to account for its upfront costs.\n\nUsing our recast and refinance examples:"
+          },
+          {
+            "caption": "How long does refinancing take to break even?",
+            "rows": [
+              [
+                "Comparison metric",
+                "Amount"
+              ],
+              [
+                "Recast monthly payment",
+                "$1,688.02"
+              ],
+              [
+                "Refinance monthly payment",
+                "$1,535.22"
+              ],
+              [
+                "Additional monthly savings from refinancing",
+                "Approximately $152.80"
+              ],
+              [
+                "Additional refinancing transaction expense",
+                "$4,750"
+              ],
+              [
+                "Simple cash-flow break-even",
+                "Approximately 31.1 months"
+              ]
+            ]
+          },
+          {
+            "markdown": "Under this simplified model, refinancing takes approximately two years and seven months to recover its additional transaction expense through lower monthly payments.\n\nThis is a cash-flow break-even estimate rather than a complete economic comparison.\n\nA more detailed analysis should account for differences in outstanding principal balances, financed expenses, loan terms and the time value of money.\n\nHomeowners expecting to sell or refinance again before the break-even period should examine the shorter holding-period costs carefully."
+          }
+        ]
+      },
+      {
+        "id": "what-if-you-refinance-into-another-30-year-mortgage",
+        "title": "What if you refinance into another 30-year mortgage?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A new 30-year mortgage can reduce monthly payments even further by extending the repayment period.\n\nHowever, that does not necessarily reduce overall borrowing expenses.\n\nUsing a $250,000 refinance balance and an illustrative 5.5% fixed interest rate:"
+          },
+          {
+            "caption": "What if you refinance into another 30-year mortgage?",
+            "rows": [
+              [
+                "Refinance term",
+                "Monthly principal and interest",
+                "Total scheduled interest"
+              ],
+              [
+                "25 years",
+                "$1,535.22",
+                "$210,565.62"
+              ],
+              [
+                "30 years",
+                "$1,419.47",
+                "$261,010.10"
+              ]
+            ]
+          },
+          {
+            "markdown": "Extending the new mortgage from 25 years to 30 years reduces the required monthly payment by approximately $115.75.\n\nHowever, it adds approximately $50,444 in scheduled interest if the borrower retains the loan for its full term.\n\nA 30-year refinance could therefore improve monthly affordability while increasing long-term borrowing expenses compared with the shorter refinance term.\n\nCompare the remaining repayment period carefully before refinancing.\n\nRead our [20-year vs 30-year mortgage comparison](https://microfinancepost.com/20-year-vs-30-year-mortgage/) for further information about repayment-term trade-offs."
+          }
+        ]
+      },
+      {
+        "id": "recasting-versus-making-extra-principal-payments",
+        "title": "Recasting versus making extra principal payments",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Some borrowers do not need to recast or refinance at all.\n\nA substantial principal payment can reduce outstanding debt while leaving the original required monthly payment unchanged.\n\nSuppose our homeowner reduces the balance from $300,000 to $250,000 but continues paying approximately $2,025.62 monthly at 6.5%.\n\nUnder the standard amortization model, the remaining mortgage could be repaid in approximately 205 scheduled payments, including a smaller final payment.\n\nThat is roughly 17 years and one month instead of the original 25 years remaining.\n\nBy contrast, recasting the mortgage and making only the new required payment would generally preserve the existing 25-year remaining repayment schedule.\n\nBoth strategies benefit from the principal reduction.\n\nThe distinction is that continuing the higher payment accelerates debt repayment, while recasting provides lower required monthly expenses.\n\nHomeowners who prioritize interest savings should evaluate the extra-payment-only option alongside recasting."
+          }
+        ]
+      },
+      {
+        "id": "which-mortgages-are-eligible-for-recasting",
+        "title": "Which mortgages are eligible for recasting?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Not every mortgage can be recast.\n\nAvailability depends on the loan investor, mortgage type, servicer policies and whether the borrower satisfies the applicable requirements.\n\nChase, for example, publishes recast guidance stating that its eligible borrowers do not need a credit check or appraisal for the process.\n\nIt also states that FHA, VA and USDA mortgages are not eligible for recasting through its program.\n\nOther servicers may impose different requirements, including minimum principal reductions or administrative charges.\n\nSee [Chase's official mortgage recast information](https://www.chase.com/personal/mortgage/recast).\n\nBefore making a substantial principal payment, ask your servicer:\n\n- Whether the mortgage qualifies for a recast.\n- Whether a minimum principal reduction applies.\n- Whether there is an administrative fee.\n- How previously made additional payments are treated.\n- When the new required payment becomes effective.\n- Whether any other eligibility requirements apply.\n\nDo not assume that making a large mortgage payment automatically reduces the next required monthly payment."
+          }
+        ]
+      },
+      {
+        "id": "how-mortgage-refinancing-eligibility-differs",
+        "title": "How mortgage refinancing eligibility differs",
+        "navigationLabel": "How mortgage refinancing eligibility differs",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Because refinancing creates a new loan, borrowers may need to satisfy applicable lending and underwriting requirements.\n\nA lender may evaluate income, credit history, outstanding debts, property value and loan-to-value ratio.\n\nSome refinance programs offer alternative documentation, appraisal or eligibility arrangements.\n\nThe requirements depend on the loan type and lender.\n\nHomeowners should obtain an official refinancing quotation before assuming that a particular advertised rate is available to them.\n\nAlso compare whether closing costs will be paid upfront, covered through a lender credit or added to the new loan balance.\n\nFinancing those expenses increases the amount borrowed and can generate additional interest."
+          }
+        ]
+      },
+      {
+        "id": "should-you-recast-a-mortgage-with-a-low-existing-rate",
+        "title": "Should you recast a mortgage with a low existing rate?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A homeowner with a relatively low fixed interest rate may have little reason to replace the loan when prevailing refinancing offers are more expensive.\n\nRecasting allows an eligible borrower to preserve that existing interest rate while reducing the required payment following a principal reduction.\n\nHowever, the homeowner must still consider whether using a large amount of cash to reduce mortgage principal is appropriate.\n\nCash held in savings is more readily available for emergencies than money committed to home equity.\n\nAssess emergency reserves, other debts and upcoming household expenses before making a substantial principal payment."
+          }
+        ]
+      },
+      {
+        "id": "when-refinancing-may-offer-better-value",
+        "title": "When refinancing may offer better value",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Refinancing becomes more compelling when an eligible borrower can obtain meaningfully better loan terms.\n\nThe potential advantages might include a lower rate, a more appropriate repayment schedule or the replacement of an adjustable-rate structure.\n\nThe key is to establish whether those benefits justify the new loan expenses.\n\nA small reduction in the interest rate may be insufficient when closing costs are substantial or the borrower expects to move soon.\n\nA larger rate reduction retained over a longer period could produce meaningful borrowing savings.\n\nUse our [mortgage APR vs interest rate guide](https://microfinancepost.com/mortgage-apr-vs-interest-rate/) when comparing official refinancing offers."
+          }
+        ]
+      },
+      {
+        "id": "calculation-methodology",
+        "title": "How we compared mortgage recasting and refinancing",
+        "navigationLabel": "Methodology and sources",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Our analysis uses Fannie Mae servicing documentation, Chase's published recast information and standard fixed-rate mortgage amortization formulas.\n\nThe examples use identical principal contributions when comparing recasting and refinancing.\n\nThe rates, transaction expenses and loan balances are hypothetical.\n\nWe have not obtained personalized lender quotations or confirmed any individual borrower's loan eligibility.\n\nThe modeled savings exclude taxes, insurance, potential investment returns, additional transaction expenses and other costs not expressly identified.\n\nSee our [editorial policy](https://microfinancepost.com/editorial-policy/) and [research methodology](https://microfinancepost.com/methodology/)."
+          },
+          {
+            "markdown": "### Official sources\n\n- [Fannie Mae recast mortgage guidance](https://singlefamily.fanniemae.com/job-aid/loan-delivery/topic/recast_mortgage.htm)\n- [Fannie Mae servicing guide](https://guide-servicing.fanniemae.com/svc/c-1.2-01/processing-additional-principal-payments)\n- [Chase mortgage recast information](https://www.chase.com/personal/mortgage/recast)\n- [CFPB payment guidance](https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/)"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is mortgage recasting cheaper than refinancing?",
+        "answer": {
+          "text": "Recasting often involves fewer administrative expenses than replacing the mortgage through refinancing. However, refinancing could produce greater long-term savings if the borrower qualifies for a sufficiently lower interest rate. Compare the complete costs and expected loan holding period."
+        }
+      },
+      {
+        "question": "Does mortgage recasting lower your interest rate?",
+        "answer": {
+          "text": "No. A standard mortgage recast generally recalculates the required payment using the reduced outstanding balance, existing interest rate and remaining loan term."
+        }
+      },
+      {
+        "question": "Is it better to recast or make extra principal payments?",
+        "answer": {
+          "text": "Recasting is particularly useful when you want to reduce the required monthly payment. Making an additional principal payment and continuing the existing payment amount can produce faster repayment and greater interest savings than making only the lower recast payment."
+        }
+      }
+    ],
+    "verdict": [
+      {
+        "text": "Mortgage recasting is worth investigating when you have sufficient cash, an attractive existing interest rate and a mortgage that qualifies for re-amortization."
+      },
+      {
+        "text": "Refinancing deserves consideration when a new interest rate or repayment structure could produce financial benefits that outweigh the transaction expenses."
+      },
+      {
+        "text": "If your primary objective is repaying the mortgage faster, making additional principal payments without reducing the required monthly payment may also be appropriate."
+      },
+      {
+        "text": "Compare all three options using the same principal contribution, realistic fees and expected holding period."
+      },
+      {
+        "text": "Before committing your savings or replacing your mortgage, obtain written confirmation of the applicable loan terms and eligibility requirements."
+      }
+    ],
+    "references": [
+      {
+        "claim": "Mortgage re-amortization mechanics",
+        "title": "Fannie Mae recast mortgage guidance",
+        "url": "https://singlefamily.fanniemae.com/job-aid/loan-delivery/topic/recast_mortgage.htm"
+      },
+      {
+        "claim": "Additional principal payment treatment",
+        "title": "Fannie Mae servicing guide",
+        "url": "https://guide-servicing.fanniemae.com/svc/c-1.2-01/processing-additional-principal-payments"
+      },
+      {
+        "claim": "Example servicer eligibility requirements",
+        "title": "Chase mortgage recast information",
+        "url": "https://www.chase.com/personal/mortgage/recast"
+      },
+      {
+        "claim": "Mortgage payment calculations",
+        "title": "CFPB payment guidance",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/"
+      }
+    ]
+  },
+  {
+    "slug": "biweekly-vs-monthly-mortgage-payments",
+    "path": "/biweekly-vs-monthly-mortgage-payments/",
+    "title": "Biweekly vs Monthly Mortgage Payments: Which Saves More Money?",
+    "seoTitle": "Biweekly vs Monthly Mortgage Payments: Interest Savings",
+    "description": "Compare biweekly and monthly mortgage payments. Calculate your potential interest savings, earlier payoff date and alternative repayment strategies.",
+    "intro": "Making one additional mortgage payment each year could save you tens of thousands of dollars in interest without refinancing your home.\n\nFor a hypothetical $300,000 mortgage with a 30-year term and a 6% fixed interest rate, spreading the equivalent of one extra annual principal and interest payment across 12 months could reduce scheduled interest expenses by approximately $73,665.\n\nIt could also shorten the repayment period by five years and five months.\n\nThat is the financial principle behind accelerated biweekly mortgage payments. Instead of making 12 full payments annually, borrowers make 26 half-payments, equivalent to 13 monthly payments.\n\nHowever, not every biweekly payment arrangement works the same way. Understanding how your mortgage servicer applies payments is essential before changing your repayment schedule.",
+    "quickAnswer": [
+      {
+        "text": "Accelerated biweekly payments can reduce mortgage interest and shorten repayment because you contribute more toward the loan each year. Making equivalent monthly principal payments may achieve similar results without joining a paid biweekly program."
+      }
+    ],
+    "matrix": [
+      [
+        "Feature",
+        "Monthly payments",
+        "Accelerated biweekly payments"
+      ],
+      [
+        "Payment frequency",
+        "Once per month",
+        "Every two weeks"
+      ],
+      [
+        "Typical annual payment count",
+        "12 full payments",
+        "26 half-payments"
+      ],
+      [
+        "Annual payment equivalent",
+        "12 monthly payments",
+        "13 monthly payments"
+      ],
+      [
+        "Annual financial commitment",
+        "Lower",
+        "Higher"
+      ],
+      [
+        "Principal repayment",
+        "Standard amortization",
+        "Potentially accelerated"
+      ],
+      [
+        "Lifetime interest",
+        "Standard scheduled amount",
+        "Potentially lower"
+      ],
+      [
+        "Mortgage payoff",
+        "Original scheduled maturity",
+        "Potentially earlier"
+      ],
+      [
+        "Servicer approval",
+        "Standard contractual arrangement",
+        "Confirm payment processing rules"
+      ],
+      [
+        "Additional program fees",
+        "Generally unnecessary",
+        "May apply"
+      ]
+    ],
+    "scorecard": [
+      [
+        "Lowest annual payment commitment",
+        "Standard monthly payments"
+      ],
+      [
+        "Faster principal repayment",
+        "Accelerated biweekly payments"
+      ],
+      [
+        "Potential interest savings",
+        "Accelerated biweekly payments"
+      ],
+      [
+        "Simplest payment administration",
+        "Monthly payments"
+      ],
+      [
+        "Alignment with biweekly wages",
+        "Biweekly payments"
+      ],
+      [
+        "Flexibility to suspend voluntary extra contributions",
+        "Monthly payments with optional extra principal"
+      ],
+      [
+        "Overall suitability",
+        "Depends on affordability and servicing rules"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "what-the-scorecard-assumes",
+        "title": "What the scorecard assumes",
+        "navigationLabel": "What the scorecard assumes",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The comparison assumes a fully amortizing fixed-rate mortgage and properly credited additional principal payments."
+          }
+        ]
+      },
+      {
+        "id": "when-should-you-consider-each-strategy",
+        "title": "When should you consider each strategy?",
+        "navigationLabel": "When should you consider each strategy?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Consider accelerated biweekly payments if:\n\n- You receive employment income every two weeks.\n- You can comfortably afford an additional annual mortgage payment.\n- You want to reduce outstanding mortgage principal faster.\n- Your servicer supports the arrangement without excessive fees.\n- You have sufficient emergency savings and manageable other debts.\n\n### Consider standard monthly payments if:\n\n- Your household receives income monthly.\n- Your income is inconsistent.\n- You prefer maintaining greater cash-flow flexibility.\n- Your servicer does not support biweekly payments.\n- You want to make additional principal payments only when affordable."
+          }
+        ]
+      },
+      {
+        "id": "biweekly-mortgage-payments-pros-and-cons",
+        "title": "Biweekly mortgage payments: pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n\n- Can shorten the mortgage repayment period.\n- Potentially reduces lifetime interest expenses.\n- Aligns with a common employment pay schedule.\n- Helps establish a regular accelerated repayment habit.\n- Does not necessarily require refinancing.\n\n### Cons\n\n- Requires more money annually than the standard repayment schedule.\n- Some servicing arrangements charge additional fees.\n- Partial payments may not immediately reduce principal.\n- Reduces cash available for other financial priorities.\n- Can create payment problems if incorrectly configured."
+          }
+        ]
+      },
+      {
+        "id": "monthly-mortgage-payments-pros-and-cons",
+        "title": "Monthly mortgage payments: pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n\n- Lower standard annual financial commitment.\n- Familiar contractual payment schedule.\n- Easier to coordinate with monthly household budgets.\n- Optional additional principal payments can provide flexibility.\n- Does not require a separate biweekly payment program.\n\n### Cons\n\n- Higher scheduled interest than an accelerated repayment strategy.\n- Slower principal reduction.\n- Voluntary extra payments require financial discipline.\n- May result in a longer period carrying mortgage debt."
+          }
+        ]
+      },
+      {
+        "id": "how-biweekly-mortgage-payments-work",
+        "title": "How biweekly mortgage payments work",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A standard monthly mortgage requires 12 payments per year.\n\nUnder a typical accelerated biweekly arrangement, the borrower contributes half the regular monthly payment every two weeks.\n\nBecause a year contains approximately 52 weeks, this normally produces 26 half-payments.\n\nTwenty-six half-payments equal 13 full monthly payments.\n\nFor example, suppose your monthly principal and interest payment is $2,000."
+          },
+          {
+            "caption": "How biweekly mortgage payments work",
+            "rows": [
+              [
+                "Payment arrangement",
+                "Amount"
+              ],
+              [
+                "Monthly payment",
+                "$2,000"
+              ],
+              [
+                "Accelerated biweekly payment",
+                "$1,000"
+              ],
+              [
+                "Standard annual payments",
+                "$24,000"
+              ],
+              [
+                "Accelerated biweekly annual payments",
+                "$26,000"
+              ],
+              [
+                "Additional annual contribution",
+                "$2,000"
+              ]
+            ]
+          },
+          {
+            "markdown": "The additional contribution can reduce the outstanding balance when properly applied to principal.\n\nThe [Consumer Financial Protection Bureau's mortgage glossary](https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/) explains this repayment approach and encourages borrowers to check program fees and prepayment conditions."
+          }
+        ]
+      },
+      {
+        "id": "biweekly-mortgage-payments-vs-twice-monthly-payments",
+        "title": "Biweekly mortgage payments vs twice-monthly payments",
+        "navigationLabel": "Biweekly mortgage payments vs twice-monthly payments",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "These arrangements are frequently confused.\n\nPaying half your mortgage twice a month produces 24 half-payments each year, equivalent to 12 full payments.\n\nPaying half every two weeks normally produces 26 half-payments, equivalent to 13 full payments."
+          },
+          {
+            "caption": "Biweekly mortgage payments vs twice-monthly payments",
+            "rows": [
+              [
+                "Payment frequency",
+                "Number of payments annually",
+                "Full monthly equivalents"
+              ],
+              [
+                "Monthly",
+                "12",
+                "12"
+              ],
+              [
+                "Twice monthly",
+                "24",
+                "12"
+              ],
+              [
+                "Every two weeks",
+                "Typically 26",
+                "13"
+              ]
+            ]
+          },
+          {
+            "markdown": "Some payment programs use a standard biweekly amount calculated to match the original annual repayment commitment rather than half the monthly payment.\n\nThose arrangements do not automatically generate an additional annual payment.\n\nThe important question is how much money reaches your mortgage principal and when it is applied."
+          }
+        ]
+      },
+      {
+        "id": "biweekly-vs-monthly-mortgage-payment-calculator",
+        "title": "Biweekly vs monthly mortgage payment calculator",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Use our interactive calculator to estimate potential repayment savings.\n\nEnter your:\n\n- Outstanding mortgage balance.\n- Annual contractual interest rate.\n- Remaining mortgage term.\n- Preferred repayment strategy.\n- Optional additional principal payments.\n- Applicable program fees.\n\nThe calculator compares standard monthly payments with accelerated repayment strategies.\n\nIt displays the estimated payoff period, interest savings, annual payment commitment and total financing expense.\n\nThe default accelerated scenario spreads the equivalent of one extra monthly payment across 12 months. This is an educational monthly-amortization approximation, not an exact simulation of every servicer's biweekly payment posting practices."
+          }
+        ]
+      },
+      {
+        "id": "how-much-interest-could-accelerated-biweekly-payments-save",
+        "title": "How much interest could accelerated biweekly payments save?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Assume the following hypothetical mortgage:"
+          },
+          {
+            "caption": "How much interest could accelerated biweekly payments save?",
+            "rows": [
+              [
+                "Mortgage detail",
+                "Amount"
+              ],
+              [
+                "Outstanding principal",
+                "$300,000"
+              ],
+              [
+                "Fixed interest rate",
+                "6%"
+              ],
+              [
+                "Remaining term",
+                "30 years"
+              ],
+              [
+                "Monthly principal and interest",
+                "$1,798.65"
+              ]
+            ]
+          },
+          {
+            "markdown": "The equivalent half-payment is approximately $899.33.\n\nAn additional annual contribution equal to one monthly payment is approximately $1,798.65.\n\nSpread across 12 months, that represents approximately $149.89 in additional monthly principal payments.\n\n### Standard vs accelerated repayment comparison"
+          },
+          {
+            "caption": "How much interest could accelerated biweekly payments save? (2)",
+            "rows": [
+              [
+                "Mortgage metric",
+                "Standard monthly",
+                "Accelerated monthly equivalent"
+              ],
+              [
+                "Required monthly P&I",
+                "$1,798.65",
+                "$1,798.65"
+              ],
+              [
+                "Voluntary monthly principal contribution",
+                "$0",
+                "$149.89"
+              ],
+              [
+                "Modeled combined monthly payment",
+                "$1,798.65",
+                "$1,948.54"
+              ],
+              [
+                "Estimated payoff period",
+                "360 months",
+                "295 months"
+              ],
+              [
+                "Total modeled interest",
+                "$347,514.57",
+                "$273,849.21"
+              ],
+              [
+                "Interest savings",
+                "—",
+                "$73,665.36"
+              ],
+              [
+                "Time saved",
+                "—",
+                "65 months"
+              ]
+            ]
+          },
+          {
+            "markdown": "The accelerated strategy repays the mortgage in approximately 24 years and seven months instead of 30 years.\n\nThese figures assume monthly interest accrual, properly applied additional principal, no program fees and no other changes to the loan.\n\nActual biweekly schedules may produce different results because payment timing and servicing arrangements vary."
+          }
+        ]
+      },
+      {
+        "id": "is-one-extra-mortgage-payment-a-year-enough",
+        "title": "Is one extra mortgage payment a year enough?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "An additional annual payment can have a meaningful effect on mortgage repayment.\n\nHowever, the timing of that contribution also matters.\n\nConsider three approaches using the same $300,000 mortgage at 6%."
+          },
+          {
+            "caption": "Is one extra mortgage payment a year enough?",
+            "rows": [
+              [
+                "Repayment strategy",
+                "Payoff period",
+                "Total modeled interest"
+              ],
+              [
+                "Standard monthly payments",
+                "360 months",
+                "$347,514.57"
+              ],
+              [
+                "One extra payment at the end of each year",
+                "297 months",
+                "$276,591.12"
+              ],
+              [
+                "One-twelfth of an extra payment every month",
+                "295 months",
+                "$273,849.21"
+              ]
+            ]
+          },
+          {
+            "markdown": "Under these assumptions, spreading the additional principal across monthly payments saves approximately $2,741.91 more interest than waiting until the end of each year.\n\nThe reason is that principal decreases earlier, reducing the balance on which subsequent interest is calculated.\n\nNevertheless, an annual contribution may be more practical for households receiving year-end bonuses or seasonal income.\n\nThe best repayment schedule is one the household can maintain consistently."
+          }
+        ]
+      },
+      {
+        "id": "how-much-extra-money-do-biweekly-payments-require",
+        "title": "How much extra money do biweekly payments require?",
+        "navigationLabel": "How much extra money do biweekly payments require?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Accelerated biweekly payments increase the annual amount contributed toward your mortgage.\n\nThe increase is approximately 8.33% compared with 12 standard monthly payments."
+          },
+          {
+            "caption": "How much extra money do biweekly payments require?",
+            "rows": [
+              [
+                "Monthly P&I",
+                "Typical half-payment",
+                "Additional annual contribution",
+                "Equivalent monthly extra"
+              ],
+              [
+                "$1,000",
+                "$500",
+                "$1,000",
+                "$83.33"
+              ],
+              [
+                "$1,500",
+                "$750",
+                "$1,500",
+                "$125"
+              ],
+              [
+                "$2,000",
+                "$1,000",
+                "$2,000",
+                "$166.67"
+              ],
+              [
+                "$2,500",
+                "$1,250",
+                "$2,500",
+                "$208.33"
+              ],
+              [
+                "$3,000",
+                "$1,500",
+                "$3,000",
+                "$250"
+              ]
+            ]
+          },
+          {
+            "markdown": "Figures exclude escrow, property taxes and insurance.\n\nBorrowers should establish how their servicer handles escrow when arranging biweekly payments. Additional amounts intended to accelerate repayment should be applied to principal rather than automatically treated as additional escrow contributions."
+          }
+        ]
+      },
+      {
+        "id": "why-extra-principal-payments-reduce-interest",
+        "title": "Why extra principal payments reduce interest",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Mortgage interest is generally calculated from the outstanding loan balance.\n\nWhen an additional payment reduces that balance, subsequent interest calculations are based on less principal.\n\nConsider a $300,000 mortgage with a 6% annual rate.\n\nThe initial monthly interest charge under the standard amortization model is $1,500.\n\nIf the outstanding balance were instead $290,000, the corresponding monthly interest charge would be $1,450.\n\nThat represents $50 less interest for that month.\n\nA lower outstanding balance can continue reducing future interest expenses, provided the borrower maintains the scheduled payment and the loan terms remain unchanged.\n\nSee the [CFPB's mortgage amortization explanation](https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/)."
+          }
+        ]
+      },
+      {
+        "id": "does-paying-every-two-weeks-automatically-save-interest",
+        "title": "Does paying every two weeks automatically save interest?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "No. Payment frequency alone does not establish the amount of interest saved.\n\nThe mortgage servicer's processing rules determine when funds are credited.\n\nA servicer may hold partial payments in an unapplied funds account until enough money has accumulated to cover a complete periodic payment.\n\nThat means sending half your monthly payment earlier does not necessarily reduce outstanding principal immediately.\n\nBefore establishing your repayment arrangement, confirm:\n\n- Whether partial payments are accepted.\n- When those payments are credited.\n- How additional annual contributions are allocated.\n- Whether the regular monthly payment remains due.\n- Whether the arrangement involves administrative fees.\n\nThe CFPB provides further guidance on [mortgage partial payments](https://www.consumerfinance.gov/ask-cfpb/my-mortgage-servicer-refuses-to-accept-my-payment-what-can-i-do-en-221/).\n\nDo not independently replace your required monthly payment with partial payments without confirming that the arrangement satisfies your contractual obligations."
+          }
+        ]
+      },
+      {
+        "id": "are-paid-biweekly-mortgage-programs-worth-it",
+        "title": "Are paid biweekly mortgage programs worth it?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Some companies or servicers may charge enrollment or recurring administration fees for accelerated payment arrangements.\n\nSuppose a hypothetical program charges a $300 enrollment fee and $5 for each of 26 annual transfers.\n\nThe first-year program expense would be:"
+          },
+          {
+            "caption": "Are paid biweekly mortgage programs worth it?",
+            "rows": [
+              [
+                "Expense",
+                "Amount"
+              ],
+              [
+                "Enrollment fee",
+                "$300"
+              ],
+              [
+                "Transfer fees",
+                "$130"
+              ],
+              [
+                "Total first-year expense",
+                "$430"
+              ]
+            ]
+          },
+          {
+            "markdown": "If your mortgage servicer allows free additional principal payments, you may be able to achieve a similar acceleration without these fees.\n\nAsk whether the paid program offers a meaningful advantage beyond payment automation.\n\nAn automated transfer can be convenient, but the fees should be compared with the additional interest savings it actually produces."
+          }
+        ]
+      },
+      {
+        "id": "how-to-establish-an-accelerated-mortgage-repayment-plan",
+        "title": "How to establish an accelerated mortgage repayment plan",
+        "navigationLabel": "How to establish an accelerated mortgage repayment plan",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "First, review your mortgage agreement and latest statement.\n\nConfirm the outstanding balance, contractual interest rate and required monthly principal and interest payment.\n\nNext, contact your mortgage servicer and establish whether it accepts additional principal payments.\n\nAsk for clear instructions on how to designate the additional amount.\n\nIf you prefer monthly payments, divide your scheduled monthly principal and interest by 12. That provides an approximate additional monthly contribution equivalent to one extra payment per year.\n\nFor a $1,800 monthly payment, the additional contribution would be $150.\n\nReview your mortgage statement after the first additional payment to ensure the amount has been credited as intended.\n\nContinue meeting the required payment obligations unless your servicer formally changes them."
+          }
+        ]
+      },
+      {
+        "id": "what-happens-if-you-stop-making-extra-payments",
+        "title": "What happens if you stop making extra payments?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Voluntary additional principal payments generally provide flexibility.\n\nIf your household experiences an unexpected expense, you may be able to suspend voluntary contributions while continuing the required mortgage payment.\n\nHowever, stopping additional payments does not reverse principal already repaid.\n\nYour future interest savings will depend on the outstanding balance and subsequent payment schedule.\n\nAlso confirm whether a formal biweekly program imposes cancellation conditions or other contractual requirements."
+          }
+        ]
+      },
+      {
+        "id": "should-you-accelerate-your-mortgage-repayment",
+        "title": "Should you accelerate your mortgage repayment?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Reducing mortgage interest can be financially valuable, but mortgage repayment is not the only use of available household cash.\n\nConsider emergency savings, higher-interest debt, retirement contributions and upcoming expenses.\n\nMoney used to repay mortgage principal becomes part of your home equity and is generally less accessible than cash held in a savings account.\n\nA household with limited emergency reserves may value liquidity more than accelerated repayment.\n\nCompare these trade-offs using our pay off mortgage vs invest calculator."
+          }
+        ]
+      },
+      {
+        "id": "calculation-methodology",
+        "title": "How we calculated these repayment scenarios",
+        "navigationLabel": "Methodology and sources",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The examples use standard monthly fixed-rate mortgage amortization.\n\nThe accelerated biweekly equivalent contributes one-twelfth of the regular monthly payment as additional principal every month.\n\nA separate annual-payment scenario applies one additional principal contribution at the end of every 12th month.\n\nAll calculations assume properly credited payments, constant contractual interest rates and no fees unless stated.\n\nThe final payment is reduced to the amount necessary to settle the remaining balance.\n\nThese are educational estimates rather than guarantees of an individual mortgage's payoff date.\n\nRead our editorial policy and calculation methodology for more information."
+          },
+          {
+            "markdown": "### Official sources\n\n- [CFPB mortgage glossary](https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/)\n- [CFPB mortgage servicing guidance](https://www.consumerfinance.gov/ask-cfpb/my-mortgage-servicer-refuses-to-accept-my-payment-what-can-i-do-en-221/)\n- [CFPB prepayment penalty guidance](https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/)\n- [CFPB principal and interest explanation](https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/)"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Are biweekly mortgage payments better than monthly payments?",
+        "answer": {
+          "text": "Accelerated biweekly payments can reduce interest and shorten repayment because they normally produce the equivalent of one additional monthly payment each year. Standard monthly payments provide a lower annual commitment and may offer greater flexibility."
+        }
+      },
+      {
+        "question": "Can I make biweekly mortgage payments without refinancing?",
+        "answer": {
+          "text": "Often, yes, provided your mortgage servicer supports the arrangement. Alternatively, you may be able to make additional monthly principal payments without refinancing. Confirm the applicable payment and prepayment rules first."
+        }
+      },
+      {
+        "question": "How many years can biweekly payments take off a mortgage?",
+        "answer": {
+          "text": "The result depends on the balance, interest rate, remaining term and payment allocation. In our hypothetical $300,000 mortgage at 6%, spreading one extra annual payment across monthly principal contributions reduces the modeled repayment period by 65 months."
+        }
+      }
+    ],
+    "verdict": [
+      {
+        "text": "Accelerated biweekly mortgage payments can provide substantial interest savings for borrowers who can comfortably afford the additional annual contribution."
+      },
+      {
+        "text": "However, you do not necessarily need a specialized biweekly payment program to achieve those benefits."
+      },
+      {
+        "text": "Making an equivalent additional principal payment every month may provide a simpler and more flexible alternative."
+      },
+      {
+        "text": "Compare the repayment scenarios using your actual loan information, confirm your servicer's payment rules and choose a strategy that fits your household's wider financial obligations."
+      }
+    ],
+    "references": [
+      {
+        "claim": "Biweekly payment structure and program fees",
+        "title": "CFPB mortgage glossary",
+        "url": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/"
+      },
+      {
+        "claim": "Partial-payment treatment",
+        "title": "CFPB mortgage servicing guidance",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/my-mortgage-servicer-refuses-to-accept-my-payment-what-can-i-do-en-221/"
+      },
+      {
+        "claim": "Prepayment provisions",
+        "title": "CFPB prepayment penalty guidance",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/"
+      },
+      {
+        "claim": "Mortgage amortization",
+        "title": "CFPB principal and interest explanation",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/"
+      }
+    ]
+  },
+  {
+    "slug": "pay-off-mortgage-vs-invest-calculator",
+    "path": "/calculators/pay-off-mortgage-vs-invest-calculator/",
+    "title": "Pay Off Mortgage vs Invest Calculator",
+    "seoTitle": "Pay Off Mortgage vs Invest Calculator: Compare Your Options",
+    "description": "Compare paying off your mortgage early with investing extra money. Calculate interest savings, investment growth, remaining debt and projected net wealth.",
+    "intro": "If you have an additional $500 available every month, should you use it to repay your mortgage faster or invest it for the future?\n\nPaying down a mortgage reduces outstanding debt and future interest expenses. Investing offers the possibility of growing your money, but your returns can fluctuate and you could lose some of your capital.\n\nThe decision becomes more complicated when you consider mortgage interest deductions, investment fees, taxes, liquidity and how long you intend to keep your home.\n\nOur pay off mortgage vs invest calculator compares both strategies using the same monthly financial commitment.\n\nRather than comparing mortgage interest savings with investment balances in isolation, it evaluates remaining debt and accumulated investments over the same period.",
+    "quickAnswer": [
+      {
+        "text": "Mortgage prepayment offers relatively predictable interest savings, while investing provides the potential for higher returns with additional risk. A fair comparison requires accounting for remaining mortgage debt and using equivalent household budgets."
+      }
+    ],
+    "matrix": [
+      [
+        "Feature",
+        "Pay off mortgage early",
+        "Invest extra money"
+      ],
+      [
+        "Primary objective",
+        "Reduce outstanding debt",
+        "Build financial assets"
+      ],
+      [
+        "Financial benefit",
+        "Avoided mortgage interest",
+        "Potential investment growth"
+      ],
+      [
+        "Predictability",
+        "Relatively predictable for a fixed-rate loan",
+        "Returns are uncertain"
+      ],
+      [
+        "Access to money",
+        "Generally tied up in home equity",
+        "Depends on investment and account type"
+      ],
+      [
+        "Exposure to market fluctuations",
+        "No direct investment-market exposure",
+        "Depends on selected investments"
+      ],
+      [
+        "Required mortgage payments",
+        "Continue until payoff",
+        "Continue on original schedule"
+      ],
+      [
+        "Tax considerations",
+        "Potential loss of applicable interest deductions",
+        "Investment income and gains may be taxable"
+      ],
+      [
+        "Best suited to",
+        "Borrowers prioritizing debt reduction",
+        "Investors accepting risk for potential growth"
+      ]
+    ],
+    "scorecard": [
+      [
+        "Predictability of financial benefit",
+        "Fixed-rate mortgage prepayment"
+      ],
+      [
+        "Potential for higher long-term returns",
+        "Investing, without guarantees"
+      ],
+      [
+        "Reduction of mortgage obligations",
+        "Mortgage prepayment"
+      ],
+      [
+        "Potential access to liquid financial assets",
+        "Investing through suitable accessible accounts"
+      ],
+      [
+        "Exposure to financial market losses",
+        "Mortgage prepayment avoids direct market exposure"
+      ],
+      [
+        "Portfolio diversification",
+        "Investing may help diversify beyond home equity"
+      ],
+      [
+        "Overall financial outcome",
+        "Depends on returns, taxes, loan terms and circumstances"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "what-the-scorecard-assumes",
+        "title": "What the scorecard assumes",
+        "navigationLabel": "What the scorecard assumes",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Neither strategy is universally superior."
+          }
+        ]
+      },
+      {
+        "id": "pay-off-mortgage-vs-invest-calculator",
+        "title": "Pay off mortgage vs invest calculator",
+        "navigationLabel": "Pay off mortgage vs invest calculator",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Enter the following information to compare both options:\n\n- Outstanding mortgage balance.\n- Current mortgage interest rate.\n- Remaining repayment term.\n- Extra money available each month.\n- Optional initial lump sum.\n- Expected annual investment return.\n- Investment fees.\n- Comparison period.\n- Optional effective tax assumptions.\n\nThe calculator displays:\n\n- Scheduled mortgage payment.\n- Accelerated mortgage payoff date.\n- Total mortgage interest under each strategy.\n- Remaining mortgage balance.\n- Projected investment balance.\n- Investment balance minus outstanding mortgage debt.\n- Difference between both strategies at the selected comparison date.\n\nAll investment returns are assumptions. The calculator does not predict future market performance."
+          }
+        ]
+      },
+      {
+        "id": "how-the-two-strategies-are-compared",
+        "title": "How the two strategies are compared",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The calculator uses a consistent household budget.\n\n### Strategy A: Pay off the mortgage early\n\nYour extra monthly money is applied toward mortgage principal.\n\nOnce the mortgage is fully repaid, the amount previously allocated to mortgage principal and interest becomes available for investing.\n\nThe model then directs that freed amount, together with the original extra contribution, into the investment account.\n\n### Strategy B: Invest the extra money\n\nYou continue making the standard mortgage payment.\n\nYour available extra monthly money is invested instead of being applied toward principal.\n\nOnce the mortgage reaches its scheduled maturity, the freed payment is also directed into investments.\n\nBoth strategies use the same total monthly budget and comparison period.\n\nThis approach prevents one strategy from receiving a financial advantage simply because it has been allocated more money."
+          }
+        ]
+      },
+      {
+        "id": "a-practical-mortgage-repayment-vs-investment-example",
+        "title": "A practical mortgage repayment vs investment example",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Assume you have the following hypothetical financial situation."
+          },
+          {
+            "caption": "A practical mortgage repayment vs investment example",
+            "rows": [
+              [
+                "Financial input",
+                "Amount"
+              ],
+              [
+                "Outstanding mortgage",
+                "$300,000"
+              ],
+              [
+                "Fixed mortgage interest rate",
+                "6%"
+              ],
+              [
+                "Remaining repayment term",
+                "30 years"
+              ],
+              [
+                "Required monthly P&I",
+                "$1,798.65"
+              ],
+              [
+                "Additional monthly money available",
+                "$500"
+              ],
+              [
+                "Combined monthly budget",
+                "$2,298.65"
+              ],
+              [
+                "Assumed annual investment return",
+                "6% effective"
+              ],
+              [
+                "Comparison period",
+                "30 years"
+              ]
+            ]
+          },
+          {
+            "markdown": "The example excludes investment fees, taxes, mortgage interest deductions, property appreciation and prepayment penalties.\n\n### Strategy A: Apply $500 toward mortgage principal\n\nThe household contributes approximately $2,298.65 monthly toward the mortgage.\n\nUnder the modeled amortization schedule, the mortgage is fully repaid in month 212, approximately 17 years and eight months after the comparison begins.\n\nAny unused portion of the budget during the final payoff month is invested.\n\nSubsequent months direct the full available budget into the investment account.\n\n### Strategy B: Invest $500 every month\n\nThe household continues making its standard mortgage payment of approximately $1,798.65.\n\nIt invests the additional $500 at the end of each month.\n\nThe mortgage reaches its scheduled maturity after 360 months."
+          }
+        ]
+      },
+      {
+        "id": "comparing-the-results-after-10-20-and-30-years",
+        "title": "Comparing the results after 10, 20 and 30 years",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The following results assume a constant 6% effective annual investment return."
+          },
+          {
+            "caption": "Comparing the results after 10, 20 and 30 years",
+            "rows": [
+              [
+                "Comparison point",
+                "Early mortgage repayment",
+                "Invest extra money"
+              ],
+              [
+                "Mortgage balance after 10 years",
+                "$169,117",
+                "$251,057"
+              ],
+              [
+                "Investment balance after 10 years",
+                "$0",
+                "$81,237"
+              ],
+              [
+                "Investment balance minus debt after 10 years",
+                "-$169,117",
+                "-$169,820"
+              ],
+              [
+                "Mortgage balance after 20 years",
+                "$0",
+                "$162,011"
+              ],
+              [
+                "Investment balance after 20 years",
+                "$68,884",
+                "$226,719"
+              ],
+              [
+                "Investment balance minus debt after 20 years",
+                "$68,884",
+                "$64,709"
+              ],
+              [
+                "Mortgage balance after 30 years",
+                "$0",
+                "$0"
+              ],
+              [
+                "Investment balance after 30 years",
+                "$496,830",
+                "$487,256"
+              ]
+            ]
+          },
+          {
+            "markdown": "The early mortgage repayment strategy produces approximately $9,574 more modeled financial wealth after 30 years.\n\nThis does not mean early repayment always wins.\n\nThe mortgage rate is a nominal annual rate with monthly interest accrual, while the investment assumption is an effective annual return.\n\nThose rate conventions are not identical, even though both are displayed as 6%.\n\nA nominal mortgage rate of 6% with monthly compounding corresponds to an effective annual rate of approximately 6.168%.\n\nWhen both rates are expressed using an equivalent monthly compounding convention, and taxes, fees and other complications are excluded, the modeled financial outcomes should converge."
+          }
+        ]
+      },
+      {
+        "id": "how-investment-returns-change-the-outcome",
+        "title": "How investment returns change the outcome",
+        "navigationLabel": "How investment returns change the outcome",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Future investment performance is uncertain.\n\nRather than relying on one assumed return, compare several scenarios.\n\nUsing the same $300,000 mortgage and additional $500 monthly contribution:"
+          },
+          {
+            "caption": "How investment returns change the outcome",
+            "rows": [
+              [
+                "Assumed effective annual investment return",
+                "Early repayment strategy after 30 years",
+                "Investment-first strategy after 30 years",
+                "Higher modeled outcome"
+              ],
+              [
+                "3%",
+                "$410,118",
+                "$289,357",
+                "Early repayment"
+              ],
+              [
+                "6%",
+                "$496,830",
+                "$487,256",
+                "Early repayment"
+              ],
+              [
+                "9%",
+                "$604,534",
+                "$851,056",
+                "Investing"
+              ]
+            ]
+          },
+          {
+            "markdown": "Both mortgages are fully repaid at the end of the 30-year comparison.\n\nThe difference is the accumulated investment balance.\n\nAt a hypothetical 3% investment return, early repayment produces substantially more modeled financial wealth.\n\nAt a hypothetical 9% return, investing the extra money produces a substantially higher modeled outcome.\n\nThese scenarios are not market forecasts. Actual returns can be negative, fluctuate between years or differ substantially from the assumptions entered.\n\nSee [Investor.gov's introduction to investing](https://www.investor.gov/introduction-investing) for information about investment risk and compounding."
+          }
+        ]
+      },
+      {
+        "id": "why-comparing-investment-balances-alone-is-misleading",
+        "title": "Why comparing investment balances alone is misleading",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Suppose one household invests $500 monthly while another applies that money to mortgage principal.\n\nAfter several years, the first household may have a substantial investment portfolio.\n\nThe second household may have no comparable investment balance but considerably less mortgage debt.\n\nLooking only at investment account balances would overlook the second household's debt reduction.\n\nOur calculator therefore uses:\n\nModeled comparative financial wealth = investment balance minus remaining mortgage debt.\n\nThis measure excludes the home's market value because both strategies assume the same home with the same property value.\n\nIt also excludes other assets and liabilities held by the household.\n\nConsequently, it should not be described as the household's complete net worth."
+          }
+        ]
+      },
+      {
+        "id": "is-paying-off-a-mortgage-equivalent-to-earning-a-guaranteed-return",
+        "title": "Is paying off a mortgage equivalent to earning a guaranteed return?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "When you make an additional principal payment on a fixed-rate mortgage, you avoid some future interest charges.\n\nThat financial benefit is relatively predictable if the loan terms remain unchanged and the contribution is properly applied.\n\nFor example, reducing a 6% mortgage balance by $10,000 lowers the following month's modeled interest charge by approximately $50.\n\nHowever, describing mortgage prepayment as an investment return requires careful interpretation.\n\nMortgage repayment does not create a separate investment account paying you interest.\n\nIt reduces borrowing expenses and increases principal-based home equity.\n\nTaxes, prepayment fees and future changes to the loan can affect the effective benefit.\n\nIt also reduces the amount of readily accessible cash available to the household."
+          }
+        ]
+      },
+      {
+        "id": "how-mortgage-interest-deductions-affect-the-comparison",
+        "title": "How mortgage interest deductions affect the comparison",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Some US homeowners qualify for an itemized deduction for eligible mortgage interest.\n\nOthers claim the standard deduction or do not obtain a meaningful incremental tax benefit from their mortgage interest.\n\nThe potential tax benefit should not automatically be calculated by multiplying all mortgage interest by the borrower's marginal tax rate.\n\nFor example, if you pay $12,000 in eligible mortgage interest, your actual incremental tax benefit depends on your filing circumstances, other deductions and applicable limitations.\n\nPaying off the mortgage early may reduce an available deduction. However, paying unnecessary interest solely to obtain a partial tax deduction does not automatically improve your financial position.\n\nSee [IRS Publication 936](https://www.irs.gov/publications/p936) for mortgage interest deduction requirements.\n\nOur calculator allows simplified effective tax assumptions but does not prepare tax returns or establish individual deduction eligibility."
+          }
+        ]
+      },
+      {
+        "id": "investment-fees-and-taxes",
+        "title": "Investment fees and taxes",
+        "navigationLabel": "Investment fees and taxes",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Investment performance should ideally be considered after applicable expenses.\n\nA portfolio earning a hypothetical 7% before annual fees may produce a lower effective return after those charges.\n\nTaxes can also affect the amount retained by an investor.\n\nThe treatment depends on factors such as the investment account, dividends, realized capital gains and the investor's tax circumstances.\n\nRetirement accounts may have withdrawal restrictions or tax consequences that differ from ordinary brokerage accounts.\n\nThe calculator should allow users to enter an estimated net investment return or separately model simplified ongoing fees.\n\nDo not subtract fees again if the entered return already accounts for them.\n\nActual investment performance and taxes are more complex than a constant annual return assumption."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-repayment-versus-emergency-savings",
+        "title": "Mortgage repayment versus emergency savings",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Liquidity is one of the most important differences between the strategies.\n\nMoney applied to mortgage principal is generally not available for immediate withdrawal.\n\nAccessing home equity may require selling the property, obtaining a home equity loan or arranging another financing product.\n\nThose options involve their own requirements and expenses.\n\nInvestments held in accessible accounts may be easier to sell, although their value can decline and withdrawals may create tax consequences.\n\nAn emergency fund serves a different purpose from either long-term investing or accelerated mortgage repayment.\n\nHouseholds should consider their ability to meet unexpected expenses before committing additional cash to an illiquid financial objective."
+          }
+        ]
+      },
+      {
+        "id": "what-about-credit-card-debt",
+        "title": "What about credit card debt?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Mortgage repayment is not necessarily the most valuable debt-reduction opportunity available.\n\nA household carrying credit card debt at a substantially higher interest rate may be able to avoid more interest by reducing that debt first.\n\nFor example:"
+          },
+          {
+            "caption": "What about credit card debt?",
+            "rows": [
+              [
+                "Debt",
+                "Illustrative interest rate"
+              ],
+              [
+                "Mortgage",
+                "6%"
+              ],
+              [
+                "Credit card balance",
+                "22%"
+              ]
+            ]
+          },
+          {
+            "markdown": "These hypothetical rates illustrate why the relative cost of different debts matters.\n\nInvestor.gov discusses the importance of addressing expensive consumer debt in its [high-interest debt guidance](https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/pay-credit-cards-or-other-high-interest).\n\nThe mortgage-versus-[investment calculator](/calculators/investment-return-calculator/) assumes that other financial obligations are managed separately."
+          }
+        ]
+      },
+      {
+        "id": "employer-retirement-matching",
+        "title": "Employer retirement matching",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "An employer retirement contribution match can introduce an additional financial consideration.\n\nSuppose an employer offers a qualifying dollar-for-dollar match on certain employee contributions.\n\nAn eligible $200 contribution could attract an additional $200 from the employer, subject to plan limits and vesting requirements.\n\nThat is a different financial arrangement from an ordinary investment return.\n\nBefore redirecting retirement contributions toward a mortgage, examine any employer matching opportunities, withdrawal restrictions and applicable tax treatment.\n\nOur standard comparison does not include an employer match unless it is explicitly modeled."
+          }
+        ]
+      },
+      {
+        "id": "can-you-combine-mortgage-repayment-and-investing",
+        "title": "Can you combine mortgage repayment and investing?",
+        "navigationLabel": "Can you combine mortgage repayment and investing?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "You do not necessarily need to direct every available dollar toward one objective.\n\nA household with $500 available monthly could allocate $250 toward additional mortgage principal and invest the remaining $250.\n\nThis approach may reduce debt while maintaining regular investment contributions.\n\nIt does not guarantee the best financial outcome. It simply balances two objectives.\n\nOur calculator should support an optional split strategy so readers can evaluate different allocations under identical budget assumptions.\n\nWhen the mortgage is repaid, the remaining available budget is directed toward investing."
+          }
+        ]
+      },
+      {
+        "id": "how-to-interpret-the-results",
+        "title": "How to interpret the results",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Start by comparing several investment return assumptions rather than only an optimistic projection.\n\nThen review the mortgage balances and investment values at different time horizons.\n\nConsider whether the expected difference is large enough to justify the additional risk or reduced liquidity.\n\nA modeled $10,000 advantage over 30 years may be less important to a household than preserving accessible savings today.\n\nConversely, a borrower prioritizing debt-free retirement may value the earlier payoff date more than a potentially larger but uncertain future investment balance.\n\nFinancial calculators provide information to support decisions. They cannot establish personal risk tolerance or predict unexpected financial circumstances."
+          }
+        ]
+      },
+      {
+        "id": "calculation-methodology",
+        "title": "Calculation methodology",
+        "navigationLabel": "Methodology and sources",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "The mortgage calculation uses the standard fixed-rate amortization formula.\n\nMonthly mortgage interest is calculated by multiplying the outstanding principal by the nominal annual mortgage rate divided by 12.\n\nFor investments, the effective annual return is converted into a monthly growth rate:\n\nMonthly investment return = (1 + annual effective return) raised to the power of 1/12, minus 1.\n\nInvestment contributions are assumed to occur at the end of each month.\n\nThe same combined monthly budget is used across both strategies.\n\nWhen a mortgage is fully repaid, the unused portion of that month's budget and subsequent available payments are allocated to investments.\n\nThe comparison excludes property appreciation because both strategies assume ownership of the same home.\n\nTaxes, fees and other costs are excluded unless specifically entered.\n\nThe model uses constant investment growth for educational purposes. It does not simulate market volatility or predict investment performance."
+          },
+          {
+            "markdown": "### Official sources\n\n- [SEC Investor.gov investing guidance](https://www.investor.gov/introduction-investing)\n- [CFPB mortgage repayment explanation](https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/)\n- [IRS Publication 936](https://www.irs.gov/publications/p936)\n- [Investor.gov debt repayment guidance](https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/pay-credit-cards-or-other-high-interest)"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is it better to pay off a mortgage or invest extra money?",
+        "answer": {
+          "text": "Paying off a fixed-rate mortgage provides relatively predictable interest savings. Investing may produce higher long-term returns but involves financial risk. Compare the strategies after accounting for taxes, fees, remaining debt, liquidity and your financial circumstances."
+        }
+      },
+      {
+        "question": "What investment return is needed to beat mortgage prepayment?",
+        "answer": {
+          "text": "In a simplified model without taxes, fees or other complications, the relevant comparison is the investment return and mortgage interest rate expressed using the same compounding convention. Actual break-even returns can differ because of tax treatment, investment expenses and loan conditions."
+        }
+      },
+      {
+        "question": "Can I invest and pay extra toward my mortgage at the same time?",
+        "answer": {
+          "text": "Yes. You can allocate available money between additional mortgage principal and investment contributions. A split strategy can help balance debt reduction and investment growth, although neither the allocation nor its future outcome is guaranteed to be optimal."
+        }
+      }
+    ],
+    "verdict": [
+      {
+        "text": "Paying off your mortgage early can reduce borrowing expenses and shorten the time you carry housing debt."
+      },
+      {
+        "text": "Investing extra money offers the possibility of greater financial wealth but exposes your capital to market uncertainty."
+      },
+      {
+        "text": "Compare both options using the same monthly budget, loan information and investment horizon."
+      },
+      {
+        "text": "Evaluate several return assumptions and consider emergency savings, taxes, other debts and financial flexibility before deciding."
+      },
+      {
+        "text": "Our calculator is an educational comparison tool, not personalized investment, mortgage or tax advice."
+      }
+    ],
+    "references": [
+      {
+        "claim": "Investment growth and market risks",
+        "title": "SEC Investor.gov investing guidance",
+        "url": "https://www.investor.gov/introduction-investing"
+      },
+      {
+        "claim": "Mortgage amortization",
+        "title": "CFPB mortgage repayment explanation",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/"
+      },
+      {
+        "claim": "Mortgage interest deduction",
+        "title": "IRS Publication 936",
+        "url": "https://www.irs.gov/publications/p936"
+      },
+      {
+        "claim": "High-interest debt considerations",
+        "title": "Investor.gov debt repayment guidance",
+        "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/pay-credit-cards-or-other-high-interest"
+      }
+    ]
+  },
+  {
+    "slug": "mortgage-broker-vs-loan-officer",
+    "path": "/mortgage-broker-vs-loan-officer/",
+    "title": "Mortgage Broker vs Loan Officer: Who Should You Work With?",
+    "seoTitle": "Mortgage Broker vs Loan Officer: Differences, Fees & Benefits",
+    "description": "Learn the difference between mortgage brokers and loan officers. Compare lender access, compensation, mortgage fees and loan offers before choosing.",
+    "intro": "When you start shopping for a mortgage, you may speak with a loan officer at your bank or work with an independent mortgage broker.\n\nBoth professionals can help you navigate the mortgage application process, but they do not necessarily provide access to the same lenders or loan products.\n\nA mortgage broker typically works with several lenders and helps borrowers find financing through those relationships. A loan officer working for a direct lender generally offers mortgage products available through that institution.\n\nNeither arrangement automatically provides the lowest mortgage rate.\n\nThe right decision depends on the available loan options, financing costs, communication and ability to accommodate your particular borrowing circumstances.",
+    "quickAnswer": [
+      {
+        "text": "A mortgage broker can help you compare options across participating lenders. A direct-lender loan officer can provide access to that institution's mortgage products and processes. Compare actual Loan Estimates from multiple sources before choosing."
+      }
+    ],
+    "matrix": [
+      [
+        "Feature",
+        "Mortgage broker",
+        "Direct-lender loan officer"
+      ],
+      [
+        "Primary role",
+        "Arranges financing through lender relationships",
+        "Helps borrowers obtain loans from the employing lender"
+      ],
+      [
+        "Lender access",
+        "Multiple participating lenders",
+        "Generally one lending institution"
+      ],
+      [
+        "Lends money directly",
+        "Generally no",
+        "Employing lender provides financing"
+      ],
+      [
+        "Compensation",
+        "Applicable borrower-paid or lender-paid compensation",
+        "Salary, commissions or other permitted arrangements"
+      ],
+      [
+        "Mortgage product selection",
+        "Depends on broker's lender network",
+        "Depends on lender's available products"
+      ],
+      [
+        "Underwriting and approval",
+        "Generally performed by the relevant lender",
+        "Performed through the employing lender's processes"
+      ],
+      [
+        "Ability to compare outside offers",
+        "Can compare participating lenders",
+        "Borrower generally shops additional lenders separately"
+      ],
+      [
+        "Licensing or registration",
+        "Applicable requirements depend on role and jurisdiction",
+        "Applicable requirements depend on employer and role"
+      ]
+    ],
+    "scorecard": [
+      [
+        "Access to multiple participating lenders",
+        "Mortgage broker"
+      ],
+      [
+        "Direct relationship with a particular bank",
+        "Direct-lender loan officer"
+      ],
+      [
+        "Access to lender-specific offers",
+        "Direct-lender loan officer"
+      ],
+      [
+        "Comparing several lender programs through one contact",
+        "Mortgage broker"
+      ],
+      [
+        "Lowest mortgage rate",
+        "Depends on actual offers"
+      ],
+      [
+        "Lowest closing costs",
+        "Depends on actual offers"
+      ],
+      [
+        "Fastest closing process",
+        "Depends on lender, borrower and transaction"
+      ],
+      [
+        "Overall suitability",
+        "Depends on borrowing requirements"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "what-the-scorecard-assumes",
+        "title": "What the scorecard assumes",
+        "navigationLabel": "What the scorecard assumes",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A broker is not automatically cheaper, and a direct lender is not automatically faster.\n\nCompare documented financing offers rather than assuming a particular professional will provide better terms."
+          }
+        ]
+      },
+      {
+        "id": "when-should-you-choose-each",
+        "title": "When should you choose each?",
+        "navigationLabel": "When should you choose each?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Consider working with a mortgage broker if:\n\n- You want help exploring mortgage options through multiple participating lenders.\n- Your borrowing circumstances require evaluating several loan programs.\n- You prefer one contact coordinating applications and lender communication.\n- You want assistance comparing rates, fees and loan structures.\n- The broker provides transparent compensation and lender information.\n\n### Consider working with a direct-lender loan officer if:\n\n- You want to evaluate a specific bank or mortgage lender.\n- You already have an established relationship with the institution.\n- The lender offers a mortgage program that fits your needs.\n- You prefer working directly with the financing institution.\n- The lender provides competitive written terms and reliable communication.\n\nYou can also obtain offers through both channels before making a decision."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-broker-pros-and-cons",
+        "title": "Mortgage broker pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n\n- Access to multiple participating lenders.\n- Can help borrowers investigate different mortgage programs.\n- May reduce the administrative effort involved in comparing options.\n- Potentially useful for borrowers with less straightforward financial circumstances.\n\n### Cons\n\n- Does not necessarily compare every lender in the market.\n- Compensation arrangements need to be understood.\n- Some lenders and products may be unavailable through the broker.\n- Final underwriting and approval generally depend on the lender."
+          }
+        ]
+      },
+      {
+        "id": "direct-lender-loan-officer-pros-and-cons",
+        "title": "Direct-lender loan officer pros and cons",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "### Pros\n\n- Direct access to the employing lender's mortgage products.\n- Potentially useful existing bank relationships.\n- Familiarity with the lender's application requirements and processes.\n- Ability to explain institution-specific mortgage programs.\n\n### Cons\n\n- Generally limited to one lender's available products.\n- Borrowers must compare competing lenders separately.\n- Available loan programs may not suit every financial situation.\n- A familiar banking relationship does not guarantee competitive pricing."
+          }
+        ]
+      },
+      {
+        "id": "what-is-a-mortgage-broker",
+        "title": "What is a mortgage broker?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A mortgage broker acts as an intermediary between borrowers and mortgage lenders.\n\nThe broker helps identify potential loan arrangements through participating lending institutions and assists with the application process.\n\nFor example, a homebuyer may be uncertain whether a conventional mortgage, FHA loan or another eligible loan program is more appropriate.\n\nA broker can help investigate options available through the broker's lender relationships.\n\nHowever, mortgage brokers do not normally fund the loans themselves.\n\nThe applicable lender evaluates the loan under its underwriting requirements and makes the financing decision.\n\nA broker's access to several lenders does not mean every available mortgage product in the country is included in the comparison.\n\nSee the [CFPB explanation of mortgage lenders and brokers](https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-lender-and-a-mortgage-broker-en-130/)."
+          }
+        ]
+      },
+      {
+        "id": "what-is-a-mortgage-loan-officer",
+        "title": "What is a mortgage loan officer?",
+        "navigationLabel": "What is a mortgage loan officer?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A mortgage loan officer helps prospective borrowers understand mortgage products, submit applications and navigate the financing process.\n\nLoan officers may work for banks, credit unions, mortgage companies or other mortgage businesses.\n\nIn this article, the term direct-lender loan officer refers specifically to a professional working through a lending institution.\n\nThe loan officer may help you:\n\n- Understand available mortgage programs.\n- Establish application requirements.\n- Collect relevant financial information.\n- Request and explain mortgage estimates.\n- Coordinate communication during underwriting.\n- Prepare for the closing process.\n\nThe loan officer does not necessarily make the final underwriting decision personally.\n\nSome mortgage professionals work in brokerage organizations. Therefore, job titles can overlap, and borrowers should confirm the actual business relationship rather than relying exclusively on a title."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-broker-vs-loan-officer-compensation",
+        "title": "Mortgage broker vs loan officer compensation",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Both mortgage brokers and loan officers can be compensated in connection with mortgage transactions.\n\nThe structure depends on the institution, professional role and applicable regulations.\n\nMortgage broker compensation may be paid by the borrower or lender under applicable arrangements.\n\nLoan officers may receive salaries, permitted commissions or a combination of compensation methods.\n\nFederal rules restrict mortgage originator compensation based on loan terms and impose other requirements.\n\nThe existence of lender-paid compensation does not automatically mean an offer has no economic cost to the borrower.\n\nRates and financing charges still need to be evaluated.\n\nSee [CFPB guidance on mortgage broker and loan officer compensation](https://www.consumerfinance.gov/ask-cfpb/how-does-a-mortgage-loan-officer-or-broker-get-paid-en-132/).\n\nBefore proceeding, ask how the professional is compensated and review the charges disclosed in your loan documents."
+          }
+        ]
+      },
+      {
+        "id": "is-a-mortgage-broker-cheaper-than-a-direct-lender",
+        "title": "Is a mortgage broker cheaper than a direct lender?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Not necessarily.\n\nA broker may identify a competitive mortgage rate through a participating lender. A direct lender may offer a better rate, lower fees or a different loan program.\n\nThe only reliable way to assess the financial difference is to compare actual written offers.\n\nConsider the following hypothetical example."
+          },
+          {
+            "caption": "Is a mortgage broker cheaper than a direct lender?",
+            "rows": [
+              [
+                "Mortgage detail",
+                "Broker-arranged offer",
+                "Direct-lender offer"
+              ],
+              [
+                "Loan amount",
+                "$300,000",
+                "$300,000"
+              ],
+              [
+                "Loan term",
+                "30 years",
+                "30 years"
+              ],
+              [
+                "Fixed interest rate",
+                "6%",
+                "6.25%"
+              ],
+              [
+                "Assumed upfront financing charges",
+                "$9,000",
+                "$2,000"
+              ],
+              [
+                "Monthly principal and interest",
+                "$1,798.65",
+                "$1,847.15"
+              ],
+              [
+                "Total scheduled interest",
+                "$347,514.57",
+                "$364,974.58"
+              ],
+              [
+                "Interest plus financing charges",
+                "$356,514.57",
+                "$366,974.58"
+              ]
+            ]
+          },
+          {
+            "markdown": "The broker-arranged offer produces lower modeled monthly payments and lower full-term financing expenses.\n\nHowever, it requires $7,000 more in upfront financing charges.\n\nThese are hypothetical offers, not typical broker fees or current mortgage quotations.\n\nA direct lender could just as easily provide the lower-rate offer."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-broker-vs-loan-officer-cost-calculator",
+        "title": "Mortgage broker vs loan officer cost calculator",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Use the interactive comparison calculator to evaluate two actual mortgage offers.\n\nEnter:\n\n- Mortgage amount.\n- Contractual interest rate for each offer.\n- Loan term for each offer.\n- Discount points.\n- Borrower-paid origination or brokerage fees.\n- Other applicable upfront financing charges.\n- Lender credits.\n- Expected mortgage holding period.\n\nThe calculator compares monthly principal and interest, scheduled interest, upfront financing expenses and borrowing costs during the selected holding period.\n\nApplicable APR-eligible finance charges should be entered separately when estimating APR.\n\nDo not include the same charge twice.\n\nThis calculator does not establish mortgage eligibility, verify individual broker compensation or produce an official lender disclosure."
+          }
+        ]
+      },
+      {
+        "id": "comparing-borrowing-costs-over-five-years",
+        "title": "Comparing borrowing costs over five years",
+        "navigationLabel": "Comparing borrowing costs over five years",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Many homeowners refinance or sell before their original mortgage term ends.\n\nUsing the previous hypothetical offers:"
+          },
+          {
+            "caption": "Comparing borrowing costs over five years",
+            "rows": [
+              [
+                "Five-year metric",
+                "Broker-arranged offer",
+                "Direct-lender offer"
+              ],
+              [
+                "Interest paid",
+                "$87,082.16",
+                "$90,840.82"
+              ],
+              [
+                "Assumed upfront financing charges",
+                "$9,000",
+                "$2,000"
+              ],
+              [
+                "Five-year modeled borrowing cost",
+                "$96,082.16",
+                "$92,840.82"
+              ],
+              [
+                "Remaining mortgage balance",
+                "$279,163.07",
+                "$280,011.72"
+              ]
+            ]
+          },
+          {
+            "markdown": "The direct-lender offer costs approximately $3,241 less in modeled financing expenses during the first five years.\n\nDespite its higher interest rate, the smaller upfront financing expense creates an advantage over this shorter period.\n\nThe broker-arranged offer produces lower modeled costs over the full 30-year repayment period.\n\nThis illustrates why borrowers should evaluate both the expected holding period and complete financing expenses.\n\nRead our mortgage APR vs interest rate comparison to understand the relationship between rates and borrowing costs."
+          }
+        ]
+      },
+      {
+        "id": "how-much-difference-can-mortgage-fees-make",
+        "title": "How much difference can mortgage fees make?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Upfront charges can materially affect the amount of money required to complete a mortgage transaction.\n\nSuppose a borrower receives two offers with identical loan amounts, interest rates and repayment terms.\n\nOffer A includes $4,000 in borrower-paid financing charges.\n\nOffer B includes $7,000.\n\nAll other terms being equal, Offer A would produce $3,000 less in upfront financing expenses.\n\nHowever, mortgage closing expenses include several different categories.\n\nSome charges are associated with the lender, while others relate to settlement services, prepaid expenses, insurance or escrow funding.\n\nComparing only the total cash-to-close figure can be misleading when the offers include different down payments or other amounts unrelated to borrowing costs.\n\nReview the individual line items in each official [Loan Estimate](https://www.consumerfinance.gov/owning-a-home/loan-estimate/)."
+          }
+        ]
+      },
+      {
+        "id": "which-option-provides-more-mortgage-products",
+        "title": "Which option provides more mortgage products?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A mortgage broker generally has access to the products offered by participating lenders.\n\nThat may provide useful flexibility when a borrower needs to evaluate several financing arrangements.\n\nHowever, broker networks have boundaries.\n\nSome mortgage lenders offer particular products directly rather than through brokers.\n\nA direct-lender loan officer can provide information about those institution-specific programs.\n\nFor example, a credit union might have a financing arrangement available to qualifying members, while a bank may offer products through its own relationship programs.\n\nA broker may have access to other lenders that are particularly relevant to the borrower's circumstances.\n\nNeither channel should be assumed to cover every possible mortgage option."
+          }
+        ]
+      },
+      {
+        "id": "mortgage-brokers-and-self-employed-borrowers",
+        "title": "Mortgage brokers and self-employed borrowers",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Self-employed borrowers may have financial records that differ from those of salaried employees.\n\nTheir income can fluctuate, and lenders may require documentation appropriate to the applicable mortgage program.\n\nA broker with relationships across several lenders may be useful when evaluating different eligible underwriting approaches.\n\nHowever, a direct lender experienced in self-employed mortgage applications may also provide suitable options.\n\nNo professional can guarantee approval simply because they specialize in a particular borrower category.\n\nAsk which documents are required and how the proposed loan program evaluates income.\n\nAvoid anyone who encourages you to misrepresent your earnings, employment or financial circumstances.\n\nAccurate application information is essential."
+          }
+        ]
+      },
+      {
+        "id": "which-option-is-better-for-first-time-homebuyers",
+        "title": "Which option is better for first-time homebuyers?",
+        "navigationLabel": "Which option is better for first-time homebuyers?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "First-time homebuyers often need more guidance when comparing loan programs and upfront costs.\n\nA mortgage broker may help investigate multiple lender options, while a direct-lender loan officer can explain financing programs available through that institution.\n\nThe quality of the explanation matters more than the professional title.\n\nA useful mortgage professional should explain:\n\n- Required down payment.\n- [Interest rate and APR](/mortgage-apr-vs-interest-rate/).\n- Estimated principal and interest.\n- Mortgage insurance, where applicable.\n- Closing costs.\n- Rate-lock arrangements.\n- Documentation requirements.\n- Relevant risks and restrictions.\n\nFirst-time buyers should compare official estimates and independently review the affordability of the proposed mortgage.\n\nOur [mortgage payment calculator](/mortgages/mortgage-calculator/) and debt-to-income ratio calculator can help estimate relevant financial metrics.\n\nA calculator result does not guarantee lender approval."
+          }
+        ]
+      },
+      {
+        "id": "who-can-close-a-mortgage-faster",
+        "title": "Who can close a mortgage faster?",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "There is no universal closing-speed advantage for either mortgage brokers or direct-lender loan officers.\n\nClosing timelines can depend on underwriting workload, documentation, property appraisal, title issues and the complexity of the financing arrangement.\n\nA broker may need to coordinate communication between the borrower and lender.\n\nA direct-lender loan officer works within the relevant institution's processes.\n\nIn either case, ask for a realistic timeline and clarify which factors could cause delays.\n\nDo not choose a materially more expensive mortgage solely because someone makes an unsupported promise of faster approval or closing."
+          }
+        ]
+      },
+      {
+        "id": "how-to-verify-a-mortgage-broker-or-loan-officer",
+        "title": "How to verify a mortgage broker or loan officer",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Mortgage professionals may be subject to licensing or registration requirements.\n\nThe applicable requirements depend on their role, employer and jurisdiction.\n\nBorrowers can use [NMLS Consumer Access](https://www.nmlsconsumeraccess.org/) to search for mortgage professionals and companies.\n\nReview available information about authorization, employment relationships and relevant regulatory history.\n\nAlso confirm that the professional's contact information corresponds with their company.\n\nDo not send sensitive financial documents through an unfamiliar channel simply because someone claims to be a mortgage broker or loan officer.\n\nUse the institution's established application and document-submission process."
+          }
+        ]
+      },
+      {
+        "id": "how-to-compare-official-loan-estimates",
+        "title": "How to compare official Loan Estimates",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "A Loan Estimate is a standardized mortgage disclosure that helps borrowers evaluate financing offers.\n\nFor mortgages subject to the applicable disclosure requirements, the lender generally must provide the document within three business days after receiving the required application information.\n\nReceiving a Loan Estimate does not mean the mortgage has been approved.\n\nCompare estimates prepared for similar loan amounts, loan types and repayment terms.\n\nPay particular attention to:\n\n### Loan terms\n\nCheck whether the proposed interest rate, loan amount and repayment period match what you requested.\n\n### Projected payments\n\nReview the estimated principal, interest, mortgage insurance and escrow components.\n\n### Loan costs\n\nIdentify origination charges, discount points and other relevant financing expenses.\n\n### Other costs\n\nReview settlement charges, prepaid expenses and escrow funding separately.\n\n### Lender credits\n\nUnderstand whether lender credits reduce upfront expenses and whether the associated offer has a different interest rate.\n\n### Comparison figures\n\nReview APR and the five-year comparison information to better understand the cost of borrowing.\n\nSee the [CFPB's Loan Estimate comparison guide](https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/)."
+          }
+        ]
+      },
+      {
+        "id": "questions-to-ask-a-mortgage-broker",
+        "title": "Questions to ask a mortgage broker",
+        "navigationLabel": "Questions to ask a mortgage broker",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Before working with a broker, establish which lenders and mortgage products are included in the available selection.\n\nAsk how the broker is compensated, whether there are borrower-paid charges and which costs may become payable if you do not proceed.\n\nAlso ask who will manage communication during underwriting and how the broker will help you compare alternative offers.\n\nRequest written information rather than relying exclusively on verbal explanations."
+          }
+        ]
+      },
+      {
+        "id": "questions-to-ask-a-direct-lender-loan-officer",
+        "title": "Questions to ask a direct-lender loan officer",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Ask which mortgage programs the institution provides and whether you qualify for any applicable relationship or homebuyer programs.\n\nRequest a breakdown of origination charges, discount points and lender credits.\n\nConfirm the rate-lock policy and expected closing timeline.\n\nIf you receive a more competitive written offer elsewhere, ask whether the lender can improve its terms.\n\nComparing offers can be useful even when you already have a preferred financial institution."
+          }
+        ]
+      },
+      {
+        "id": "common-mistakes-when-choosing-a-mortgage-professional",
+        "title": "Common mistakes when choosing a mortgage professional",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "Avoid assuming that an existing bank relationship guarantees the lowest rate.\n\nSimilarly, do not assume a broker has compared every available lender.\n\nBe cautious when focusing exclusively on a low monthly payment without reviewing the repayment period and upfront charges.\n\nDo not confuse a prequalification or initial estimate with final mortgage approval.\n\nFinally, verify any claim that a mortgage has no fees. Costs may be covered through credits, reflected in the interest rate or financed into the mortgage balance."
+          }
+        ]
+      },
+      {
+        "id": "calculation-methodology",
+        "title": "How we compared mortgage brokers and loan officers",
+        "navigationLabel": "Methodology and sources",
+        "paragraphs": [],
+        "blocks": [
+          {
+            "markdown": "This comparison uses official Consumer Financial Protection Bureau guidance on mortgage professionals, compensation and Loan Estimates.\n\nThe financial scenarios are hypothetical fixed-rate mortgages with clearly identified financing charges.\n\nCalculations use standard monthly amortization and retain full precision internally before rounding displayed results.\n\nWe have not obtained real quotations from particular mortgage brokers or lenders, assessed their service quality or verified individual borrower eligibility.\n\nThe comparison is intended to help readers evaluate actual financing offers rather than establish one universally superior mortgage channel."
+          },
+          {
+            "markdown": "### Official sources\n\n- [CFPB broker and lender explanation](https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-lender-and-a-mortgage-broker-en-130/)\n- [CFPB compensation guidance](https://www.consumerfinance.gov/ask-cfpb/how-does-a-mortgage-loan-officer-or-broker-get-paid-en-132/)\n- [CFPB application guidance](https://www.consumerfinance.gov/ask-cfpb/what-do-i-have-to-do-to-apply-for-a-mortgage-loan-en-144/)\n- [CFPB Loan Estimate explainer](https://www.consumerfinance.gov/owning-a-home/loan-estimate/)\n- [CFPB loan comparison guide](https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/)"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is it better to use a mortgage broker or a loan officer?",
+        "answer": {
+          "text": "A mortgage broker may be useful when you want to explore options through several participating lenders. A direct-lender loan officer may be appropriate when a particular institution offers competitive financing or relevant programs. Compare official loan offers before deciding."
+        }
+      },
+      {
+        "question": "Do mortgage brokers charge more than loan officers?",
+        "answer": {
+          "text": "Not necessarily. Compensation structures and loan charges vary. A broker-arranged mortgage may have higher or lower costs than a direct-lender mortgage. Review interest rates, APR, origination charges and other relevant fees."
+        }
+      },
+      {
+        "question": "Can I work with a mortgage broker and a direct lender at the same time?",
+        "answer": {
+          "text": "You can generally compare mortgage offers through multiple channels before selecting financing. Review any application agreements, fee commitments or other obligations you accept, and communicate clearly when you decide to proceed with a particular lender."
+        }
+      }
+    ],
+    "verdict": [
+      {
+        "text": "Mortgage brokers and direct-lender loan officers provide different routes to obtaining home financing."
+      },
+      {
+        "text": "A broker can help explore products across participating lenders, while a direct-lender loan officer offers access to the products and processes of a particular lending institution."
+      },
+      {
+        "text": "Neither channel automatically produces lower rates, smaller fees or faster mortgage approval."
+      },
+      {
+        "text": "Obtain comparable written offers, verify the mortgage professionals involved and evaluate the borrowing expenses over your expected loan holding period."
+      },
+      {
+        "text": "Choose the financing arrangement that meets your requirements with transparent terms and manageable costs."
+      }
+    ],
+    "references": [
+      {
+        "claim": "Mortgage broker and lender roles",
+        "title": "CFPB broker and lender explanation",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-lender-and-a-mortgage-broker-en-130/"
+      },
+      {
+        "claim": "Compensation arrangements",
+        "title": "CFPB compensation guidance",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/how-does-a-mortgage-loan-officer-or-broker-get-paid-en-132/"
+      },
+      {
+        "claim": "Loan Estimate requirements",
+        "title": "CFPB application guidance",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-do-i-have-to-do-to-apply-for-a-mortgage-loan-en-144/"
+      },
+      {
+        "claim": "Mortgage professional verification",
+        "title": "CFPB Loan Estimate explainer",
+        "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+      },
+      {
+        "claim": "Comparing financing offers",
+        "title": "CFPB loan comparison guide",
+        "url": "https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/"
+      }
+    ]
+  }
+]

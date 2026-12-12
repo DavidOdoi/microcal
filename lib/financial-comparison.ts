@@ -39,6 +39,7 @@ export type RetirementMatchInputs = { provider: string; standardBasisPoints: num
 export type ComparisonTableData = { rows: string[][]; caption: string };
 export type FinancialComparison = {
   slug: string;
+  path?: string;
   status: 'draft' | 'published';
   title: string;
   seoTitle: string;
@@ -70,11 +71,16 @@ export type FinancialComparison = {
   tools: string[];
   related: { label: string; href: string }[];
   commercial?: CommercialComparison;
+  mortgageTool?: 'apr' | 'term' | 'recast' | 'biweekly' | 'invest' | 'broker';
   businessCost?: BusinessCostInputs;
   tradingContracts?: TradingContractInputs;
   retirementMatch?: RetirementMatchInputs;
   membership?: { name: string; provider: 0 | 1; tierApy: { value: number | null; source: string }; cap: ComparisonValue; monthlyFee: ComparisonValue };
 };
+
+export function financialComparisonPath(guide: Pick<FinancialComparison, 'slug' | 'path'>) {
+  return guide.path ?? `/${guide.slug}/`;
+}
 
 export const comparisonDollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 

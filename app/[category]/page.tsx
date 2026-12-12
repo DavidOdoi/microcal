@@ -16,6 +16,8 @@ import { getAccountingComparison } from '@/content/comparisons/accounting/articl
 import { getClusterComparison } from '@/content/comparisons/cluster/articles';
 import { getWorkforceComparison } from '@/content/comparisons/workforce/articles';
 import { getPayrollComparison } from '@/content/comparisons/payroll/articles';
+import { financialComparisonPath } from '@/lib/financial-comparison';
+import { getMortgageComparison } from '@/content/comparisons/mortgages/articles';
 import { getBatchComparison } from '@/content/comparisons/batch/articles';
 import { comparisonMetadata, FinancialComparisonTemplate } from '@/components/articles/FinancialComparisonTemplate';
 import { getRetirementGuide, publishedRetirementGuides, retirementGuidePath } from '@/lib/retirement-guides';
@@ -28,8 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params;
   const guide = getRetirementGuide(category) ?? getRelocationGuide(category);
   if (guide) return retirementMetadata(guide);
-  const comparison = getBatchComparison(category) ?? getPayrollComparison(category) ?? getWorkforceComparison(category) ?? getClusterComparison(category) ?? getAccountingComparison(category);
-  if (comparison) return comparisonMetadata(comparison);
+  const comparison = getMortgageComparison(category) ?? getBatchComparison(category) ?? getPayrollComparison(category) ?? getWorkforceComparison(category) ?? getClusterComparison(category) ?? getAccountingComparison(category);
+  if (comparison && financialComparisonPath(comparison) === `/${category}/`) return comparisonMetadata(comparison);
   const roundup = getBestRoundup(category);
   if (roundup) return bestRoundupMetadata(roundup);
   const found = getCategory(category);
@@ -42,8 +44,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const { category } = await params;
   const guide = getRetirementGuide(category) ?? getRelocationGuide(category);
   if (guide) return <RetirementGuide guide={guide} />;
-  const comparison = getBatchComparison(category) ?? getPayrollComparison(category) ?? getWorkforceComparison(category) ?? getClusterComparison(category) ?? getAccountingComparison(category);
-  if (comparison) return <FinancialComparisonTemplate guide={comparison} />;
+  const comparison = getMortgageComparison(category) ?? getBatchComparison(category) ?? getPayrollComparison(category) ?? getWorkforceComparison(category) ?? getClusterComparison(category) ?? getAccountingComparison(category);
+  if (comparison && financialComparisonPath(comparison) === `/${category}/`) return <FinancialComparisonTemplate guide={comparison} />;
   const roundup = getBestRoundup(category);
   if (roundup) return <RoundupArticle article={roundup} />;
   const found = getCategory(category);
@@ -82,7 +84,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               <h2 className="section-title extra-space">{found.name} comparisons</h2>
               <p><Link href={comparisonsPath} className="text-link">Browse all comparisons</Link></p>
               <div className="card-grid">
-                {comparisons.map(article => <Link key={article.slug} href={`/${article.slug}/`} className="card-interactive">
+                {comparisons.map(article => <Link key={article.slug} href={financialComparisonPath(article)} className="card-interactive">
                   <h3>{article.title}</h3>
                   <p className="mt-2 text-muted-foreground">{article.description}</p>
                 </Link>)}

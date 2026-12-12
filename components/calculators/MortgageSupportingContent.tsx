@@ -44,5 +44,18 @@ export function MortgageGuideArticle({ guide }: { guide: MortgageGuideContent })
 }
 
 export function MortgageSupportingContent() {
-  return <MortgageGuideArticle guide={content} />;
+  return <>
+    <MortgageGuideArticle guide={content} />
+    <section className="finance-article-section">
+      <h2>Compare mortgage options</h2>
+      <ul>
+        <li><Link href="/mortgage-apr-vs-interest-rate/">Compare mortgage APR, interest and upfront fees</Link></li>
+        <li><Link href="/20-year-vs-30-year-mortgage/">Compare 20-year and 30-year mortgage payments</Link></li>
+        <li><Link href="/biweekly-vs-monthly-mortgage-payments/">Compare biweekly and monthly mortgage payments</Link></li>
+        <li><Link href="/mortgage-recast-vs-refinance/">Compare mortgage recasting and refinancing</Link></li>
+        <li><Link href="/calculators/pay-off-mortgage-vs-invest-calculator/">Compare mortgage prepayment and investing</Link></li>
+        <li><Link href="/mortgage-broker-vs-loan-officer/">Compare mortgage broker and direct-lender offers</Link></li>
+      </ul>
+    </section>
+  </>;
 }

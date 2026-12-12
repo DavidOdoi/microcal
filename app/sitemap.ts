@@ -1,5 +1,6 @@
 import { davidOdoi, editorialDestinations } from '@/lib/editorial';
 import type { MetadataRoute } from 'next';
+import { financialComparisonPath } from '@/lib/financial-comparison';
 import { comparisonsPath, publishedComparisons } from '@/content/comparisons/registry';
 import { publishedRetirementGuides, retirementGuidePath } from '@/lib/retirement-guides';
 import { publishedRelocationGuides, relocationDirectoryPath, relocationGuidePath } from '@/lib/relocation-guides';
@@ -22,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publishedRelocationGuides.map(guide => ({ url: root + relocationGuidePath(guide) })),
     ...(publishedRelocationGuides.length ? [{ url: root + relocationDirectoryPath }] : []),
     { url: root + comparisonsPath },
-    ...publishedComparisons.map(guide => ({ url: `${root}/${guide.slug}/`, lastModified: guide.updatedOn ?? guide.publishedOn })),
+    ...publishedComparisons.map(guide => ({ url: root + financialComparisonPath(guide), lastModified: guide.updatedOn ?? guide.publishedOn })),
     ...categoryArticles.map((article) => ({ url: `${root}${categoryArticlePath(article)}` })),
     ...calculators.filter((calculator) => calculator.status === 'live').map((calculator) => ({
       url: `${root}${calculatorPath(calculator)}`,

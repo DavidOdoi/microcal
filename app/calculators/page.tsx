@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CalculatorsDirectory } from './CalculatorsDirectory';
 
 export const metadata = {
@@ -7,5 +8,10 @@ export const metadata = {
 };
 
 export default function CalculatorsDirectoryPage() {
-  return <CalculatorsDirectory />;
+  return <>
+    <CalculatorsDirectory />
+    <section className="container-site section-block" aria-label="Mortgage comparison tools">
+      <Link href="/calculators/pay-off-mortgage-vs-invest-calculator/" className="text-link">Pay Off Mortgage vs Invest Calculator</Link>
+    </section>
+  </>;
 }
