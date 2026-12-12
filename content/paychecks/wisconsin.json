@@ -104,7 +104,20 @@
       ]
     },
     {
-      "markdown": "Actual paycheck amounts may differ because of withholding elections, employee benefits and authorized employer calculation methods.\n\n## Wisconsin Hourly Paycheck Calculator\n\nSuppose an employee earns $27 per hour and works 40 regular hours plus six qualifying overtime hours at time-and-a-half.\n\nRegular earnings:\n\n$27 × 40 = $1,080.\n\nOvertime earnings:\n\n$27 × 1.5 × 6 = $243.\n\nTotal gross earnings: $1,323.\n\nFederal and Wisconsin income taxes and ordinary payroll contributions are then calculated using the relevant taxable wage amounts.\n\nReview the Wisconsin Department of Revenue for employer withholding guidance. Use the [salary-to-hourly calculator](/calculators/salary-to-hourly-calculator/) to compare compensation and the [emergency fund calculator](/savings/emergency-fund-calculator/) to estimate a savings cushion.\n\n\n## Frequently Asked Questions\n\n\n### Which form controls Wisconsin payroll withholding?\n\nEmployers use Form WT-4 and the applicable Wisconsin withholding instructions. Enter the amount actually withheld from your pay stub in this calculator.\n\n### Is Wisconsin withholding my final state income tax?\n\nWithholding is a payment toward your annual tax. Compare your actual withholding and tax liability when you file.\n\n### Why might my Wisconsin paycheck differ from this estimate?\n\nDifferences in taxable wages, allowances, employer rounding and benefit deductions affect take-home pay. Use amounts from the same pay period."
+      "markdown": "Actual paycheck amounts may differ because of withholding elections, employee benefits and authorized employer calculation methods.\n\n## Wisconsin Hourly Paycheck Calculator\n\nSuppose an employee earns $27 per hour and works 40 regular hours plus six qualifying overtime hours at time-and-a-half."
+    },
+    {
+      "caption": "Example hourly earnings",
+      "columns": ["Earnings", "Calculation or total"],
+      "rows": [
+        ["Regular earnings", "$27 × 40 = $1,080"],
+        ["Overtime earnings", "$27 × 1.5 × 6 = $243"],
+        ["Total gross earnings", "$1,323"]
+      ],
+      "numericColumns": ["Calculation or total"]
+    },
+    {
+      "markdown": "Federal and Wisconsin income taxes and ordinary payroll contributions are then calculated using the relevant taxable wage amounts.\n\nReview the Wisconsin Department of Revenue for employer withholding guidance. Use the [salary-to-hourly calculator](/calculators/salary-to-hourly-calculator/) to compare compensation and the [emergency fund calculator](/savings/emergency-fund-calculator/) to estimate a savings cushion.\n\n\n## Frequently Asked Questions\n\n\n### Which form controls Wisconsin payroll withholding?\n\nEmployers use Form WT-4 and the applicable Wisconsin withholding instructions. Enter the amount actually withheld from your pay stub in this calculator.\n\n### Is Wisconsin withholding my final state income tax?\n\nWithholding is a payment toward your annual tax. Compare your actual withholding and tax liability when you file.\n\n### Why might my Wisconsin paycheck differ from this estimate?\n\nDifferences in taxable wages, allowances, employer rounding and benefit deductions affect take-home pay. Use amounts from the same pay period."
     }
   ]
 }

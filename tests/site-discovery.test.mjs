@@ -161,6 +161,27 @@ test('the new roundup batch renders its comparisons, editorial metadata, FAQs an
   }
 });
 
+test('article cost summaries keep the provider and amount in the same row', async () => {
+  const cases = [
+    ['/best-registered-agent-services/', 'Three-year registered agent service costs', 'Harbor Compliance (prepaid)', '$297'],
+    ['/best-invoicing-software-for-small-businesses/', 'Paid software subscription costs', 'FreshBooks Premium', '$70'],
+    ['/odoo-vs-quickbooks/', 'Illustrative three-year ownership costs', 'QuickBooks', '$8,940'],
+    ['/taxes/illinois-paycheck-calculator/', 'Example hourly earnings', 'Total gross earnings', '$1,323'],
+    ['/calculators/missouri-paycheck-calculator/', 'Example hourly earnings', 'Total gross earnings', '$1,225'],
+  ];
+  for (const [path, title, provider, amount] of cases) {
+    const response = await fetch(new URL(path, baseUrl));
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    const table = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)]
+      .find(([, body]) => body.includes(`>${title}</caption>`))?.[1];
+    assert.ok(table, `${path} includes the cost table`);
+    const row = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)]
+      .find(([, body]) => body.includes(`>${provider}</th>`))?.[1];
+    assert.ok(row?.includes(`>${amount}<`), `${provider} and ${amount} share a row on ${path}`);
+  }
+});
+
 test('Dubsado vs HoneyBook serves the canonical comparison, pricing and exactly three FAQs in HTML', async () => {
   const path = '/dubsado-vs-honeybook/';
   const response = await fetch(new URL(path, baseUrl), { redirect: 'manual' });

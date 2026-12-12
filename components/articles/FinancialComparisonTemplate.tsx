@@ -13,6 +13,7 @@ import { getCalculator } from '@/lib/site-data';
 import { comparisonDollars, type ComparisonTableData, type EditorialParagraph, type FinancialComparison, type ProviderProfile } from '@/lib/financial-comparison';
 import { rateReviewStatus } from '@/lib/financial-comparison-calculations';
 import { CommercialProductComparison } from './CommercialProductComparison';
+import { ComparisonTable } from './ComparisonTable';
 import { FinancialComparisonMatrix } from './FinancialComparisonMatrix';
 import { ComparisonScorecard, PaymentFeeComparison, displayComparisonProducts, FinalComparisonCTA, PricingComparison, ProductComparisonTable, ProductEvidenceGallery, ProsConsComparison, QuickVerdict } from './CommercialComparison';
 import { AccountingCostCalculator } from './AccountingCostCalculator';
@@ -100,6 +101,14 @@ function EditorialTable({ table, inlineLinks }: { table: ComparisonTableData; in
   const [head, ...rows] = table.rows;
   const visibleRows = rows.filter(([, ...values]) => values.some(value => value.trim()));
   if (!visibleRows.length) return null;
+  if (table.numericColumns) {
+    const [rowHeader, ...columns] = head;
+    return <div>
+      <h3>{table.caption}</h3>
+      <ComparisonTable caption={table.caption} rowHeader={rowHeader} columns={columns}
+        rows={visibleRows.map(([name, ...values]) => ({ name, values }))} numericColumns={table.numericColumns} scrollOnMobile />
+    </div>;
+  }
   const renderCell = (value: string) => inlineLinks && value.includes('](')
     ? <Markdown skipHtml allowedElements={['a']} unwrapDisallowed>{value}</Markdown>
     : value;

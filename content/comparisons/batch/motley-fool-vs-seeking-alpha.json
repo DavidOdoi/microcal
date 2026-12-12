@@ -297,7 +297,35 @@
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "Regular annual subscription costs\n\nMotley Fool Stock Advisor\n\n**$199**\n\nSeeking Alpha Premium\n\n**$299**\n\nMotley Fool Epic\n\n**$499**\n\nMotley Fool Epic Plus\n\n**$1,999**\n\nRegular advertised prices before taxes and discounts.\n\nStock Advisor costs $100 less annually than Seeking Alpha Premium at their current regular prices.\n\nOver five years, assuming prices remain unchanged, that difference amounts to $500.\n\nHowever, these subscriptions provide different research capabilities. The cheapest membership is not necessarily the most suitable for every investor."
+          "caption": "Regular annual subscription costs",
+          "rows": [
+            [
+              "Subscription",
+              "Annual cost"
+            ],
+            [
+              "Motley Fool Stock Advisor",
+              "$199"
+            ],
+            [
+              "Seeking Alpha Premium",
+              "$299"
+            ],
+            [
+              "Motley Fool Epic",
+              "$499"
+            ],
+            [
+              "Motley Fool Epic Plus",
+              "$1,999"
+            ]
+          ],
+          "numericColumns": [
+            "Annual cost"
+          ]
+        },
+        {
+          "markdown": "Regular advertised prices before taxes and discounts.\n\nStock Advisor costs $100 less annually than Seeking Alpha Premium at their current regular prices.\n\nOver five years, assuming prices remain unchanged, that difference amounts to $500.\n\nHowever, these subscriptions provide different research capabilities. The cheapest membership is not necessarily the most suitable for every investor."
         }
       ]
     },

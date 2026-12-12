@@ -89,11 +89,13 @@
   border-radius: .7rem;
 }
 
+.valueTableFrame { margin-block: .5rem 1rem; }
 .table { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.42; }
 .table :is(th, td) { padding: .85rem .9rem; vertical-align: middle; border-bottom: 1px solid #dbe3d8; }
 .table thead { background: #e6efe2; }
 .table tbody tr:nth-child(even) { background: #f8faf6; }
 .table tbody tr:last-child > * { border-bottom: 0; }
+.table .numericColumn { text-align: right; font-variant-numeric: tabular-nums; }
 .emphasizedValue { font-weight: 700; font-variant-numeric: tabular-nums; }
 .article .tableNote { line-height: 1.55; }
 .cellLabel { display: none; }
@@ -309,4 +311,5 @@
 }
 
 .scrollTable { min-width: 42rem; }
+.valueTableFrame .scrollTable { min-width: 0; }
 .scrollTable tbody th { color: #215d37; }

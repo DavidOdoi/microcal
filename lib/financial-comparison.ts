@@ -36,7 +36,7 @@ export type ComparisonModule = 'savings' | 'membership' | 'fees' | 'contracts' |
 export type GoldBilling = { monthlyCents: number; annualCents: number };
 export type TradingContractInputs = { providers: ProviderPair<string>; standardFeesCents: ProviderPair<number>; goldFeeCents: number; billing: GoldBilling };
 export type RetirementMatchInputs = { provider: string; standardBasisPoints: number; goldBasisPoints: number; billing: GoldBilling; taxYear: number; irsUrl: string };
-export type ComparisonTableData = { rows: string[][]; caption: string };
+export type ComparisonTableData = { rows: string[][]; caption: string; numericColumns?: string[] };
 export type FinancialComparison = {
   slug: string;
   status: 'draft' | 'published';

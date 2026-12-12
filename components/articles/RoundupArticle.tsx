@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Markdown from 'react-markdown';
 import { ComparisonArticlePage, type CommercialEditorial } from './ComparisonArticlePage';
-import { ComparisonTable, type ComparisonTableRow } from './ComparisonTable';
+import { ComparisonTable, type ComparisonTableContent, type ComparisonTableRow } from './ComparisonTable';
 import { CommercialProductComparison, type CommercialProduct } from './CommercialProductComparison';
 import { ReviewTradeoffs, RoundupReviewHeader, RoundupTopPicks, type ReviewPhoto } from './RoundupReviews';
 import styles from './ComparisonArticle.module.css';
@@ -46,6 +46,7 @@ export type RoundupArticleContent = {
   editorial: CommercialEditorial;
   intro: string;
   editorialNote: string;
+  comparisonDetails?: (string | ComparisonTableContent)[];
   methodology: string;
   research?: Omit<CommercialMethod, 'products' | 'affiliate'>;
   picks: RoundupPick[];
@@ -102,6 +103,15 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
             })],
           }))} />
         <Markdown skipHtml>{article.editorialNote}</Markdown>
+        {article.comparisonDetails?.map((detail, index) => {
+          const headingId = `comparison-detail-${index + 1}`;
+          return typeof detail === 'string' ? <Markdown key={headingId} skipHtml>{detail}</Markdown> : (
+            <div key={headingId}>
+              <h3 id={headingId}>{detail.caption}</h3>
+              <ComparisonTable {...detail} headingId={headingId} scrollOnMobile />
+            </div>
+          );
+        })}
       </section>
       <CommercialProductComparison products={picks.map(({ id, name, facts }) => ({ id, name, facts }))} attributes={comparison.attributes} />
       <header className={reviewStyles.reviewsHeading}>

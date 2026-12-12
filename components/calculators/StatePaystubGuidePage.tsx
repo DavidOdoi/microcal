@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Markdown from 'react-markdown';
 import { paycheckGuideDescription, paycheckGuides, type PaycheckGuide } from '@/lib/paycheck-guides';
+import { ComparisonTable } from '@/components/articles/ComparisonTable';
 import { CalculatorArticlePage, calculatorArticleMetadata } from './CalculatorArticlePage';
 import { NationalPaycheckCalculator } from './NationalPaycheckCalculator';
 
@@ -8,7 +9,7 @@ type GuideContent = {
   title: string;
   metaDescription?: string;
   heading: string;
-  parts: ({ markdown: string } | { caption: string; columns: string[]; rows: string[][] })[];
+  parts: ({ markdown: string } | { caption: string; columns: string[]; rows: string[][]; numericColumns?: string[] })[];
 };
 
 export function createStatePaystubGuidePage(guide: PaycheckGuide, content: GuideContent) {
@@ -39,6 +40,9 @@ export function StatePaystubGuideArticle({ content, guide }: { content: GuideCon
   return <>
     {content.parts.map((part, index) => 'markdown' in part ? (
       <Markdown key={index} skipHtml>{part.markdown}</Markdown>
+    ) : part.numericColumns ? (
+      <ComparisonTable key={index} caption={part.caption} rowHeader={part.columns[0]} columns={part.columns.slice(1)}
+        rows={part.rows.map(([name, ...values]) => ({ name, values }))} numericColumns={part.numericColumns} scrollOnMobile />
     ) : (
       <div key={index} className="finance-table-wrap">
         <table>

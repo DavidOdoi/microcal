@@ -275,7 +275,46 @@
           ]
         },
         {
-          "markdown": "Premium membership costs depend on the pricing options available when you subscribe. Premium+ has a fixed monthly price before applicable taxes.\n\nRocket Money's [membership pricing documentation](https://help.rocketmoney.com/en/articles/2217739-how-much-does-rocket-money-cost) explains the available subscription options.\n\n### **Which budgeting app is cheaper?**\n\nEstimated annual membership expenses\n\nRocket Money Free\n\n**$0**\n\nRocket Money Premium ($7/mo)\n\n**$84**\n\nCopilot promotional\n\n**$109**\n\nCopilot regular\n\n**$119**\n\nRocket Money Premium ($14/mo)\n\n**$168**\n\nRocket Money Premium+\n\n**$180**\n\nExcludes taxes and future price changes. Premium prices are illustrative.\n\nRocket Money offers the lowest entry cost because its basic membership is free. However, Copilot may cost less annually than Rocket Money's higher-priced memberships.\n\nThe better value depends on which financial tools you actually need."
+          "markdown": "Premium membership costs depend on the pricing options available when you subscribe. Premium+ has a fixed monthly price before applicable taxes.\n\nRocket Money's [membership pricing documentation](https://help.rocketmoney.com/en/articles/2217739-how-much-does-rocket-money-cost) explains the available subscription options.\n\n### **Which budgeting app is cheaper?**"
+        },
+        {
+          "caption": "Estimated annual membership expenses",
+          "rows": [
+            [
+              "Membership",
+              "Annual cost"
+            ],
+            [
+              "Rocket Money Free",
+              "$0"
+            ],
+            [
+              "Rocket Money Premium ($7/mo)",
+              "$84"
+            ],
+            [
+              "Copilot promotional",
+              "$109"
+            ],
+            [
+              "Copilot regular",
+              "$119"
+            ],
+            [
+              "Rocket Money Premium ($14/mo)",
+              "$168"
+            ],
+            [
+              "Rocket Money Premium+",
+              "$180"
+            ]
+          ],
+          "numericColumns": [
+            "Annual cost"
+          ]
+        },
+        {
+          "markdown": "Excludes taxes and future price changes. Premium prices are illustrative.\n\nRocket Money offers the lowest entry cost because its basic membership is free. However, Copilot may cost less annually than Rocket Money's higher-priced memberships.\n\nThe better value depends on which financial tools you actually need."
         }
       ]
     },

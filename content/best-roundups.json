@@ -10,7 +10,24 @@
     },
     "editorialLabel": "Mortgages",
     "intro": "Finding the best mortgage loan rates could save you thousands of dollars over the life of your home loan. However, the lowest advertised interest rate does not necessarily represent the cheapest mortgage.\n\nAs of December 10, 2026, Freddie Mac reported an average 30-year fixed mortgage rate of 7.23% and an average 15-year fixed mortgage rate of 6.51%.\n\n30-year fixed mortgage",
-    "editorialNote": "The following table compares advertised 30-year fixed mortgage rates published by the selected lenders.\n\n**Important:** These advertised rates use different borrower assumptions, locations, down payments and pricing conditions. They are not equivalent personalized quotes and should not be interpreted as a definitive ranking of the cheapest mortgage lenders.\n\n### **Current national mortgage rate trends**\n\n30-year fixed15-year fixed\n\n6.3%6.6%6.9%7.2%7.5%Oct 8Oct 15Oct 22Oct 29Nov 5Nov 12Nov 19Nov 25Dec 3Dec 10\n\nSource: Freddie Mac Primary Mortgage Market Survey archive, October 8–December 10, 2026.\n\nFreddie Mac\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying.",
+    "editorialNote": "The comparison above lists advertised 30-year fixed mortgage rates published by the selected lenders.\n\n**Important:** These advertised rates use different borrower assumptions, locations, down payments and pricing conditions. They are not equivalent personalized quotes and should not be interpreted as a definitive ranking of the cheapest mortgage lenders.",
+    "comparisonDetails": [
+      {
+        "caption": "National mortgage rates on December 10, 2026",
+        "rowHeader": "Mortgage term",
+        "columns": [
+          "Average rate"
+        ],
+        "rows": [
+          {"name": "30-year fixed", "values": ["7.23%"]},
+          {"name": "15-year fixed", "values": ["6.51%"]}
+        ],
+        "numericColumns": [
+          "Average rate"
+        ]
+      },
+      "See the [Freddie Mac Primary Mortgage Market Survey archive](https://www.freddiemac.com/pmms/archive) for weekly rates from October 8 to December 10, 2026.\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying."
+    ],
     "methodology": "### **Our research methodology**\n\nWe reviewed published mortgage rate information from financial institutions, national mortgage rate benchmarks from Freddie Mac and consumer mortgage guidance from the Consumer Financial Protection Bureau.\n\nThe comparison concentrates on mortgage purchase financing for U.S. residential properties.\n\nProviders considered included Better Mortgage, Navy Federal Credit Union, Chase, Rocket Mortgage and U.S. Bank.\n\nFour lenders were selected because their retrieved rate disclosures contained sufficiently detailed examples for presenting interest rates, APRs and discount points together.\n\nThe published mortgage rates are historical snapshots of offers displayed on the specified dates.",
     "research": {
       "category": "loans",
@@ -960,7 +977,27 @@
     },
     "editorialLabel": "Savings",
     "intro": "The best money market accounts combine competitive interest rates with reasonable account requirements and convenient access to savings.\n\nCFG Bank publishes a 4.05% APY on qualifying balances of at least $1,000, while Quontic offers a published 3.90% APY with debit card and check-writing privileges.\n\nSallie Mae Bank is particularly attractive for savers who want to open an account without a minimum deposit, while Ally provides extensive ATM access.\n\nUnlike certificates of deposit, money market accounts generally have variable interest rates. Your earnings can therefore change after you open an account.\n\nThe right account depends on how much you intend to save, how frequently you need access to your money and whether maintaining a minimum balance is practical.",
-    "editorialNote": "### **Published annual percentage yields**\n\nCFG Bank\n\n**4.05%**\n\nQuontic\n\n**3.90%**\n\nSallie Mae\n\n**3.60%**\n\nAlly Bank\n\n**3.20%**\n\nnbkc\n\n**3.00%**\n\nPublished rate snapshots retrieved December 11, 2026. Effective dates differ. Minimum balance requirements apply.\n\nAll listed APYs are variable. The table reflects the official published disclosures retrieved during research, rather than a guarantee that every rate remains available at the time of application.\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying.",
+    "editorialNote": "",
+    "comparisonDetails": [
+      {
+        "caption": "Published annual percentage yields",
+        "rowHeader": "Institution",
+        "columns": [
+          "APY"
+        ],
+        "rows": [
+          {"name": "CFG Bank", "values": ["4.05%"]},
+          {"name": "Quontic", "values": ["3.90%"]},
+          {"name": "Sallie Mae", "values": ["3.60%"]},
+          {"name": "Ally Bank", "values": ["3.20%"]},
+          {"name": "nbkc", "values": ["3.00%"]}
+        ],
+        "numericColumns": [
+          "APY"
+        ]
+      },
+      "Published rate snapshots retrieved December 11, 2026. Effective dates differ. Minimum balance requirements apply.\n\nAll listed APYs are variable. The table reflects the official published disclosures retrieved during research, rather than a guarantee that every rate remains available at the time of application.\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying."
+    ],
     "methodology": "We reviewed official product pages, deposit rate tables and account disclosures from five banks.\n\nOur selection emphasized published APYs, balance requirements, maintenance charges and access to funds.\n\nThe official sources were retrieved on December 11, 2026. Their stated rate effective dates have been retained rather than assigning every rate the same date.\n\nResearch did not involve opening accounts or conducting firsthand testing.",
     "research": {
       "category": "banking",
@@ -2054,7 +2091,28 @@
     },
     "editorialLabel": "Business",
     "intro": "The best registered agent services help LLC owners receive important legal documents, maintain a reliable business address for official correspondence and manage state compliance obligations.\n\nAlthough eligible business owners can act as their own registered agents, hiring a professional service can be useful if you travel frequently, work remotely or operate businesses in multiple states.\n\nNorthwest Registered Agent is our overall pick because of its straightforward $125 annual pricing. Harbor Compliance provides an attractive introductory offer, while Bizee is particularly relevant for entrepreneurs forming a new LLC.\n\nZenBusiness offers registered agent services alongside its business compliance products, and LegalZoom provides an alternative for entrepreneurs who want to manage several business administration services through one company.\n\nWhen comparing providers, consider renewal prices rather than focusing exclusively on introductory discounts. A registered agent is an ongoing business requirement, meaning its long-term cost matters more than a temporary first-year promotion.",
-    "editorialNote": "Prices checked December 11, 2026. Promotional eligibility and government charges may affect the final amount payable.\n\n### **Three-year registered agent service costs**\n\nHarbor Compliance (prepaid)\n\n**$297**\n\nNorthwest\n\n**$375**\n\nHarbor Compliance (annual)\n\n**$417**\n\nBizee (standalone)\n\n**$447**\n\nZenBusiness\n\n**$497**\n\nLegalZoom\n\n**$747**\n\nIllustrative three-year service totals for one state, assuming published prices remain unchanged and introductory eligibility is satisfied. Excludes formation, government and optional service charges.\n\nHarbor Compliance offers the lowest three-year prepaid total in our comparison. Northwest provides the lowest standard annual renewal price.\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying.",
+    "editorialNote": "Prices checked December 11, 2026. Promotional eligibility and government charges may affect the final amount payable.",
+    "comparisonDetails": [
+      {
+        "caption": "Three-year registered agent service costs",
+        "rowHeader": "Provider or plan",
+        "columns": [
+          "Three-year cost"
+        ],
+        "rows": [
+          {"name": "Harbor Compliance (prepaid)", "values": ["$297"], "links": {"Three-year cost": "https://www.harborcompliance.com/registered-agent-service"}},
+          {"name": "Northwest", "values": ["$375"], "links": {"Three-year cost": "https://www.northwestregisteredagent.com/registered-agent"}},
+          {"name": "Harbor Compliance (annual)", "values": ["$417"], "links": {"Three-year cost": "https://www.harborcompliance.com/registered-agent-service"}},
+          {"name": "Bizee (standalone)", "values": ["$447"]},
+          {"name": "ZenBusiness", "values": ["$497"], "links": {"Three-year cost": "https://www.zenbusiness.com/registered-agent/"}},
+          {"name": "LegalZoom", "values": ["$747"], "links": {"Three-year cost": "https://www.legalzoom.com/business/business-operations/registered-agent-overview.html/"}}
+        ],
+        "numericColumns": [
+          "Three-year cost"
+        ]
+      },
+      "Illustrative three-year service totals for one state, assuming published prices remain unchanged and introductory eligibility is satisfied. Excludes formation, government and optional service charges.\n\nHarbor Compliance offers the lowest three-year prepaid total in our comparison. Northwest provides the lowest standard annual renewal price.\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying."
+    ],
     "methodology": "We compared official provider pricing, renewal charges, document-handling services, introductory conditions and business formation benefits.\n\nOur category selections reflect documented features rather than independent customer service testing.\n\nOfficial sources checked December 11, 2026:\n\n\n- Northwest: Official source [Registered Agent Service](https://www.northwestregisteredagent.com/registered-agent)\n- Harbor Compliance: Official source [Registered Agent Pricing](https://www.harborcompliance.com/registered-agent-service)\n- Bizee: Official source [Registered Agent Costs](https://bizee.com/registered-agent/how-much-does-a-registered-agent-cost)\n- ZenBusiness: Official source [Registered Agent Services](https://www.zenbusiness.com/registered-agent/)\n- LegalZoom: Official source [Registered Agent Services](https://www.legalzoom.com/business/business-operations/registered-agent-overview.html/)",
     "research": {
       "category": "general",
@@ -2758,7 +2816,29 @@
     },
     "editorialLabel": "Banking",
     "intro": "The best bonus for opening a checking account is one you can realistically qualify for without taking on unnecessary banking expenses.\n\nBanks regularly offer cash incentives to attract new customers, with many promotions requiring eligible direct deposits within a specified period.\n\nHuntington currently advertises checking account bonuses of up to $600, while Chase offers $400 to qualifying new Total Checking customers.\n\nBMO offers up to $600 through monthly qualifying deposits, while PNC provides cash rewards across eligible Virtual Wallet products. Capital One offers an attractive alternative for consumers who want to avoid monthly maintenance fees.\n\nA $250 bonus attached to a free checking account could provide better overall value than a $400 promotion associated with recurring monthly charges.",
-    "editorialNote": "- Huntington Perks: Maximum bonus $400 · Deposit requirement $500 in total direct deposits · Qualification period 90 days\n- Huntington Platinum Perks: Maximum bonus $600 · Deposit requirement $25,000 in new money · Qualification period 90 days\n- Chase Total Checking: Maximum bonus $400 · Deposit requirement $1,000 in total direct deposits · Qualification period 90 days\n- BMO eligible checking: Maximum bonus $600 · Deposit requirement $1,000 in monthly direct deposits · Qualification period Six qualifying months\n- PNC Performance Select: Maximum bonus $400 · Deposit requirement $5,000 in total direct deposits · Qualification period 60 days\n- Capital One 360 Checking: Maximum bonus $250 · Deposit requirement Two direct deposits of $500 each · Qualification period 75 days\n\n### **Maximum advertised cash rewards**\n\nHuntington Platinum Perks",
+    "editorialNote": "",
+    "comparisonDetails": [
+      {
+        "caption": "Maximum advertised cash rewards",
+        "rowHeader": "Checking account",
+        "columns": [
+          "Maximum bonus",
+          "Deposit requirement",
+          "Qualification period"
+        ],
+        "rows": [
+          {"name": "Huntington Perks", "values": ["$400", "$500 in total direct deposits", "90 days"]},
+          {"name": "Huntington Platinum Perks", "values": ["$600", "$25,000 in new money", "90 days"]},
+          {"name": "Chase Total Checking", "values": ["$400", "$1,000 in total direct deposits", "90 days"]},
+          {"name": "BMO eligible checking", "values": ["$600", "$1,000 in monthly direct deposits", "Six qualifying months"]},
+          {"name": "PNC Performance Select", "values": ["$400", "$5,000 in total direct deposits", "60 days"]},
+          {"name": "Capital One 360 Checking", "values": ["$250", "Two direct deposits of $500 each", "75 days"]}
+        ],
+        "numericColumns": [
+          "Maximum bonus"
+        ]
+      }
+    ],
     "methodology": "We reviewed official bank promotional pages and selected offers with clearly documented reward amounts, qualifying activity and promotional conditions.\n\n### **Selection criteria**\n\n- Reward amount: What we evaluated Advertised cash incentive\n- Accessibility: What we evaluated Deposit requirements and eligibility\n- Qualification period: What we evaluated Time available to satisfy conditions\n- Account affordability: What we evaluated Documented monthly maintenance fees\n- Reward structure: What we evaluated One-time or recurring cash payments\n- Restrictions: What we evaluated Geographic and previous-customer requirements\n- Transparency: What we evaluated Availability of official offer documentation\n\n**Research checked:** December 11, 2026.",
     "research": {
       "category": "banking",
@@ -4166,7 +4246,44 @@
     },
     "editorialLabel": "Mortgages",
     "intro": "The best VA loan rates can help eligible veterans, active-duty service members and qualifying surviving spouses purchase homes while reducing borrowing expenses.\n\nVA mortgages provide several important advantages, including potential zero-down-payment financing and no monthly private mortgage insurance.\n\nHowever, the Department of Veterans Affairs does not set the interest rate borrowers receive. Individual mortgage lenders establish their own pricing based on borrower qualifications, market conditions and loan characteristics.\n\nAs of December 10, 2026, Veterans United advertised a 30-year fixed VA purchase rate of 6.375%, while Navy Federal Credit Union published a rate of 6.500%.\n\nBoth lenders include discount points in their advertised examples, meaning borrowers should evaluate upfront expenses alongside the interest rate.\n\nBefore choosing a VA mortgage, request personalized Loan Estimates from multiple lenders. Compare interest rates, APRs, funding fees, discount points and estimated closing costs rather than relying exclusively on advertised rates.",
-    "editorialNote": "### **Published 30-year VA mortgage rates**\n\n### **Published 15-year VA mortgage rates**\n\n\n- Veterans United: Interest rate 5.750% · APR 6.528% · Discount points 1.938\n- Navy Federal: Interest rate 6.000% · APR 6.665% · Discount points 0.250\n\n\n### **Advertised VA mortgage interest rates**\n\n15-year fixed\n\n30-year fixed\n\n**Veterans United**\n\n5.750%\n\n6.375%\n\n**Navy Federal**\n\n6.000%\n\n6.500%\n\nDecember 10, 2026 lender rate snapshots. Borrower assumptions and discount points differ between offers.\n\nVeterans United displayed lower headline interest rates in both repayment categories, but Navy Federal's advertised examples included fewer discount points.\n\nThese differences are important when comparing the total cost of financing.\n\nThe published rates do not establish which lender will offer the lowest personalized mortgage costs.\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying.",
+    "editorialNote": "",
+    "comparisonDetails": [
+      {
+        "caption": "Published 15-year VA mortgage rates",
+        "rowHeader": "Lender",
+        "columns": [
+          "Interest rate",
+          "APR",
+          "Discount points"
+        ],
+        "rows": [
+          {"name": "Veterans United", "values": ["5.750%", "6.528%", "1.938"]},
+          {"name": "Navy Federal", "values": ["6.000%", "6.665%", "0.250"]}
+        ],
+        "numericColumns": [
+          "Interest rate",
+          "APR",
+          "Discount points"
+        ]
+      },
+      {
+        "caption": "Advertised VA mortgage interest rates",
+        "rowHeader": "Lender",
+        "columns": [
+          "15-year fixed",
+          "30-year fixed"
+        ],
+        "rows": [
+          {"name": "Veterans United", "values": ["5.750%", "6.375%"]},
+          {"name": "Navy Federal", "values": ["6.000%", "6.500%"]}
+        ],
+        "numericColumns": [
+          "15-year fixed",
+          "30-year fixed"
+        ]
+      },
+      "December 10, 2026 lender rate snapshots. Borrower assumptions and discount points differ between offers.\n\nVeterans United displayed lower headline interest rates in both repayment categories, but Navy Federal's advertised examples included fewer discount points.\n\nThese differences are important when comparing the total cost of financing.\n\nThe published rates do not establish which lender will offer the lowest personalized mortgage costs.\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying."
+    ],
     "methodology": "We reviewed official mortgage rate publications, lender product documentation and Department of Veterans Affairs guidance.\n\nOur comparison focuses on VA purchase financing, with additional information about refinancing where applicable.\n\n### **Selection criteria**\n\n- Mortgage rate transparency: What we evaluated Published interest rates and APRs\n- Upfront expenses: What we evaluated Documented discount points\n- Product selection: What we evaluated Available VA purchase and refinancing options\n- Rate freshness: What we evaluated Stated publication dates\n- Borrower accessibility: What we evaluated Membership and military eligibility\n- Financing suitability: What we evaluated Distinct reasons to compare each lender\n- Government requirements: What we evaluated Official VA funding fee and eligibility guidance\n\n### **Official research sources**\n\n- Veterans United: Official source [VA Mortgage Rates](https://www.veteransunited.com/va-loans/va-mortgage-rates/)\n- Navy Federal: Official source [VA Loan Products and Rates](https://www.navyfederal.org/loans-cards/mortgage/mortgage-rates/va-loans.html)\n- USAA: Official source [Mortgage Rates](https://www.usaa.com/banking/home-mortgages/rates)\n- Department of Veterans Affairs: Official source [Funding Fees and Closing Costs](https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/)\n- Department of Veterans Affairs: Official source [Certificate of Eligibility](https://www.va.gov/forms/26-1880/)\n\n**Research checked:** December 11, 2026.",
     "research": {
       "category": "loans",
@@ -6434,7 +6551,29 @@
     },
     "editorialLabel": "Business Software",
     "intro": "The best invoicing software for small businesses helps business owners create professional invoices, monitor outstanding payments and reduce the administrative work associated with billing customers.\n\nZoho Invoice is our preferred free option for freelancers and small businesses operating within its annual invoice limits. Wave provides a useful combination of invoicing and bookkeeping, while FreshBooks is particularly attractive for service-based businesses.\n\nSquare provides convenient payment collection for businesses already using its payment platform, and QuickBooks Online connects invoicing with more extensive accounting functionality.\n\nWhen choosing invoicing software, compare more than monthly subscription prices.\n\nPayment processing fees, customer limits, automation features and accounting integrations can significantly affect your overall expenses.",
-    "editorialNote": "### **Paid software subscription costs**\n\n- Wave Pro: Standard monthly price $19 · Annual cost using monthly billing $228\n- FreshBooks Lite: Standard monthly price $23 · Annual cost using monthly billing $276\n- QuickBooks Simple Start: Standard monthly price $38 · Annual cost using monthly billing $456\n- FreshBooks Plus: Standard monthly price $43 · Annual cost using monthly billing $516\n- Square Plus: Standard monthly price $49 per location · Annual cost using monthly billing $588 per location\n- FreshBooks Premium: Standard monthly price $70 · Annual cost using monthly billing $840\n\n### **Standard monthly subscription costs**\n\nWave Pro\n\n**$19**\n\nFreshBooks Lite\n\n**$23**\n\nQuickBooks Simple Start\n\n**$38**\n\nFreshBooks Plus\n\n**$43**\n\nSquare Plus\n\n**$49**\n\nFreshBooks Premium",
+    "editorialNote": "",
+    "comparisonDetails": [
+      {
+        "caption": "Paid software subscription costs",
+        "rowHeader": "Plan",
+        "columns": [
+          "Monthly price",
+          "Annual cost at monthly rates"
+        ],
+        "rows": [
+          {"name": "Wave Pro", "values": ["$19", "$228"]},
+          {"name": "FreshBooks Lite", "values": ["$23", "$276"]},
+          {"name": "QuickBooks Simple Start", "values": ["$38", "$456"]},
+          {"name": "FreshBooks Plus", "values": ["$43", "$516"]},
+          {"name": "Square Plus", "values": ["$49 per location", "$588 per location"]},
+          {"name": "FreshBooks Premium", "values": ["$70", "$840"]}
+        ],
+        "numericColumns": [
+          "Monthly price",
+          "Annual cost at monthly rates"
+        ]
+      }
+    ],
     "methodology": "We reviewed official U.S. pricing pages, product descriptions and support documentation from five software providers.\n\n### **Selection criteria**\n\n- Subscription costs: What we evaluated Free and standard paid plans\n- Invoice allowances: What we evaluated Monthly or annual limits\n- Customer restrictions: What we evaluated Maximum supported clients\n- Automation: What we evaluated Recurring billing and payment reminders\n- Payment collection: What we evaluated Integrated payment functionality\n- Accounting features: What we evaluated Bookkeeping and financial reporting\n- Business suitability: What we evaluated Relevance to different business sizes\n\n**Research checked:** December 11, 2026.",
     "research": {
       "category": "software",
@@ -7667,7 +7806,26 @@
     },
     "editorialLabel": "Business Software",
     "intro": "The best payroll software for small businesses helps employers pay workers accurately, calculate appropriate tax withholdings and maintain organized payroll records.\n\nGusto is our preferred starting point for growing businesses that want payroll alongside HR and workforce management options. OnPay offers attractive pricing for companies employing workers across multiple states, while Patriot provides affordable payroll arrangements for smaller employers.\n\nQuickBooks Workforce Payroll is another useful option for businesses that already use QuickBooks accounting software.\n\nHowever, choosing payroll software involves more than comparing subscription prices.\n\nEmployers must consider payroll tax filing, employee classifications, state registrations, payment processing and year-end reporting requirements.",
-    "editorialNote": "- Gusto Simple: Base monthly price $49 · Per-worker monthly price $6 · Payroll tax filing Included · Multi-state payroll Upgrade required\n- Gusto Plus: Base monthly price $80 · Per-worker monthly price $12 · Payroll tax filing Included · Multi-state payroll Included\n- OnPay Payroll Essentials: Base monthly price $49 · Per-worker monthly price $6 · Payroll tax filing Included · Multi-state payroll Included\n- Patriot Basic: Base monthly price $17 · Per-worker monthly price $4 · Payroll tax filing Employer responsibility · Multi-state payroll Calculations supported\n- Patriot Full Service: Base monthly price $37 · Per-worker monthly price $5 · Payroll tax filing Included · Multi-state payroll $12 per additional state\n\n### **Monthly payroll software cost for 10 workers**\n\nPatriot Basic\n\n**$57**\n\nPatriot Full Service\n\n**$87**\n\nGusto Simple",
+    "editorialNote": "- Gusto Simple: Base monthly price $49 · Per-worker monthly price $6 · Payroll tax filing Included · Multi-state payroll Upgrade required\n- Gusto Plus: Base monthly price $80 · Per-worker monthly price $12 · Payroll tax filing Included · Multi-state payroll Included\n- OnPay Payroll Essentials: Base monthly price $49 · Per-worker monthly price $6 · Payroll tax filing Included · Multi-state payroll Included\n- Patriot Basic: Base monthly price $17 · Per-worker monthly price $4 · Payroll tax filing Employer responsibility · Multi-state payroll Calculations supported\n- Patriot Full Service: Base monthly price $37 · Per-worker monthly price $5 · Payroll tax filing Included · Multi-state payroll $12 per additional state",
+    "comparisonDetails": [
+      {
+        "caption": "Monthly payroll software cost for 10 workers",
+        "rowHeader": "Payroll plan",
+        "columns": [
+          "Monthly cost"
+        ],
+        "rows": [
+          {"name": "Patriot Basic", "values": ["$57"]},
+          {"name": "Patriot Full Service", "values": ["$87"]},
+          {"name": "Gusto Simple", "values": ["$109"]},
+          {"name": "OnPay Payroll Essentials", "values": ["$109"]},
+          {"name": "Gusto Plus", "values": ["$200"]}
+        ],
+        "numericColumns": [
+          "Monthly cost"
+        ]
+      }
+    ],
     "methodology": "We evaluated official payroll software pricing pages and product documentation from Gusto, OnPay, Patriot and QuickBooks.\n\n### **Selection criteria**\n\n- Affordability: What we evaluated Published standard subscription prices\n- Pricing transparency: What we evaluated Base and per-worker charges\n- Tax administration: What we evaluated Calculations, filing and payment responsibilities\n- Multi-state support: What we evaluated Availability and additional costs\n- Workforce management: What we evaluated HR and time-tracking options\n- Accounting integration: What we evaluated Connection with business financial records\n- Business suitability: What we evaluated Relevance to different workforce requirements\n\n**Research checked:** December 11, 2026.",
     "research": {
       "category": "software",
@@ -8082,7 +8240,28 @@
     },
     "editorialLabel": "Savings",
     "intro": "The best CD rates in Alabama can help residents earn predictable interest on savings intended for future expenses.\n\nNorth Alabama Educators Credit Union currently publishes a 4.32% annual percentage yield (APY) on its compounding 13-month promotional certificate. Its 11-month certificate also offers a competitive published APY of 4.27%.\n\nHowever, the highest advertised rate is not necessarily the most suitable option for every saver.\n\nPromotional certificates can have minimum deposit requirements, maximum eligible balances and restrictions on withdrawals.\n\nBefore opening an account, determine when you expect to need the money and how much you can comfortably leave deposited until maturity.\n\nAlabama residents should compare local credit unions, traditional banks and nationally available online deposit products rather than limiting their search to their existing financial institution.",
-    "editorialNote": "- All In Credit Union: Certificate term 18-month jumbo · Published APY 4.39% · Minimum deposit $100,000\n- All In Credit Union: Certificate term 18-month standard · Published APY 4.33% · Minimum deposit $1,000\n- North Alabama Educators CU: Certificate term 13-month special, compounding · Published APY 4.32% · Minimum deposit $2,000\n- All In Credit Union: Certificate term 60-month standard · Published APY 4.28% · Minimum deposit $1,000\n- North Alabama Educators CU: Certificate term 11-month special, compounding · Published APY 4.27% · Minimum deposit $5,000\n- All In Credit Union: Certificate term 24-month standard · Published APY 4.23% · Minimum deposit $1,000\n- All In Credit Union: Certificate term 12-month standard · Published APY 4.18% · Minimum deposit $1,000\n\n### **Selected Alabama certificate yields**\n\nAll In — 18-month jumbo\n\n**4.39%**\n\nAll In — 18-month standard\n\n**4.33%**\n\nNAECU — 13-month special\n\n**4.32%**\n\nAll In — 60-month standard\n\n**4.28%**\n\nNAECU — 11-month special\n\n**4.27%**\n\nAll In — 12-month standard\n\n**4.18%**\n\nOfficial published rates retrieved December 11, 2026. This is a selected-product comparison, not an exhaustive statewide ranking.\n\n### **Selected rates by certificate term**\n\n\n- Six months: All In standard certificates 4.07% · North Alabama Educators compounding certificates 3.80%\n- Nine months: All In standard certificates 3.66% · North Alabama Educators compounding certificates 2.83%\n- 11 months: North Alabama Educators compounding certificates 4.27%\n- 12 months: All In standard certificates 4.18% · North Alabama Educators compounding certificates 3.19%\n- 13 months: North Alabama Educators compounding certificates 4.32%\n- 18 months: All In standard certificates 4.33% · North Alabama Educators compounding certificates 3.03%\n- 24 months: All In standard certificates 4.23% · North Alabama Educators compounding certificates 3.14%\n- 36 months: All In standard certificates 4.23% · North Alabama Educators compounding certificates 3.34%\n\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying.",
+    "editorialNote": "- All In Credit Union: Certificate term 18-month jumbo · Published APY 4.39% · Minimum deposit $100,000\n- All In Credit Union: Certificate term 18-month standard · Published APY 4.33% · Minimum deposit $1,000\n- North Alabama Educators CU: Certificate term 13-month special, compounding · Published APY 4.32% · Minimum deposit $2,000\n- All In Credit Union: Certificate term 60-month standard · Published APY 4.28% · Minimum deposit $1,000\n- North Alabama Educators CU: Certificate term 11-month special, compounding · Published APY 4.27% · Minimum deposit $5,000\n- All In Credit Union: Certificate term 24-month standard · Published APY 4.23% · Minimum deposit $1,000\n- All In Credit Union: Certificate term 12-month standard · Published APY 4.18% · Minimum deposit $1,000",
+    "comparisonDetails": [
+      {
+        "caption": "Selected Alabama certificate yields",
+        "rowHeader": "Certificate",
+        "columns": [
+          "APY"
+        ],
+        "rows": [
+          {"name": "All In — 18-month jumbo", "values": ["4.39%"]},
+          {"name": "All In — 18-month standard", "values": ["4.33%"]},
+          {"name": "NAECU — 13-month special", "values": ["4.32%"]},
+          {"name": "All In — 60-month standard", "values": ["4.28%"]},
+          {"name": "NAECU — 11-month special", "values": ["4.27%"]},
+          {"name": "All In — 12-month standard", "values": ["4.18%"]}
+        ],
+        "numericColumns": [
+          "APY"
+        ]
+      },
+      "Official published rates retrieved December 11, 2026. This is a selected-product comparison, not an exhaustive statewide ranking.\n\n### **Selected rates by certificate term**\n\n\n- Six months: All In standard certificates 4.07% · North Alabama Educators compounding certificates 3.80%\n- Nine months: All In standard certificates 3.66% · North Alabama Educators compounding certificates 2.83%\n- 11 months: North Alabama Educators compounding certificates 4.27%\n- 12 months: All In standard certificates 4.18% · North Alabama Educators compounding certificates 3.19%\n- 13 months: North Alabama Educators compounding certificates 4.32%\n- 18 months: All In standard certificates 4.33% · North Alabama Educators compounding certificates 3.03%\n- 24 months: All In standard certificates 4.23% · North Alabama Educators compounding certificates 3.14%\n- 36 months: All In standard certificates 4.23% · North Alabama Educators compounding certificates 3.34%\n\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying."
+    ],
     "methodology": "We compared available official rate schedules from Alabama-serving financial institutions.\n\nOur selection focused on documented APYs, deposit requirements, certificate terms and special account restrictions.\n\nThird-party comparison websites were used for discovery, but the numerical recommendations rely on retrieved official credit union disclosures.\n\nTwo institutions were included because their available rate schedules provided sufficiently current and detailed information.\n\nThis is not an exhaustive survey of every deposit product available to Alabama residents, and no accounts were opened or independently tested.\n\n**Research checked:** December 11, 2026.",
     "research": {
       "category": "credit-unions",
@@ -8321,7 +8500,24 @@
     },
     "editorialLabel": "Business",
     "intro": "The best state for LLC formation is generally the state where your business actually operates.\n\nAlthough Wyoming and Delaware are frequently promoted as attractive business formation destinations, registering outside your home state does not automatically reduce taxes or administrative expenses.\n\nWyoming offers relatively straightforward formation and annual reporting costs. Delaware provides an established statutory framework for business entities, while Texas may be particularly suitable for entrepreneurs operating within the state.\n\nHowever, forming an LLC in one state while conducting business in another may require additional registration through a process known as foreign qualification.\n\nAccording to the U.S. Small Business Administration, businesses registered in multiple states can face additional filing fees, taxes and annual reporting obligations.\n\nSmall Business Administration\n\nBefore choosing a formation state, consider your business location, ownership structure, expected operations and long-term plans.\n\nA state offering inexpensive LLC registration may ultimately become more costly if your company must maintain registrations in multiple jurisdictions.",
-    "editorialNote": "### **Recurring state charges compared**\n\n### **Selected annual LLC state charges**\n\nWyoming minimum annual license tax\n\n**$60**\n\nDelaware annual LLC tax\n\n**$300**\n\nSelected recurring state charges only. Excludes registered agent fees, income taxes, foreign qualification and other business obligations. Wyoming's license tax may exceed its minimum.\n\nTexas is excluded from the numerical chart because its franchise tax depends on applicable revenue thresholds, tax calculations and exemptions.\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying.",
+    "editorialNote": "",
+    "comparisonDetails": [
+      {
+        "caption": "Selected annual LLC state charges",
+        "rowHeader": "State charge",
+        "columns": [
+          "Annual amount"
+        ],
+        "rows": [
+          {"name": "Wyoming minimum annual license tax", "values": ["$60"]},
+          {"name": "Delaware annual LLC tax", "values": ["$300"]}
+        ],
+        "numericColumns": [
+          "Annual amount"
+        ]
+      },
+      "Selected recurring state charges only. Excludes registered agent fees, income taxes, foreign qualification and other business obligations. Wyoming's license tax may exceed its minimum.\n\nTexas is excluded from the table because its franchise tax depends on applicable revenue thresholds, tax calculations and exemptions.\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying."
+    ],
     "methodology": "Our research focused on government registration guidance, state filing requirements, statutory LLC charges and official federal tax information.\n\nThe selection considers several business situations rather than declaring one state universally superior.\n\n\n- SBA: Research source [Business registration guidance](https://www.sba.gov/business-guide/launch-your-business/register-your-business)\n- Wyoming Secretary of State: Research source [Business Division](https://sos.wyo.gov/Business/)\n- Delaware Legislature: Research source [Delaware LLC Act](https://delcode.delaware.gov/title6/c018/)\n- Delaware Division of Corporations: Research source [Tax FAQs](https://corp.delaware.gov/taxfaq/)\n- Texas Secretary of State: Research source [LLC Formation Instructions](https://www.sos.texas.gov/business/form-205-instructions)\n- Texas Comptroller: Research source [Franchise Tax](https://comptroller.texas.gov/taxes/franchise/)\n- IRS: Research source [LLC Tax Classification](https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc)\n\n\n**Research checked:** December 11, 2026.\n\nThis comparison is not an exhaustive assessment of all 50 states. State selection depends on individual business circumstances and may require professional legal or tax advice.",
     "research": {
       "category": "general",
@@ -8732,7 +8928,25 @@
     },
     "editorialLabel": "Business",
     "intro": "The best LLC service in Texas helps entrepreneurs register their businesses correctly while keeping formation expenses and recurring administrative costs manageable.\n\nNorthwest Registered Agent is our overall pick because its $39 formation package includes the first year of registered agent service. Bizee provides a lower-cost alternative with a $0 Basic formation service fee, while ZenBusiness offers additional business compliance assistance through its subscription packages.\n\nRegardless of which provider you choose, the Texas Secretary of State charges a standard $300 fee to file an ordinary domestic LLC's Certificate of Formation.\n\nThis means that companies advertising free LLC formation generally waive their own basic service charge rather than the government's filing fee.\n\nEntrepreneurs should also consider Texas franchise tax requirements, annual information reports and registered agent obligations before choosing a formation package.\n\nThe most suitable LLC service is one that provides the assistance your business genuinely needs without introducing unnecessary subscriptions or expensive renewals.",
-    "editorialNote": "The subtotals exclude payment processing charges, taxes, optional subscriptions and additional services.\n\nZenBusiness's introductory registered agent price requires eligibility for the advertised promotion.\n\n### **Estimated three-year LLC formation and registered agent costs**\n\n- Texas standard formation fee: Northwest $300 · Bizee $300 · ZenBusiness $300\n- Basic formation service: Northwest $39 · Bizee $0 · ZenBusiness $0\n- First-year registered agent: Northwest $0 · Bizee $0 · ZenBusiness $99\n- Second-year registered agent: Northwest $125 · Bizee $149 · ZenBusiness $199\n- Third-year registered agent: Northwest $125 · Bizee $149 · ZenBusiness $199\n- **Three-year subtotal**: Northwest **$589** · Bizee **$598** · ZenBusiness **$797**\n\n### **Illustrative three-year formation and registered agent costs**\n\nNorthwest\n\n**$589**\n\nBizee\n\n**$598**\n\nZenBusiness\n\n**$797**\n\nCalculated using published December 2026 service prices, assuming unchanged renewal fees and qualifying introductory offers. Excludes taxes, payment charges and optional subscriptions.\n\nBizee has the lowest initial formation subtotal, while Northwest becomes slightly less expensive over three years under these assumptions.",
+    "editorialNote": "The subtotals exclude payment processing charges, taxes, optional subscriptions and additional services.\n\nZenBusiness's introductory registered agent price requires eligibility for the advertised promotion.\n\n### **Estimated three-year LLC formation and registered agent costs**\n\n- Texas standard formation fee: Northwest $300 · Bizee $300 · ZenBusiness $300\n- Basic formation service: Northwest $39 · Bizee $0 · ZenBusiness $0\n- First-year registered agent: Northwest $0 · Bizee $0 · ZenBusiness $99\n- Second-year registered agent: Northwest $125 · Bizee $149 · ZenBusiness $199\n- Third-year registered agent: Northwest $125 · Bizee $149 · ZenBusiness $199\n- **Three-year subtotal**: Northwest **$589** · Bizee **$598** · ZenBusiness **$797**",
+    "comparisonDetails": [
+      {
+        "caption": "Illustrative three-year formation and registered agent costs",
+        "rowHeader": "Provider",
+        "columns": [
+          "Three-year cost"
+        ],
+        "rows": [
+          {"name": "Northwest", "values": ["$589"]},
+          {"name": "Bizee", "values": ["$598"]},
+          {"name": "ZenBusiness", "values": ["$797"]}
+        ],
+        "numericColumns": [
+          "Three-year cost"
+        ]
+      },
+      "Calculated using published December 2026 service prices, assuming unchanged renewal fees and qualifying introductory offers. Excludes taxes, payment charges and optional subscriptions.\n\nBizee has the lowest initial formation subtotal, while Northwest becomes slightly less expensive over three years under these assumptions."
+    ],
     "methodology": "We compared official provider pricing, registered agent renewal charges, package features and Texas government formation requirements.\n\n### **Selection criteria**\n\n\n- Initial affordability: What we evaluated Basic formation service charges\n- Government expenses: What we evaluated Texas standard formation fee\n- Registered agent coverage: What we evaluated First-year inclusion and renewal charges\n- Ongoing costs: What we evaluated Multi-year service expenses\n- Compliance assistance: What we evaluated Available administrative support\n- Pricing transparency: What we evaluated Optional services and subscriptions\n- Texas suitability: What we evaluated Relevant state formation requirements\n\n\n### **Official research sources**\n\n\n- Northwest: Source [Texas LLC Formation](https://www.northwestregisteredagent.com/llc/texas)\n- Bizee: Source [Formation Pricing](https://bizee.com/pricing)\n- ZenBusiness: Source [Formation Packages](https://www.zenbusiness.com/pricing-formation-plans/)\n- Texas Secretary of State: Source [Form 205 Instructions](https://www.sos.texas.gov/business/form-205-instructions)\n- Texas Comptroller: Source [Franchise Tax](https://comptroller.texas.gov/taxes/franchise/)\n- IRS: Source [Employer Identification Numbers](https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number)\n\n\n**Research checked:** December 11, 2026.\n\nThe comparison is based on official published information rather than firsthand formation purchases or independently measured customer service results.",
     "research": {
       "category": "general",

@@ -508,7 +508,27 @@
           ]
         },
         {
-          "markdown": "Illustrative three-year ownership costs\n\n**Odoo**\n\n**$6,726**\n\n**QuickBooks**\n\n**$8,940**\n\nEstimated difference: $2,214 over three years. Implementation and additional software costs are hypothetical.\n\nAlthough Odoo has a higher assumed implementation cost, its integrated applications reduce additional software expenses in this example.\n\nHowever, QuickBooks would become less expensive if the business did not require those additional applications.\n\nUse the interactive calculator above to evaluate your own requirements rather than relying on a single example."
+          "caption": "Illustrative three-year ownership costs",
+          "rows": [
+            [
+              "Platform",
+              "Three-year cost"
+            ],
+            [
+              "Odoo",
+              "$6,726"
+            ],
+            [
+              "QuickBooks",
+              "$8,940"
+            ]
+          ],
+          "numericColumns": [
+            "Three-year cost"
+          ]
+        },
+        {
+          "markdown": "Estimated difference: $2,214 over three years. Implementation and additional software costs are hypothetical.\n\nAlthough Odoo has a higher assumed implementation cost, its integrated applications reduce additional software expenses in this example.\n\nHowever, QuickBooks would become less expensive if the business did not require those additional applications.\n\nUse the interactive calculator above to evaluate your own requirements rather than relying on a single example."
         },
         {
           "estimateId": "standard"
