@@ -183,6 +183,11 @@ test('Dubsado vs HoneyBook serves the canonical comparison, pricing and exactly 
   assert.match(html, /id="scorecard"/);
   assert.match(html, /<section id="quick-answer"[^>]*>[\s\S]*?<\/section><section id="pros-and-cons">/);
   assert.match(html, /id="payment-processing"/);
+  const features = html.match(/<section id="features">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(features);
+  assert.match(features, /Client and project management<\/th><td><a href="https:\/\/www\.dubsado\.com\/pricing">Both plans<\/a><\/td><td><a href="https:\/\/www\.honeybook\.com\/pricing">All plans<\/a><\/td>/);
+  assert.doesNotMatch(features, /<input\b|<button\b|Pricing and plan comparison|Pricing and plans/);
+  assert.doesNotMatch(html, /(?:id|href)="#?methodology"|Research methodology and sources/);
   assert.match(html, /property="og:image" content="[^"]*dubsado-vs-honeybook\/social-card\//);
   assert.match(html, /"dateModified":"2026-12-11"/);
   assert.match(html, /rel="author"[^>]*href="\/authors\/david-odoi\/"/);

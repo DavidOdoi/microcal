@@ -1,26 +1,24 @@
-'use client';
-
-import { useState, type ReactNode } from 'react';
+import type { FinancialComparison } from '@/lib/financial-comparison';
 import styles from './FinancialComparison.module.css';
 
-export function FinancialComparisonMatrix({ names, rows, caption = 'Features and terms by provider' }: {
+export function FinancialComparisonMatrix({ names, rows, sources }: {
   names: readonly string[];
-  caption?: string;
-  rows: { label: string; cells: readonly ReactNode[]; equivalent?: boolean }[];
+  rows: FinancialComparison['matrix'];
+  sources: FinancialComparison['sources'];
 }) {
-  const [differences, setDifferences] = useState(false);
-  return <>
-    {rows.some(row => row.equivalent) && <label className={styles.filter}>
-      <input type="checkbox" checked={differences} onChange={event => setDifferences(event.target.checked)} /> Show differences only
-    </label>}
-    <div className={styles.matrixScroll} role="region" tabIndex={0} aria-label="Scrollable provider comparison">
-      <table className={styles.table}>
-        <caption>{caption}</caption>
-        <thead><tr><th scope="col">Feature</th>{names.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
-        <tbody>{rows.filter(row => !differences || !row.equivalent).map(({ label, cells }) =>
-          <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={names[index]}>{cell}</td>)}</tr>,
-        )}</tbody>
-      </table>
-    </div>
-  </>;
+  return <div className={styles.matrixScroll} role="region" tabIndex={0} aria-label="Scrollable provider comparison">
+    <table className={styles.table}>
+      <caption>Features and terms by provider</caption>
+      <thead><tr><th scope="col">Feature</th>{names.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
+      <tbody>{rows.map(({ label, cells }) =>
+        <tr key={label}>
+          <th scope="row">{label}</th>
+          {cells.map(({ text, sources: sourceIds }, index) => {
+            const source = sourceIds?.map(id => sources[id]).find(Boolean);
+            return <td key={names[index]}>{source && text.trim() ? <a href={source.url}>{text}</a> : text}</td>;
+          })}
+        </tr>,
+      )}</tbody>
+    </table>
+  </div>;
 }

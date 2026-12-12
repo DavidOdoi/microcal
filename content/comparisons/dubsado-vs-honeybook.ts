@@ -14,15 +14,15 @@ const sources = {
 };
 
 const matrix = [
-  ['Client and project management', 'Both plans', 'All plans', 'included'],
-  ['Invoicing', 'Both plans', 'All plans', 'included'],
-  ['Client portal', 'Both plans', 'All plans', 'included'],
-  ['Active lead forms on Starter', 'One', 'Up to two', 'conditional'],
-  ['Appointment scheduling', 'Premier', 'Essentials and Premium', 'higher-plan'],
-  ['Workflow automation', 'Premier', 'Essentials and Premium', 'higher-plan'],
-  ['QuickBooks integration', 'Premier', 'Essentials and Premium', 'higher-plan'],
-  ['Xero integration', 'Premier', '', 'higher-plan'],
-  ['Team access', 'Depends on plan and team setup', 'Unlimited team members on Premium', 'conditional'],
+  ['Client and project management', 'Both plans', 'All plans'],
+  ['Invoicing', 'Both plans', 'All plans'],
+  ['Client portal', 'Both plans', 'All plans'],
+  ['Active lead forms on Starter', 'One', 'Up to two'],
+  ['Appointment scheduling', 'Premier', 'Essentials and Premium'],
+  ['Workflow automation', 'Premier', 'Essentials and Premium'],
+  ['QuickBooks integration', 'Premier', 'Essentials and Premium'],
+  ['Xero integration', 'Premier', ''],
+  ['Team access', 'Depends on plan and team setup', 'Unlimited team members on Premium'],
 ] as const;
 
 const article: FinancialComparison = {
@@ -58,12 +58,11 @@ const article: FinancialComparison = {
     { id: 'honeybook', name: 'HoneyBook', website: 'https://www.honeybook.com/', summary: 'Proposals, client management and booking in one platform.', limitation: { text: 'Automation requires Essentials or Premium.' } },
   ],
   sources,
-  matrix: matrix.map(([label, dubsado, honeybook, state]) => ({
+  matrix: matrix.map(([label, dubsado, honeybook]) => ({
     label,
-    equivalent: state === 'included',
     cells: [
-      { text: dubsado, sources: ['dubsado-pricing'], state },
-      { text: honeybook, sources: honeybook ? ['honeybook-pricing'] : [], state: honeybook ? state : undefined },
+      { text: dubsado, sources: ['dubsado-pricing'] },
+      { text: honeybook, sources: honeybook ? ['honeybook-pricing'] : undefined },
     ],
   })),
   quickAnswer: [],
