@@ -7,7 +7,11 @@ import oyster from './oyster.json';
 import multiplier from './multiplier.json';
 
 const drafts = { remote, oyster, multiplier };
-const publicationDates: Partial<Record<WorkforceOpponent, string>> = {};
+const publicationDates: Record<WorkforceOpponent, string> = {
+  remote: '2026-12-12',
+  oyster: '2026-12-12',
+  multiplier: '2026-12-12',
+};
 const profiles = {
   remote: { name: 'Remote', pricing: 'remotePricing', cta: 'Compare Remote plans' },
   oyster: { name: 'Oyster', pricing: 'oysterPricing', cta: 'Explore Oyster pricing' },

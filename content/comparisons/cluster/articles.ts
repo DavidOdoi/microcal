@@ -10,7 +10,11 @@ import startup from './best-payroll-software-for-startups.json';
 
 const entries = { alternatives, review, startup };
 type Variant = keyof typeof entries;
-const publicationDates: Partial<Record<Variant, string>> = {};
+const publicationDates: Record<Variant, string> = {
+  alternatives: '2026-12-12',
+  review: '2026-12-12',
+  startup: '2026-12-12',
+};
 const descriptions = {
   remote: { name: 'Remote', url: workforceSources.remotePricing, plan: workforceRates.remote.contractors[0].label, label: 'Compare Remote plans' },
   multiplier: { name: 'Multiplier', url: workforceSources.multiplierPricing, plan: workforceRates.multiplier.eor[1].label, label: 'Request Multiplier pricing' },

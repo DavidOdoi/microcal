@@ -7,7 +7,11 @@ import xero from './xero.json';
 import zoho from './zoho-books.json';
 
 const drafts = { quickbooks, xero, 'zoho-books': zoho };
-const dates: Partial<Record<AccountingOpponent, string>> = {};
+const dates: Record<AccountingOpponent, string> = {
+  quickbooks: '2026-12-12',
+  xero: '2026-12-12',
+  'zoho-books': '2026-12-12',
+};
 const opponentLabel = { quickbooks: 'QuickBooks', xero: 'Xero', 'zoho-books': 'Zoho Books' };
 const opponentCta = { quickbooks: 'View QuickBooks pricing', xero: 'View Xero pricing', 'zoho-books': 'View Zoho Books pricing' };
 
