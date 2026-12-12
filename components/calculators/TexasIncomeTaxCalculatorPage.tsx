@@ -13,8 +13,14 @@ export const texasIncomeTaxMetadata = calculatorArticleMetadata(slug, 'Texas Inc
 
 const related = ['texas-paycheck-calculator', 'texas-mortgage-calculator', 'income-tax-calculator', 'salary-to-hourly-calculator', '1099-tax-calculator', 'compound-interest-calculator'];
 
+const instructions = content.sections.find(section => section.id === 'how-to-use')!;
+
 function TexasIncomeTaxGuide() {
   return <>
+    <section className="finance-article-section" id={instructions.id}>
+      <h2>How to use this calculator</h2>
+      {instructions.blocks.map((block, index) => <Markdown key={index} skipHtml>{block.markdown}</Markdown>)}
+    </section>
     <section className="finance-article-section" id="quick-answer">
       <h2>{content.sections[0].heading}</h2>
       <Markdown skipHtml>{content.sections[0].blocks[0].markdown}</Markdown>
@@ -27,7 +33,7 @@ function TexasIncomeTaxGuide() {
         </ul>
       </nav>
     </details>
-    {content.sections.map(({ id, heading, blocks }, index) => <section className="finance-article-section" id={index === 0 ? 'tax-rates' : id} key={id}>
+    {content.sections.filter(section => section.id !== instructions.id).map(({ id, heading, blocks }, index) => <section className="finance-article-section" id={index === 0 ? 'tax-rates' : id} key={id}>
       <h2>{index === 0 ? 'Texas and federal tax rates at a glance' : heading}</h2>
       {(index === 0 ? blocks.slice(1) : blocks).map((block, blockIndex) => block.rows && block.columns ? (
         <div className="finance-table-wrap" key={blockIndex} tabIndex={0} role="region" aria-label={block.caption}>

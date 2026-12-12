@@ -168,6 +168,7 @@ test('Texas income tax estimates annual liability at one canonical calculator ro
   const html = await response.text();
   assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
   assert.match(html, /Texas Income Tax Calculator 2026/);
+  assert.match(html, /<article class="finance-article"><section[^>]+id="how-to-use"><h2>How to use this calculator<\/h2>/);
   assert.match(html, /"@type":"WebApplication"/);
   assert.match(html, /"@type":"BreadcrumbList"/);
   assert.match(html, /\$61,592\.50/);
