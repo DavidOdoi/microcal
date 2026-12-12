@@ -143,7 +143,6 @@ export function CheckingAccountComparison() {
 
       <RoundupTopPicks
         compareLabel="Compare all five"
-        compact
         picks={picks.map(bank => ({
           ...bank,
           offer: <>Monthly fee: {bank.fee}{bank.apy !== 'None' && <> · {bank.apy} APY</>}</>,

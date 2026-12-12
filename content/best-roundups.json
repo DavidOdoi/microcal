@@ -13034,6 +13034,13 @@
     },
     "editorialLabel": "Loans",
     "intro": "The best student loans help you cover college expenses without leaving you with unnecessarily expensive debt after graduation.\n\nFor most eligible undergraduate students, federal Direct Subsidized and Unsubsidized Loans should be the starting point. These loans generally provide more extensive borrower protections than private student loans and do not require traditional credit underwriting for eligible undergraduate borrowers.\n\nHowever, federal financial aid may not cover your entire cost of attendance. Private student loans can help bridge the remaining funding gap.\n\nCollege Ave, Sallie Mae, Earnest, Ascent and Citizens are five private student loan providers worth comparing, depending on your credit history, access to a cosigner and repayment preferences.",
+    "topPicks": {
+      "heading": "Our Top Picks: Best Private Student Loans",
+      "description": "A quick look at our top private student loan lenders, based on interest rates, repayment flexibility, and borrower benefits.",
+      "compareLabel": "Compare all 5 lenders",
+      "actionLabel": "Check rates",
+      "actionNote": "On the lender’s website · Terms apply"
+    },
     "editorialNote": "**Research checked:** December 11, 2026.\n\nThe advertised APRs reflect lender-specific assumptions and applicable discounts. The lowest rates are typically reserved for highly qualified applicants. Ascent's outcomes-based product must not be compared using rates advertised for its separate cosigned credit-based loans.\n\nFigures and conditions come from the supplied December 2026 research. Confirm the provider’s current terms before applying.",
     "methodology": "### **Our research methodology**\n\nWe reviewed federal education financing information and official product documentation from five private student loan providers:\n\nCollege Ave, Sallie Mae, Earnest, Ascent and Citizens.\n\nWe concentrated on undergraduate education financing rather than refinancing, medical residency loans or specialized graduate programs.\n\nEach lender was shortlisted because its documented product features address a different borrowing need.",
     "research": {
@@ -13214,10 +13221,6 @@
           {
             "label": "Variable APR",
             "value": "3.95%–17.99%"
-          },
-          {
-            "label": "Repayment terms",
-            "value": "5, 8, 10, 15 years"
           }
         ],
         "bottomLine": "College Ave is worth considering if you want greater control over how long you repay your student loan and how much you pay while attending college.",
@@ -13339,10 +13342,6 @@
           {
             "label": "Variable APR",
             "value": "4.00%–17.20%"
-          },
-          {
-            "label": "Repayment terms",
-            "value": "Generally 10–15 years"
           }
         ],
         "bottomLine": "Sallie Mae deserves consideration if a parent or another qualified person is willing to cosign your student loan but does not want to remain financially responsible throughout the entire repayment period.",
@@ -13432,7 +13431,12 @@
             "value": "Available"
           }
         ],
-        "highlights": [],
+        "highlights": [
+          {
+            "label": "Grace period",
+            "value": "Nine months on qualifying plans"
+          }
+        ],
         "bottomLine": "Earnest is worth comparing if you anticipate needing additional time after graduation to find employment and establish a reliable income.",
         "why": "Graduating from college does not guarantee immediate employment. Some students need several months to secure a job, relocate or complete professional examinations before earning a stable income. Earnest's nine-month grace period gives qualifying borrowers additional time before full repayment begins. Students who select deferred repayment generally do not have required monthly payments during eligible enrollment and the subsequent grace period.",
         "overview": "**Who might struggle with it?**\n\nBorrowers with limited credit history and no cosigner may have fewer repayment options available.",
@@ -13635,7 +13639,12 @@
             "value": "Generally at least half-time"
           }
         ],
-        "highlights": [],
+        "highlights": [
+          {
+            "label": "Cosigner",
+            "value": "Subject to eligibility"
+          }
+        ],
         "bottomLine": "Citizens deserves consideration if you expect to need additional private education financing during several academic years and want to simplify subsequent loan applications.",
         "why": "A student attending a four-year college may need to borrow money for more than one academic year. Repeated applications can create additional administrative work for both the student and their cosigner. Citizens offers multi-year approval to qualifying borrowers, allowing them to request subsequent education loans through a simplified process.",
         "overview": "**Who might struggle with it?**\n\nStudents planning to change degree programs, transfer to an ineligible institution or replace their cosigner may not retain their original multi-year approval eligibility.",

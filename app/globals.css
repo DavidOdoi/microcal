@@ -1438,7 +1438,7 @@ body { background: var(--background); }
 body > main { background: #fff; color: #000; }
 .page-hero, .muted-block, .contact-faq,
 .side-highlight, .contact-browse { background: #fff; color: #000; }
-body > main :is(p, li, h1, h2, h3, h4, dt, dd, label, legend, small, summary, caption, th, td):not(.hero-shell *),
+body > main :is(p, li, h1, h2, h3, h4, dt, dd, label, legend, small, summary, caption, th, td):not(.hero-shell *, [data-top-picks] *),
 .page-hero .crumbs, .page-hero .crumbs a,
 .finance-page-heading .crumbs, .finance-page-heading .crumbs a,
 .finance-article a, .finance-sources a, .finance-byline a,

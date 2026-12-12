@@ -285,7 +285,7 @@
 .byline a, .editorialLinks a { color: #215d37; text-decoration: underline; text-underline-offset: .18em; }
 .editorialLinks a { display: inline-flex; min-height: 48px; align-items: center; font-weight: 700; }
 .mobileContents { display: none; }
-.roundupLayout .article > :is(section, div) > :is(p, ol, ul:not([role='list'])) { max-width: 72ch; }
+.roundupLayout .article > :is(section, div) > :is(p, :is(ol, ul):not([role='list'])) { max-width: 72ch; }
 .roundupLayout .article > section { margin-top: clamp(2rem, 4vw, 3.25rem); }
 .roundup .dek,
 .roundupLayout .article :is(.table, figcaption, :global(.editorial-citation)) {

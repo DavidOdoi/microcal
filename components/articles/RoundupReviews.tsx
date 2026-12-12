@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight, Check, ChevronDown, Minus, Plus } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Minus, Plus, Scale } from 'lucide-react';
 import type { ReactNode } from 'react';
 import styles from './ComparisonArticle.module.css';
 import reviewStyles from './RoundupReviews.module.css';
@@ -14,12 +14,19 @@ type RoundupPick = {
   pros: readonly string[];
   cons: readonly string[];
   offer: ReactNode;
-  highlights?: { label: string; value: string }[];
+  highlights?: { label: string; value: string; href?: string }[];
   eligibility?: string;
   affiliateUrl?: string;
 };
 
 export type ReviewPhoto = { src: string; width: number; height: number; alt: string };
+export type TopPicksOptions = {
+  heading?: string;
+  description?: string;
+  compareLabel?: string;
+  actionLabel?: string;
+  actionNote?: string;
+};
 
 function ProductMark({ image, shortName }: Pick<RoundupPick, 'image' | 'shortName'>) {
   return (
@@ -57,50 +64,70 @@ export function ReviewTradeoffs({ pros, cons }: Pick<RoundupPick, 'pros' | 'cons
   );
 }
 
-export function RoundupTopPicks({ picks, compareLabel, compact }: {
+export function RoundupTopPicks({
+  picks, heading = 'Our Top Picks', description, compareLabel = `Compare all ${picks.length}`,
+  actionLabel = 'Visit site', actionNote,
+}: TopPicksOptions & {
   picks: readonly RoundupPick[];
-  compareLabel: string;
-  compact?: boolean;
 }) {
   return (
-    <section aria-labelledby="top-picks" className={reviewStyles.picks}>
+    <section aria-labelledby="top-picks" className={reviewStyles.picks} data-top-picks>
       <div className={reviewStyles.picksHeading}>
-        <h2 id="top-picks">Our top picks</h2>
-        <a href="#compare">{compareLabel} <ArrowDown size={16} aria-hidden="true" /></a>
+        <div>
+          <h2 id="top-picks">{heading}</h2>
+          {description && <p>{description}</p>}
+        </div>
+        <a href="#compare"><Scale size={21} aria-hidden="true" /> {compareLabel} <ArrowRight size={18} aria-hidden="true" /></a>
       </div>
-      <ul className={reviewStyles.picksList} data-compact={compact} role="list">
-        {picks.map(({ id, name, distinction, product, image, shortName, offer, highlights, eligibility, affiliateUrl }) => {
-          const availability = compact && !!highlights?.length && highlights.every(({ value }) => /^Yes(?:, |$)/i.test(value));
+      <ol className={reviewStyles.picksList} role="list">
+        {picks.map(({ id, name, distinction, product, image, shortName, offer, highlights, eligibility, affiliateUrl, pros }, index) => {
+          const brand = shortName ?? name;
+          const productName = name.startsWith(`${brand} `) ? name.slice(brand.length + 1) : '';
+          const availability = highlights?.length && highlights.every(({ value }) => /^Yes(?:, |$)/i.test(value)) ? highlights : [];
+          const features = availability.length ? availability.map(({ label, value }) => value.length > 3 ? `${label} · ${value.slice(5)}` : label) : pros.slice(0, 4);
+          const metrics = availability.length ? [] : highlights ?? [];
           return (
-            <li key={id} className={reviewStyles.pick}>
-              <div className={compact ? `${reviewStyles.pickRow} ${reviewStyles.compactPickRow}` : reviewStyles.pickRow}>
-                {(!compact || image) && <ProductMark image={image} shortName={shortName} />}
-                <div className={reviewStyles.pickInfo} data-name-first={compact}>
-                  <h3><a href={`#${id}`}>{name}</a></h3>
-                  <p className={reviewStyles.distinction}>{distinction}</p>
+            <li key={id} className={reviewStyles.pick} data-featured={index === 0}>
+              <div className={reviewStyles.pickRow} data-metrics={metrics.length > 0} data-features={features.length > 0 || Boolean(eligibility)}>
+                <div className={reviewStyles.pickBrand}>
+                  <span className={reviewStyles.rank}>#{index + 1}{index === 0 && ' Our Pick'}</span>
+                  <ProductMark image={image} shortName={brand} />
                 </div>
-                <div className={reviewStyles.pickOffer}>
-                  <p className={reviewStyles.pickPrice}>{offer}</p>
-                  {!!highlights?.length && <dl className={reviewStyles.pickFacts} data-availability={Boolean(availability)}>{highlights.map(({ label, value }) => <div key={label}>
-                    <dt>{availability && <Check size={16} aria-hidden="true" />}{label}</dt>
-                    <dd>{availability
-                      ? <><span className={styles.srOnly}>Yes{value.length > 3 ? ', ' : ''}</span>{value.slice(5) && <span className={reviewStyles.qualification}>{value.slice(5)}</span>}</>
-                      : value}</dd>
-                  </div>)}</dl>}
-                  {eligibility && <p className={reviewStyles.eligibility}><strong>Eligibility </strong>{eligibility}</p>}
-                  <div className={reviewStyles.pickActions}>
-                    <a href={`#${id}`} aria-label={`Read the ${name} review`}>Read review</a>
-                    <a className={compact ? reviewStyles.visitLink : styles.productLink} href={affiliateUrl ?? product}
-                      aria-label={compact ? `Visit site for ${name}` : undefined} rel={affiliateUrl ? 'sponsored' : undefined}>
-                      {compact ? <>Visit site <ArrowUpRight size={16} aria-hidden="true" /></> : `Explore ${shortName ?? name}`}
-                    </a>
+                <div className={reviewStyles.pickInfo}>
+                  <h3><a href={`#${id}`} aria-label={productName ? name : undefined}>{productName ? brand : name}</a></h3>
+                  {productName && <p className={reviewStyles.pickProduct}>{productName}</p>}
+                  <p className={reviewStyles.distinction}>{distinction}</p>
+                  <p className={reviewStyles.pickSummary}>{offer}</p>
+                </div>
+                {metrics.length > 0 && <dl className={reviewStyles.pickFacts}>
+                  {metrics.map(({ label, value, href }) => <div key={label}>
+                    <dt>{label}</dt>
+                    <dd data-rate-range={/^\d+(?:\.\d+)?%\s*[–-]\s*\d+(?:\.\d+)?%$/.test(value)}>
+                      {href ? <a href={href} aria-label={`${name} ${label}: ${value}`}>{value}</a> : value}
+                    </dd>
+                  </div>)}
+                </dl>}
+                {(features.length > 0 || eligibility) && (
+                  <div className={reviewStyles.pickBenefits}>
+                    {features.length > 0 && <ul role="list">{features.map(feature => <li key={feature}><Check size={17} aria-hidden="true" /><span>{feature}</span></li>)}</ul>}
+                    {eligibility && <p><strong>Eligibility </strong>{eligibility}</p>}
                   </div>
+                )}
+                <div className={reviewStyles.pickActions}>
+                  <a className={reviewStyles.visitLink} href={affiliateUrl ?? product}
+                    aria-label={`${actionLabel} for ${name}`} rel={affiliateUrl ? 'sponsored' : undefined}>
+                    {actionLabel} <ArrowRight size={19} aria-hidden="true" />
+                  </a>
+                  {actionNote && <p>{actionNote}</p>}
+                  <a className={reviewStyles.reviewLink} href={`#${id}`} aria-label={`Read the full ${name} review`}>
+                    Read full review <ChevronDown size={18} aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </li>
           );
         })}
-      </ul>
+      </ol>
     </section>
   );
 }
