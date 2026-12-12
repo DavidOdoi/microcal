@@ -88,7 +88,7 @@ const fields: Record<MortgageTool, Field[]> = {
         advanced(field('credits' + letter, label + ' lender credits', 0)),
         advanced(field('financed' + letter, label + ' financed costs', 0)),
         advanced(field('pmi' + letter, label + ' monthly mortgage insurance', 0)),
-        advanced(field('pmiMonths' + letter, label + ' months of mortgage insurance', 0)),
+        advanced(field('pmiMonths' + letter, label + ' mortgage insurance duration', 0, 'months')),
       ];
     }),
     field('hold', 'Expected holding period', 60, 'months'),
@@ -103,7 +103,6 @@ const assumptions: Record<MortgageTool, string> = {
   invest: 'Investment returns are hypothetical and can be negative. Shared housing expenses and the home’s value are excluded. Returns are effective annual rates with end-of-month contributions. Separately entered annual fees and ongoing tax drag multiply the annual growth factor by one minus each rate. Any entered mortgage-interest tax benefit is invested each month; liquidation taxes are excluded. A split strategy uses the same percentage for the initial lump sum and additional monthly cash. An entered prepayment fee comes from the initial prepayment allocation.',
   broker: 'The example offers are illustrative. Enter discount points separately. APR uses only entered eligible cash-paid charges, with lender credits applied to eligible charges first. Financed charges increase the loan balance and are counted once in economic cost; enter those charges only in the financed field. Actual Loan Estimates may treat fees and credits differently.',
   'credit-union': 'Use comparable loan amounts and quotes. If mortgage insurance applies, enter the monthly amount and the number of months you expect to pay it. The APR estimate uses the eligible upfront charges you enter. Use your lender’s disclosed APR for offers with mortgage insurance.',
-
 };
 
 type Schedule = ReturnType<typeof amortizeMortgage>['schedule'];
@@ -332,6 +331,13 @@ export function MortgageComparisonCalculator({ tool }: { tool: MortgageTool }) {
     event.preventDefault();
     if (fields[tool].some(item => !item.optional && !values[item.key].trim())) {
       setError('Enter each required amount or term. Enter 0 for charges you do not pay.');
+    } else if (tool === 'credit-union' && ['A', 'B'].some(letter => {
+      const premium = Number(values['pmi' + letter]);
+      const months = Number(values['pmiMonths' + letter]);
+      return !Number.isFinite(premium) || premium < 0 || !Number.isInteger(months) || months < 0
+        || months > Number(values['term' + letter]) * 12 || (premium > 0 && months === 0);
+    })) {
+      setError('Enter a whole number of months within the loan term for each monthly mortgage insurance premium.');
     } else if (!resultsFor(tool, values)) {
       setError('Check the entered amounts, rates and terms. A down payment cannot equal or exceed the purchase price, qualifying fees cannot use up the amount financed, and the current payment must amortize the balance. Investment returns must be above −100%.');
     } else {
@@ -352,7 +358,7 @@ export function MortgageComparisonCalculator({ tool }: { tool: MortgageTool }) {
       {key === 'down' && choice('downUnit', 'Down payment format', [['dollars', 'Dollars'], ['percent', 'Percentage of home price']])}
       <CalculatorNumberField label={label} value={values[key]} onChange={value => update(key, value)}
         max={percent ? 100 : unit === 'months' ? 600 : unit === 'years' ? 50 : 1e12}
-        min={key === 'return' ? -99.999999 : unit === 'months' || unit === 'years' ? 1 : 0}
+        min={key === 'return' ? -99.999999 : key.startsWith('pmiMonths') ? 0 : unit === 'months' || unit === 'years' ? 1 : 0}
         step={unit === 'months' || unit === 'years' ? '1' : 'any'}
         prefix={unit === 'dollars' && !percent ? '$' : undefined}
         unit={percent ? '%' : unit === 'months' || unit === 'years' ? unit : undefined} />
