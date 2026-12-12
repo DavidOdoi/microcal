@@ -9,7 +9,13 @@ import rippling from './rippling.json';
 import deel from './deel.json';
 
 const drafts = { adp, paychex, onpay, rippling, deel };
-const publicationDates: Partial<Record<PayrollProvider, string>> = {};
+const publicationDates: Record<PayrollProvider, string> = {
+  adp: '2026-12-12',
+  paychex: '2026-12-12',
+  onpay: '2026-12-12',
+  rippling: '2026-12-12',
+  deel: '2026-12-12',
+};
 const researchDate = '2026-12-12';
 const gustoPricing = 'https://gusto.com/product/pricing';
 const gustoContractors = 'https://support.gusto.com/article/106622337100000/add-and-pay-non-us-international-contractors';
