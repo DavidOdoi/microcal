@@ -258,3 +258,88 @@ test('North Dakota reciprocity excludes confirmed wages and withholds an incompl
   assert.equal(nonresident.stateTax, null);
   assert.match(nonresident.stateTaxUnavailable ?? '', /allocation/);
 });
+
+const ohioLocal = { workRate: 0, residentRate: 0, sameCity: true, columbusCredit: false, schoolRate: 0, schoolBase: 'traditional' as const };
+const oregonLocal = { artsHousehold: false, artsAdults: 0 };
+
+test('Ohio applies the $332 base, exemption bands and joint filing credit', () => {
+  const single = estimate('ohio');
+  assert.equal(single.stateTaxable, 72850);
+  assert.equal(single.stateTax, 161900);
+  assert.equal(single.cash, 5997350);
+  assert.equal(estimate('ohio', { taxableOverride: 26050 }).stateTax, 0);
+  assert.equal(estimate('ohio', { taxableOverride: 26051 }).stateTax, 33203);
+  assert.equal(estimate('ohio', { taxableOverride: 50000 }).stateTax, 99063);
+  assert.equal(estimate('ohio', {}, { status: 'joint', spouse: worker(75000) }).cash, 11973068);
+  for (const [wages, exemption] of [[40000, 2400], [40001, 2150], [80000, 2150], [80001, 1900], [500000, 0]]) {
+    assert.equal(estimate('ohio', {}, { employee: worker(wages) }).exemptions, exemption);
+  }
+  assert.equal(estimate('ohio', { claimedAsDependent: true }).exemptions, 0);
+});
+
+test('Ohio handles Columbus credits and both school district income bases', () => {
+  const columbus = estimate('ohio', { ohio: { local: { ...ohioLocal, workRate: 1, residentRate: 2.5, sameCity: false, columbusCredit: true } } });
+  assert.equal(columbus.localTax, 187500);
+  const earned = estimate('ohio', { ohio: { local: { ...ohioLocal, schoolRate: 1, schoolBase: 'earned' } } });
+  assert.equal(earned.localTax, 75000);
+  const traditional = estimate('ohio', { ohio: { local: { ...ohioLocal, schoolRate: 1 } } });
+  assert.equal(traditional.localTax, 72850);
+  const reciprocal = estimate('ohio', { ohio: { employment: 'reciprocal', local: { ...ohioLocal, workRate: 2.5 } } });
+  assert.equal(reciprocal.stateTax, 0);
+  assert.equal(reciprocal.localTax, 187500);
+  assert.equal(reciprocal.cash, null);
+});
+
+test('Oklahoma uses four marginal rates and independently evaluates exemptions', () => {
+  for (const [wages, stateTax, cash] of [
+    [30000, 80450, 2548050], [50000, 170450, 4065050], [75000, 282950, 5876300],
+    [100000, 395450, 7522550], [150000, 620450, 10758650], [200000, 845450, 14047250], [250000, 1070450, 17247750],
+  ]) {
+    const result = estimate('oklahoma', {}, { employee: worker(wages) });
+    assert.equal(result.stateTax, stateTax);
+    assert.equal(result.cash, cash);
+  }
+  assert.equal(estimate('oklahoma', { dependents: 2 }, { status: 'joint', spouse: worker(75000) }).stateTax, 556900);
+  assert.equal(estimate('oklahoma', { taxableOverride: 3751 }).stateTax, 3);
+  assert.equal(estimate('oklahoma', { taxableOverride: 7201 }).stateTax, 10930);
+  const senior = { oklahoma: { seniors: 1, blind: 0 } };
+  assert.equal(estimate('oklahoma', senior, { employee: worker(15000) }).exemptions, 2000);
+  assert.equal(estimate('oklahoma', senior, { employee: worker(15001) }).exemptions, 1000);
+});
+
+test('Oregon estimates state and payroll taxes and requires a worksheet amount in the subtraction phaseout', () => {
+  for (const [wages, cash] of [[30000, 2440700], [50000, 3879700], [75000, 5600888], [100000, 7132838], [150000, 9993460]]) {
+    assert.equal(estimate('oregon', {}, { employee: worker(wages) }).cash, cash);
+  }
+  const joint = estimate('oregon', {}, { status: 'joint', spouse: worker(75000) });
+  assert.equal(joint.cash, 11144113);
+  const retirement = estimate('oregon', {}, { employee: { ...worker(75000), traditional: 5000 } });
+  assert.equal(retirement.cash, 5245013);
+  assert.equal(estimate('oregon', {}, { employee: worker(130000) }).stateTax, null);
+  const options = { coveredHours: 2080, employerPaysWbf: false, local: oregonLocal };
+  assert.notEqual(estimate('oregon', { oregon: { ...options, federalSubtraction: 6000 } }, { employee: worker(130000) }).cash, null);
+  const capped = estimate('oregon', { oregon: options }, { employee: worker(250000) });
+  assert.equal(capped.statePayrollDetails[1].cents, 110700);
+  assert.equal(capped.statePayrollDetails[2].cents, 1872);
+});
+
+test('Oregon uses separate local taxable income for Metro and Preschool for All', () => {
+  const options = { coveredHours: 0, employerPaysWbf: false, local: { ...oregonLocal, metroIncome: 150000, multnomahIncome: 150000, artsAdults: 1 } };
+  const result = estimate('oregon', { oregon: options });
+  assert.deepEqual(result.localTaxDetails.map(item => item.cents), [22000, 37500, 5000]);
+  assert.equal(estimate('oregon', { oregon: { ...options, local: { ...oregonLocal, multnomahIncome: 300000 } } }).localTax, 337500);
+});
+
+test('Pennsylvania keeps state compensation separate and applies entered local taxes and unemployment contributions', () => {
+  assert.equal(estimate('pennsylvania').cash, 5923750);
+  const retirement = estimate('pennsylvania', {}, { employee: { ...worker(75000), traditional: 5000 } });
+  assert.equal(retirement.federalWages, 70000);
+  assert.equal(retirement.stateTaxable, 75000);
+  assert.equal(retirement.stateTax, 230250);
+  assert.equal(retirement.statePayroll, 5250);
+  const local = estimate('pennsylvania', { pennsylvania: { kind: 'eit', workRate: .5, residentRate: 1, servicesTax: 0 } });
+  assert.equal(local.localTax, 75000);
+  assert.equal(local.cash, 5848750);
+  const philly = estimate('pennsylvania', { pennsylvania: { kind: 'philadelphia', workRate: 3.4, residentRate: 1, wages: 50000, servicesTax: 52 } });
+  assert.equal(philly.localTax, 175200);
+});

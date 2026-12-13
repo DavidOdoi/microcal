@@ -2,6 +2,7 @@
 
 import { calculateTexasIncomeTax, texasIncomeTaxYear, validateTexasIncomeTax, type TexasIncomeTaxInput } from '@/lib/texas-income-tax-calculations';
 import { estimateStateIncomeTax, hasStateIncomeTax, incomeTaxStateName, stateIncomeTaxRules, type StateAdjustments, type StateIncomeTaxCode } from '@/lib/state-income-tax-estimates';
+import { regionalStateFields, regionalStateInputs } from './RegionalStateFields';
 import { PaycheckDistribution } from './PaycheckDistribution';
 import { ScenarioCalculator, scenarioMoney as money, type ScenarioField, type ScenarioValues } from './ScenarioCalculator';
 
@@ -148,11 +149,12 @@ function stateFields(code: StateIncomeTaxCode) {
   ] : [];
   return [
     ...fields.filter(field => field.key !== 'comparison').map(field =>
-      code === 'north-dakota' && field.key === 'status'
+      ['north-dakota', 'oklahoma', 'oregon', 'pennsylvania'].includes(code) && field.key === 'status'
         ? { ...field, options: [...field.options!, ['surviving-spouse', 'Qualifying surviving spouse'] as [string, string]] }
         : field),
     ...nyFields,
     ...ndFields,
+    ...regionalStateFields(code),
     ...(hasIncomeTax && code !== 'north-dakota' ? [
       { key: 'dependents', label: 'Qualifying state dependents', value: '0', max: 100, step: '1', advanced: true },
       optionalDollars('state-deduction', 'Eligible state deduction override'),
@@ -176,7 +178,7 @@ function stateFields(code: StateIncomeTaxCode) {
     ...(code === 'alabama' ? [{ ...optionalDollars('spouse-state-overtime', 'Spouse eligible overtime for the state deduction'), visibleWhen: joint }] : []),
     ...(code === 'georgia' ? [optionalDollars('state-tips', 'Eligible tips for the state deduction')] : []),
     ...(code === 'connecticut' ? [optionalDollars('state-recapture', 'Connecticut tax recapture from state worksheet')] : []),
-    ...(code === 'new-mexico' || code === 'new-york' ? [
+    ...(['new-mexico', 'new-york', 'ohio', 'oklahoma', 'oregon'].includes(code) ? [
       { key: 'claimed-as-dependent', label: 'Can someone else claim you as a dependent?', value: 'no', options: [['no', 'No'], ['yes', 'Yes']], advanced: true } satisfies ScenarioField,
     ] : []),
     ...(code === 'new-hampshire' || code === 'new-jersey' ? [
@@ -206,7 +208,7 @@ function stateFields(code: StateIncomeTaxCode) {
 export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode }) {
   const name = incomeTaxStateName(code);
   const settings = stateSettings[code];
-  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york', 'north-dakota'].includes(code);
+  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york', 'north-dakota', 'ohio', 'oklahoma', 'oregon', 'pennsylvania'].includes(code);
   const display = (cents: number | null) => cents === null
     ? (code === 'idaho' ? 'Requires 2026 threshold' : 'Estimate incomplete') : usd(cents);
   return <ScenarioCalculator id={`${code}-income-tax`} title={`Your ${name} Income Tax Estimate`}
@@ -223,6 +225,7 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
     }}
     compute={values => {
       const result = estimateStateIncomeTax(code, parse(values), {
+        ...regionalStateInputs(code, values),
         dependents: Number(values.dependents ?? 0), deduction: optionalNumber(values, 'state-deduction'),
         adjustments: Number(values['state-adjustments'] ?? 0), addbacks: Number(values['state-addbacks'] ?? 0),
         credits: optionalNumber(values, 'state-credits'), refundable: Number(values['state-refundable'] ?? 0),
@@ -306,12 +309,15 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
             ['Yonkers income tax before local credits', display(result.yonkersTax)] as [string, string],
           ] : []),
           ...(code === 'new-mexico' ? [['New Mexico special dependent deduction', money(result.dependentDeduction)] as [string, string]] : []),
-          ...(code === 'new-mexico' || code === 'new-jersey' || code === 'new-york' || code === 'north-dakota' ? [
+          ...(code === 'ohio' ? [['Ohio joint filing credit', money(result.ohioJointCredit)] as [string, string]] : []),
+          ...(code === 'oregon' ? [['Oregon federal income tax subtraction', result.stateTaxUnavailable ? display(null) : money(result.federalSubtraction)] as [string, string]] : []),
+          ...(showAdditionalBreakdown && hasStateIncomeTax(code) ? [
             [`${name} nonrefundable credits applied`, result.stateTax === null ? display(null) : money(result.appliedNonrefundable)] as [string, string],
             [`${name} refundable credits applied`, money(result.refundable)] as [string, string],
             [`${name} marginal income tax bracket`, result.stateTax === null ? display(null) : percent(result.marginalRate)] as [string, string],
           ] : []),
           [`${name} individual income tax`, display(result.stateTax)],
+          ...result.localTaxDetails.map(({ label, cents }): [string, string] => [label, result.localTax === null ? display(null) : usd(cents)]),
           ['Local personal income tax', display(result.localTax)],
           ...result.statePayrollDetails.map(({ label, cents }): [string, string] => [label, usd(cents)]),
           [settings.payroll?.label ?? 'Employee state payroll contributions', usd(result.statePayroll)],

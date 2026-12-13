@@ -1,0 +1,426 @@
+{
+  "description": "Calculate Oregon income tax, federal taxes, Social Security, Medicare, transit tax and paid leave contributions. Estimate your annual take-home pay.",
+  "intro": [
+    "Oregon does not impose a general statewide sales tax, but its personal income tax rates are among the higher rates in the United States. Employees also need to account for Paid Leave Oregon contributions, the Statewide Transit Tax and potentially local income taxes.",
+    "Our free Oregon income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Portland, working in Salem or relocating to Eugene, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Oregon?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-oregon",
+      "blocks": [
+        {
+          "markdown": "Oregon applies four progressive individual income tax rates ranging from 4.75% to 9.9%."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Oregon individual income tax",
+              "4.75%–9.9%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2%"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Statewide Transit Tax",
+              "0.1%"
+            ],
+            [
+              "Paid Leave Oregon employee contribution",
+              "0.6%, subject to annual ceiling"
+            ],
+            [
+              "Local income taxes",
+              "Depends on jurisdiction"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Oregon?"
+        },
+        {
+          "markdown": "Oregon also allows eligible taxpayers to subtract a limited amount of federal income tax liability when calculating state taxable income."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example.\n\nUse advanced settings to enter local taxable income where applicable, eligible Oregon deductions and credits, covered Workers’ Benefit Fund hours, and your actual Paid Leave contribution if it differs from the estimate."
+        }
+      ]
+    },
+    {
+      "heading": "Oregon income tax brackets for 2026",
+      "id": "oregon-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "Oregon maintains four marginal income tax rates.\n\nThe following figures use the Department of Revenue's published estimated income tax schedules.\n\n\\| Marginal rate | Single or MFS | Married jointly or HOH |\\\n\\|---|---|\\\n\\| 4.75% | First $4,550 | First $9,100 |\\\n\\| 6.75% | Up to $11,400 | Up to $22,800 |\\\n\\| 8.75% | Up to $125,000 | Up to $250,000 |\\\n\\| 9.9% | Above $125,000 | Above $250,000 |\n\nQualifying surviving spouses use the applicable joint schedule.\n\nEach marginal rate applies only to the corresponding portion of taxable income.\n\nSee the [Oregon Department of Revenue personal income tax guidance](https://www.oregon.gov/dor/programs/individuals/pages/pit.aspx)."
+        }
+      ]
+    },
+    {
+      "heading": "Oregon standard deductions",
+      "id": "oregon-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Oregon provides its own standard deductions, which differ substantially from federal standard deductions."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026 estimated Oregon deduction",
+              "Federal deduction"
+            ],
+            [
+              "Single",
+              "$2,900",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$5,800",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$2,900",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$4,650",
+              "$24,150"
+            ]
+          ],
+          "caption": "Oregon standard deductions"
+        },
+        {
+          "markdown": "These Oregon amounts come from the official 2026 estimated tax publication. Final annual return instructions may contain revised indexed amounts.\n\nAdditional standard deductions may apply to eligible older and legally blind taxpayers.\n\nEligible taxpayers may instead claim Oregon itemized deductions.\n\nThe calculator maintains separate federal and Oregon deduction calculations."
+        }
+      ]
+    },
+    {
+      "heading": "Oregon federal income tax subtraction",
+      "id": "oregon-federal-income-tax-subtraction",
+      "blocks": [
+        {
+          "markdown": "Unlike many states, Oregon allows eligible taxpayers to subtract a limited amount of federal income tax liability from their state income.\n\nThe maximum subtraction under the 2026 estimated tax configuration is $8,750 for most filing statuses and $4,375 for married taxpayers filing separately.\n\nHigher-income taxpayers receive reduced subtraction limits.\n\nFor example, a single taxpayer with $75,000 in adjusted gross income and $7,670 in eligible federal income tax liability could subtract the full $7,670 when calculating Oregon taxable income.\n\nThe subtraction is based on qualifying federal income tax liability rather than the amount withheld from employee paychecks.\n\nOrdinary Social Security and Medicare contributions do not qualify as federal income tax for this subtraction.\n\nSee the [Oregon Department of Revenue subtraction guidance](https://www.oregon.gov/dor/programs/individuals/pages/subtractions.aspx)."
+        }
+      ]
+    },
+    {
+      "heading": "Oregon personal exemption credit",
+      "id": "oregon-personal-exemption-credit",
+      "blocks": [
+        {
+          "markdown": "Oregon provides a nonrefundable personal exemption credit for eligible taxpayers and qualifying dependents.\n\nThe estimated 2026 credit is $260 per qualifying exemption."
+        },
+        {
+          "rows": [
+            [
+              "Eligible exemptions",
+              "Potential credit"
+            ],
+            [
+              "One",
+              "$260"
+            ],
+            [
+              "Two",
+              "$520"
+            ],
+            [
+              "Three",
+              "$780"
+            ],
+            [
+              "Four",
+              "$1,040"
+            ]
+          ],
+          "caption": "Oregon personal exemption credit"
+        },
+        {
+          "markdown": "The ordinary income eligibility limits are $100,000 for single and married-separate taxpayers and $200,000 for joint filers, heads of household and qualifying surviving spouses.\n\nUnlike a deduction, the exemption credit directly reduces calculated Oregon income tax."
+        }
+      ]
+    },
+    {
+      "heading": "Oregon Statewide Transit Tax",
+      "id": "oregon-statewide-transit-tax",
+      "blocks": [
+        {
+          "markdown": "Oregon collects a Statewide Transit Tax on qualifying employment wages.\n\nThe rate remains 0.1% following the rejection of Measure 120 in May 2026."
+        },
+        {
+          "rows": [
+            [
+              "Covered annual wages",
+              "Transit tax"
+            ],
+            [
+              "$30,000",
+              "$30"
+            ],
+            [
+              "$50,000",
+              "$50"
+            ],
+            [
+              "$75,000",
+              "$75"
+            ],
+            [
+              "$100,000",
+              "$100"
+            ],
+            [
+              "$150,000",
+              "$150"
+            ]
+          ],
+          "caption": "Oregon Statewide Transit Tax"
+        },
+        {
+          "markdown": "This tax is separate from ordinary Oregon individual income tax.\n\nIt should also be distinguished from employer-funded TriMet and Lane Transit District payroll taxes.\n\nSee the [official Statewide Transit Tax guidance](https://www.oregon.gov/dor/programs/businesses/Pages/statewide-transit-tax.aspx)."
+        }
+      ]
+    },
+    {
+      "heading": "Paid Leave Oregon contributions",
+      "id": "paid-leave-oregon-contributions",
+      "blocks": [
+        {
+          "markdown": "Paid Leave Oregon provides qualifying workers with paid family, medical and safe leave benefits.\n\nThe ordinary employee share is 0.6% of covered wages."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Covered wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$1,107"
+            ]
+          ],
+          "caption": "Paid Leave Oregon contributions"
+        },
+        {
+          "markdown": "Employers may cover some or all of an employee's contribution.\n\nApproved equivalent plans and other qualifying arrangements may affect actual deductions.\n\nSee the [Oregon Employment Department contribution rates](https://www.oregon.gov/employ/Businesses/Pages/Current-Tax-Rate.aspx)."
+        }
+      ]
+    },
+    {
+      "heading": "Oregon Workers' Benefit Fund assessment",
+      "id": "oregon-workers-benefit-fund-assessment",
+      "blocks": [
+        {
+          "markdown": "Oregon also collects an assessment based on hours worked rather than annual salary.\n\nThe total 2026 assessment is 1.8 cents per hour.\n\nWhere the employer and employee share the assessment equally, the employee contributes 0.9 cents per hour.\n\nAn employee working 2,080 covered hours would contribute $18.72 under this arrangement.\n\nActual contributions depend on covered hours and employer payment arrangements.\n\nSee the [Workers' Benefit Fund assessment guidance](https://www.oregon.gov/dcbs/wbf/pages/index.aspx)."
+        }
+      ]
+    },
+    {
+      "heading": "Portland Metro Supportive Housing Services tax",
+      "id": "portland-metro-supportive-housing-services-tax",
+      "blocks": [
+        {
+          "markdown": "Certain taxpayers living or earning income within the Portland metropolitan tax district may owe an additional 1% personal income tax above applicable taxable income thresholds."
+        },
+        {
+          "rows": [
+            [
+              "Filing group",
+              "2026 threshold"
+            ],
+            [
+              "Single or married separately",
+              "$128,000"
+            ],
+            [
+              "Joint, HOH or surviving spouse",
+              "$205,000"
+            ]
+          ],
+          "caption": "Portland Metro Supportive Housing Services tax"
+        },
+        {
+          "markdown": "For example, a single taxpayer with $150,000 in applicable Metro taxable income during 2026 would owe $220 in Metro Supportive Housing Services tax.\n\nThe tax district does not necessarily include every address within the surrounding counties."
+        }
+      ]
+    },
+    {
+      "heading": "Multnomah County Preschool for All tax",
+      "id": "multnomah-county-preschool-for-all-tax",
+      "blocks": [
+        {
+          "markdown": "Multnomah County imposes an additional personal income tax on applicable taxable income."
+        },
+        {
+          "rows": [
+            [
+              "Filing group",
+              "First threshold",
+              "Second threshold"
+            ],
+            [
+              "Single or married separately",
+              "$125,000",
+              "$250,000"
+            ],
+            [
+              "Joint filing group",
+              "$200,000",
+              "$400,000"
+            ]
+          ],
+          "caption": "Multnomah County Preschool for All tax"
+        },
+        {
+          "markdown": "The first rate is 1.5%, with an additional 1.5% above the second threshold.\n\nFor example, a single taxpayer with $150,000 in applicable Multnomah County taxable income would owe $375 before any applicable adjustments.\n\nSee the [Portland Revenue Division local income tax guidance](https://www.portland.gov/revenue/personal-tax)."
+        }
+      ]
+    },
+    {
+      "heading": "Portland Arts Tax",
+      "id": "portland-arts-tax",
+      "blocks": [
+        {
+          "markdown": "Portland's Arts Education Tax changed beginning in 2026.\n\nEligible single taxpayers generally pay $50, while eligible married couples filing jointly pay $100.\n\nThe applicable Oregon taxable income exemption thresholds are $20,000 for single and married-separate filers and $40,000 for joint filing groups.\n\nThe amounts are subject to annual inflation adjustments beginning in 2027.\n\nSee the [Portland Arts Education Tax guidance](https://www.portland.gov/revenue/arts-tax)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Oregon income taxes",
+      "id": "how-retirement-contributions-affect-oregon-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages.\n\nThey may also reduce Oregon adjusted gross income. However, lower federal income tax liability can reduce the amount available through Oregon's federal tax subtraction.\n\nConsider a single employee earning $75,000 with a $5,000 traditional 401(k) contribution."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Oregon taxable income",
+              "$60,530"
+            ],
+            [
+              "Oregon income tax",
+              "$4,717.38"
+            ],
+            [
+              "Employee Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Transit and Paid Leave contributions",
+              "$525"
+            ],
+            [
+              "Income after modeled taxes",
+              "$57,450.13"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$52,450.13"
+            ]
+          ],
+          "caption": "How retirement contributions affect Oregon income taxes"
+        },
+        {
+          "markdown": "This example assumes unchanged covered wage bases for the modeled payroll contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Oregon income tax calculator uses separate federal, state, local and employee payroll tax calculations.\n\nOregon taxable income incorporates eligible state deductions, federal income tax subtraction and applicable state-specific adjustments.\n\nProgressive marginal rates are applied before qualifying state credits.\n\nThe default model assumes full-year Oregon residency and ordinary W-2 employment.\n\nComplex investment income, nonresident allocations, alternative minimum tax and specialized credits are excluded unless explicitly supported.\n\nResults represent financial planning estimates rather than completed tax returns or exact employer paycheck withholding."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Oregon?",
+      "answer": "Under the 2026 estimated tax configuration, a single employee earning $75,000 could retain approximately $56,008.88 annually, or $4,667.41 monthly, before applicable local taxes, hourly assessments and additional employee benefit deductions."
+    },
+    {
+      "question": "What is Oregon's highest income tax rate?",
+      "answer": "Oregon's highest ordinary individual income tax rate is 9.9%. It applies to taxable income exceeding $125,000 for single taxpayers and $250,000 for married couples filing jointly."
+    },
+    {
+      "question": "Do Portland residents pay additional income taxes?",
+      "answer": "Eligible Portland-area taxpayers may owe Metro Supportive Housing Services tax, Multnomah County Preschool for All tax and Portland Arts Tax. Liability depends on taxable income, filing status, residential jurisdiction and income sourcing."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Oregon Department of Revenue personal income tax guidance",
+      "url": "https://www.oregon.gov/dor/programs/individuals/pages/pit.aspx"
+    },
+    {
+      "label": "Oregon Department of Revenue subtraction guidance",
+      "url": "https://www.oregon.gov/dor/programs/individuals/pages/subtractions.aspx"
+    },
+    {
+      "label": "official Statewide Transit Tax guidance",
+      "url": "https://www.oregon.gov/dor/programs/businesses/Pages/statewide-transit-tax.aspx"
+    },
+    {
+      "label": "Oregon Employment Department contribution rates",
+      "url": "https://www.oregon.gov/employ/Businesses/Pages/Current-Tax-Rate.aspx"
+    },
+    {
+      "label": "Workers' Benefit Fund assessment guidance",
+      "url": "https://www.oregon.gov/dcbs/wbf/pages/index.aspx"
+    },
+    {
+      "label": "Portland Revenue Division local income tax guidance",
+      "url": "https://www.portland.gov/revenue/personal-tax"
+    },
+    {
+      "label": "Portland Arts Education Tax guidance",
+      "url": "https://www.portland.gov/revenue/arts-tax"
+    },
+    {
+      "label": "Oregon 2026 estimated income tax",
+      "url": "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-estimate_101-026_2026.pdf"
+    }
+  ]
+}

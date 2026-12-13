@@ -1,0 +1,341 @@
+{
+  "description": "Calculate Ohio state, municipal and school district income taxes, federal taxes, Social Security and Medicare. Estimate your take-home pay.",
+  "intro": [
+    "Ohio's transition to a lower individual income tax rate in 2026 could help employees retain more of their salaries. However, municipal income taxes and school district income taxes can significantly affect the amount you actually take home.",
+    "Our free Ohio income tax calculator estimates federal income tax, Ohio income tax, applicable municipal and school district income taxes, Social Security and Medicare.",
+    "Whether you are negotiating a job offer in Columbus, working in Cleveland or planning to relocate to Cincinnati, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Ohio?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-ohio",
+      "blocks": [
+        {
+          "markdown": "Beginning in 2026, Ohio applies a 2.75% marginal rate to ordinary taxable nonbusiness income exceeding $26,050, together with a $332 base tax."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Ohio individual income tax",
+              "0% or $332 plus 2.75% of excess income"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Municipal income tax",
+              "Varies by municipality"
+            ],
+            [
+              "School district income tax",
+              "Varies by residential district"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Ohio?"
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example.\n\nOhio city and school district rates default to zero. Use the verified rates and wage bases that apply to you. Enter city taxes for work and residence separately where applicable, and select the school district’s traditional or earned-income base."
+        }
+      ]
+    },
+    {
+      "heading": "Ohio income tax rates for 2026 and 2027",
+      "id": "ohio-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Ohio House Bill 96 reduces the highest ordinary individual income tax rate to 2.75% beginning in 2026."
+        },
+        {
+          "rows": [
+            [
+              "Ohio taxable nonbusiness income",
+              "Tax calculation"
+            ],
+            [
+              "Up to $26,050",
+              "$0"
+            ],
+            [
+              "Above $26,050",
+              "$332 plus 2.75% of the excess"
+            ]
+          ],
+          "caption": "Ohio income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "The same statutory calculation applies in 2027 under current law.\n\nFor example, an individual with $50,000 in Ohio taxable nonbusiness income would owe:\n\n$332 + (($50,000 − $26,050) × 2.75%) = $990.625.\n\nEstimated tax before credits: $990.63.\n\nThe $332 base tax is an important part of the calculation. Applying 2.75% only to income exceeding $26,050 would underestimate state tax liability.\n\nSee [Ohio Revised Code Section 5747.02](https://codes.ohio.gov/ohio-revised-code/section-5747.02)."
+        }
+      ]
+    },
+    {
+      "heading": "Ohio personal and dependent exemptions",
+      "id": "ohio-personal-and-dependent-exemptions",
+      "blocks": [
+        {
+          "markdown": "Ohio does not provide an ordinary state standard deduction equivalent to the federal standard deduction.\n\nInstead, eligible taxpayers can claim income-dependent personal and dependent exemptions.\n\nThe following amounts appear in Ohio's draft 2026 individual income tax instructions."
+        },
+        {
+          "rows": [
+            [
+              "Modified adjusted gross income",
+              "Exemption per eligible person"
+            ],
+            [
+              "$40,000 or less",
+              "$2,400"
+            ],
+            [
+              "Above $40,000 through $80,000",
+              "$2,150"
+            ],
+            [
+              "Above $80,000 but below $500,000",
+              "$1,900"
+            ],
+            [
+              "$500,000 or more",
+              "$0"
+            ]
+          ],
+          "caption": "Ohio personal and dependent exemptions"
+        },
+        {
+          "markdown": "For example, an eligible married couple with two qualifying dependents and $75,000 in modified adjusted gross income could receive four exemptions totaling $8,600.\n\nThese exemptions reduce Ohio taxable income rather than directly reducing the calculated tax liability.\n\nExemption amounts are adjusted periodically for inflation.\n\nSee [Ohio Revised Code Section 5747.025](https://codes.ohio.gov/ohio-revised-code/section-5747.025)."
+        }
+      ]
+    },
+    {
+      "heading": "Ohio municipal income taxes",
+      "id": "ohio-municipal-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Many Ohio municipalities impose their own income taxes in addition to state income tax.\n\nMunicipal taxes can apply to residents and qualifying compensation earned by nonresidents working within the municipality.\n\nThe applicable tax rate depends on the city or village.\n\nAn employee's residential municipality may provide a credit for municipal income taxes paid to the employment municipality.\n\nHowever, credit percentages and limits vary.\n\nConsequently, simply adding both municipal tax rates together may overestimate an employee's total local tax liability.\n\nUse the official [Ohio Department of Taxation](https://tax.ohio.gov/) resources and municipal tax guidance to determine your applicable jurisdiction."
+        }
+      ]
+    },
+    {
+      "heading": "Columbus income tax",
+      "id": "columbus-income-tax",
+      "blocks": [
+        {
+          "markdown": "Columbus imposes a municipal income tax rate of 2.5% on qualifying earnings.\n\nFor an employee earning $75,000 in fully taxable Columbus wages:\n\n$75,000 × 2.5% = $1,875.\n\nUsing our earlier salary example:"
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Annual income after federal and state taxes",
+              "$59,973.50"
+            ],
+            [
+              "Columbus municipal income tax",
+              "-$1,875.00"
+            ],
+            [
+              "Annual income after modeled taxes",
+              "$58,098.50"
+            ],
+            [
+              "Average monthly income",
+              "$4,841.54"
+            ]
+          ],
+          "caption": "Columbus income tax"
+        },
+        {
+          "markdown": "The calculation excludes any applicable school district income tax.\n\nColumbus generally provides residents with credit for qualifying municipal income taxes paid elsewhere, up to its own 2.5% rate.\n\nSee the [Columbus Income Tax Division](https://www.columbus.gov/Government/City-Auditor/Income-Tax-Division)."
+        }
+      ]
+    },
+    {
+      "heading": "Ohio school district income tax",
+      "id": "ohio-school-district-income-tax",
+      "blocks": [
+        {
+          "markdown": "Ohio allows school districts to levy a separate income tax with voter approval.\n\nThis tax is based on residential school district rather than merely the location of an employee's workplace.\n\nOhio has two principal school district income tax bases:\n\n### Traditional income tax base\n\nGenerally uses modified adjusted gross income after applicable exemptions.\n\n### Earned income tax base\n\nGenerally applies to qualifying wages and net self-employment earnings included in modified adjusted gross income.\n\nRetirement income is generally excluded under the earned-income method.\n\nConsider an employee earning $75,000 who resides in a hypothetical school district with a 1% earned-income tax and no applicable wage adjustments.\n\nSchool district income tax:\n\n$75,000 × 1% = $750.\n\nThis illustrative tax would reduce the earlier federal-and-state-only annual income estimate to $59,223.50.\n\nActual district rates and tax bases must be verified using the official Ohio address lookup.\n\nSee the [Ohio school district income tax guidance](https://tax.ohio.gov/individual/file-now/school-district-income-tax-page)."
+        }
+      ]
+    },
+    {
+      "heading": "Ohio joint filing credit",
+      "id": "ohio-joint-filing-credit",
+      "blocks": [
+        {
+          "markdown": "Eligible married couples filing jointly may qualify for an Ohio joint filing credit.\n\nGenerally, each spouse must have at least $500 in qualifying adjusted gross income, excluding certain investment and other specified income categories."
+        },
+        {
+          "rows": [
+            [
+              "Modified AGI less exemptions",
+              "Credit percentage"
+            ],
+            [
+              "Up to $25,000",
+              "20%"
+            ],
+            [
+              "Above $25,000 through $50,000",
+              "15%"
+            ],
+            [
+              "Above $50,000 through $75,000",
+              "10%"
+            ],
+            [
+              "Above $75,000",
+              "5%"
+            ]
+          ],
+          "caption": "Ohio joint filing credit"
+        },
+        {
+          "markdown": "The maximum credit is $650.\n\nBeginning in 2026, taxpayers with modified adjusted gross income of $500,000 or more cannot claim the credit.\n\nThe percentage applies to the applicable state tax liability after preceding credits.\n\nSee [Ohio Revised Code Section 5747.05](https://codes.ohio.gov/ohio-revised-code/section-5747.05)."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Ohio",
+      "id": "social-security-and-medicare-taxes-in-ohio",
+      "blocks": [
+        {
+          "markdown": "Ohio employees generally contribute toward federal Social Security and Medicare."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Ohio"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the applicable filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nSome government employees may participate in alternative retirement systems with different Social Security coverage arrangements.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Ohio income taxes",
+      "id": "how-retirement-contributions-affect-ohio-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may reduce Ohio adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nOhio municipal taxable wages may also include retirement contributions excluded from federal income-taxable wages.\n\nFor example, an employee earning $75,000 who contributes $5,000 to a traditional 401(k) may reduce Ohio adjusted gross income to $70,000, while Columbus taxable compensation remains $75,000.\n\nOur calculator maintains separate federal, state, municipal and payroll taxable wage bases.\n\nIt also distinguishes income remaining after taxes from cash available after employee retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Ohio interstate income tax reciprocity",
+      "id": "ohio-interstate-income-tax-reciprocity",
+      "blocks": [
+        {
+          "markdown": "Ohio maintains reciprocal wage income tax agreements with five neighboring states:\n\n- Indiana.\n- Kentucky.\n- Michigan.\n- Pennsylvania.\n- West Virginia.\n\nQualifying employees generally pay state income tax on covered wages to their resident state rather than their employment state.\n\nThese agreements do not automatically eliminate Ohio municipal income taxes.\n\nCross-border employees should verify applicable municipal tax obligations separately.\n\nSee the [Ohio employer withholding guidance](https://tax.ohio.gov/help-center/faqs/employer-withholding-new-employers/)."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Ohio income tax calculator uses separate federal income tax, Ohio state income tax, municipal income tax, school district income tax and employee payroll tax calculations.\n\nOhio taxable income begins with federal adjusted gross income and incorporates required state adjustments and eligible personal exemptions.\n\nThe calculator applies Ohio's statutory tax formula before eligible credits.\n\nMunicipal and school district taxes are calculated independently using their respective taxable income definitions.\n\nThe default model assumes full-year Ohio residency and ordinary W-2 employment.\n\nComplex business income, investment income, nonresident allocations and specialized credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Ohio?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $59,973.50 annually, or $4,997.79 monthly, before applicable municipal and school district income taxes. An employee subject to Columbus's 2.5% municipal tax could retain approximately $58,098.50 annually before school district tax."
+    },
+    {
+      "question": "What is Ohio's income tax rate in 2027?",
+      "answer": "Under current Ohio law, ordinary taxable nonbusiness income exceeding $26,050 is subject to a $332 base tax plus 2.75% of the excess. Income at or below $26,050 is not subject to ordinary Ohio individual income tax under this formula."
+    },
+    {
+      "question": "Do Ohio residents pay both city and school district income taxes?",
+      "answer": "They may. Municipal income taxes and school district income taxes are separate obligations. Whether you owe either or both depends on your residential and employment jurisdictions, applicable income definitions and municipal tax credits."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Ohio Revised Code Section 5747.02",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.02"
+    },
+    {
+      "label": "Ohio Revised Code Section 5747.025",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.025"
+    },
+    {
+      "label": "Ohio Department of Taxation",
+      "url": "https://tax.ohio.gov/"
+    },
+    {
+      "label": "Columbus Income Tax Division",
+      "url": "https://www.columbus.gov/Government/City-Auditor/Income-Tax-Division"
+    },
+    {
+      "label": "Ohio school district income tax guidance",
+      "url": "https://tax.ohio.gov/individual/file-now/school-district-income-tax-page"
+    },
+    {
+      "label": "Ohio Revised Code Section 5747.05",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.05"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "Ohio employer withholding guidance",
+      "url": "https://tax.ohio.gov/help-center/faqs/employer-withholding-new-employers/"
+    },
+    {
+      "label": "2026 Ohio tax updates",
+      "url": "https://tax.ohio.gov/individual/who-must-file/whats-new"
+    },
+    {
+      "label": "Draft 2026 Ohio IT 1040 instructions",
+      "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf"
+    },
+    {
+      "label": "Columbus income tax",
+      "url": "https://www.columbus.gov/Government/City-Auditor/Income-Tax-Division/General-Income-Tax-Information"
+    },
+    {
+      "label": "Federal 2026 parameters",
+      "url": "https://www.irs.gov/publications/p505"
+    }
+  ]
+}

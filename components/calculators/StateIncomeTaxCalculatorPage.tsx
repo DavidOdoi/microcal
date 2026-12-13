@@ -39,9 +39,13 @@ import newJersey from '@/content/income-tax/new-jersey.json';
 import newMexico from '@/content/income-tax/new-mexico.json';
 import newYork from '@/content/income-tax/new-york.json';
 import northDakota from '@/content/income-tax/north-dakota.json';
+import ohio from '@/content/income-tax/ohio.json';
+import oklahoma from '@/content/income-tax/oklahoma.json';
+import oregon from '@/content/income-tax/oregon.json';
+import pennsylvania from '@/content/income-tax/pennsylvania.json';
 
 const guides = { alabama, alaska, arizona, arkansas, california, colorado, connecticut, delaware, florida, georgia, hawaii, idaho, illinois, indiana, iowa, kansas, kentucky, louisiana, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri, montana, nevada,
-  'new-hampshire': newHampshire, 'new-jersey': newJersey, 'new-mexico': newMexico, 'new-york': newYork, 'north-dakota': northDakota,
+  'new-hampshire': newHampshire, 'new-jersey': newJersey, 'new-mexico': newMexico, 'new-york': newYork, 'north-dakota': northDakota, ohio, oklahoma, oregon, pennsylvania,
 };
 
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -70,7 +74,8 @@ function GuideSection({ section }: { section: GuideSection }) {
 
 function SalaryExamples({ code }: { code: StateIncomeTaxCode }) {
   if (code === 'idaho') return null;
-  const salaries = code === 'north-dakota' ? [30000, 50000, 75000, 100000, 150000, 200000] : [40000, 75000, 100000, 150000];
+  const expandedExamples = ['north-dakota', 'ohio', 'oklahoma', 'oregon', 'pennsylvania'].includes(code);
+  const salaries = expandedExamples ? [30000, 50000, 75000, 100000, 150000, 200000] : [40000, 75000, 100000, 150000];
   const estimates = salaries.map(wages => estimateStateIncomeTax(code, {
     year: 2026, status: 'single', periods: 12, employee: { wages, traditional: 0, roth: 0, cafeteria: 0 },
     deduction: 'standard', itemized: 0, credits: 0, adjustments: 0,

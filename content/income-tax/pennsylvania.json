@@ -1,0 +1,238 @@
+{
+  "description": "Estimate your 2026 Pennsylvania income tax, federal taxes, Social Security, Medicare and take-home pay.",
+  "intro": [
+    "Although Pennsylvania has a relatively low flat state income tax rate, local earned income taxes can significantly affect your final take-home pay.",
+    "Our free Pennsylvania income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and applicable local taxes.",
+    "Whether you are negotiating a job offer in Philadelphia, working in Pittsburgh or relocating to Harrisburg, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Pennsylvania?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-pennsylvania",
+      "blocks": [
+        {
+          "markdown": "Pennsylvania applies a flat individual income tax rate of 3.07% to taxable income. Employees also contribute 0.07% of covered wages toward unemployment compensation."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Pennsylvania individual income tax",
+              "3.07%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2%"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Employee unemployment compensation",
+              "0.07%"
+            ],
+            [
+              "Local earned income tax",
+              "Varies by municipality"
+            ],
+            [
+              "Philadelphia Wage Tax",
+              "Depends on residency and payment date"
+            ],
+            [
+              "Local Services Tax",
+              "Depends on employment jurisdiction"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Pennsylvania?"
+        },
+        {
+          "markdown": "Your actual take-home income depends on taxable compensation, federal deductions, applicable credits and residential and employment locations."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example.\n\nUse advanced settings to choose ordinary Earned Income Tax or Philadelphia Wage Tax, enter the rates and wage base for your jurisdictions, and add applicable Local Services Tax."
+        }
+      ]
+    },
+    {
+      "heading": "Pennsylvania income tax rates for 2026 and 2027",
+      "id": "pennsylvania-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Pennsylvania has maintained a flat personal income tax rate of 3.07% since 2004.\n\nUnlike progressive state income tax systems, Pennsylvania does not apply different marginal rates to different portions of taxable income."
+        },
+        {
+          "rows": [
+            [
+              "Pennsylvania taxable income",
+              "State income tax before credits"
+            ],
+            [
+              "$20,000",
+              "$614"
+            ],
+            [
+              "$30,000",
+              "$921"
+            ],
+            [
+              "$50,000",
+              "$1,535"
+            ],
+            [
+              "$75,000",
+              "$2,302.50"
+            ],
+            [
+              "$100,000",
+              "$3,070"
+            ],
+            [
+              "$150,000",
+              "$4,605"
+            ],
+            [
+              "$250,000",
+              "$7,675"
+            ]
+          ],
+          "caption": "Pennsylvania income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "The basic calculation is:\n\nPennsylvania income tax = Pennsylvania taxable income × 3.07%.\n\nSee the [Pennsylvania Department of Revenue tax rate schedule](https://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates)."
+        }
+      ]
+    },
+    {
+      "heading": "Pennsylvania standard deductions and personal exemptions",
+      "id": "pennsylvania-standard-deductions-and-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "Pennsylvania does not provide an ordinary state standard deduction or personal exemption.\n\nHowever, residents remain eligible for applicable federal standard deductions."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026 federal deduction"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$32,200"
+            ]
+          ],
+          "caption": "Pennsylvania standard deductions and personal exemptions"
+        },
+        {
+          "markdown": "Federal deductions reduce federal taxable income but do not automatically reduce Pennsylvania taxable compensation.\n\nPennsylvania permits certain specific deductions, including eligible unreimbursed employee business expenses, qualifying health savings account contributions and eligible 529 education savings contributions.\n\nThese deductions are subject to state-specific eligibility requirements.\n\nSee the [Pennsylvania personal income tax overview](https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax)."
+        }
+      ]
+    },
+    {
+      "heading": "Pennsylvania local earned income tax",
+      "id": "pennsylvania-local-earned-income-tax",
+      "blocks": [
+        {
+          "markdown": "Many Pennsylvania municipalities and school districts impose a local Earned Income Tax, commonly called EIT.\n\nUnder the ordinary Act 32 system, employers generally compare the employee's total residential EIT rate with the nonresident rate of the employment municipality and withhold the higher applicable rate.\n\nFor example, consider an employee earning $75,000 who lives in a municipality with a 1% resident EIT rate and works in a municipality with a 0.5% nonresident rate.\n\nThe applicable modeled rate would be 1%.\n\n$75,000 × 1% = $750.\n\nAnnual income after the federal, Pennsylvania and modeled local taxes would be $58,487.50.\n\nThe example excludes Local Services Tax.\n\nLocal rates should be verified using the applicable municipality's Political Subdivision Code, commonly called a PSD code.\n \nSee the [Pennsylvania local income tax guidance](https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/) for the address and withholding rules."
+        }
+      ]
+    },
+    {
+      "heading": "Philadelphia Wage Tax and Local Services Tax",
+      "id": "philadelphia-wage-tax-and-local-services-tax",
+      "blocks": [
+        {
+          "markdown": "Philadelphia has a separate Wage Tax for residents and qualifying work performed in the city by nonresidents. Use the [City of Philadelphia Wage Tax guidance](https://www.phila.gov/services/payments-assistance-taxes/business-taxes/wage-tax-employers/) to check the rate applicable to the residency and payment dates. Where a rate changes during the year, use an effective rate weighted by the wages paid under each rate. The calculator provides an option for this city-specific estimate.\n\nSome employment jurisdictions assess a Local Services Tax. Enter its annual total only if you expect to owe it. Check your [work locality’s filing and withholding rules](https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/) for exemptions and limits."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Pennsylvania taxes",
+      "id": "how-retirement-contributions-affect-pennsylvania-taxes",
+      "blocks": [
+        {
+          "markdown": "Eligible traditional workplace retirement contributions generally reduce federal income-taxable wages. Pennsylvania can still tax employee contributions to workplace retirement plans as compensation. Use Pennsylvania taxable compensation from your records if you have benefits or payroll deductions that qualify for different state treatment. See the [Pennsylvania personal income tax guidance](https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax)."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "The calculator applies 3.07% to modeled Pennsylvania taxable compensation, then combines the state estimate with federal income tax, employee payroll taxes and any local tax amounts you entered. Pennsylvania employee unemployment compensation is modeled separately at 0.07% of covered wages, consistent with the [Pennsylvania unemployment contribution guidance](https://www.pa.gov/agencies/dli/programs-services/unemployment-compensation/employers-uc-services-uc-tax/uc-tax-rates.html).\n\nEmployer withholding can differ from an annual estimate. The local model does not allocate wages among multiple employers or calculate a separate return for each jurisdiction."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Pennsylvania?",
+      "answer": "A single employee earning $75,000 under the modeled 2026 rules could retain about $59,237.50 a year or $4,936.46 per month before local taxes, additional deductions or credits."
+    },
+    {
+      "question": "Does Pennsylvania have a standard deduction for income tax?",
+      "answer": "Pennsylvania generally does not offer an ordinary state standard deduction. The federal deduction reduces federal taxable income. Use the relevant state guidance to identify deductions you can claim in Pennsylvania."
+    },
+    {
+      "question": "Can I owe both a local income tax and Local Services Tax?",
+      "answer": "Yes. An applicable local Earned Income Tax or Philadelphia Wage Tax can apply alongside a Local Services Tax. The rates, exemptions and filing rules depend on the jurisdiction."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Pennsylvania Department of Revenue tax rate schedule",
+      "url": "https://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates"
+    },
+    {
+      "label": "Pennsylvania personal income tax overview",
+      "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax"
+    },
+    {
+      "label": "Pennsylvania local income tax guidance",
+      "url": "https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/"
+    },
+    {
+      "label": "City of Philadelphia Wage Tax guidance",
+      "url": "https://www.phila.gov/services/payments-assistance-taxes/business-taxes/wage-tax-employers/"
+    },
+    {
+      "label": "Pennsylvania unemployment contribution guidance",
+      "url": "https://www.pa.gov/agencies/dli/programs-services/unemployment-compensation/employers-uc-services-uc-tax/uc-tax-rates.html"
+    }
+  ]
+}

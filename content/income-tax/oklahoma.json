@@ -1,0 +1,462 @@
+{
+  "description": "Estimate your 2026 Oklahoma income tax, federal taxes, Social Security, Medicare and take-home pay.",
+  "intro": [
+    "Oklahoma's income tax reductions beginning in 2026 mean employees may retain more of their salaries than under the previous tax schedule.",
+    "Our free Oklahoma income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Oklahoma City, working in Tulsa or relocating to Norman, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Oklahoma?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-oklahoma",
+      "blocks": [
+        {
+          "markdown": "Oklahoma applies four individual income tax brackets beginning in 2026, with marginal rates ranging from 0% to 4.5%."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Oklahoma individual income tax",
+              "0%–4.5%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Oklahoma?"
+        },
+        {
+          "markdown": "Eligible taxpayers can reduce Oklahoma taxable income through state standard deductions, personal exemptions and applicable income adjustments."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and any applicable local tax.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example.\n\nUse advanced settings for eligible Oklahoma deductions, dependents, age and blindness exemptions, and state credits."
+        }
+      ]
+    },
+    {
+      "heading": "Oklahoma income tax brackets for 2026",
+      "id": "oklahoma-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "Oklahoma House Bill 2764 simplified the state's individual income tax structure beginning January 1, 2026.\n\n### Single and married filing separately"
+        },
+        {
+          "rows": [
+            [
+              "Oklahoma taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $3,750",
+              "0%"
+            ],
+            [
+              "$3,750–$4,900",
+              "2.5%"
+            ],
+            [
+              "$4,900–$7,200",
+              "3.5%"
+            ],
+            [
+              "Above $7,200",
+              "4.5%"
+            ]
+          ],
+          "caption": "Oklahoma income tax brackets for 2026"
+        },
+        {
+          "markdown": "### Married filing jointly, head of household and qualifying surviving spouse"
+        },
+        {
+          "rows": [
+            [
+              "Oklahoma taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $7,500",
+              "0%"
+            ],
+            [
+              "$7,500–$9,800",
+              "2.5%"
+            ],
+            [
+              "$9,800–$14,400",
+              "3.5%"
+            ],
+            [
+              "Above $14,400",
+              "4.5%"
+            ]
+          ],
+          "caption": "Oklahoma income tax brackets for 2026"
+        },
+        {
+          "markdown": "Each marginal rate applies only to the corresponding portion of taxable income.\n\nFor example, a single taxpayer with $50,000 in Oklahoma taxable income would owe approximately $2,035.25 before applicable credits.\n\nSee the [Oklahoma Tax Commission's legislative updates](https://oklahoma.gov/tax.html)."
+        }
+      ]
+    },
+    {
+      "heading": "Oklahoma standard deductions",
+      "id": "oklahoma-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Oklahoma maintains state-specific standard deductions that differ from federal standard deduction amounts."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Oklahoma deduction",
+              "2026 federal deduction"
+            ],
+            [
+              "Single",
+              "$6,350",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$12,700",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$6,350",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$9,350",
+              "$24,150"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$12,700",
+              "$32,200"
+            ]
+          ],
+          "caption": "Oklahoma standard deductions"
+        },
+        {
+          "markdown": "Eligible taxpayers may instead claim allowable Oklahoma itemized deductions.\n\nState-specific restrictions and adjustments can result in different deduction amounts from those claimed on federal returns.\n\nThe federal standard deduction must not be subtracted again when calculating Oklahoma taxable income.\n\nSee the official [Oklahoma Form 511](https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511.pdf)."
+        }
+      ]
+    },
+    {
+      "heading": "Oklahoma personal and dependent exemptions",
+      "id": "oklahoma-personal-and-dependent-exemptions",
+      "blocks": [
+        {
+          "markdown": "Oklahoma provides an ordinary $1,000 exemption for each qualifying taxpayer, spouse and dependent."
+        },
+        {
+          "rows": [
+            [
+              "Qualifying exemptions",
+              "Total deduction"
+            ],
+            [
+              "One",
+              "$1,000"
+            ],
+            [
+              "Two",
+              "$2,000"
+            ],
+            [
+              "Three",
+              "$3,000"
+            ],
+            [
+              "Four",
+              "$4,000"
+            ]
+          ],
+          "caption": "Oklahoma personal and dependent exemptions"
+        },
+        {
+          "markdown": "For example, an eligible married couple with two qualifying dependents could receive $4,000 in ordinary Oklahoma exemptions.\n\nThese exemptions reduce taxable income rather than directly reducing calculated state tax.\n\nAn additional $1,000 exemption may apply to each qualifying taxpayer or spouse who is legally blind."
+        }
+      ]
+    },
+    {
+      "heading": "Oklahoma senior income tax exemption",
+      "id": "oklahoma-senior-income-tax-exemption",
+      "blocks": [
+        {
+          "markdown": "Taxpayers aged 65 or older may qualify for an additional $1,000 exemption.\n\nHowever, eligibility depends on federal adjusted gross income."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Maximum qualifying federal AGI"
+            ],
+            [
+              "Single",
+              "$15,000"
+            ],
+            [
+              "Married filing jointly",
+              "$25,000"
+            ],
+            [
+              "Married filing separately",
+              "$12,500"
+            ],
+            [
+              "Head of household",
+              "$19,000"
+            ]
+          ],
+          "caption": "Oklahoma senior income tax exemption"
+        },
+        {
+          "markdown": "The additional exemption should not be granted solely because a taxpayer has reached age 65.\n\nSee the [Oklahoma Tax Commission exemption guidance](https://oklahoma.gov/tax/individuals/exemptions.html)."
+        }
+      ]
+    },
+    {
+      "heading": "Oklahoma income tax for married couples",
+      "id": "oklahoma-income-tax-for-married-couples",
+      "blocks": [
+        {
+          "markdown": "Married couples filing jointly benefit from larger standard deductions and wider state income tax brackets.\n\nConsider two employees earning $75,000 each during 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Combined annual salary",
+              "$150,000"
+            ],
+            [
+              "Federal standard deduction",
+              "$32,200"
+            ],
+            [
+              "Federal income tax",
+              "$15,340"
+            ],
+            [
+              "Oklahoma standard deduction",
+              "$12,700"
+            ],
+            [
+              "Personal exemptions",
+              "$2,000"
+            ],
+            [
+              "Oklahoma taxable income",
+              "$135,300"
+            ],
+            [
+              "Oklahoma income tax",
+              "$5,659"
+            ],
+            [
+              "Combined Social Security and Medicare",
+              "$11,475"
+            ],
+            [
+              "Annual household income after taxes",
+              "$117,526"
+            ]
+          ],
+          "caption": "Oklahoma income tax for married couples"
+        },
+        {
+          "markdown": "The example excludes additional deductions and tax credits."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Oklahoma",
+      "id": "social-security-and-medicare-taxes-in-oklahoma",
+      "blocks": [
+        {
+          "markdown": "Oklahoma employees generally contribute toward federal Social Security and Medicare."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Oklahoma"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the applicable annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the relevant filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Oklahoma income taxes",
+      "id": "how-retirement-contributions-affect-oklahoma-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may reduce Oklahoma adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Oklahoma taxable income",
+              "$62,650"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Oklahoma income tax",
+              "$2,604.50"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$60,088"
+            ],
+            [
+              "Cash take-home after contribution",
+              "$55,088"
+            ]
+          ],
+          "caption": "How retirement contributions affect Oklahoma income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal and Oklahoma income taxes by $1,325.\n\nThe calculator distinguishes income remaining after taxes from cash available after employee retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Oklahoma tax credits",
+      "id": "oklahoma-tax-credits",
+      "blocks": [
+        {
+          "markdown": "Oklahoma provides various credits to qualifying taxpayers, including credits related to earned income, childcare and certain household expenses.\n\nEligibility depends on applicable federal and Oklahoma requirements.\n\nA tax credit directly reduces calculated tax liability, whereas a deduction reduces taxable income.\n\nRefundable credits may produce a refund when they exceed eligible tax liability.\n\nThe default salary examples exclude specialized credits unless explicitly entered."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Oklahoma residents should consider",
+      "id": "other-taxes-oklahoma-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Oklahoma residents may also encounter sales taxes, property taxes and other applicable charges.\n\nOklahoma municipalities generally do not impose separate personal wage income taxes.\n\nProperty taxes depend on assessed property values, local rates and applicable exemptions.\n\nHomeowners can use our Oklahoma mortgage calculator to estimate monthly housing expenses, including mortgage payments, property taxes and homeowners insurance.\n\nWhen comparing job offers in Oklahoma City, Tulsa and other locations, consider housing and transportation expenses alongside income tax obligations."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Oklahoma income tax calculator uses separate federal, state and employee payroll tax calculations.\n\nOklahoma taxable income begins with applicable adjusted gross income and incorporates eligible state deductions, exemptions and income adjustments.\n\nThe appropriate progressive state tax schedule is applied before eligible tax credits.\n\nThe default model assumes full-year Oklahoma residency and ordinary W-2 employment.\n\nComplex investment income, nonresident allocations, alternative minimum tax and specialized credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact employer paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Oklahoma?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $58,763 annually, or $4,896.92 monthly, after estimated federal income tax, Oklahoma income tax, Social Security and Medicare."
+    },
+    {
+      "question": "What is Oklahoma's highest income tax rate in 2026?",
+      "answer": "Oklahoma's highest individual income tax rate is 4.5% beginning in 2026. This rate applies to taxable income exceeding $7,200 for single taxpayers and $14,400 for married couples filing jointly."
+    },
+    {
+      "question": "Does Oklahoma have a state standard deduction?",
+      "answer": "Yes. Oklahoma provides a standard deduction of $6,350 for single taxpayers, $12,700 for married couples filing jointly and $9,350 for heads of household. Eligible taxpayers may also claim personal and dependent exemptions."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Oklahoma Tax Commission's legislative updates",
+      "url": "https://oklahoma.gov/tax.html"
+    },
+    {
+      "label": "Oklahoma Form 511",
+      "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511.pdf"
+    },
+    {
+      "label": "Oklahoma Tax Commission exemption guidance",
+      "url": "https://oklahoma.gov/tax/individuals/exemptions.html"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "Oklahoma 2026 tax legislation",
+      "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/legislation/2025LegislativeUpdate.pdf"
+    },
+    {
+      "label": "Oklahoma 2026 Electronic Filer Handbook",
+      "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/software-developers/2026OTC-ELFHandbook.pdf"
+    },
+    {
+      "label": "Oklahoma individual income tax guidance",
+      "url": "https://oklahoma.gov/tax/helpcenter/income-tax.html"
+    },
+    {
+      "label": "Federal 2026 parameters",
+      "url": "https://www.irs.gov/publications/p505"
+    }
+  ]
+}
