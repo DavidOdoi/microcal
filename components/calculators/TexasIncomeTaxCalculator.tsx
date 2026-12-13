@@ -117,6 +117,7 @@ const stateSettings: Record<StateIncomeTaxCode, StateSettings> = stateIncomeTaxR
 function stateFields(code: StateIncomeTaxCode) {
   const settings = stateSettings[code];
   const hasIncomeTax = hasStateIncomeTax(code);
+  const isSouthCarolina = code === 'south-carolina';
   const isRhodeIsland = code === 'rhode-island';
   const nyFields: ScenarioField[] = code === 'new-york' ? [
     { key: 'ny-residence', label: 'Where do you live?', value: 'other', options: [
@@ -153,7 +154,7 @@ function stateFields(code: StateIncomeTaxCode) {
       if (isRhodeIsland && field.key === 'year') {
         return { ...field, options: [['2026', '2026'], ['2027', '2027 (state income tax only)']] as [string, string][] };
       }
-      if (['north-dakota', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island'].includes(code) && field.key === 'status') {
+      if (['north-dakota', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island', 'south-carolina'].includes(code) && field.key === 'status') {
         return { ...field, options: [...field.options!, ['surviving-spouse', 'Qualifying surviving spouse'] as [string, string]] };
       }
       if (isRhodeIsland && ['periods', 'deduction', 'itemized', 'credits'].includes(field.key)) {
@@ -166,8 +167,8 @@ function stateFields(code: StateIncomeTaxCode) {
     ...regionalStateFields(code),
     ...(hasIncomeTax && code !== 'north-dakota' ? [
       { key: 'dependents', label: 'Qualifying state dependents', value: '0', max: 100, step: '1', advanced: true },
-      ...(isRhodeIsland ? [] : [optionalDollars('state-deduction', 'Eligible state deduction override')]),
-      optionalDollars('state-addbacks', 'Required state income additions'),
+      ...(isRhodeIsland || isSouthCarolina ? [] : [optionalDollars('state-deduction', 'Eligible state deduction override')]),
+      optionalDollars('state-addbacks', 'Required state income additions', isSouthCarolina ? 'Include any South Carolina additions for federal provisions the state does not follow.' : undefined),
       optionalDollars('state-adjustments', isRhodeIsland ? 'Eligible Rhode Island income subtractions' : 'Other eligible state deductions or exemptions'),
       optionalDollars('state-taxable', 'State taxable income override', 'Enter the amount from your state worksheet to replace the modeled taxable income.'),
       optionalDollars('state-credits', 'Eligible state nonrefundable credits (total)', 'Replaces any automatic state credits.'),
@@ -220,7 +221,7 @@ function stateFields(code: StateIncomeTaxCode) {
 export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode }) {
   const name = incomeTaxStateName(code);
   const settings = stateSettings[code];
-  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york', 'north-dakota', 'ohio', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island'].includes(code);
+  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york', 'north-dakota', 'ohio', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island', 'south-carolina'].includes(code);
   const display = (cents: number | null) => cents === null
     ? (code === 'idaho' ? 'Requires 2026 threshold' : 'Estimate incomplete') : usd(cents);
   return <ScenarioCalculator id={`${code}-income-tax`} title={`Your ${name} Income Tax Estimate`}
@@ -308,6 +309,14 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
             <span>{display(result.periodicCash)} average per pay period · {effective} effective combined rate</span>
             {result.zeroRateLimit !== undefined && <span>0% North Dakota tax on the first {money(result.zeroRateLimit)} of taxable income</span>}
           </div>
+          {result.sciad && <div className="finance-sciad-indicator">
+            <span>South Carolina Income Adjusted Deduction</span>
+            <strong>{money(result.sciad.deduction)} of {money(result.sciad.maximum)}</strong>
+            <div className="finance-progress" role="progressbar" aria-label="South Carolina Income Adjusted Deduction available"
+              aria-valuemin={0} aria-valuemax={result.sciad.maximum} aria-valuenow={result.sciad.deduction}>
+              <span style={{ width: `${result.sciad.deduction / result.sciad.maximum * 100}%` }} />
+            </div>
+          </div>}
           {result.gross > 0 && result.cash >= 0 && result.stateTax !== null && result.localTax !== null && result.stateTax + result.localTax >= 0 &&
             <PaycheckDistribution period="Per year" gross={result.gross} net={result.cash} federal={result.federalTax}
               stateAndLocal={result.stateTax + result.localTax}
@@ -345,6 +354,13 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
           ...(code === 'new-mexico' ? [['New Mexico special dependent deduction', money(result.dependentDeduction)] as [string, string]] : []),
           ...(code === 'ohio' ? [['Ohio joint filing credit', money(result.ohioJointCredit)] as [string, string]] : []),
           ...rhodeIslandMetrics,
+          ...(result.sciad ? [
+            ['Maximum South Carolina Income Adjusted Deduction', money(result.sciad.maximum)],
+            ['Income Adjusted Deduction phaseout reduction', money(result.sciad.reduction)],
+          ] as [string, string][] : []),
+          ...(result.scMarginalRate === undefined ? [] : [
+            ['South Carolina tax rate on the next $1,000 of adjusted gross income before credits', percent(result.scMarginalRate)] as [string, string],
+          ]),
           ...(code === 'rhode-island' ? [['Rhode Island Earned Income Tax Credit', money(result.riEitc)] as [string, string]] : []),
           ...(code === 'oregon' ? [['Oregon federal income tax subtraction', result.stateTaxUnavailable ? display(null) : money(result.federalSubtraction)] as [string, string]] : []),
           ...(showAdditionalBreakdown && hasStateIncomeTax(code) ? [

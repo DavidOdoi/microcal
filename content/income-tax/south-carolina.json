@@ -1,0 +1,592 @@
+{
+  "description": "Calculate South Carolina income tax, federal taxes, Social Security and Medicare. Estimate your annual and monthly take-home pay for free.",
+  "intro": [
+    "South Carolina introduced significant income tax reforms in 2026, replacing its previous three-bracket system with two marginal rates and a new income-adjusted deduction.",
+    "A single employee earning $75,000 annually could retain approximately $58,935.47 after federal income tax, South Carolina income tax, Social Security and Medicare in 2026.",
+    "Our free South Carolina income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Charleston, working in Columbia or relocating to Greenville, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in South Carolina?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-south-carolina",
+      "blocks": [
+        {
+          "markdown": "South Carolina applies marginal individual income tax rates of 1.99% and 5.21% beginning in 2026."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "South Carolina income tax",
+              "1.99%–5.21%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in South Carolina?"
+        },
+        {
+          "markdown": "The amount you owe depends on your taxable income, filing status, South Carolina Income Adjusted Deduction, eligible dependent exemptions and tax credits."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross employment income before taxes and employee benefit deductions.\n\nInclude taxable bonuses, commissions and overtime compensation when estimating your annual earnings.\n\nChoose your filing status for the 2026 estimate.\n\n- Single.\n- Married filing jointly.\n- Married filing separately.\n- Head of household.\n- Qualifying surviving spouse.\n\nMarried couples filing jointly should enter each spouse's wages independently because Social Security contribution ceilings apply separately to employees.\n\nChoose your preferred pay frequency, including weekly, biweekly, semimonthly, monthly or annually.\n\nUnder advanced settings, enter qualifying dependents, eligible retirement contributions, state-specific income adjustments and applicable tax credits.\n\nSelect **Calculate Tax** to see the estimate. The results show annual take-home and an average per pay period for 2026. Select **Reset** to restore the default inputs."
+        }
+      ]
+    },
+    {
+      "heading": "South Carolina income tax brackets for 2026",
+      "id": "south-carolina-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "South Carolina's income tax legislation establishes two marginal tax rates beginning in 2026."
+        },
+        {
+          "rows": [
+            [
+              "State taxable income",
+              "Tax calculation"
+            ],
+            [
+              "Below $30,000",
+              "Taxable income × 1.99%"
+            ],
+            [
+              "$30,000 and above",
+              "Taxable income × 5.21% − $966"
+            ]
+          ],
+          "caption": "South Carolina income tax brackets for 2026"
+        },
+        {
+          "markdown": "For example, a taxpayer with $50,000 in South Carolina taxable income would calculate state income tax as follows:\n\n$50,000 × 5.21% − $966 = $1,639.\n\nThe $966 adjustment preserves the benefit of the lower marginal rate on the first $30,000 of taxable income.\n\nSee the [South Carolina Department of Revenue income tax guidance](https://dor.sc.gov/iit/)."
+        }
+      ]
+    },
+    {
+      "heading": "South Carolina income tax rates for 2027",
+      "id": "south-carolina-income-tax-rates-for-2027",
+      "blocks": [
+        {
+          "markdown": "South Carolina's tax reform provides a mechanism for further reductions in its highest marginal income tax rate.\n\nFuture reductions depend on state revenue projections and statutory limitations.\n\nThe Board of Economic Advisors must determine the applicable rate by February 15 of each year.\n\nThe income tax bracket threshold is also subject to annual inflation adjustments.\n\nUntil the 2027 state parameters are confirmed, projections based on unchanged 2026 rules should be treated as provisional rather than definitive tax estimates.\n\n\nThe calculator currently estimates 2026 take-home. The table later in this guide is an illustration using unchanged 2026 South Carolina rules."
+        }
+      ]
+    },
+    {
+      "heading": "South Carolina Income Adjusted Deduction",
+      "id": "south-carolina-income-adjusted-deduction",
+      "blocks": [
+        {
+          "markdown": "One of the most important changes introduced in 2026 is the South Carolina Income Adjusted Deduction, commonly abbreviated as SCIAD.\n\nUnlike a conventional standard deduction, the SCIAD decreases as adjusted gross income rises."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Maximum deduction",
+              "Income at which phaseout begins",
+              "Income at which deduction reaches zero"
+            ],
+            [
+              "Single",
+              "$15,000",
+              "$40,000",
+              "$95,000"
+            ],
+            [
+              "Married separately",
+              "$15,000",
+              "$40,000",
+              "$95,000"
+            ],
+            [
+              "Married jointly",
+              "$30,000",
+              "$80,000",
+              "$190,000"
+            ],
+            [
+              "Head of household",
+              "$22,500",
+              "$60,000",
+              "$142,500"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$30,000",
+              "$80,000",
+              "$190,000"
+            ]
+          ],
+          "caption": "South Carolina Income Adjusted Deduction"
+        },
+        {
+          "markdown": "This deduction replaces the previous use of federal standard and itemized deductions when calculating South Carolina taxable income.\n\nSee the [South Carolina tax reform announcement](https://dor.sc.gov/news/information-about-h-4216)."
+        }
+      ]
+    },
+    {
+      "heading": "How the South Carolina deduction phaseout works",
+      "id": "how-the-south-carolina-deduction-phaseout-works",
+      "blocks": [
+        {
+          "markdown": "Consider a single taxpayer earning $75,000 in adjusted gross income.\n\nThe maximum SCIAD is $15,000.\n\nIncome exceeding the phaseout starting threshold:\n\n$75,000 − $40,000 = $35,000.\n\nThe applicable reduction is:\n\n$15,000 × ($35,000 ÷ $55,000) = approximately $9,545.45.\n\nSouth Carolina requires this reduction to be rounded down to the nearest $10, producing a reduction of $9,540.\n\nThe remaining deduction is:\n\n$15,000 − $9,540 = $5,460.\n\nThe following examples illustrate how the deduction changes with income."
+        },
+        {
+          "rows": [
+            [
+              "Single taxpayer AGI",
+              "Available SCIAD"
+            ],
+            [
+              "$30,000",
+              "$15,000"
+            ],
+            [
+              "$40,000",
+              "$15,000"
+            ],
+            [
+              "$50,000",
+              "$12,280"
+            ],
+            [
+              "$75,000",
+              "$5,460"
+            ],
+            [
+              "$95,000",
+              "$0"
+            ],
+            [
+              "$100,000",
+              "$0"
+            ]
+          ],
+          "caption": "How the South Carolina deduction phaseout works"
+        },
+        {
+          "markdown": "This income-dependent deduction means an increase in salary can reduce the deduction as well as increase taxable earnings."
+        }
+      ]
+    },
+    {
+      "heading": "South Carolina dependent exemptions",
+      "id": "south-carolina-dependent-exemptions",
+      "blocks": [
+        {
+          "markdown": "For 2026, South Carolina provides a $5,040 exemption for each eligible dependent."
+        },
+        {
+          "rows": [
+            [
+              "Eligible dependents",
+              "Total dependent exemption"
+            ],
+            [
+              "One",
+              "$5,040"
+            ],
+            [
+              "Two",
+              "$10,080"
+            ],
+            [
+              "Three",
+              "$15,120"
+            ],
+            [
+              "Four",
+              "$20,160"
+            ]
+          ],
+          "caption": "South Carolina dependent exemptions"
+        },
+        {
+          "markdown": "Qualifying children and qualifying relatives may be eligible under applicable dependency rules.\n\nThe exemption reduces state taxable income rather than directly reducing the calculated tax bill.\n\nFor example, an eligible $5,040 deduction against income entirely within the 5.21% bracket could reduce ordinary state income tax by approximately $262.58.\n\nOther child-related deductions and credits have separate eligibility requirements."
+        }
+      ]
+    },
+    {
+      "heading": "How South Carolina income tax is calculated",
+      "id": "how-south-carolina-income-tax-is-calculated",
+      "blocks": [
+        {
+          "markdown": "Consider a single employee earning $75,000 annually during 2026.\n\nAssume ordinary W-2 employment, federal standard deduction eligibility, no dependents and no additional credits or state adjustments.\n\n### Step 1: Calculate federal taxable income\n\nGross annual salary: $75,000.\n\nFederal standard deduction: $16,100.\n\nFederal taxable income: $58,900.\n\n### Step 2: Calculate federal income tax"
+        },
+        {
+          "rows": [
+            [
+              "Taxable income portion",
+              "Rate",
+              "Tax"
+            ],
+            [
+              "First $12,400",
+              "10%",
+              "$1,240"
+            ],
+            [
+              "Next $38,000",
+              "12%",
+              "$4,560"
+            ],
+            [
+              "Remaining $8,500",
+              "22%",
+              "$1,870"
+            ],
+            [
+              "Total federal income tax",
+              "",
+              "$7,670"
+            ]
+          ],
+          "caption": "Federal marginal income tax in the $75,000 example"
+        },
+        {
+          "markdown": "### Step 3: Calculate South Carolina taxable income"
+        },
+        {
+          "rows": [
+            [
+              "State calculation",
+              "Amount"
+            ],
+            [
+              "Federal adjusted gross income",
+              "$75,000"
+            ],
+            [
+              "Income-adjusted deduction",
+              "-$5,460"
+            ],
+            [
+              "South Carolina taxable income",
+              "$69,540"
+            ]
+          ],
+          "caption": "Federal marginal income tax in the $75,000 example"
+        },
+        {
+          "markdown": "The federal standard deduction is not subtracted when calculating South Carolina taxable income.\n\n### Step 4: Calculate South Carolina income tax\n\n$69,540 × 5.21% − $966 = $2,657.034.\n\nEstimated South Carolina income tax: $2,657.03.\n\n### Step 5: Calculate federal payroll taxes\n\nSocial Security:\n\n$75,000 × 6.2% = $4,650.\n\nMedicare:\n\n$75,000 × 1.45% = $1,087.50.\n\n### Step 6: Calculate annual income after taxes"
+        },
+        {
+          "rows": [
+            [
+              "Income or tax component",
+              "Annual amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000.00"
+            ],
+            [
+              "Federal income tax",
+              "$7,670.00"
+            ],
+            [
+              "South Carolina income tax",
+              "$2,657.03"
+            ],
+            [
+              "Social Security",
+              "$4,650.00"
+            ],
+            [
+              "Medicare",
+              "$1,087.50"
+            ],
+            [
+              "Total estimated taxes",
+              "$16,064.53"
+            ],
+            [
+              "Annual income after taxes",
+              "$58,935.47"
+            ],
+            [
+              "Average monthly income",
+              "$4,911.29"
+            ]
+          ],
+          "caption": "Federal marginal income tax in the $75,000 example"
+        },
+        {
+          "markdown": "The employee retains approximately 78.58% of gross earnings before additional employee benefit deductions."
+        }
+      ]
+    },
+    {
+      "heading": "South Carolina income tax for married couples",
+      "id": "south-carolina-income-tax-for-married-couples",
+      "blocks": [
+        {
+          "markdown": "Married couples filing jointly may qualify for a larger income-adjusted deduction.\n\nConsider two employees earning $75,000 each during 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Combined annual income",
+              "$150,000"
+            ],
+            [
+              "Federal standard deduction",
+              "$32,200"
+            ],
+            [
+              "Federal income tax",
+              "$15,340"
+            ],
+            [
+              "Applicable SCIAD",
+              "$10,910"
+            ],
+            [
+              "South Carolina taxable income",
+              "$139,090"
+            ],
+            [
+              "State income tax before credits",
+              "$6,280.59"
+            ],
+            [
+              "Combined Social Security and Medicare",
+              "$11,475"
+            ],
+            [
+              "Annual household income after modeled taxes",
+              "$116,904.41"
+            ]
+          ],
+          "caption": "South Carolina income tax for married couples"
+        },
+        {
+          "markdown": "South Carolina also offers a credit for certain married couples who both earn income. This example excludes that credit and other optional credits."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in South Carolina",
+      "id": "social-security-and-medicare-taxes-in-south-carolina",
+      "blocks": [
+        {
+          "markdown": "South Carolina employees generally contribute toward federal Social Security and Medicare."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$11,922.60"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in South Carolina"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the relevant filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect South Carolina income taxes",
+      "id": "how-retirement-contributions-affect-south-carolina-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may reduce South Carolina adjusted gross income.\n\nLower adjusted gross income can also increase the available SCIAD for taxpayers within its phaseout range.\n\nConsider a single employee earning $75,000 with a $5,000 traditional 401(k) contribution."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Federal adjusted gross income",
+              "$70,000"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "South Carolina income-adjusted deduction",
+              "$6,820"
+            ],
+            [
+              "South Carolina taxable income",
+              "$63,180"
+            ],
+            [
+              "South Carolina income tax",
+              "$2,325.68"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$60,366.82"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$55,366.82"
+            ]
+          ],
+          "caption": "How retirement contributions affect South Carolina income taxes"
+        },
+        {
+          "markdown": "Under these assumptions, the contribution reduces modeled federal and state income taxes by approximately $1,431.36.\n\nTraditional 401(k) contributions generally remain subject to ordinary Social Security and Medicare."
+        }
+      ]
+    },
+    {
+      "heading": "South Carolina income tax calculator: 2026 vs 2027",
+      "id": "south-carolina-income-tax-calculator-2026-vs-2027",
+      "blocks": [
+        {
+          "markdown": "Federal standard deductions and income tax brackets increase in 2027.\n\nFor an employee earning $75,000, the following illustrates the potential impact using unchanged South Carolina parameters."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "2026",
+              "Provisional 2027"
+            ],
+            [
+              "Federal standard deduction",
+              "$16,100",
+              "$16,600"
+            ],
+            [
+              "Federal income tax",
+              "$7,670",
+              "$7,389.50"
+            ],
+            [
+              "South Carolina income tax",
+              "$2,657.03",
+              "$2,657.03"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50",
+              "$5,737.50"
+            ],
+            [
+              "Annual income after taxes",
+              "$58,935.47",
+              "$59,215.97"
+            ]
+          ],
+          "caption": "South Carolina income tax calculator: 2026 vs 2027"
+        },
+        {
+          "markdown": "The projected improvement is $280.50 annually before any changes to South Carolina's tax parameters.\n\nSee the [IRS 2027 inflation adjustments](https://www.irs.gov/irb/2026-48_irb)."
+        }
+      ]
+    },
+    {
+      "heading": "South Carolina tax credits",
+      "id": "south-carolina-tax-credits",
+      "blocks": [
+        {
+          "markdown": "South Carolina provides several credits for qualifying taxpayers, including earned income and married-couple tax credits.\n\nBeginning in 2026, the state's Earned Income Tax Credit is limited to $200.\n\nTax credits directly reduce the amount of tax owed, whereas deductions reduce taxable income.\n\nOur basic salary examples exclude optional credits. Eligible taxpayers should review the applicable annual return instructions before determining their final liability."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes South Carolina residents should consider",
+      "id": "other-taxes-south-carolina-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Residents may also encounter sales taxes, property taxes and other applicable charges.\n\nHousing costs and property taxes can vary substantially between Charleston, Columbia, Greenville and other communities.\n\nHomeowners can use the [Mortgage Calculator](/calculators/mortgage-calculator/) to estimate monthly mortgage payments, property taxes and homeowners insurance.\n\nWhen comparing salaries between states, consider housing, transportation and everyday living expenses alongside income tax differences."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our South Carolina income tax calculator uses separate federal income tax, state income tax and employee payroll tax calculations.\n\nThe state calculation begins with federal adjusted gross income and applies required state adjustments, the applicable SCIAD and eligible dependent exemptions.\n\nThe appropriate marginal income tax formula is applied before supported credits.\n\nThe default model assumes full-year South Carolina residency and ordinary W-2 employment.\n\nSpecialized retirement deductions, nonresident allocations, complex business income and other tax provisions are excluded unless explicitly supported.\n\nResults use continuous tax calculations for financial planning rather than official tax table rounding or exact employer paycheck withholding.\n\n\nThe 2026 reform introduced the South Carolina Income Adjusted Deduction and two marginal tax brackets. If a federal provision has different state treatment, enter the required South Carolina adjustment separately."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in South Carolina?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $58,935.47 annually, or $4,911.29 monthly, after estimated federal income tax, South Carolina income tax, Social Security and Medicare."
+    },
+    {
+      "question": "What is South Carolina's income tax rate in 2026?",
+      "answer": "South Carolina applies a 1.99% marginal rate to taxable income below $30,000 and a 5.21% marginal rate above that threshold. For taxable income of $30,000 or more, the tax formula subtracts $966 from the amount calculated at 5.21%."
+    },
+    {
+      "question": "Does South Carolina have a standard deduction?",
+      "answer": "Beginning in 2026, South Carolina uses its own Income Adjusted Deduction instead of federal standard or itemized deductions. The maximum is $15,000 for single taxpayers, $30,000 for married couples filing jointly and $22,500 for heads of household. These deductions decrease as adjusted gross income rises."
+    }
+  ],
+  "sources": [
+    {
+      "label": "South Carolina individual income tax",
+      "url": "https://dor.sc.gov/iit/"
+    },
+    {
+      "label": "South Carolina 2026 tax reform",
+      "url": "https://dor.sc.gov/news/information-about-h-4216"
+    },
+    {
+      "label": "2026 South Carolina legislative update",
+      "url": "https://dor.sc.gov/administrative-legislative-regulations-tax-legislation-update-2026"
+    }
+  ]
+}

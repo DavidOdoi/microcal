@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { estimateStateIncomeTax, stateIncomeTaxRules, type StateAdjustments, type StateIncomeTaxCode } from './state-income-tax-estimates.ts';
+import { estimateStateIncomeTax, southCarolinaIncomeAdjustedDeduction, stateIncomeTaxRules, type StateAdjustments, type StateIncomeTaxCode } from './state-income-tax-estimates.ts';
 import type { TexasIncomeTaxInput } from './texas-income-tax-calculations.ts';
 
 const worker = (wages: number) => ({ wages, traditional: 0, roth: 0, cafeteria: 0 });
@@ -403,4 +403,64 @@ test('Rhode Island calculates the 2026 credit only from a qualifying federal EIT
   assert.equal(withCredit.riEitc, 320);
   assert.equal(withCredit.stateTax, -32000);
   assert.equal(estimate('rhode-island', { rhodeIsland: { federalEitc: 2000 } }, { year: 2027 }).riEitc, 0);
+});
+
+test('South Carolina models all seven 2026 salary examples with its new deduction and tax brackets', () => {
+  const salaryExamples = [
+    [30000, 15000, 142000, 29850, 229500, 2598650],
+    [50000, 12280, 382000, 99921, 382500, 4135579],
+    [75000, 5460, 767000, 265703, 573750, 5893547],
+    [100000, 0, 1317000, 424400, 765000, 7493600],
+    [150000, 0, 2473400, 684900, 1147500, 10694200],
+    [200000, 0, 3673400, 945400, 1433900, 13947300],
+    [250000, 0, 5130400, 1205900, 1551400, 17112300],
+  ];
+  for (const [salary, deduction, federal, state, fica, cash] of salaryExamples) {
+    const result = estimate('south-carolina', {}, { employee: worker(salary) });
+    assert.deepEqual([result.deduction, result.federalTax, result.stateTax, result.socialSecurity + result.medicare + result.additionalMedicare, result.cash],
+      [deduction, federal, state, fica, cash], String(salary));
+  }
+});
+
+test('South Carolina rounds the SCIAD reduction down for each filing group', () => {
+  const schedules = [
+    ['single', 15000, 40000, 95000],
+    ['separate', 15000, 40000, 95000],
+    ['joint', 30000, 80000, 190000],
+    ['head', 22500, 60000, 142500],
+  ] as const;
+  for (const [status, maximum, start, end] of schedules) {
+    for (const [agi, expected] of [[start, maximum], [start + 1, maximum], [start + 110, maximum - 30], [end - 1, 10], [end, 0], [end + 1, 0]]) {
+      assert.deepEqual(southCarolinaIncomeAdjustedDeduction(agi, status),
+        { maximum, reduction: maximum - expected, deduction: expected });
+    }
+  }
+  const survivingSpouse = estimate('south-carolina', {}, { status: 'joint', qualifyingSurvivingSpouse: true });
+  assert.equal(survivingSpouse.deduction, 30000);
+});
+
+test('South Carolina applies separate federal and state deductions, per-worker FICA, and dependent exemptions', () => {
+  const joint = estimate('south-carolina', {}, { status: 'joint', spouse: worker(75000) });
+  assert.deepEqual([joint.deduction, joint.federalTax, joint.stateTaxable, joint.stateTax, joint.cash],
+    [10910, 1534000, 139090, 628059, 11690441]);
+  const retirement = estimate('south-carolina', {}, { employee: { ...worker(75000), traditional: 5000 } });
+  assert.deepEqual([retirement.deduction, retirement.federal.taxableIncome, retirement.stateTax, retirement.afterTax, retirement.cash],
+    [6820, 53900, 232568, 6036682, 5536682]);
+  const dependents = estimate('south-carolina', { dependents: 2 });
+  assert.equal(dependents.exemptions, 10080);
+  assert.equal(dependents.stateTax, 213187);
+  const changed = estimate('south-carolina', { addbacks: 2000, adjustments: 500, credits: 100, refundable: 25 });
+  assert.deepEqual([changed.deduction, changed.stateTaxable, changed.appliedNonrefundable, changed.refundable],
+    [5460, 71040, 100, 25]);
+  assert.throws(() => estimate('south-carolina', {}, { year: 2027 }), /2026 tax year/);
+});
+
+test('South Carolina keeps the $30,000 bracket continuous and shows the impact of a shrinking deduction', () => {
+  for (const [taxableOverride, expected] of [[0, 0], [29999, 596.9801], [30000, 597], [30001, 597.0521], [50000, 1639]]) {
+    const result = estimate('south-carolina', { taxableOverride });
+    assert.ok(Math.abs(result.grossStateTax - expected) < .000001);
+  }
+  const result = estimate('south-carolina');
+  assert.equal(result.marginalRate, 5.21);
+  assert.ok(result.scMarginalRate && Math.abs(result.scMarginalRate - 6.6167) < .000001);
 });

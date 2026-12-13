@@ -19,6 +19,20 @@ type Rule = {
 
 const same = (single: number, joint: number, head = single) => ({ single, separate: single, joint, head });
 const ceilings = (single: number[], joint = single, head = single, separate = single) => ({ single, joint, head, separate });
+const southCarolinaSciad = {
+  single: { maximum: 15000, start: 40000, end: 95000 },
+  separate: { maximum: 15000, start: 40000, end: 95000 },
+  joint: { maximum: 30000, start: 80000, end: 190000 },
+  head: { maximum: 22500, start: 60000, end: 142500 },
+} satisfies Record<FilingStatus, { maximum: number; start: number; end: number }>;
+
+export function southCarolinaIncomeAdjustedDeduction(federalAgi: number, status: FilingStatus) {
+  const { maximum, start, end } = southCarolinaSciad[status];
+  const phaseoutCents = Math.round(Math.max(0, Math.min(federalAgi, end) - start) * 100);
+  const reduction = 10 * Math.floor(maximum * phaseoutCents / ((end - start) * 1000));
+  return { maximum, reduction, deduction: maximum - reduction };
+}
+
 const rhodeIslandRates = [.0375, .0475, .0599];
 const rhodeIslandSchedules = {
   2026: { brackets: [82050, 186450], bases: [0, 3076.88, 8035.88], deduction: same(11200, 22400, 16800), exemption: 5250, phaseStart: 261000, phaseStep: 7450 },
@@ -127,6 +141,8 @@ export const stateIncomeTaxRules = {
     notes: 'Pennsylvania starts with gross wages for this model. Enter only eligible Pennsylvania-specific subtractions, or use Pennsylvania taxable compensation from your records. Set the applicable local rates and enter any Local Services Tax separately.' },
   'rhode-island': { rates: rhodeIslandRates, payroll: { label: 'Rhode Island Temporary Disability Insurance (TDI)', rate: .011 },
     notes: 'This model assumes full-year Rhode Island residency. In 2027 it estimates state income tax only. The phaseout bands are provisional pending the final worksheet.' },
+  'south-carolina': { rates: [.0199, .0521], ceilings: ceilings([30000]), dependent: 5040,
+    notes: 'This estimate uses the 2026 South Carolina reform for full-year residents. Enter any required South Carolina conformity adjustments and credits you have already qualified for. The 2027 state parameters are pending.' },
 } satisfies Record<string, Rule>;
 
 export type StateIncomeTaxCode = keyof typeof stateIncomeTaxRules;
@@ -207,6 +223,7 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     ? (nj?.grossIncome ?? federal.federalWages + (nj?.federalOnlyRetirement ?? 0)) + extra.addbacks
     : code === 'pennsylvania' ? federal.gross / 100 + extra.addbacks
       : federal.federal.agi + extra.addbacks - (ny?.subtractions ?? 0);
+  const sciad = code === 'south-carolina' ? southCarolinaIncomeAdjustedDeduction(federal.federal.agi, status) : undefined;
   let deduction = rule.deduction === 'federal' ? federal.federal.deduction : amount(rule.deduction, status);
   let exemptions = typeof rule.exemption === 'number' ? rule.exemption * eligibles : amount(rule.exemption, status);
   exemptions += (rule.dependent ?? 0) * extra.dependents;
@@ -305,7 +322,7 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     const wages = worker.wages - worker.cafeteria;
     return sum + Math.min(2000, .062 * Math.min(184500,wages) + .0145*wages);
   },0);
-  if (!riSchedule) deduction = extra.deduction ?? deduction;
+  if (!riSchedule) deduction = sciad?.deduction ?? extra.deduction ?? deduction;
   const stateTaxable = ndReciprocalWages || ohioReciprocal ? 0 : extra.taxableOverride ?? (code === 'north-dakota'
     ? Math.max(0, federal.federal.taxableIncome + extra.addbacks - adjustment)
     : Math.max(0, agi - deduction - exemptions - adjustment));
@@ -378,6 +395,11 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   const appliedNonrefundable = Math.min(Math.max(0, grossTax + surtax), (extra.credits ?? credit) + ohioJointCredit);
   const bracketIndex = thresholds.findIndex(limit => taxable < limit);
   const rateIndex = bracketIndex < 0 ? rates.length - 1 : bracketIndex;
+  const scFutureSciad = sciad && extra.taxableOverride === undefined
+    ? southCarolinaIncomeAdjustedDeduction(federal.federal.agi + 1000, status) : undefined;
+  const scMarginalRate = sciad && scFutureSciad
+    ? (stateBracketTax(Math.max(0, agi + 1000 - scFutureSciad.deduction - exemptions - adjustment), thresholds, rates) - grossTax) / 10
+    : undefined;
   const marginalRate = belowNjMinimum || ndReciprocalWages ? 0 : rates[rateIndex] * 100;
   const riReturnTax = riSchedule
     ? riSchedule.bases[rateIndex] + (taxable - (thresholds[rateIndex - 1] ?? 0)) * rates[rateIndex]
@@ -391,7 +413,7 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
         : undefined;
   const ordinaryTax = Math.max(0, grossTax + surtax - appliedNonrefundable);
   const stateBeforeRefund = ndTaxCents === undefined
-    ? moneyCents(code === 'oregon' || code === 'oklahoma' || code === 'ohio' || riSchedule ? Math.round(ordinaryTax * 1e7) / 1e7 : ordinaryTax)
+    ? moneyCents(code === 'oregon' || code === 'oklahoma' || code === 'ohio' || riSchedule || sciad ? Math.round(ordinaryTax * 1e7) / 1e7 : ordinaryTax)
     : Math.max(0, ndTaxCents - moneyCents(appliedNonrefundable));
   const stateTax = stateTaxUnavailable ? null : stateBeforeRefund - moneyCents(refundable);
   const localBase = code === 'iowa' ? Math.max(0,(stateTax ?? 0)/100)
@@ -488,6 +510,6 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     : federal.gross - totalTax;
   const deductions = federal.deductions + moneyCents(extra.voluntaryPremiums ?? 0);
   const cash = afterTax === null ? null : afterTax - deductions;
-  return { ...federal, stateAgi: riSchedule ? riAgi : agi, grossStateTax: grossTax, surtax, riAllowancePercent, riEitc, riReturnTax, stateTaxable, stateTax, localTax, localTaxDetails, federalSubtraction, ohioJointCredit, takeHomeUnavailable, zeroRateLimit: code === 'north-dakota' ? thresholds[0] : undefined, newYorkCityTax, yonkersTax, stateTaxUnavailable, localTaxUnavailable, statePayroll, totalTax, afterTax, cash, deduction, exemptions,
+  return { ...federal, stateAgi: riSchedule ? riAgi : agi, grossStateTax: grossTax, sciad, scMarginalRate, surtax, riAllowancePercent, riEitc, riReturnTax, stateTaxable, stateTax, localTax, localTaxDetails, federalSubtraction, ohioJointCredit, takeHomeUnavailable, zeroRateLimit: code === 'north-dakota' ? thresholds[0] : undefined, newYorkCityTax, yonkersTax, stateTaxUnavailable, localTaxUnavailable, statePayroll, totalTax, afterTax, cash, deduction, exemptions,
     deductions, statePayrollDetails, marginalRate, appliedNonrefundable, refundable, dependentDeduction, includedIncome: federal.gross, periodicCash: cash === null ? null : Math.round(cash/input.periods) };
 }
