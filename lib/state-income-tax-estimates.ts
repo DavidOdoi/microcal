@@ -88,10 +88,21 @@ export const stateIncomeTaxRules = {
     notes: 'Kansas City and St. Louis each impose a 1% earnings tax where applicable. The default federal income tax deduction uses the latest return schedule supplied in the brief and is provisional for 2026.' },
   montana: { rates: [.047, .0565], ceilings: ceilings([47500], [95000], [71250]), deduction: 'federal',
     notes: 'This estimate uses ordinary wage income. Enter your eligible refundable Montana Earned Income Tax Credit manually. Qualifying long-term capital gains use separate rules.' },
+  nevada: { rates: [0], notes: 'Nevada has no individual state or local wage income tax. Employer business taxes and unemployment insurance are excluded from employee payroll deductions.' },
+  'new-hampshire': { rates: [0], notes: 'New Hampshire has no individual wage income tax or mandatory statewide employee paid leave contribution. The estimate excludes taxes owed to another state.' },
+  'new-jersey': { rates: [.014, .0175, .035, .05525, .0637, .0897, .1075],
+    ceilings: ceilings([20000, 35000, 40000, 75000, 500000, 1000000]), exemption: 1000, dependent: 1500,
+    notes: 'This models full-year New Jersey residency with ordinary private-sector employee coverage, unless you choose another arrangement or enter an actual contribution. Use eligible state amounts from your return worksheets. Out-of-state taxes and credits are excluded unless entered.' },
+  'new-mexico': { rates: [.015, .032, .043, .047, .049, .059],
+    ceilings: ceilings([5500, 16500, 33500, 66500, 210000], [8000, 25000, 50000, 100000, 315000],
+      [8000, 25000, 50000, 100000, 315000], [4000, 12500, 25000, 50000, 157500]),
+    deduction: 'federal',
+    notes: 'The estimate applies the low- and middle-income exemption and any eligible special dependent deduction. Enter confirmed military income exemptions, state adjustments and eligible credits separately.' },
 } satisfies Record<string, Rule>;
 
 export type StateIncomeTaxCode = keyof typeof stateIncomeTaxRules;
-export const incomeTaxStateName = (code: StateIncomeTaxCode) => code[0].toUpperCase() + code.slice(1);
+export const incomeTaxStateName = (code: StateIncomeTaxCode) => code.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
+export const hasStateIncomeTax = (code: StateIncomeTaxCode) => stateIncomeTaxRules[code].rates.some(rate => rate > 0);
 const amount = (config: number | Partial<Record<FilingStatus, number>> | undefined, status: FilingStatus) =>
   typeof config === 'number' ? config : config?.[status] ?? 0;
 
@@ -111,7 +122,21 @@ export type StateAdjustments = {
   refundable: number; localRate: number; localTaxable?: number; localTax?: number; payroll?: number;
   threshold?: number; federalDeduction?: number; employeeOvertime: number; spouseOvertime: number; tips: number;
   recapture: number; dividend: number; taxableOverride?: number; payrollRate?: number;
+  claimedAsDependent?: boolean;
+  voluntaryPremiums?: number;
+  newJersey?: {
+    grossIncome?: number; federalOnlyRetirement: number; extraExemptions: number;
+    propertyDeduction: number; claimPropertyCredit: boolean;
+    coveredWages?: number; spouseCoveredWages?: number; governmentCoverage: boolean; spouseGovernmentCoverage: boolean;
+  };
 };
+
+const newJerseyInsurancePrograms = [
+  { label: 'New Jersey Unemployment Insurance', rate: .003825, cap: 44800 },
+  { label: 'New Jersey Workforce Development', rate: .000425, cap: 44800 },
+  { label: 'New Jersey Temporary Disability Insurance', rate: .0019, cap: 171100 },
+  { label: 'New Jersey Family Leave Insurance', rate: .0023, cap: 171100 },
+];
 
 const moneyCents = (dollars: number) => Math.round(dollars * 100);
 const phase = (agi: number, start: number, range: number) => 1 - Math.max(0, Math.min(1, (agi - start) / range));
@@ -122,13 +147,17 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   const status = input.status;
   const workers = [input.employee, ...(status === 'joint' && input.spouse ? [input.spouse] : [])];
   const eligibles = status === 'joint' ? 2 : 1;
-  const agi = federal.federal.agi + extra.addbacks;
+  const nj = extra.newJersey;
+  const agi = code === 'new-jersey'
+    ? (nj?.grossIncome ?? federal.federalWages + (nj?.federalOnlyRetirement ?? 0)) + extra.addbacks
+    : federal.federal.agi + extra.addbacks;
   let deduction = rule.deduction === 'federal' ? federal.federal.deduction : amount(rule.deduction, status);
   let exemptions = typeof rule.exemption === 'number' ? rule.exemption * eligibles : amount(rule.exemption, status);
   exemptions += (rule.dependent ?? 0) * extra.dependents;
   let adjustment = extra.adjustments;
   let credit = (rule.personalCredit ?? 0) * eligibles + (rule.dependentCredit ?? 0) * extra.dependents;
   let surtax = 0;
+  let dependentDeduction = 0;
 
   if (code === 'alabama') adjustment += (extra.federalDeduction ?? federal.federalTax / 100)
     + Math.min(extra.employeeOvertime,1000) + (status === 'joint' && input.spouse ? Math.min(extra.spouseOvertime,1000) : 0);
@@ -163,6 +192,19 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     const rate = agi <= 25000 ? .35 : agi <= 50000 ? .25 : agi <= 100000 ? .15 : agi <= 125000 ? .05 : 0;
     adjustment += extra.federalDeduction ?? Math.min(status === 'joint' ? 10000 : 5000, rate * federal.federalTax / 100);
   }
+  if (code === 'new-jersey') {
+    exemptions += nj?.extraExemptions ?? 0;
+    if (!nj?.claimPropertyCredit) deduction += Math.min(15000, nj?.propertyDeduction ?? 0);
+  }
+  if (code === 'new-mexico') {
+    const [threshold, rate] = status === 'single' ? [20000, .15] : status === 'separate' ? [15000, .20] : [30000, .10];
+    const exemptionCount = (extra.claimedAsDependent ? 0 : eligibles) + extra.dependents;
+    exemptions = Math.max(0, 2500 - Math.max(0, federal.federal.agi - threshold) * rate) * exemptionCount;
+    if (!extra.claimedAsDependent && (status === 'joint' || status === 'head')) {
+      dependentDeduction = 4000 * Math.max(0, extra.dependents - 1);
+      adjustment += dependentDeduction;
+    }
+  }
   if (code === 'massachusetts') adjustment += workers.reduce((sum, worker) => {
     const wages = worker.wages - worker.cafeteria;
     return sum + Math.min(2000, .062 * Math.min(184500,wages) + .0145*wages);
@@ -171,7 +213,11 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   const stateTaxable = extra.taxableOverride ?? Math.max(0, agi - deduction - exemptions - adjustment);
   const taxable = code === 'arkansas' && stateTaxable <= 94700 ? Math.floor(stateTaxable / 100) * 100 + 50
     : code === 'delaware' && stateTaxable <= 60000 && stateTaxable > 2000 ? Math.floor(stateTaxable/50)*50+25 : stateTaxable;
-  let grossTax = stateBracketTax(taxable, rule.ceilings?.[status] ?? [], rule.rates);
+  const njJointSchedule = code === 'new-jersey' && (status === 'joint' || status === 'head');
+  const belowNjMinimum = code === 'new-jersey' && agi <= (njJointSchedule ? 20000 : 10000);
+  const thresholds = njJointSchedule ? [20000, 50000, 70000, 80000, 150000, 500000, 1000000] : rule.ceilings?.[status] ?? [];
+  const rates = njJointSchedule ? [.014, .0175, .0245, .035, .05525, .0637, .0897, .1075] : rule.rates;
+  let grossTax = belowNjMinimum ? 0 : stateBracketTax(taxable, thresholds, rates);
   if (code === 'arkansas') {
     if (stateTaxable <= 94700) {
       const cutoffs = [5599,11199,15999,26399,94700];
@@ -204,8 +250,12 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   if (code === 'massachusetts') surtax += Math.max(0, stateTaxable - 1107750) * .04;
   if (code === 'maine') surtax += Math.max(0, stateTaxable - (status === 'single' || status === 'separate' ? 750000 : 1000000)) * .02;
 
+  const refundable = extra.refundable + (code === 'new-jersey' && nj?.claimPropertyCredit ? 50 : 0);
+  const appliedNonrefundable = Math.min(Math.max(0, grossTax + surtax), extra.credits ?? credit);
+  const bracketIndex = thresholds.findIndex(limit => taxable < limit);
+  const marginalRate = belowNjMinimum ? 0 : rates[bracketIndex < 0 ? rates.length - 1 : bracketIndex] * 100;
   const stateTax = code === 'idaho' && extra.threshold === undefined ? null
-    : moneyCents(Math.max(0,grossTax + surtax-(extra.credits ?? credit))) - moneyCents(extra.refundable);
+    : moneyCents(Math.max(0,grossTax + surtax-(extra.credits ?? credit))) - moneyCents(refundable);
   const localBase = code === 'iowa' ? Math.max(0,(stateTax ?? 0)/100)
     : code === 'indiana' || code === 'maryland' ? stateTaxable : federal.gross / 100;
   const localTax = moneyCents(extra.localTax ?? ((extra.localTaxable ?? localBase)*extra.localRate/100));
@@ -213,10 +263,22 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     const share = Math.min(rule.payroll!.cap ?? Infinity,worker.wages)*(extra.payrollRate === undefined ? rule.payroll!.rate : extra.payrollRate / 100);
     return sum + (code === 'hawaii' ? Math.min(390,share) : share);
   },0) : 0;
-  const statePayroll = moneyCents(extra.payroll ?? modeledPayroll);
+  const statePayrollDetails = code === 'new-jersey' && extra.payroll === undefined
+    ? newJerseyInsurancePrograms.map(({ label, rate, cap }, index) => ({
+      label,
+      cents: workers.reduce((sum, worker, workerIndex) => {
+        const covered = (workerIndex === 0 ? nj?.coveredWages : nj?.spouseCoveredWages) ?? worker.wages;
+        const government = workerIndex === 0 ? nj?.governmentCoverage : nj?.spouseGovernmentCoverage;
+        const employeeRate = index === 0 && government ? .000825 : rate;
+        return sum + moneyCents(Math.min(covered, cap) * employeeRate);
+      }, 0),
+    })) : [];
+  const statePayroll = extra.payroll === undefined && statePayrollDetails.length
+    ? statePayrollDetails.reduce((sum, program) => sum + program.cents, 0) : moneyCents(extra.payroll ?? modeledPayroll);
   const totalTax = stateTax === null ? null : federal.totalTax + stateTax + localTax + statePayroll;
   const afterTax = totalTax === null ? null : federal.gross - totalTax;
-  const cash = afterTax === null ? null : afterTax - federal.deductions;
+  const deductions = federal.deductions + moneyCents(extra.voluntaryPremiums ?? 0);
+  const cash = afterTax === null ? null : afterTax - deductions;
   return { ...federal, stateTaxable, stateTax, localTax, statePayroll, totalTax, afterTax, cash, deduction, exemptions,
-    includedIncome: federal.gross, periodicCash: cash === null ? null : Math.round(cash/input.periods) };
+    deductions, statePayrollDetails, marginalRate, appliedNonrefundable, refundable, dependentDeduction, includedIncome: federal.gross, periodicCash: cash === null ? null : Math.round(cash/input.periods) };
 }

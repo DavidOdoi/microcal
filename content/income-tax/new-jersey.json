@@ -1,0 +1,480 @@
+{
+  "description": "Calculate New Jersey income tax, federal taxes, Social Security, Medicare and employee insurance contributions. Estimate your salary after taxes.",
+  "intro": [
+    "New Jersey's tax system differs from many other states because employees contribute toward unemployment insurance, temporary disability insurance and family leave insurance in addition to ordinary income taxes.",
+    "Our free New Jersey income tax calculator estimates these obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Newark, working in Jersey City or relocating to Princeton, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in New Jersey?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-new-jersey",
+      "blocks": [
+        {
+          "markdown": "New Jersey applies progressive individual income tax rates ranging from 1.4% to 10.75%. Employees may also contribute toward several state insurance programs."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "2026 rate"
+            ],
+            [
+              "New Jersey individual income tax",
+              "1.4%–10.75%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2%"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Unemployment Insurance",
+              "0.3825%"
+            ],
+            [
+              "Workforce Development",
+              "0.0425%"
+            ],
+            [
+              "Temporary Disability Insurance",
+              "0.19%"
+            ],
+            [
+              "Family Leave Insurance",
+              "0.23%"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in New Jersey?"
+        },
+        {
+          "markdown": "The employee insurance contributions are subject to separate annual wage ceilings.\n\nYour actual take-home income depends on filing status, eligible exemptions, tax credits and employee benefit deductions."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter qualifying dependents, additional exemptions, or eligible property tax benefits. If your New Jersey taxable wages differ from the default, use the combined W-2 Box 16 amount. Use the employee insurance override if your employer uses an approved private plan or you know your actual annual contributions.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "New Jersey income tax brackets for 2026",
+      "id": "new-jersey-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "New Jersey maintains separate tax schedules depending on filing status.\n\n### Single or married filing separately"
+        },
+        {
+          "rows": [
+            [
+              "New Jersey taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $20,000",
+              "1.40%"
+            ],
+            [
+              "$20,000–$35,000",
+              "1.75%"
+            ],
+            [
+              "$35,000–$40,000",
+              "3.50%"
+            ],
+            [
+              "$40,000–$75,000",
+              "5.525%"
+            ],
+            [
+              "$75,000–$500,000",
+              "6.37%"
+            ],
+            [
+              "$500,000–$1,000,000",
+              "8.97%"
+            ],
+            [
+              "Above $1,000,000",
+              "10.75%"
+            ]
+          ],
+          "caption": "New Jersey income tax brackets for 2026"
+        },
+        {
+          "markdown": "### Married filing jointly or head of household"
+        },
+        {
+          "rows": [
+            [
+              "New Jersey taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $20,000",
+              "1.40%"
+            ],
+            [
+              "$20,000–$50,000",
+              "1.75%"
+            ],
+            [
+              "$50,000–$70,000",
+              "2.45%"
+            ],
+            [
+              "$70,000–$80,000",
+              "3.50%"
+            ],
+            [
+              "$80,000–$150,000",
+              "5.525%"
+            ],
+            [
+              "$150,000–$500,000",
+              "6.37%"
+            ],
+            [
+              "$500,000–$1,000,000",
+              "8.97%"
+            ],
+            [
+              "Above $1,000,000",
+              "10.75%"
+            ]
+          ],
+          "caption": "New Jersey income tax brackets for 2026"
+        },
+        {
+          "markdown": "Each marginal rate applies only to the corresponding portion of taxable income.\n\nReaching the 10.75% bracket does not mean the taxpayer's entire income is taxed at that rate.\n\nSee the [New Jersey Division of Taxation income tax schedules](https://www.nj.gov/treasury/taxation/taxtables.shtml)."
+        }
+      ]
+    },
+    {
+      "heading": "New Jersey minimum income tax thresholds",
+      "id": "new-jersey-minimum-income-tax-thresholds",
+      "blocks": [
+        {
+          "markdown": "New Jersey provides income thresholds below which taxpayers generally owe no regular state income tax."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Gross income threshold"
+            ],
+            [
+              "Single",
+              "$10,000"
+            ],
+            [
+              "Married filing separately",
+              "$10,000"
+            ],
+            [
+              "Married filing jointly",
+              "$20,000"
+            ],
+            [
+              "Head of household",
+              "$20,000"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$20,000"
+            ]
+          ],
+          "caption": "New Jersey minimum income tax thresholds"
+        },
+        {
+          "markdown": "These thresholds are based on gross income under New Jersey tax rules.\n\nThey are not ordinary deductions or zero-rate tax brackets.\n\nOnce gross income exceeds the applicable threshold, the ordinary state tax calculation applies.\n\nTaxpayers below these thresholds may still need to file a return to claim refunds or eligible credits."
+        }
+      ]
+    },
+    {
+      "heading": "New Jersey personal exemptions",
+      "id": "new-jersey-personal-exemptions",
+      "blocks": [
+        {
+          "markdown": "New Jersey does not provide an ordinary state standard deduction equivalent to the federal standard deduction.\n\nInstead, eligible taxpayers can claim personal exemptions."
+        },
+        {
+          "rows": [
+            [
+              "Exemption type",
+              "Amount"
+            ],
+            [
+              "Ordinary taxpayer exemption",
+              "$1,000"
+            ],
+            [
+              "Qualifying spouse exemption",
+              "$1,000"
+            ],
+            [
+              "Each qualifying dependent",
+              "$1,500"
+            ],
+            [
+              "Additional age-65 exemption",
+              "$1,000"
+            ],
+            [
+              "Additional blindness or disability exemption",
+              "$1,000"
+            ],
+            [
+              "Qualifying veteran exemption",
+              "$6,000"
+            ],
+            [
+              "Additional qualifying college dependent exemption",
+              "$1,000"
+            ]
+          ],
+          "caption": "New Jersey personal exemptions"
+        },
+        {
+          "markdown": "These exemptions reduce New Jersey taxable income rather than directly reducing the calculated tax bill.\n\nThe additional college dependent exemption is subject to specific eligibility requirements.\n\nSee the [New Jersey Gross Income Tax overview](https://www.nj.gov/treasury/taxation/git_over.shtml)."
+        }
+      ]
+    },
+    {
+      "heading": "New Jersey Unemployment Insurance contributions",
+      "id": "new-jersey-unemployment-insurance-contributions",
+      "blocks": [
+        {
+          "markdown": "Most New Jersey employees contribute toward the state's unemployment insurance program.\n\nThe ordinary employee contribution rate is 0.3825% in both 2026 and 2027.\n\nThe applicable annual wage ceilings are:"
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Covered wage ceiling",
+              "Maximum employee UI contribution"
+            ],
+            [
+              "2026",
+              "$44,800",
+              "$171.36"
+            ]
+          ],
+          "caption": "New Jersey Unemployment Insurance contributions"
+        },
+        {
+          "markdown": "Employees of certain governmental reimbursable employers use a lower unemployment insurance contribution rate.\n\nThe calculator should account for the applicable employment arrangement rather than assuming every employee contributes at the ordinary private-sector rate."
+        }
+      ]
+    },
+    {
+      "heading": "New Jersey Temporary Disability and Family Leave Insurance",
+      "id": "new-jersey-temporary-disability-and-family-leave-insurance",
+      "blocks": [
+        {
+          "markdown": "New Jersey employees generally contribute toward programs providing temporary disability and family leave benefits."
+        },
+        {
+          "rows": [
+            [
+              "Employee contribution",
+              "2026"
+            ],
+            [
+              "Temporary Disability Insurance rate",
+              "0.19%"
+            ],
+            [
+              "Family Leave Insurance rate",
+              "0.23%"
+            ],
+            [
+              "Annual covered wage ceiling",
+              "$171,100"
+            ],
+            [
+              "Maximum disability contribution",
+              "$325.09"
+            ],
+            [
+              "Maximum family leave contribution",
+              "$393.53"
+            ]
+          ],
+          "caption": "New Jersey Temporary Disability and Family Leave Insurance"
+        },
+        {
+          "markdown": "These programs use different contribution ceilings from Unemployment Insurance and federal Social Security.\n\nApproved private insurance plans may have different arrangements.\n\nSee the [New Jersey Department of Labor contribution rates](https://www.nj.gov/labor/ea/employer-services/rate-info/)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect New Jersey income taxes",
+      "id": "how-retirement-contributions-affect-new-jersey-income-taxes",
+      "blocks": [
+        {
+          "markdown": "New Jersey's treatment of retirement contributions differs from federal tax rules.\n\nTraditional qualifying 401(k) contributions generally reduce both federal and New Jersey income-taxable wages.\n\nHowever, employee contributions to certain other retirement arrangements, including many 403(b) and 457 plans, may remain taxable in New Jersey even when they receive federal tax deferral.\n\nConsider a single employee earning $75,000 with a qualifying $5,000 traditional 401(k) contribution."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "New Jersey taxable income",
+              "$69,000"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "New Jersey income tax",
+              "$2,319.75"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "NJ insurance contributions",
+              "$505.40"
+            ],
+            [
+              "Income after taxes and contributions",
+              "$59,867.35"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$54,867.35"
+            ]
+          ],
+          "caption": "How retirement contributions affect New Jersey income taxes"
+        },
+        {
+          "markdown": "This example assumes the contribution does not reduce the applicable employee insurance wage bases.\n\nSee the [New Jersey taxable wage guidance](https://www.nj.gov/treasury/taxation/njit5.shtml)."
+        }
+      ]
+    },
+    {
+      "heading": "New Jersey and Pennsylvania income tax reciprocity",
+      "id": "new-jersey-and-pennsylvania-income-tax-reciprocity",
+      "blocks": [
+        {
+          "markdown": "New Jersey and Pennsylvania maintain a reciprocal personal income tax agreement covering qualifying employee compensation.\n\nNew Jersey residents working in Pennsylvania generally pay New Jersey income tax on their employment wages rather than Pennsylvania state income tax.\n\nSimilarly, Pennsylvania residents working in New Jersey generally pay Pennsylvania state income tax on qualifying compensation.\n\nThe agreement does not automatically cover self-employment income, other income categories or municipal taxes.\n\nSee the [official reciprocal income tax agreement](https://www.nj.gov/treasury/taxation/njit25.shtml)."
+        }
+      ]
+    },
+    {
+      "heading": "Living in New Jersey and working in New York",
+      "id": "living-in-new-jersey-and-working-in-new-york",
+      "blocks": [
+        {
+          "markdown": "New Jersey residents working in New York may owe New York nonresident income tax.\n\nNew Jersey generally provides eligible residents with a credit for qualifying income taxes paid to another jurisdiction, subject to applicable limitations.\n\nRemote and hybrid employment can introduce additional sourcing considerations.\n\nOur default calculator assumes ordinary New Jersey employment without additional out-of-state tax obligations.\n\nCross-border workers should account for the applicable nonresident tax and resident credit calculations separately."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes New Jersey residents should consider",
+      "id": "other-taxes-new-jersey-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "New Jersey residents may also encounter sales taxes, property taxes and other applicable charges.\n\nProperty taxes are especially important when comparing the cost of homeownership across different municipalities.\n\nHomeowners can use our New Jersey mortgage calculator to estimate monthly mortgage payments, property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from salary because they depend on individual spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our New Jersey income tax calculator uses separate federal income tax, state income tax, federal payroll tax and state employee insurance calculations.\n\nNew Jersey taxable income is calculated using applicable state income definitions, eligible exemptions and permitted deductions.\n\nThe calculator applies the appropriate progressive income tax schedule and separately calculates unemployment, workforce development, disability and family leave contributions.\n\nThe default model assumes full-year New Jersey residency and ordinary W-2 employment.\n\nComplex investment income, nonresident allocations, alternative minimum tax and specialized tax credits are excluded unless explicitly supported.\n\nResults represent annual financial planning estimates rather than completed tax returns or exact employer paycheck withholding."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in New Jersey?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $58,491.10 annually, or $4,874.26 monthly, after estimated federal income tax, New Jersey income tax, Social Security, Medicare and ordinary employee insurance contributions."
+    },
+    {
+      "question": "What is New Jersey's highest income tax rate?",
+      "answer": "New Jersey's highest individual income tax rate is 10.75%, applying to taxable income exceeding $1 million. Lower portions of taxable income are taxed at lower marginal rates."
+    },
+    {
+      "question": "Does New Jersey deduct disability and family leave insurance from employee wages?",
+      "answer": "Yes. In 2026, ordinary employee contribution rates are 0.19% for Temporary Disability Insurance and 0.23% for Family Leave Insurance. Both apply to covered wages up to $171,100. The rates increase to 0.24% each in 2027."
+    }
+  ],
+  "sources": [
+    {
+      "label": "New Jersey Department of Labor contribution schedules",
+      "url": "https://www.nj.gov/labor/ea/employer-services/rate-info/"
+    },
+    {
+      "label": "New Jersey Division of Taxation income tax schedules",
+      "url": "https://www.nj.gov/treasury/taxation/taxtables.shtml"
+    },
+    {
+      "label": "New Jersey Gross Income Tax overview",
+      "url": "https://www.nj.gov/treasury/taxation/git_over.shtml"
+    },
+    {
+      "label": "New Jersey taxable wage guidance",
+      "url": "https://www.nj.gov/treasury/taxation/njit5.shtml"
+    },
+    {
+      "label": "official reciprocal income tax agreement",
+      "url": "https://www.nj.gov/treasury/taxation/njit25.shtml"
+    },
+    {
+      "label": "Official guidance",
+      "url": "https://www.nj.gov/treasury/taxation/njit35.shtml"
+    },
+    {
+      "label": "New Jersey annual return instructions",
+      "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf"
+    },
+    {
+      "label": "Excess employee insurance contributions",
+      "url": "https://www.nj.gov/treasury/taxation/njit16.shtml"
+    },
+    {
+      "label": "Federal 2026 tax parameters",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ]
+}

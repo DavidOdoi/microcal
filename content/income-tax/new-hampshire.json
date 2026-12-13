@@ -1,0 +1,480 @@
+{
+  "description": "Calculate your New Hampshire salary after federal income tax, Social Security and Medicare. Estimate your annual and monthly take-home pay for free.",
+  "intro": [
+    "New Hampshire's absence of individual state income tax makes estimating take-home income relatively straightforward. However, federal income tax, Social Security and Medicare still reduce the amount employees receive.",
+    "Our free New Hampshire income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Manchester, working in Nashua or considering relocation to Concord, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in New Hampshire?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-new-hampshire",
+      "blocks": [
+        {
+          "markdown": "New Hampshire does not impose individual income tax on employment wages. The state also repealed its former Interest and Dividends Tax beginning January 1, 2025."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "New Hampshire personal income tax",
+              "0%"
+            ],
+            [
+              "Interest and Dividends Tax",
+              "Repealed"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in New Hampshire?"
+        },
+        {
+          "markdown": "Your actual take-home income depends on federal taxable income, filing status, eligible credits and employee benefit deductions.\n\nResidents working in other states may also have additional state income tax obligations."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nNew Hampshire has no wage income tax. Open **Advanced settings** to enter eligible employee deductions or voluntary after-tax insurance premiums. If you earn wages in another state, select that option and review the [Massachusetts income tax calculator](/calculators/massachusetts-income-tax-calculator/) for Massachusetts rules.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "New Hampshire income tax rates for 2026 and 2027",
+      "id": "new-hampshire-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "New Hampshire does not have individual income tax brackets for ordinary employment income."
+        },
+        {
+          "rows": [
+            [
+              "Annual salary",
+              "2026 state income tax"
+            ],
+            [
+              "$30,000",
+              "$0"
+            ],
+            [
+              "$50,000",
+              "$0"
+            ],
+            [
+              "$75,000",
+              "$0"
+            ],
+            [
+              "$100,000",
+              "$0"
+            ],
+            [
+              "$150,000",
+              "$0"
+            ],
+            [
+              "$250,000",
+              "$0"
+            ],
+            [
+              "$1,000,000",
+              "$0"
+            ]
+          ],
+          "caption": "New Hampshire income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "Unlike states with progressive income tax systems, New Hampshire does not require personal income tax deductions or exemptions to determine ordinary state wage income tax.\n\nSee the [New Hampshire Department of Revenue Administration](https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax)."
+        }
+      ]
+    },
+    {
+      "heading": "New Hampshire Interest and Dividends Tax repeal",
+      "id": "new-hampshire-interest-and-dividends-tax-repeal",
+      "blocks": [
+        {
+          "markdown": "Although New Hampshire did not historically tax ordinary employment wages, it previously taxed certain interest and dividend income.\n\nThe state gradually reduced this tax before eliminating it entirely."
+        },
+        {
+          "rows": [
+            [
+              "Calendar tax year",
+              "Interest and Dividends Tax rate"
+            ],
+            [
+              "2022",
+              "5%"
+            ],
+            [
+              "2023",
+              "4%"
+            ],
+            [
+              "2024",
+              "3%"
+            ],
+            [
+              "2025",
+              "Repealed"
+            ],
+            [
+              "2026",
+              "Repealed"
+            ],
+            [
+              "2027",
+              "Repealed"
+            ]
+          ],
+          "caption": "New Hampshire Interest and Dividends Tax repeal"
+        },
+        {
+          "markdown": "For tax periods beginning January 1, 2025, or later, the former Interest and Dividends Tax no longer applies.\n\nHowever, taxpayers with outstanding obligations from earlier tax years may still need to file applicable returns and pay amounts owed.\n\nFederal taxation of interest and dividends continues under the relevant federal rules.\n\nSee the [official Interest and Dividends Tax repeal announcement](https://www.revenue.nh.gov/news-and-media/repeal-nh-interest-and-dividends-tax-now-effect)."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for New Hampshire residents",
+      "id": "federal-income-tax-brackets-for-new-hampshire-residents",
+      "blocks": [
+        {
+          "markdown": "New Hampshire residents remain subject to federal progressive income taxes.\n\n### Federal income tax brackets for 2026"
+        },
+        {
+          "rows": [
+            [
+              "Marginal rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "First $12,400",
+              "First $24,800"
+            ],
+            [
+              "12%",
+              "Up to $50,400",
+              "Up to $100,800"
+            ],
+            [
+              "22%",
+              "Up to $105,700",
+              "Up to $211,400"
+            ],
+            [
+              "24%",
+              "Up to $201,775",
+              "Up to $403,550"
+            ],
+            [
+              "32%",
+              "Up to $256,225",
+              "Up to $512,450"
+            ],
+            [
+              "35%",
+              "Up to $640,600",
+              "Up to $768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "Federal income tax brackets for New Hampshire residents"
+        },
+        {
+          "markdown": "### Federal income tax brackets for 2027"
+        },
+        {
+          "rows": [
+            [
+              "Marginal rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "First $12,800",
+              "First $25,600"
+            ],
+            [
+              "12%",
+              "Up to $52,025",
+              "Up to $104,050"
+            ],
+            [
+              "22%",
+              "Up to $109,125",
+              "Up to $218,250"
+            ],
+            [
+              "24%",
+              "Up to $208,325",
+              "Up to $416,650"
+            ],
+            [
+              "32%",
+              "Up to $264,550",
+              "Up to $529,100"
+            ],
+            [
+              "35%",
+              "Up to $661,375",
+              "Up to $793,650"
+            ],
+            [
+              "37%",
+              "Above $661,375",
+              "Above $793,650"
+            ]
+          ],
+          "caption": "Federal income tax brackets for New Hampshire residents"
+        },
+        {
+          "markdown": "Each marginal rate applies only to the corresponding portion of taxable income.\n\nSee [IRS Revenue Procedure 2025-32](https://www.irs.gov/irb/2025-45_IRB)."
+        }
+      ]
+    },
+    {
+      "heading": "Federal standard deductions",
+      "id": "federal-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "New Hampshire residents can claim eligible federal standard or itemized deductions."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$32,200"
+            ]
+          ],
+          "caption": "Federal standard deductions"
+        },
+        {
+          "markdown": "Additional deductions may apply to eligible older and legally blind taxpayers.\n\nThe standard deduction reduces federal taxable income rather than directly reducing the employee's salary.\n\nNew Hampshire does not require a separate state standard deduction for ordinary employment income."
+        }
+      ]
+    },
+    {
+      "heading": "Living in New Hampshire and working in Massachusetts",
+      "id": "living-in-new-hampshire-and-working-in-massachusetts",
+      "blocks": [
+        {
+          "markdown": "Many New Hampshire residents commute to Massachusetts for employment.\n\nAlthough New Hampshire does not tax ordinary wages, Massachusetts generally taxes compensation attributable to work performed within its borders.\n\nA New Hampshire resident working in Boston may therefore owe Massachusetts nonresident income tax.\n\nHybrid and remote employees may have different Massachusetts-source income amounts depending on where their work is performed and the applicable sourcing rules.\n\nLiving in New Hampshire does not automatically eliminate income tax obligations in another state.\n\nOur default calculator assumes employment income that is not taxable by another state. Cross-border workers should use the applicable nonresident tax calculation.\n\nSee the [Massachusetts nonresident income tax guidance](https://www.mass.gov/info-details/massachusetts-personal-income-tax-guide-for-part-year-and-nonresidents)."
+        },
+        {
+          "markdown": "See the [Massachusetts income tax calculator](/calculators/massachusetts-income-tax-calculator/) for details on the state’s ordinary wage tax. A nonresident return may require a separate income allocation."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in New Hampshire",
+      "id": "social-security-and-medicare-taxes-in-new-hampshire",
+      "blocks": [
+        {
+          "markdown": "New Hampshire employees generally contribute toward federal Social Security and Medicare."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in New Hampshire"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the applicable annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the applicable filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nFor example, a single employee earning $250,000 during 2026 would owe $11,439 in Social Security, $3,625 in regular Medicare and $450 in Additional Medicare tax.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html) and [IRS Additional Medicare guidance](https://www.irs.gov/taxtopics/tc560)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect New Hampshire income taxes",
+      "id": "how-retirement-contributions-affect-new-hampshire-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Retirement contribution",
+              "$5,000"
+            ],
+            [
+              "Federal adjusted gross income",
+              "$70,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "New Hampshire income tax",
+              "$0"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$62,692.50"
+            ],
+            [
+              "Cash take-home after contribution",
+              "$57,692.50"
+            ]
+          ],
+          "caption": "How retirement contributions affect New Hampshire income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal income tax by $1,100.\n\nThere is no additional New Hampshire income tax saving because ordinary state wage income tax is already zero."
+        }
+      ]
+    },
+    {
+      "heading": "Does New Hampshire tax retirement income?",
+      "id": "does-new-hampshire-tax-retirement-income",
+      "blocks": [
+        {
+          "markdown": "New Hampshire does not impose ordinary individual income tax on pension income, retirement account withdrawals or Social Security benefits.\n\nHowever, retirement income may remain taxable under applicable federal rules.\n\nTraditional retirement account withdrawals and qualifying Roth distributions can receive different federal tax treatment.\n\nRetirement distributions should not automatically be treated as employment wages subject to Social Security and Medicare.\n\nOur default calculator focuses on ordinary W-2 employment income."
+        }
+      ]
+    },
+    {
+      "heading": "New Hampshire business taxes",
+      "id": "new-hampshire-business-taxes",
+      "blocks": [
+        {
+          "markdown": "New Hampshire imposes certain taxes on business activities, including the Business Profits Tax and Business Enterprise Tax.\n\nThese obligations differ from individual income tax on employee wages.\n\nBusiness owners and self-employed individuals may face tax obligations that ordinary employees do not.\n\nThe calculator does not automatically deduct business taxes from employee salaries.\n\nSee the [New Hampshire Department of Revenue tax directory](https://www.revenue.nh.gov/taxes-glance)."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes New Hampshire residents should consider",
+      "id": "other-taxes-new-hampshire-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "New Hampshire does not impose a general statewide retail sales tax.\n\nHowever, residents may encounter property taxes, meals and rooms taxes, vehicle registration charges and other applicable fees.\n\nProperty taxes are particularly important when evaluating the overall cost of homeownership.\n\nHomeowners can use our New Hampshire mortgage calculator to estimate monthly mortgage payments, property taxes and homeowners insurance.\n\nWhen comparing job offers in different states, consider housing, transportation and other living expenses alongside income tax savings."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our New Hampshire income tax calculator uses separate federal income tax and employee payroll tax calculations.\n\nNew Hampshire personal wage income tax is modeled at zero.\n\nFederal taxable income is determined using adjusted gross income and eligible federal deductions. Progressive marginal tax rates are then applied before supported tax credits.\n\nThe default model assumes full-year New Hampshire residency and ordinary W-2 employment with no other state's income tax obligations.\n\nComplex investment income, self-employment income, alternative minimum tax and nonresident tax allocations are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact employer paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in New Hampshire?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $61,592.50 annually, or $5,132.71 monthly, after estimated federal income tax, Social Security and Medicare."
+    },
+    {
+      "question": "Does New Hampshire have state income tax in 2027?",
+      "answer": "New Hampshire does not impose individual income tax on employment wages. Its former Interest and Dividends Tax was also repealed effective January 1, 2025."
+    },
+    {
+      "question": "Do New Hampshire residents working in Massachusetts pay income tax?",
+      "answer": "They may owe Massachusetts nonresident income tax on compensation attributable to work performed in Massachusetts. New Hampshire's zero personal income tax rate does not automatically eliminate another state's tax obligations."
+    }
+  ],
+  "sources": [
+    {
+      "label": "New Hampshire Department of Revenue Administration",
+      "url": "https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax"
+    },
+    {
+      "label": "official Interest and Dividends Tax repeal announcement",
+      "url": "https://www.revenue.nh.gov/news-and-media/repeal-nh-interest-and-dividends-tax-now-effect"
+    },
+    {
+      "label": "IRS Revenue Procedure 2025-32",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Massachusetts nonresident income tax guidance",
+      "url": "https://www.mass.gov/info-details/massachusetts-personal-income-tax-guide-for-part-year-and-nonresidents"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "IRS Additional Medicare guidance",
+      "url": "https://www.irs.gov/taxtopics/tc560"
+    },
+    {
+      "label": "New Hampshire Department of Revenue tax directory",
+      "url": "https://www.revenue.nh.gov/taxes-glance"
+    }
+  ]
+}

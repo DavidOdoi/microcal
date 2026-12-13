@@ -412,7 +412,7 @@ test('the online bank roundup is linked from Savings and publishes one canonical
 });
 
 test('the state income tax draft batch has canonical pages with instructions directly after the calculator', async () => {
-  const codes = 'alabama alaska arizona arkansas california colorado connecticut delaware florida georgia hawaii idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana'.split(' ');
+  const codes = 'alabama alaska arizona arkansas california colorado connecticut delaware florida georgia hawaii idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nevada new-hampshire new-jersey new-mexico'.split(' ');
   const sitemap = await (await fetch(new URL('/sitemap.xml', baseUrl))).text();
   for (const code of codes) {
     const path = `/calculators/${code}-income-tax-calculator/`;

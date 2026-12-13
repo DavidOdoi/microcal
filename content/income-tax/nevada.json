@@ -1,0 +1,436 @@
+{
+  "description": "Calculate your Nevada salary after federal income tax, Social Security and Medicare. Estimate annual and monthly take-home pay with our free calculator.",
+  "intro": [
+    "Nevada's lack of individual state income tax allows employees to retain a larger portion of their salaries than they might in states with similar federal tax obligations and additional state income taxes.",
+    "Our free Nevada income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Las Vegas, working in Reno or relocating to Henderson, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Nevada?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-nevada",
+      "blocks": [
+        {
+          "markdown": "Nevada does not impose individual state income tax. However, residents remain subject to applicable federal income and payroll taxes."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Nevada individual income tax",
+              "0%"
+            ],
+            [
+              "Local personal wage income tax",
+              "0%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Nevada?"
+        },
+        {
+          "markdown": "Your final take-home income depends on federal taxable income, filing status, eligible tax credits and employee benefit deductions."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nNevada has no individual income tax. Open **Advanced settings** to enter eligible retirement contributions, employee benefit deductions, and federal deductions or credits.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "Nevada income tax rates for 2026 and 2027",
+      "id": "nevada-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "Nevada does not have progressive or flat individual state income tax brackets."
+        },
+        {
+          "rows": [
+            [
+              "Annual salary",
+              "2026 Nevada income tax"
+            ],
+            [
+              "$30,000",
+              "$0"
+            ],
+            [
+              "$50,000",
+              "$0"
+            ],
+            [
+              "$75,000",
+              "$0"
+            ],
+            [
+              "$100,000",
+              "$0"
+            ],
+            [
+              "$150,000",
+              "$0"
+            ],
+            [
+              "$250,000",
+              "$0"
+            ],
+            [
+              "$1,000,000",
+              "$0"
+            ]
+          ],
+          "caption": "Nevada income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "The Nevada Constitution prohibits income taxation of individuals under Article 10, Section 1.\n\nSee the [Nevada Department of Taxation individual income tax guidance](https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/) and the [Nevada Constitution](https://www.leg.state.nv.us/Division/Legal/LawLibrary/Const/NvConst.html).\n\nAlthough Nevada does not impose personal income tax, businesses may be subject to separate taxes."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for Nevada residents",
+      "id": "federal-income-tax-brackets-for-nevada-residents",
+      "blocks": [
+        {
+          "markdown": "Nevada residents remain subject to federal progressive income tax rates.\n\n### Federal income tax brackets for 2026"
+        },
+        {
+          "rows": [
+            [
+              "Marginal rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "First $12,400",
+              "First $24,800"
+            ],
+            [
+              "12%",
+              "Up to $50,400",
+              "Up to $100,800"
+            ],
+            [
+              "22%",
+              "Up to $105,700",
+              "Up to $211,400"
+            ],
+            [
+              "24%",
+              "Up to $201,775",
+              "Up to $403,550"
+            ],
+            [
+              "32%",
+              "Up to $256,225",
+              "Up to $512,450"
+            ],
+            [
+              "35%",
+              "Up to $640,600",
+              "Up to $768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Nevada residents"
+        },
+        {
+          "markdown": "### Federal income tax brackets for 2027"
+        },
+        {
+          "rows": [
+            [
+              "Marginal rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "First $12,800",
+              "First $25,600"
+            ],
+            [
+              "12%",
+              "Up to $52,025",
+              "Up to $104,050"
+            ],
+            [
+              "22%",
+              "Up to $109,125",
+              "Up to $218,250"
+            ],
+            [
+              "24%",
+              "Up to $208,325",
+              "Up to $416,650"
+            ],
+            [
+              "32%",
+              "Up to $264,550",
+              "Up to $529,100"
+            ],
+            [
+              "35%",
+              "Up to $661,375",
+              "Up to $793,650"
+            ],
+            [
+              "37%",
+              "Above $661,375",
+              "Above $793,650"
+            ]
+          ],
+          "caption": "Federal income tax brackets for Nevada residents"
+        },
+        {
+          "markdown": "Federal marginal rates apply to individual portions of taxable income rather than the taxpayer's entire salary.\n\nSee [IRS Revenue Procedure 2025-32](https://www.irs.gov/irb/2025-45_IRB)."
+        }
+      ]
+    },
+    {
+      "heading": "Federal standard deductions for Nevada residents",
+      "id": "federal-standard-deductions-for-nevada-residents",
+      "blocks": [
+        {
+          "markdown": "Nevada residents can claim eligible federal standard deductions or itemized deductions."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$32,200"
+            ]
+          ],
+          "caption": "Federal standard deductions for Nevada residents"
+        },
+        {
+          "markdown": "Additional standard deductions may apply to eligible older and legally blind taxpayers.\n\nThese deductions reduce federal taxable income. They are not amounts directly withdrawn from employee wages.\n\nNevada does not require a separate state standard deduction because it does not impose individual income tax."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Nevada",
+      "id": "social-security-and-medicare-taxes-in-nevada",
+      "blocks": [
+        {
+          "markdown": "Nevada employees generally contribute toward federal Social Security and Medicare."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Nevada"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the applicable annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies to earnings exceeding the applicable filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nFor example, a single employee earning $250,000 during 2026 would owe $11,439 in Social Security tax, $3,625 in regular Medicare tax and $450 in Additional Medicare tax.\n\nSee the [Social Security Administration wage limits](https://www.ssa.gov/oact/cola/cbb.html) and [IRS payroll tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Nevada income taxes",
+      "id": "how-retirement-contributions-affect-nevada-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to a qualifying traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Federal adjusted gross income",
+              "$70,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "Nevada income tax",
+              "$0"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$62,692.50"
+            ],
+            [
+              "Cash take-home after contribution",
+              "$57,692.50"
+            ]
+          ],
+          "caption": "How retirement contributions affect Nevada income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal income tax by $1,100.\n\nThere is no additional Nevada state income tax saving because the state already has a zero individual income tax rate.\n\nOur calculator distinguishes income after taxes from cash available after employee retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "Nevada income tax on tips and overtime",
+      "id": "nevada-income-tax-on-tips-and-overtime",
+      "blocks": [
+        {
+          "markdown": "Nevada has a substantial hospitality and entertainment industry, making tips and overtime important sources of employee compensation.\n\nAlthough Nevada does not tax personal income, reported tips and overtime compensation generally remain relevant to federal taxation.\n\nFederal legislation introduced temporary income tax deductions for certain qualifying tips and overtime compensation beginning in 2025.\n\nEligible workers may qualify for these deductions subject to applicable income limits, occupation requirements and other conditions.\n\nThese provisions do not automatically exempt all tips or overtime compensation from Social Security and Medicare.\n\nThe calculator should distinguish ordinary taxable compensation from independently verified eligible federal deductions.\n\nSee the [IRS guidance for individuals and workers](https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers)."
+        }
+      ]
+    },
+    {
+      "heading": "Nevada Modified Business Tax",
+      "id": "nevada-modified-business-tax",
+      "blocks": [
+        {
+          "markdown": "Nevada imposes a Modified Business Tax on certain employers.\n\nAlthough this tax is based on employer payroll, it is a business tax rather than an ordinary employee personal income tax.\n\nIt should not automatically be deducted from an employee's salary.\n\nSimilarly, Nevada's Commerce Tax is a business obligation rather than an ordinary individual wage income tax.\n\nSee the [Nevada Modified Business Tax guidance](https://tax.nv.gov/tax-types/modified-business-tax/)."
+        }
+      ]
+    },
+    {
+      "heading": "Does Nevada tax retirement income?",
+      "id": "does-nevada-tax-retirement-income",
+      "blocks": [
+        {
+          "markdown": "Nevada does not impose individual state income tax on retirement distributions, pension income or Social Security benefits.\n\nHowever, certain retirement income may remain taxable at the federal level.\n\nTraditional retirement account withdrawals and qualifying Roth distributions can have different federal tax treatment.\n\nRetirement income should not automatically be treated as employment wages subject to Social Security and Medicare.\n\nOur default calculator focuses on ordinary W-2 employment rather than comprehensive retirement income taxation."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Nevada residents should consider",
+      "id": "other-taxes-nevada-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Living in a state without individual income tax does not mean living entirely tax-free.\n\nNevada residents may encounter:\n\n- State and local sales taxes.\n- Property taxes.\n- Fuel taxes.\n- Vehicle registration fees.\n- Applicable federal taxes.\n\nHomeowners can use our Nevada mortgage calculator to estimate monthly housing expenses, including mortgage payments, property taxes and homeowners insurance.\n\nWhen comparing job offers in different states, consider housing costs, transportation, insurance and other living expenses alongside income taxes."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Nevada income tax calculator uses separate federal income tax and employee payroll tax calculations.\n\nNevada state and local personal wage income taxes are modeled at zero.\n\nFederal taxable income is determined using adjusted gross income and eligible federal deductions. Progressive marginal rates are then applied before supported tax credits.\n\nThe default model assumes full-year Nevada residency and ordinary W-2 employment.\n\nComplex investment income, alternative minimum tax, self-employment income and taxes owed to another state are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact employer paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Nevada?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $61,592.50 annually, or $5,132.71 monthly, after estimated federal income tax, Social Security and Medicare. Nevada does not impose individual state income tax."
+    },
+    {
+      "question": "Does Nevada have state income tax in 2027?",
+      "answer": "No. Nevada does not impose individual state income tax in either 2026 or 2027. The Nevada Constitution prohibits taxation of personal income and wages, although federal income and payroll taxes still apply."
+    },
+    {
+      "question": "Does Las Vegas have a local income tax?",
+      "answer": "No. Las Vegas does not impose a separate individual wage income tax. Employees generally pay applicable federal income tax, Social Security and Medicare, alongside any other personal benefit deductions."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Nevada Department of Taxation individual income tax guidance",
+      "url": "https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/"
+    },
+    {
+      "label": "Nevada Constitution",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/Const/NvConst.html"
+    },
+    {
+      "label": "IRS Revenue Procedure 2025-32",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Social Security Administration wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "IRS payroll tax guidance",
+      "url": "https://www.irs.gov/taxtopics/tc751"
+    },
+    {
+      "label": "IRS guidance for individuals and workers",
+      "url": "https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers"
+    },
+    {
+      "label": "Nevada Modified Business Tax guidance",
+      "url": "https://tax.nv.gov/tax-types/modified-business-tax/"
+    },
+    {
+      "label": "Nevada unemployment insurance statute",
+      "url": "https://www.leg.state.nv.us/NRs/NRS-612.html"
+    }
+  ]
+}

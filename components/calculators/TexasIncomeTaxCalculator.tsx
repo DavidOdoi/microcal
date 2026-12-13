@@ -1,7 +1,7 @@
 'use client';
 
 import { calculateTexasIncomeTax, texasIncomeTaxYear, validateTexasIncomeTax, type TexasIncomeTaxInput } from '@/lib/texas-income-tax-calculations';
-import { estimateStateIncomeTax, incomeTaxStateName, stateIncomeTaxRules, type StateIncomeTaxCode } from '@/lib/state-income-tax-estimates';
+import { estimateStateIncomeTax, hasStateIncomeTax, incomeTaxStateName, stateIncomeTaxRules, type StateIncomeTaxCode } from '@/lib/state-income-tax-estimates';
 import { PaycheckDistribution } from './PaycheckDistribution';
 import { ScenarioCalculator, scenarioMoney as money, type ScenarioField, type ScenarioValues } from './ScenarioCalculator';
 
@@ -32,7 +32,7 @@ const fields: ScenarioField[] = [
 
 function parse(values: ScenarioValues): TexasIncomeTaxInput {
   const employee = (prefix = '') => ({
-    wages: Number(values[prefix + 'wages']), traditional: Number(values[prefix + 'traditional']),
+    wages: Number(values[prefix + 'wages']), traditional: Number(values[prefix + 'traditional']) + Number(values[prefix + 'federal-only-retirement'] ?? 0),
     roth: Number(values[prefix + 'roth']), cafeteria: Number(values[prefix + 'cafeteria']),
   });
   return {
@@ -113,7 +113,7 @@ const stateSettings: Record<StateIncomeTaxCode, StateSettings> = stateIncomeTaxR
 
 function stateFields(code: StateIncomeTaxCode) {
   const settings = stateSettings[code];
-  const hasIncomeTax = code !== 'alaska' && code !== 'florida';
+  const hasIncomeTax = hasStateIncomeTax(code);
   return [
     ...fields.filter(field => field.key !== 'comparison'),
     ...(hasIncomeTax ? [
@@ -130,7 +130,7 @@ function stateFields(code: StateIncomeTaxCode) {
       optionalDollars('local-taxable', code === 'iowa' ? 'School district surtax base override' : 'Local taxable income override'),
       optionalDollars('local-tax', 'Annual local income tax override'),
     ] : []),
-    ...(settings.payroll || code === 'maryland' ? [optionalDollars('state-payroll', 'Annual employee state payroll contribution override')] : []),
+    ...(settings.payroll || code === 'maryland' || code === 'new-jersey' ? [optionalDollars('state-payroll', 'Annual employee state payroll contribution override')] : []),
     ...(code === 'minnesota' ? [{ key: 'state-payroll-rate', label: 'Minnesota employee Paid Leave rate', unit: '%', value: '', optional: true, max: 0.44, advanced: true }] : []),
     ...(code === 'alaska' ? [optionalDollars('dividend', 'Taxable Alaska Permanent Fund Dividend')] : []),
     ...(code === 'idaho' ? [optionalDollars('threshold', 'Official Idaho zero-rate threshold for 2026')] : []),
@@ -139,16 +139,50 @@ function stateFields(code: StateIncomeTaxCode) {
     ...(code === 'alabama' ? [{ ...optionalDollars('spouse-state-overtime', 'Spouse eligible overtime for the state deduction'), visibleWhen: joint }] : []),
     ...(code === 'georgia' ? [optionalDollars('state-tips', 'Eligible tips for the state deduction')] : []),
     ...(code === 'connecticut' ? [optionalDollars('state-recapture', 'Connecticut tax recapture from state worksheet')] : []),
+    ...(code === 'new-mexico' ? [
+      { key: 'claimed-as-dependent', label: 'Can someone else claim you as a dependent?', value: 'no', options: [['no', 'No'], ['yes', 'Yes']], advanced: true } satisfies ScenarioField,
+    ] : []),
+    ...(code === 'new-hampshire' || code === 'new-jersey' ? [
+      { key: 'work-state', label: 'Do you earn wages in another state?', value: 'no', options: [['no', 'No'], ['yes', 'Yes']], advanced: true } satisfies ScenarioField,
+    ] : []),
+    ...(code === 'new-hampshire' ? [
+      optionalDollars('voluntary-premiums', 'Annual after-tax voluntary insurance premiums', 'Include only amounts you pay from your take-home pay.'),
+    ] : []),
+    ...(code === 'new-jersey' ? [
+      optionalDollars('nj-gross', 'Combined New Jersey taxable wages from W-2 Box 16', 'Use the total across qualifying jobs and both spouses on a joint return before state exemptions and deductions.'),
+      optionalDollars('federal-only-retirement', 'Federally deferred retirement contributions taxable in New Jersey', 'Include applicable 403(b) or 457 contributions. Keep these out of the traditional 401(k) field.'),
+      { ...optionalDollars('spouse-federal-only-retirement', 'Spouse: Federally deferred retirement contributions taxable in New Jersey'), visibleWhen: joint },
+      optionalDollars('nj-extra-exemptions', 'Total eligible New Jersey age, disability, veteran or college exemptions'),
+      { key: 'nj-property', label: 'Eligible New Jersey property tax benefit', value: 'none', options: [['none', 'None'], ['deduction', 'Deduction'], ['credit', '$50 refundable credit']], advanced: true } satisfies ScenarioField,
+      { ...optionalDollars('nj-property-deduction', 'Eligible property tax deduction', 'Enter the amount allowed under your filing status. For eligible renters, qualifying rent may count at 18%.'), max: 15000,
+        visibleWhen: (values: ScenarioValues) => values['nj-property'] === 'deduction' },
+      optionalDollars('nj-covered', 'Covered wages for New Jersey employee insurance'),
+      { ...optionalDollars('spouse-nj-covered', 'Spouse: Covered wages for New Jersey employee insurance'), visibleWhen: joint },
+      { key: 'nj-coverage', label: 'Employee unemployment insurance arrangement', value: 'ordinary',
+        options: [['ordinary', 'Ordinary private-sector coverage'], ['government', 'Qualifying government reimbursable employer']], advanced: true } satisfies ScenarioField,
+      { key: 'spouse-nj-coverage', label: 'Spouse: Employee unemployment insurance arrangement', value: 'ordinary',
+        options: [['ordinary', 'Ordinary private-sector coverage'], ['government', 'Qualifying government reimbursable employer']], advanced: true, visibleWhen: joint } satisfies ScenarioField,
+    ] : []),
   ];
 }
 
 export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode }) {
   const name = incomeTaxStateName(code);
   const settings = stateSettings[code];
+  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico'].includes(code);
   const display = (cents: number | null) => cents === null ? 'Requires 2026 threshold' : usd(cents);
   return <ScenarioCalculator id={`${code}-income-tax`} title={`Your ${name} Income Tax Estimate`}
     action="Calculate Tax" fields={stateFields(code)} copyResults shareInputs copySuccessMessage={`${name} income tax results copied.`}
-    validate={values => validateTexasIncomeTax(parse(values), Number(values.dividend ?? 0))}
+    validate={values => {
+      const input = parse(values);
+      const errors = validateTexasIncomeTax(input, Number(values.dividend ?? 0));
+      const wagesAfterBenefits = [input.employee, ...(input.spouse ? [input.spouse] : [])]
+        .reduce((total, worker) => total + worker.wages - worker.traditional - worker.roth - worker.cafeteria, 0);
+      if (Number(values['voluntary-premiums'] ?? 0) > wagesAfterBenefits) {
+        errors.push('Annual voluntary premiums cannot exceed wages after other employee deductions.');
+      }
+      return errors;
+    }}
     compute={values => {
       const result = estimateStateIncomeTax(code, parse(values), {
         dependents: Number(values.dependents ?? 0), deduction: optionalNumber(values, 'state-deduction'),
@@ -161,6 +195,20 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
         employeeOvertime: Number(values['state-overtime'] ?? 0), spouseOvertime: Number(values['spouse-state-overtime'] ?? 0),
         tips: Number(values['state-tips'] ?? 0), recapture: Number(values['state-recapture'] ?? 0),
         dividend: Number(values.dividend ?? 0),
+        claimedAsDependent: values['claimed-as-dependent'] === 'yes',
+        voluntaryPremiums: Number(values['voluntary-premiums'] ?? 0),
+        newJersey: code === 'new-jersey' ? {
+          grossIncome: optionalNumber(values, 'nj-gross'),
+          federalOnlyRetirement: Number(values['federal-only-retirement'] ?? 0)
+            + (joint(values) ? Number(values['spouse-federal-only-retirement'] ?? 0) : 0),
+          extraExemptions: Number(values['nj-extra-exemptions'] ?? 0),
+          propertyDeduction: values['nj-property'] === 'deduction' ? Number(values['nj-property-deduction'] ?? 0) : 0,
+          claimPropertyCredit: values['nj-property'] === 'credit',
+          coveredWages: optionalNumber(values, 'nj-covered'),
+          spouseCoveredWages: optionalNumber(values, 'spouse-nj-covered'),
+          governmentCoverage: values['nj-coverage'] === 'government',
+          spouseGovernmentCoverage: values['spouse-nj-coverage'] === 'government',
+        } : undefined,
       });
       const summary = { label: 'Estimated annual cash take-home', amount: display(result.cash), period: 'Per year' };
       const effective = result.totalTax === null ? 'Unavailable' : percent(result.gross ? result.totalTax / result.gross * 100 : 0);
@@ -179,29 +227,48 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
         </>,
         metrics: [
           ['Gross annual income included', usd(result.gross)],
+          ...(showAdditionalBreakdown ? [
+            ['Federal adjusted gross income', money(result.federal.agi)] as [string, string],
+            [values.deduction === 'itemized' ? 'Federal itemized deduction used' : 'Federal standard deduction used', money(result.federal.deduction)] as [string, string],
+            ['Federal nonrefundable credits applied', money(result.federal.nonrefundableApplied)] as [string, string],
+          ] : []),
           ['Federal taxable income', money(result.federal.taxableIncome)],
           ['Federal income tax', usd(result.federalTax)],
           ['Employee Social Security', usd(result.socialSecurity)],
           ['Regular Medicare', usd(result.medicare)],
           ['Additional Medicare tax', usd(result.additionalMedicare)],
-          ...(code === 'alaska' || code === 'florida' ? [] : [
+          ...(!hasStateIncomeTax(code) ? [] : [
             ['State deduction used', money(result.deduction)] as [string, string],
             ['State exemptions', money(result.exemptions)] as [string, string],
             ['State taxable income before bracket-specific adjustments', money(result.stateTaxable)] as [string, string],
           ]),
+          ...(code === 'new-mexico' ? [['New Mexico special dependent deduction', money(result.dependentDeduction)] as [string, string]] : []),
+          ...(code === 'new-mexico' || code === 'new-jersey' ? [
+            [`${name} nonrefundable credits applied`, money(result.appliedNonrefundable)] as [string, string],
+            [`${name} refundable credits applied`, money(result.refundable)] as [string, string],
+            [`${name} marginal income tax bracket`, percent(result.marginalRate)] as [string, string],
+          ] : []),
           [`${name} individual income tax`, display(result.stateTax)],
           ['Local personal income tax', usd(result.localTax)],
+          ...result.statePayrollDetails.map(({ label, cents }): [string, string] => [label, usd(cents)]),
           [settings.payroll?.label ?? 'Employee state payroll contributions', usd(result.statePayroll)],
           ['Total taxes and mandatory contributions', display(result.totalTax)],
           ['Annual income after taxes and mandatory contributions', display(result.afterTax)],
           ['Employee retirement and benefit deductions', usd(result.deductions)],
           ['Annual cash take-home after employee deductions', display(result.cash)],
           ['Average cash take-home per selected pay period', display(result.periodicCash)],
+          ...(showAdditionalBreakdown ? [
+            ['Marginal federal income tax rate', percent(result.federal.marginalRate)] as [string, string],
+            ['Effective federal income tax rate', percent(result.federalRate)] as [string, string],
+          ] : []),
           ['Effective combined rate', effective],
         ],
         notes: [
           'This 2026 planning estimate uses ordinary W-2 income and shows average pay-period take-home. Employer withholding and tax returns can differ.',
           ...(settings.notes ? [settings.notes] : []),
+          ...(values['work-state'] === 'yes' ? [code === 'new-hampshire'
+            ? 'Massachusetts and other states can tax wages earned there. This estimate does not calculate their nonresident taxes.'
+            : 'Interstate income sourcing, reciprocity and resident credits depend on where you earn the wages. Enter an eligible New Jersey credit separately.'] : []),
         ],
       };
     }} />;

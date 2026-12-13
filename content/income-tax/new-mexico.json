@@ -1,0 +1,457 @@
+{
+  "description": "Calculate New Mexico income tax, federal taxes, Social Security and Medicare. Estimate your annual and monthly salary after taxes for free.",
+  "intro": [
+    "New Mexico uses progressive income tax rates, meaning different portions of taxable income are taxed at different rates. Eligible households may also benefit from state-specific deductions, exemptions and refundable tax credits.",
+    "Our free New Mexico income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Albuquerque, working in Santa Fe or relocating to Las Cruces, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in New Mexico?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-new-mexico",
+      "blocks": [
+        {
+          "markdown": "New Mexico applies six marginal individual income tax rates ranging from 1.5% to 5.9%."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "New Mexico individual income tax",
+              "1.5%–5.9%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in New Mexico?"
+        },
+        {
+          "markdown": "Your effective income tax rate depends on your filing status, taxable income, eligible deductions and tax credits."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status and pay frequency. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter qualifying dependents, eligible military income exclusions, state additions and separately established credits. The calculator applies the low- and middle-income exemption and the special dependent deduction where eligible.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "New Mexico income tax brackets for 2026 and 2027",
+      "id": "new-mexico-income-tax-brackets-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "New Mexico restructured its individual income tax brackets beginning January 1, 2025.\n\nThe following rates continue to apply under current law.\n\n### Single taxpayers"
+        },
+        {
+          "rows": [
+            [
+              "New Mexico taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $5,500",
+              "1.5%"
+            ],
+            [
+              "$5,500–$16,500",
+              "3.2%"
+            ],
+            [
+              "$16,500–$33,500",
+              "4.3%"
+            ],
+            [
+              "$33,500–$66,500",
+              "4.7%"
+            ],
+            [
+              "$66,500–$210,000",
+              "4.9%"
+            ],
+            [
+              "Above $210,000",
+              "5.9%"
+            ]
+          ],
+          "caption": "New Mexico income tax brackets for 2026 and 2027"
+        },
+        {
+          "markdown": "### Married filing jointly and head of household"
+        },
+        {
+          "rows": [
+            [
+              "New Mexico taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $8,000",
+              "1.5%"
+            ],
+            [
+              "$8,000–$25,000",
+              "3.2%"
+            ],
+            [
+              "$25,000–$50,000",
+              "4.3%"
+            ],
+            [
+              "$50,000–$100,000",
+              "4.7%"
+            ],
+            [
+              "$100,000–$315,000",
+              "4.9%"
+            ],
+            [
+              "Above $315,000",
+              "5.9%"
+            ]
+          ],
+          "caption": "New Mexico income tax brackets for 2026 and 2027"
+        },
+        {
+          "markdown": "### Married filing separately"
+        },
+        {
+          "rows": [
+            [
+              "New Mexico taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $4,000",
+              "1.5%"
+            ],
+            [
+              "$4,000–$12,500",
+              "3.2%"
+            ],
+            [
+              "$12,500–$25,000",
+              "4.3%"
+            ],
+            [
+              "$25,000–$50,000",
+              "4.7%"
+            ],
+            [
+              "$50,000–$157,500",
+              "4.9%"
+            ],
+            [
+              "Above $157,500",
+              "5.9%"
+            ]
+          ],
+          "caption": "New Mexico income tax brackets for 2026 and 2027"
+        },
+        {
+          "markdown": "Each marginal rate applies only to the corresponding portion of taxable income.\n\nSee the [New Mexico Taxation and Revenue Department income tax rates](https://www.tax.newmexico.gov/all-nm-taxes/current-historic-tax-rates-overview/personal-income-tax-rates/)."
+        }
+      ]
+    },
+    {
+      "heading": "New Mexico standard deductions",
+      "id": "new-mexico-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "New Mexico generally recognizes applicable federal standard deductions when determining state taxable income, subject to state-specific modifications."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ]
+          ],
+          "caption": "New Mexico standard deductions"
+        },
+        {
+          "markdown": "Eligible older and legally blind taxpayers may qualify for additional standard deductions.\n\nTaxpayers who itemize deductions must account for applicable state adjustments.\n\nThe standard deduction reduces taxable income rather than directly reducing the employee's salary.\n\nSee the [IRS 2026 tax adjustments](https://www.irs.gov/irb/2025-45_IRB)."
+        }
+      ]
+    },
+    {
+      "heading": "New Mexico dependent deduction",
+      "id": "new-mexico-dependent-deduction",
+      "blocks": [
+        {
+          "markdown": "New Mexico provides a special $4,000 deduction for certain dependents.\n\nThis provision applies to eligible married taxpayers filing jointly and qualifying heads of household who cannot themselves be claimed as dependents.\n\nThe deduction is generally available for each qualifying dependent beyond the first."
+        },
+        {
+          "rows": [
+            [
+              "Qualifying dependents",
+              "Potential additional deduction"
+            ],
+            [
+              "One",
+              "$0"
+            ],
+            [
+              "Two",
+              "$4,000"
+            ],
+            [
+              "Three",
+              "$8,000"
+            ],
+            [
+              "Four",
+              "$12,000"
+            ]
+          ],
+          "caption": "New Mexico dependent deduction"
+        },
+        {
+          "markdown": "For example, a married couple with three qualifying dependents could receive an additional $8,000 deduction from New Mexico taxable income.\n\nThis is separate from federal and New Mexico child-related tax credits."
+        }
+      ]
+    },
+    {
+      "heading": "New Mexico low- and middle-income exemption",
+      "id": "new-mexico-low-and-middle-income-exemption",
+      "blocks": [
+        {
+          "markdown": "New Mexico provides an income-dependent exemption of up to $2,500 for each qualifying exemption.\n\nThe maximum available amount gradually decreases as adjusted gross income increases."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "Full exemption income limit",
+              "Approximate upper eligibility limit"
+            ],
+            [
+              "Single",
+              "$20,000",
+              "$36,667"
+            ],
+            [
+              "Married filing separately",
+              "$15,000",
+              "$27,500"
+            ],
+            [
+              "Married jointly or head of household",
+              "$30,000",
+              "$55,000"
+            ]
+          ],
+          "caption": "New Mexico low- and middle-income exemption"
+        },
+        {
+          "markdown": "For a single taxpayer with one qualifying exemption and $30,000 in adjusted gross income, the calculated exemption is:\n\n$2,500 − (($30,000 − $20,000) × 15%) = $1,000.\n\nThis exemption reduces taxable income before the applicable New Mexico income tax rates are applied.\n\nSee the [New Mexico personal income tax guidance](https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/)."
+        }
+      ]
+    },
+    {
+      "heading": "New Mexico Working Families Tax Credit",
+      "id": "new-mexico-working-families-tax-credit",
+      "blocks": [
+        {
+          "markdown": "New Mexico provides a refundable Working Families Tax Credit to qualifying taxpayers.\n\nThe credit is generally based on 25% of the eligible federal Earned Income Tax Credit.\n\nFor example, a qualifying $2,000 federal earned income credit could result in an additional $500 New Mexico credit.\n\nNew Mexico also has special eligibility provisions that may allow certain taxpayers who cannot claim the ordinary federal credit to qualify for the state benefit.\n\nOur basic salary examples exclude specialized refundable credits."
+        }
+      ]
+    },
+    {
+      "heading": "New Mexico Child Tax Credit",
+      "id": "new-mexico-child-tax-credit",
+      "blocks": [
+        {
+          "markdown": "Eligible New Mexico families may qualify for a refundable state Child Tax Credit.\n\nThe amount depends on household income, the number of qualifying children and the applicable annual credit schedule.\n\nThis credit directly reduces tax liability and may produce a refund where the credit exceeds the amount owed.\n\nIt differs from the state's $4,000 deduction for eligible dependents beyond the first.\n\nAnnual credit amounts and eligibility should be determined using the applicable state return instructions.\n\nSee the [New Mexico credits and rebates guidance](https://www.tax.newmexico.gov/individuals/credits-rebates/)."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in New Mexico",
+      "id": "social-security-and-medicare-taxes-in-new-mexico",
+      "blocks": [
+        {
+          "markdown": "New Mexico employees generally pay federal payroll taxes."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in New Mexico"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the relevant filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect New Mexico income taxes",
+      "id": "how-retirement-contributions-affect-new-mexico-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may reduce New Mexico adjusted gross income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "New Mexico taxable income",
+              "$53,900"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "New Mexico income tax",
+              "$2,124.30"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$60,568.20"
+            ],
+            [
+              "Cash take-home after retirement contribution",
+              "$55,568.20"
+            ]
+          ],
+          "caption": "How retirement contributions affect New Mexico income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal and New Mexico income taxes by $1,335.\n\nOur calculator distinguishes income remaining after taxes from cash available after employee retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "New Mexico military income tax exemptions",
+      "id": "new-mexico-military-income-tax-exemptions",
+      "blocks": [
+        {
+          "markdown": "New Mexico provides an exemption for qualifying active-duty military compensation.\n\nMilitary personnel may therefore have different state taxable income from civilian employees earning similar salaries.\n\nEligibility depends on the type of military compensation and applicable statutory requirements.\n\nThe calculator should apply military income exemptions only to independently established qualifying amounts rather than automatically exempting an individual's entire salary."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes New Mexico residents should consider",
+      "id": "other-taxes-new-mexico-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "New Mexico imposes a Gross Receipts Tax on certain business transactions. Businesses may pass the economic cost of this tax to consumers.\n\nResidents may also pay property taxes based on local assessments and applicable rates.\n\nNew Mexico municipalities generally do not impose a separate personal wage income tax.\n\nHomeowners can use our New Mexico mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nThese expenses are not automatically deducted from employment income because they depend on individual spending and property ownership."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our New Mexico income tax calculator uses separate federal, state and employee payroll tax calculations.\n\nNew Mexico taxable income begins with federal adjusted gross income and incorporates applicable deductions, exemptions and state income adjustments.\n\nThe calculator applies the relevant six-bracket progressive income tax schedule before eligible credits.\n\nThe default model assumes full-year New Mexico residency and ordinary W-2 employment.\n\nComplex investment income, nonresident allocations, alternative minimum tax and specialized tax credits are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact employer paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in New Mexico?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $59,233.20 annually, or $4,936.10 monthly, after estimated federal income tax, New Mexico income tax, Social Security and Medicare."
+    },
+    {
+      "question": "What is New Mexico's highest income tax rate?",
+      "answer": "New Mexico's highest ordinary individual income tax rate is 5.9%. It applies to taxable income exceeding $210,000 for single filers and $315,000 for married couples filing jointly."
+    },
+    {
+      "question": "Does New Mexico provide tax deductions for dependents?",
+      "answer": "Yes. Eligible married couples filing jointly and heads of household may claim a $4,000 deduction for each qualifying dependent beyond the first. Other income-dependent exemptions and child-related tax credits may also apply."
+    }
+  ],
+  "sources": [
+    {
+      "label": "New Mexico Taxation and Revenue Department income tax rates",
+      "url": "https://www.tax.newmexico.gov/all-nm-taxes/current-historic-tax-rates-overview/personal-income-tax-rates/"
+    },
+    {
+      "label": "IRS 2026 tax adjustments",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "New Mexico personal income tax guidance",
+      "url": "https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/"
+    },
+    {
+      "label": "New Mexico credits and rebates guidance",
+      "url": "https://www.tax.newmexico.gov/individuals/credits-rebates/"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "Annual return forms",
+      "url": "https://www.tax.newmexico.gov/individuals/online-services-overview/personal-income-tax-forms/"
+    }
+  ]
+}

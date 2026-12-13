@@ -33,8 +33,14 @@ import mississippi from '@/content/income-tax/mississippi.json';
 import missouri from '@/content/income-tax/missouri.json';
 
 import montana from '@/content/income-tax/montana.json';
+import nevada from '@/content/income-tax/nevada.json';
+import newHampshire from '@/content/income-tax/new-hampshire.json';
+import newJersey from '@/content/income-tax/new-jersey.json';
+import newMexico from '@/content/income-tax/new-mexico.json';
 
-const guides = { alabama, alaska, arizona, arkansas, california, colorado, connecticut, delaware, florida, georgia, hawaii, idaho, illinois, indiana, iowa, kansas, kentucky, louisiana, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri, montana };
+const guides = { alabama, alaska, arizona, arkansas, california, colorado, connecticut, delaware, florida, georgia, hawaii, idaho, illinois, indiana, iowa, kansas, kentucky, louisiana, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri, montana, nevada,
+  'new-hampshire': newHampshire, 'new-jersey': newJersey, 'new-mexico': newMexico,
+};
 
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const usd = (cents: number) => currency.format(cents / 100);
@@ -100,7 +106,7 @@ export function getStateIncomeTaxPage(slug: string) {
   const name = `${incomeTaxStateName(code)} Income Tax Calculator`;
   const sections: GuideSection[] = guide.sections;
   const instructions = sections.find(section => section.id === 'how-to-use')!;
-  const related = [`${code}-paycheck-calculator`, `${code}-mortgage-calculator`, 'income-tax-calculator', 'texas-income-tax-calculator', '1099-tax-calculator'];
+  const related = [`${code}-paycheck-calculator`, `${code}-mortgage-calculator`, 'income-tax-calculator', 'texas-income-tax-calculator', '1099-tax-calculator', ...(code === 'new-hampshire' ? ['massachusetts-income-tax-calculator'] : [])];
   return {
     category: 'taxes',
     categoryRedirect: `/calculators/${slug}/`,

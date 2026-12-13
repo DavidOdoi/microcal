@@ -14,7 +14,7 @@ const defaults: StateAdjustments = {
 const estimate = (code: StateIncomeTaxCode, extra: Partial<StateAdjustments> = {}, input: Partial<TexasIncomeTaxInput> = {}) =>
   estimateStateIncomeTax(code, { ...base, ...input }, { ...defaults, ...extra });
 
-test('all 26 state models have finite results or flag Idaho’s missing threshold', () => {
+test('all state models have finite results or flag Idaho’s missing threshold', () => {
   for (const code of Object.keys(stateIncomeTaxRules) as StateIncomeTaxCode[]) {
     const result = estimate(code);
     if (code === 'idaho') {
@@ -68,4 +68,70 @@ test('Montana applies the upper rate only after the filing status threshold', ()
   assert.equal(estimate('montana').stateTax, 287660);
   assert.equal(estimate('montana', { taxableOverride: 47500 }).stateTax, 223250);
   assert.equal(estimate('montana', { taxableOverride: 47600 }).stateTax, 223815);
+});
+
+test('Nevada and New Hampshire have no employee state tax or mandatory state contributions', () => {
+  for (const code of ['nevada', 'new-hampshire'] as const) {
+    const result = estimate(code);
+    assert.equal(result.stateTax, 0);
+    assert.equal(result.localTax, 0);
+    assert.equal(result.statePayroll, 0);
+    assert.equal(result.cash, 6159250);
+  }
+  const premiums = estimate('new-hampshire', { voluntaryPremiums: 500 });
+  assert.equal(premiums.deductions, 50000);
+  assert.equal(premiums.cash, 6109250);
+});
+
+const ordinaryNewJersey = {
+  federalOnlyRetirement: 0, extraExemptions: 0, propertyDeduction: 0, claimPropertyCredit: false,
+  governmentCoverage: false, spouseGovernmentCoverage: false,
+};
+
+test('New Jersey separates federal wages, state exemptions and four employee insurance contributions', () => {
+  const result = estimate('new-jersey');
+  assert.equal(result.stateTaxable, 74000);
+  assert.equal(result.stateTax, 259600);
+  assert.deepEqual(result.statePayrollDetails.map(program => program.cents), [17136, 1904, 14250, 17250]);
+  assert.equal(result.cash, 5849110);
+  const retirement = { employee: { ...worker(75000), traditional: 5000 } };
+  assert.equal(estimate('new-jersey', {}, retirement).cash, 5486735);
+  const federalOnly = estimate('new-jersey', { newJersey: { ...ordinaryNewJersey, federalOnlyRetirement: 5000 } }, retirement);
+  assert.equal(federalOnly.federalWages, 70000);
+  assert.equal(federalOnly.stateTaxable, 74000);
+  assert.equal(federalOnly.statePayroll, 50540);
+});
+
+test('New Jersey applies the gross income threshold before exemptions and uses joint rates and per-worker insurance caps', () => {
+  assert.equal(estimate('new-jersey', {}, { employee: worker(10000) }).stateTax, 0);
+  assert.equal(estimate('new-jersey', {}, { employee: worker(10001) }).stateTax, 12601);
+  const joint = estimate('new-jersey', {}, { status: 'joint', spouse: worker(75000) });
+  assert.equal(joint.stateTax, 540200);
+  assert.equal(joint.statePayroll, 101080);
+  assert.equal(joint.cash, 11677220);
+  const capped = estimate('new-jersey', {}, { status: 'joint', employee: worker(250000), spouse: worker(250000) });
+  assert.equal(capped.statePayroll, 181804);
+  const government = estimate('new-jersey', { newJersey: { ...ordinaryNewJersey, governmentCoverage: true } });
+  assert.equal(government.statePayrollDetails[0].cents, 3696);
+});
+
+test('New Jersey property tax deduction and refundable credit are mutually exclusive', () => {
+  const deduction = { ...ordinaryNewJersey, propertyDeduction: 10000 };
+  assert.equal(estimate('new-jersey', { newJersey: deduction }).stateTax, 204350);
+  assert.equal(estimate('new-jersey', { newJersey: { ...deduction, claimPropertyCredit: true } }).stateTax, 254600);
+  assert.equal(estimate('new-jersey', { dependents: 2 }).stateTax, 243025);
+});
+
+test('New Mexico applies the exemption phaseout and the dependent deduction only to eligible filers', () => {
+  assert.equal(estimate('new-mexico').cash, 5923320);
+  const lowIncome = estimate('new-mexico', {}, { employee: worker(30000) });
+  assert.equal(lowIncome.exemptions, 1000);
+  assert.equal(lowIncome.stateTax, 31930);
+  assert.equal(estimate('new-mexico', {}, { employee: worker(36667) }).exemptions, 0);
+  assert.equal(estimate('new-mexico', { claimedAsDependent: true }, { employee: worker(30000) }).exemptions, 0);
+  const joint = { status: 'joint' as const, spouse: worker(75000) };
+  assert.equal(estimate('new-mexico', {}, joint).stateTax, 496120);
+  assert.equal(estimate('new-mexico', { dependents: 1 }, joint).stateTax, 496120);
+  assert.equal(estimate('new-mexico', { dependents: 3 }, joint).stateTax, 456920);
+  assert.equal(estimate('new-mexico', { dependents: 3 }).stateTax, 235930);
 });
