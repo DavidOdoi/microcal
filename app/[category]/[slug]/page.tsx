@@ -13,6 +13,8 @@ import { batchTwoPages, type BatchTwoSlug } from '@/lib/batch-two-pages';
 import { BatchTwoCalculatorPage } from '@/components/calculators/BatchTwoCalculatorPage';
 import { batchFourPages, type BatchFourSlug } from '@/lib/batch-four-pages';
 import { BatchFourCalculatorPage } from '@/components/calculators/BatchFourCalculatorPage';
+import { remainingPages } from '@/lib/remaining-pages';
+import { calculatorPath } from '@/lib/calculator-path';
 
 type RouteParams = { category: string; slug: string };
 
@@ -71,6 +73,9 @@ async function CategoryContentPage({ params }: { params: Promise<RouteParams> })
     return <BatchTwoCalculatorPage slug={slug as BatchTwoSlug} />;
   }
   const calc = getCalculator(slug);
+  if (calc?.category === category && Object.hasOwn(remainingPages, slug)) {
+    permanentRedirect(calculatorPath(calc));
+  }
   if (calc?.category === category && slug in financialPages) {
     return <FinancialCalculatorPage slug={slug as FinancialPageSlug} />;
   }

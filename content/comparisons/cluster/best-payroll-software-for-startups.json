@@ -472,7 +472,7 @@
       "paragraphs": [],
       "blocks": [
         {
-          "markdown": "Hiring your first employee introduces employer responsibilities that may not have applied when you operated alone.\n\nDepending on the business and jurisdiction, these can include employer registration, tax withholding, payroll tax payments, employee reporting and applicable insurance requirements.\n\nPayroll software can assist with supported administrative obligations, but founders still need to provide accurate information and maintain appropriate registrations.\n\nSee the [IRS employment taxes resource](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes).\n\nUse our [paycheck calculator](/taxes/paycheck-calculator/) to better understand the difference between employee gross wages and estimated take-home pay.\n\nRemember that take-home pay is not the same as the employer's total cost of employing someone."
+          "markdown": "Hiring your first employee introduces employer responsibilities that may not have applied when you operated alone.\n\nDepending on the business and jurisdiction, these can include employer registration, tax withholding, payroll tax payments, employee reporting and applicable insurance requirements.\n\nPayroll software can assist with supported administrative obligations, but founders still need to provide accurate information and maintain appropriate registrations.\n\nSee the [IRS employment taxes resource](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes).\n\nUse our [paycheck calculator](/calculators/paycheck-calculator/) to better understand the difference between employee gross wages and estimated take-home pay.\n\nRemember that take-home pay is not the same as the employer's total cost of employing someone."
         }
       ]
     },
@@ -569,7 +569,7 @@
     },
     {
       "label": "Paycheck Calculator",
-      "href": "/taxes/paycheck-calculator/"
+      "href": "/calculators/paycheck-calculator/"
     },
     {
       "label": "Best Invoicing Software for Small Businesses",

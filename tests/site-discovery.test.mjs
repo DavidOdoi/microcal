@@ -46,6 +46,44 @@ test('robots advertises the canonical sitemap and permits crawling', async () =>
   assert.doesNotMatch(robots, /^Disallow: \/\s*$/m);
 });
 
+test('legacy calculator links redirect to the indexable calculator URLs', async () => {
+  const aliases = [
+    '/mortgages/refinance-calculator/',
+    '/mortgages/mortgage-calculator/',
+    '/mortgages/mortgage-extra-payment-calculator/',
+    '/business/gross-margin-calculator/',
+    '/taxes/paycheck-calculator/',
+    '/taxes/income-tax-calculator/',
+  ];
+  const sitemap = await (await fetch(new URL('/sitemap.xml', baseUrl))).text();
+  for (const alias of aliases) {
+    const canonical = alias.replace(/^\/[^/]+\//, '/calculators/');
+    const response = await fetch(new URL(alias, baseUrl), { redirect: 'manual' });
+    assert.equal(response.status, 308, alias);
+    assert.equal(response.headers.get('location'), canonical, alias);
+    assert.ok(sitemap.includes(`<loc>${origin}${canonical}</loc>`), canonical);
+    const page = await fetch(new URL(canonical, baseUrl), { redirect: 'manual' });
+    assert.equal(page.status, 200, canonical);
+    assert.ok((await page.text()).includes(`rel="canonical" href="${origin}${canonical}"`), canonical);
+  }
+  const article = await (await fetch(new URL('/home-equity-loan-vs-second-mortgage/', baseUrl))).text();
+  assert.ok(article.includes('href="/calculators/refinance-calculator/"'));
+});
+
+test('topical guides link directly to previously underlinked roundups', async () => {
+  const links = [
+    ['/best-llc-service/', '/best-business-insurance/'],
+    ['/best-personal-loan-lenders/', '/best-credit-monitoring-services/'],
+    ['/sofi-vs-wealthfront/', '/best-robo-advisors/'],
+    ['/best-mortgage-loan-rates/', '/best-va-loan-rates/'],
+  ];
+  for (const [from, to] of links) {
+    const response = await fetch(new URL(from, baseUrl));
+    assert.equal(response.status, 200, from);
+    assert.ok((await response.text()).includes(`href="${to}"`), `${from} links to ${to}`);
+  }
+});
+
 test('checking-account comparison has one published URL linked from Savings', async () => {
   const path = '/best-banks-for-checking-accounts/';
   const category = await fetch(new URL('/savings/', baseUrl));
