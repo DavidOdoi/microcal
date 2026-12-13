@@ -5,7 +5,7 @@ import Markdown from 'react-markdown';
 import { ComparisonArticlePage, type CommercialEditorial } from './ComparisonArticlePage';
 import { ComparisonTable, type ComparisonTableRow } from './ComparisonTable';
 import { CommercialProductComparison, type CommercialProduct } from './CommercialProductComparison';
-import { ReviewTradeoffs, RoundupReviewHeader, RoundupTopPicks, type ReviewPhoto } from './RoundupReviews';
+import { ReviewTradeoffs, RoundupReviewHeader, RoundupTopPicks, type ReviewPhoto, type TopPicksOptions } from './RoundupReviews';
 import styles from './ComparisonArticle.module.css';
 import reviewStyles from './RoundupReviews.module.css';
 
@@ -44,6 +44,7 @@ export type RoundupArticleContent = {
   category: { name: string; slug: string };
   editorial: CommercialEditorial;
   intro: string;
+  topPicks?: TopPicksOptions;
   editorialNote: string;
   methodology: string;
   research?: Omit<CommercialMethod, 'products' | 'affiliate'>;
@@ -88,7 +89,15 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
     <ComparisonArticlePage title={title} description={description} path={path} category={category} contents={contents} layout="roundup" editorial={{ ...article.editorial, affiliate: picks.some(pick => pick.affiliateUrl) }}>
       {picks.some(pick => pick.affiliateUrl) && <p className={styles.editorialNote}>MicroFinancePost may earn a commission through affiliate links on this page.</p>}
       <div className={styles.introduction}><Markdown skipHtml>{article.intro}</Markdown></div>
-      <RoundupTopPicks compareLabel={`Compare all ${picks.length}`} picks={picks.map(pick => ({ ...pick, offer: pick.summary }))} compact />
+      <RoundupTopPicks {...article.topPicks} picks={picks.map(pick => ({
+        ...pick,
+        offer: pick.summary,
+        highlights: pick.highlights.map(highlight => {
+          const attribute = comparison.attributes.find(({ label }) => label === highlight.label);
+          const fact = attribute ? pick.facts[attribute.id] : undefined;
+          return { ...highlight, href: fact?.value === highlight.value ? fact.citation?.url ?? fact.source : undefined };
+        }),
+      }))} />
       <section className={styles.comparison} aria-labelledby="compare">
         <h2 id="compare">{comparison.title}</h2>
         <ComparisonTable headingId="compare" caption={comparison.title} rowHeader={comparison.rowHeader} scrollOnMobile columns={['Best for', ...columns]}

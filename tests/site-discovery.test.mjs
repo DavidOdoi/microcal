@@ -162,6 +162,26 @@ test('the new roundup batch renders its comparisons, editorial metadata, FAQs an
   }
 });
 
+test('student loans and other roundups use the shared ranked top picks rows', async () => {
+  for (const path of ['/best-student-loans/', '/best-payroll-software-for-small-businesses/', '/best-banks-for-checking-accounts/']) {
+    const response = await fetch(new URL(path, baseUrl));
+    assert.equal(response.status, 200, path);
+    const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    const picks = html.match(/<section\b[^>]*data-top-picks[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(picks, path);
+    assert.match(picks, /<ol\b[^>]*role="list"/, path);
+    assert.match(picks, /data-featured="true"[^>]*>/, path);
+    assert.match(picks.replaceAll('<!-- -->', ''), />#1 Our Pick</, path);
+    assert.match(picks, /Read full review/, path);
+    assert.match(picks, /href="#compare"/, path);
+    if (path === '/best-student-loans/') {
+      assert.match(picks, /Our Top Picks: Best Private Student Loans/);
+      assert.match(picks, /Check rates/);
+      assert.equal((picks.match(/data-featured="(?:true|false)"/g) ?? []).length, 5);
+    }
+  }
+});
+
 test('editorial pages keep contextual citations without standalone reference lists', async () => {
   const cases = [
     ['/best-payroll-software-for-small-businesses/', 'https://gusto.com/product/pricing'],
