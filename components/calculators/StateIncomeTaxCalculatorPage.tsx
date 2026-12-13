@@ -37,9 +37,10 @@ import nevada from '@/content/income-tax/nevada.json';
 import newHampshire from '@/content/income-tax/new-hampshire.json';
 import newJersey from '@/content/income-tax/new-jersey.json';
 import newMexico from '@/content/income-tax/new-mexico.json';
+import newYork from '@/content/income-tax/new-york.json';
 
 const guides = { alabama, alaska, arizona, arkansas, california, colorado, connecticut, delaware, florida, georgia, hawaii, idaho, illinois, indiana, iowa, kansas, kentucky, louisiana, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri, montana, nevada,
-  'new-hampshire': newHampshire, 'new-jersey': newJersey, 'new-mexico': newMexico,
+  'new-hampshire': newHampshire, 'new-jersey': newJersey, 'new-mexico': newMexico, 'new-york': newYork,
 };
 
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -89,9 +90,9 @@ function SalaryExamples({ code }: { code: StateIncomeTaxCode }) {
     <div className="finance-table-wrap" role="region" tabIndex={0} aria-label="2026 salary examples">
       <table><caption>2026 take-home pay estimates</caption>
         <thead><tr><th scope="col">Annual salary</th><th scope="col">State income tax</th><th scope="col">Annual take-home</th><th scope="col">Monthly average</th></tr></thead>
-        <tbody>{estimates.map(({ gross, stateTax, cash, periodicCash }) => <tr key={gross}>
-          <th scope="row">{usd(gross)}</th><td>{usd(stateTax ?? 0)}</td><td>{usd(cash ?? 0)}</td><td>{usd(periodicCash ?? 0)}</td>
-        </tr>)}</tbody>
+        <tbody>{estimates.flatMap(({ gross, stateTax, cash, periodicCash }) => stateTax === null || cash === null || periodicCash === null ? [] : [<tr key={gross}>
+          <th scope="row">{usd(gross)}</th><td>{usd(stateTax)}</td><td>{usd(cash)}</td><td>{usd(periodicCash)}</td>
+        </tr>])}</tbody>
       </table>
     </div>
   </section>;
@@ -106,7 +107,8 @@ export function getStateIncomeTaxPage(slug: string) {
   const name = `${incomeTaxStateName(code)} Income Tax Calculator`;
   const sections: GuideSection[] = guide.sections;
   const instructions = sections.find(section => section.id === 'how-to-use')!;
-  const related = [`${code}-paycheck-calculator`, `${code}-mortgage-calculator`, 'income-tax-calculator', 'texas-income-tax-calculator', '1099-tax-calculator', ...(code === 'new-hampshire' ? ['massachusetts-income-tax-calculator'] : [])];
+  const related = [`${code}-paycheck-calculator`, `${code}-mortgage-calculator`, 'income-tax-calculator', 'texas-income-tax-calculator', '1099-tax-calculator', ...(code === 'new-hampshire' ? ['massachusetts-income-tax-calculator'] : []),
+    ...(code === 'new-york' ? ['new-jersey-income-tax-calculator', 'new-mexico-income-tax-calculator', 'massachusetts-income-tax-calculator'] : [])];
   return {
     category: 'taxes',
     categoryRedirect: `/calculators/${slug}/`,

@@ -1,7 +1,7 @@
 'use client';
 
 import { calculateTexasIncomeTax, texasIncomeTaxYear, validateTexasIncomeTax, type TexasIncomeTaxInput } from '@/lib/texas-income-tax-calculations';
-import { estimateStateIncomeTax, hasStateIncomeTax, incomeTaxStateName, stateIncomeTaxRules, type StateIncomeTaxCode } from '@/lib/state-income-tax-estimates';
+import { estimateStateIncomeTax, hasStateIncomeTax, incomeTaxStateName, stateIncomeTaxRules, type StateAdjustments, type StateIncomeTaxCode } from '@/lib/state-income-tax-estimates';
 import { PaycheckDistribution } from './PaycheckDistribution';
 import { ScenarioCalculator, scenarioMoney as money, type ScenarioField, type ScenarioValues } from './ScenarioCalculator';
 
@@ -114,8 +114,27 @@ const stateSettings: Record<StateIncomeTaxCode, StateSettings> = stateIncomeTaxR
 function stateFields(code: StateIncomeTaxCode) {
   const settings = stateSettings[code];
   const hasIncomeTax = hasStateIncomeTax(code);
+  const nyFields: ScenarioField[] = code === 'new-york' ? [
+    { key: 'ny-residence', label: 'Where do you live?', value: 'other', options: [
+      ['other', 'New York outside NYC and Yonkers'], ['nyc', 'New York City'], ['yonkers', 'Yonkers'], ['nonresident', 'Outside New York or part-year resident'],
+    ] },
+    { key: 'ny-work', label: 'Where do you earn your wages?', value: 'other', options: [
+      ['other', 'New York outside NYC and Yonkers'], ['nyc', 'New York City'], ['yonkers', 'Yonkers'], ['outside', 'Outside New York'],
+    ] },
+    { ...optionalDollars('ny-yonkers-earnings', 'Taxable Yonkers nonresident earnings', 'Enter the taxable amount after the exclusions and exemptions on your Yonkers return. Enter 0 if none are taxable.'),
+      advanced: false, visibleWhen: values => values['ny-work'] === 'yonkers' && values['ny-residence'] !== 'yonkers' },
+    { ...optionalDollars('ny-yonkers-state-tax', 'Adjusted New York State tax from the Yonkers worksheet'),
+      visibleWhen: values => values['ny-residence'] === 'yonkers' },
+    optionalDollars('ny-subtractions', 'Eligible New York subtractions from federal AGI'),
+    optionalDollars('ny-local-credit', 'Eligible New York City or Yonkers nonrefundable credits'),
+    optionalDollars('ny-pfl', 'Actual annual employee Paid Family Leave contributions', 'Enter the household total if it differs from the modeled amount. Enter 0 if your employer pays all of it.'),
+    optionalDollars('ny-disability', 'Actual annual employee disability insurance contributions', 'Enter the household total, or enter 0 if your employer pays all of it.'),
+    { key: 'ny-disability-weeks', label: 'Paid disability coverage weeks', value: '52', min: 0, max: 52, step: '1', advanced: true },
+    { key: 'spouse-ny-disability-weeks', label: 'Spouse: Paid disability coverage weeks', value: '52', min: 0, max: 52, step: '1', advanced: true, visibleWhen: joint },
+  ] : [];
   return [
-    ...fields.filter(field => field.key !== 'comparison'),
+    ...fields.filter(field => field.key !== 'comparison' && (code !== 'new-york' || field.key !== 'state-taxable')),
+    ...nyFields,
     ...(hasIncomeTax ? [
       { key: 'dependents', label: 'Qualifying state dependents', value: '0', max: 100, step: '1', advanced: true },
       optionalDollars('state-deduction', 'Eligible state deduction override'),
@@ -139,7 +158,7 @@ function stateFields(code: StateIncomeTaxCode) {
     ...(code === 'alabama' ? [{ ...optionalDollars('spouse-state-overtime', 'Spouse eligible overtime for the state deduction'), visibleWhen: joint }] : []),
     ...(code === 'georgia' ? [optionalDollars('state-tips', 'Eligible tips for the state deduction')] : []),
     ...(code === 'connecticut' ? [optionalDollars('state-recapture', 'Connecticut tax recapture from state worksheet')] : []),
-    ...(code === 'new-mexico' ? [
+    ...(code === 'new-mexico' || code === 'new-york' ? [
       { key: 'claimed-as-dependent', label: 'Can someone else claim you as a dependent?', value: 'no', options: [['no', 'No'], ['yes', 'Yes']], advanced: true } satisfies ScenarioField,
     ] : []),
     ...(code === 'new-hampshire' || code === 'new-jersey' ? [
@@ -169,8 +188,9 @@ function stateFields(code: StateIncomeTaxCode) {
 export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode }) {
   const name = incomeTaxStateName(code);
   const settings = stateSettings[code];
-  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico'].includes(code);
-  const display = (cents: number | null) => cents === null ? 'Requires 2026 threshold' : usd(cents);
+  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york'].includes(code);
+  const display = (cents: number | null) => cents === null
+    ? (code === 'idaho' ? 'Requires 2026 threshold' : 'Estimate incomplete') : usd(cents);
   return <ScenarioCalculator id={`${code}-income-tax`} title={`Your ${name} Income Tax Estimate`}
     action="Calculate Tax" fields={stateFields(code)} copyResults shareInputs copySuccessMessage={`${name} income tax results copied.`}
     validate={values => {
@@ -197,6 +217,18 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
         dividend: Number(values.dividend ?? 0),
         claimedAsDependent: values['claimed-as-dependent'] === 'yes',
         voluntaryPremiums: Number(values['voluntary-premiums'] ?? 0),
+        newYork: code === 'new-york' ? {
+          residence: values['ny-residence'] as NonNullable<StateAdjustments['newYork']>['residence'],
+          work: values['ny-work'] as NonNullable<StateAdjustments['newYork']>['work'],
+          subtractions: optionalNumber(values, 'ny-subtractions'),
+          yonkersEarnings: optionalNumber(values, 'ny-yonkers-earnings'),
+          yonkersStateTaxBase: optionalNumber(values, 'ny-yonkers-state-tax'),
+          localCredit: optionalNumber(values, 'ny-local-credit'),
+          paidFamilyLeave: optionalNumber(values, 'ny-pfl'),
+          disability: optionalNumber(values, 'ny-disability'),
+          disabilityWeeks: Number(values['ny-disability-weeks']),
+          spouseDisabilityWeeks: Number(values['spouse-ny-disability-weeks']),
+        } : undefined,
         newJersey: code === 'new-jersey' ? {
           grossIncome: optionalNumber(values, 'nj-gross'),
           federalOnlyRetirement: Number(values['federal-only-retirement'] ?? 0)
@@ -219,9 +251,9 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
             <span>{summary.label}</span><strong>{summary.amount}</strong>
             <span>{display(result.periodicCash)} average per pay period · {effective} effective combined rate</span>
           </div>
-          {result.gross > 0 && result.cash >= 0 && (result.stateTax ?? 0) + result.localTax >= 0 &&
+          {result.gross > 0 && result.cash >= 0 && result.stateTax !== null && result.localTax !== null && result.stateTax + result.localTax >= 0 &&
             <PaycheckDistribution period="Per year" gross={result.gross} net={result.cash} federal={result.federalTax}
-              stateAndLocal={(result.stateTax ?? 0) + result.localTax}
+              stateAndLocal={result.stateTax + result.localTax}
               fica={result.socialSecurity + result.medicare + result.additionalMedicare}
               other={result.statePayroll + result.deductions} />}
         </>,
@@ -242,14 +274,19 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
             ['State exemptions', money(result.exemptions)] as [string, string],
             ['State taxable income before bracket-specific adjustments', money(result.stateTaxable)] as [string, string],
           ]),
+          ...(code === 'new-york' ? [
+            ['New York adjusted gross income', result.stateTaxUnavailable?.includes('nonresident') ? display(null) : money(result.stateAgi)] as [string, string],
+            ['NYC resident income tax before local credits', usd(result.newYorkCityTax)] as [string, string],
+            ['Yonkers income tax before local credits', display(result.yonkersTax)] as [string, string],
+          ] : []),
           ...(code === 'new-mexico' ? [['New Mexico special dependent deduction', money(result.dependentDeduction)] as [string, string]] : []),
-          ...(code === 'new-mexico' || code === 'new-jersey' ? [
-            [`${name} nonrefundable credits applied`, money(result.appliedNonrefundable)] as [string, string],
+          ...(code === 'new-mexico' || code === 'new-jersey' || code === 'new-york' ? [
+            [`${name} nonrefundable credits applied`, result.stateTax === null ? display(null) : money(result.appliedNonrefundable)] as [string, string],
             [`${name} refundable credits applied`, money(result.refundable)] as [string, string],
-            [`${name} marginal income tax bracket`, percent(result.marginalRate)] as [string, string],
+            [`${name} marginal income tax bracket`, result.stateTax === null ? display(null) : percent(result.marginalRate)] as [string, string],
           ] : []),
           [`${name} individual income tax`, display(result.stateTax)],
-          ['Local personal income tax', usd(result.localTax)],
+          ['Local personal income tax', display(result.localTax)],
           ...result.statePayrollDetails.map(({ label, cents }): [string, string] => [label, usd(cents)]),
           [settings.payroll?.label ?? 'Employee state payroll contributions', usd(result.statePayroll)],
           ['Total taxes and mandatory contributions', display(result.totalTax)],
@@ -266,6 +303,8 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
         notes: [
           'This 2026 planning estimate uses ordinary W-2 income and shows average pay-period take-home. Employer withholding and tax returns can differ.',
           ...(settings.notes ? [settings.notes] : []),
+          ...(code === 'new-york' && result.stateTaxUnavailable ? [result.stateTaxUnavailable] : []),
+          ...(result.localTaxUnavailable ? [result.localTaxUnavailable] : []),
           ...(values['work-state'] === 'yes' ? [code === 'new-hampshire'
             ? 'Massachusetts and other states can tax wages earned there. This estimate does not calculate their nonresident taxes.'
             : 'Interstate income sourcing, reciprocity and resident credits depend on where you earn the wages. Enter an eligible New Jersey credit separately.'] : []),

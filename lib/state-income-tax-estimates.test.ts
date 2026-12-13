@@ -135,3 +135,52 @@ test('New Mexico applies the exemption phaseout and the dependent deduction only
   assert.equal(estimate('new-mexico', { dependents: 3 }, joint).stateTax, 456920);
   assert.equal(estimate('new-mexico', { dependents: 3 }).stateTax, 235930);
 });
+
+test('New York salary estimates match the 2026 state brackets and per-worker insurance caps', () => {
+  for (const [wages, stateTax, payroll, cash] of [
+    [30000, 102300, 16080, 2510120],
+    [50000, 210300, 24720, 4000480],
+    [75000, 345300, 35520, 5778430],
+    [100000, 485975, 44311, 7387714],
+  ]) {
+    const result = estimate('new-york', {}, { employee: worker(wages) });
+    assert.equal(result.stateTax, stateTax);
+    assert.equal(result.statePayroll, payroll);
+    assert.equal(result.cash, cash);
+  }
+  const joint = estimate('new-york', {}, { status: 'joint', employee: worker(150000), spouse: worker(150000) });
+  assert.deepEqual(joint.statePayrollDetails.map(program => program.cents), [82382, 6240]);
+  const partYearEmployment = estimate('new-york', { newYork: { residence: 'other', work: 'other', disabilityWeeks: 26 } });
+  assert.equal(partYearEmployment.statePayrollDetails[1].cents, 1560);
+  const sponsoredCoverage = estimate('new-york', { newYork: { residence: 'other', work: 'other', paidFamilyLeave: 0, disability: 0 } });
+  assert.equal(sponsoredCoverage.statePayroll, 0);
+});
+
+test('New York distinguishes NYC residency, Yonkers residency, and Yonkers-source earnings', () => {
+  const city = estimate('new-york', { newYork: { residence: 'nyc', work: 'other' } });
+  assert.equal(city.localTax, 247209);
+  assert.equal(city.cash, 5531221);
+  assert.equal(estimate('new-york', { newYork: { residence: 'other', work: 'nyc' } }).localTax, 0);
+  const yonkers = estimate('new-york', { newYork: { residence: 'yonkers', work: 'yonkers' } });
+  assert.equal(yonkers.localTax, 57838);
+  assert.equal(yonkers.cash, 5720592);
+  const commuter = estimate('new-york', { newYork: { residence: 'other', work: 'yonkers', yonkersEarnings: 35000 } });
+  assert.equal(commuter.localTax, 17500);
+  assert.equal(estimate('new-york', { newYork: { residence: 'other', work: 'yonkers' } }).cash, null);
+  assert.equal(estimate('new-york', { newYork: { residence: 'other', work: 'yonkers', yonkersEarnings: 0 } }).localTax, 0);
+});
+
+test('New York preserves separate state deductions and blocks unsupported state liability estimates', () => {
+  assert.equal(estimate('new-york', { dependents: 2 }).stateTax, 334500);
+  assert.equal(estimate('new-york', { claimedAsDependent: true }).deduction, 3100);
+  const retirement = estimate('new-york', {}, { employee: { ...worker(75000), traditional: 5000 } });
+  assert.equal(retirement.cash, 5415430);
+  assert.notEqual(estimate('new-york', {}, { employee: worker(107650) }).stateTax, null);
+  const high = estimate('new-york', {}, { employee: worker(107651) });
+  assert.equal(high.stateTax, null);
+  assert.equal(high.cash, null);
+  assert.match(high.stateTaxUnavailable ?? '', /supplemental tax worksheet/);
+  const nonresident = estimate('new-york', { newYork: { residence: 'nonresident', work: 'nyc' } });
+  assert.equal(nonresident.stateTax, null);
+  assert.equal(nonresident.localTax, 0);
+});

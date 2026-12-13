@@ -1,3 +1,4 @@
+import { calculateNyPfl2026 } from './payroll-calculations.ts';
 import type { FilingStatus } from './federal-tax.ts';
 import { calculateTexasIncomeTax, type TexasIncomeTaxInput } from './texas-income-tax-calculations.ts';
 
@@ -98,6 +99,12 @@ export const stateIncomeTaxRules = {
       [8000, 25000, 50000, 100000, 315000], [4000, 12500, 25000, 50000, 157500]),
     deduction: 'federal',
     notes: 'The estimate applies the low- and middle-income exemption and any eligible special dependent deduction. Enter confirmed military income exemptions, state adjustments and eligible credits separately.' },
+  'new-york': { rates: [.039, .044, .0515, .054, .059, .0685, .0965, .103, .109],
+    ceilings: ceilings([8500, 11700, 13900, 80650, 215400, 1077550, 5000000, 25000000],
+      [17150, 23600, 27900, 161550, 323200, 2155350, 5000000, 25000000],
+      [12800, 17650, 20900, 107650, 269300, 1616450, 5000000, 25000000]),
+    deduction: same(8000, 16050, 11200), dependent: 1000,
+    notes: 'The 2026 planning estimate uses ordinary W-2 wages and an independent New York deduction. Local credits are entered manually. Taxes or credits due to another state are outside the estimate.' },
 } satisfies Record<string, Rule>;
 
 export type StateIncomeTaxCode = keyof typeof stateIncomeTaxRules;
@@ -124,6 +131,18 @@ export type StateAdjustments = {
   recapture: number; dividend: number; taxableOverride?: number; payrollRate?: number;
   claimedAsDependent?: boolean;
   voluntaryPremiums?: number;
+  newYork?: {
+    residence: 'other' | 'nyc' | 'yonkers' | 'nonresident';
+    work: 'other' | 'nyc' | 'yonkers' | 'outside';
+    subtractions?: number;
+    yonkersEarnings?: number;
+    yonkersStateTaxBase?: number;
+    localCredit?: number;
+    paidFamilyLeave?: number;
+    disability?: number;
+    disabilityWeeks?: number;
+    spouseDisabilityWeeks?: number;
+  };
   newJersey?: {
     grossIncome?: number; federalOnlyRetirement: number; extraExemptions: number;
     propertyDeduction: number; claimPropertyCredit: boolean;
@@ -148,9 +167,10 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   const workers = [input.employee, ...(status === 'joint' && input.spouse ? [input.spouse] : [])];
   const eligibles = status === 'joint' ? 2 : 1;
   const nj = extra.newJersey;
+  const ny = code === 'new-york' ? extra.newYork : undefined;
   const agi = code === 'new-jersey'
     ? (nj?.grossIncome ?? federal.federalWages + (nj?.federalOnlyRetirement ?? 0)) + extra.addbacks
-    : federal.federal.agi + extra.addbacks;
+    : federal.federal.agi + extra.addbacks - (ny?.subtractions ?? 0);
   let deduction = rule.deduction === 'federal' ? federal.federal.deduction : amount(rule.deduction, status);
   let exemptions = typeof rule.exemption === 'number' ? rule.exemption * eligibles : amount(rule.exemption, status);
   exemptions += (rule.dependent ?? 0) * extra.dependents;
@@ -192,6 +212,7 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     const rate = agi <= 25000 ? .35 : agi <= 50000 ? .25 : agi <= 100000 ? .15 : agi <= 125000 ? .05 : 0;
     adjustment += extra.federalDeduction ?? Math.min(status === 'joint' ? 10000 : 5000, rate * federal.federalTax / 100);
   }
+  if (code === 'new-york' && status === 'single' && extra.claimedAsDependent) deduction = 3100;
   if (code === 'new-jersey') {
     exemptions += nj?.extraExemptions ?? 0;
     if (!nj?.claimPropertyCredit) deduction += Math.min(15000, nj?.propertyDeduction ?? 0);
@@ -254,16 +275,43 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   const appliedNonrefundable = Math.min(Math.max(0, grossTax + surtax), extra.credits ?? credit);
   const bracketIndex = thresholds.findIndex(limit => taxable < limit);
   const marginalRate = belowNjMinimum ? 0 : rates[bracketIndex < 0 ? rates.length - 1 : bracketIndex] * 100;
-  const stateTax = code === 'idaho' && extra.threshold === undefined ? null
-    : moneyCents(Math.max(0,grossTax + surtax-(extra.credits ?? credit))) - moneyCents(refundable);
+  const stateTaxUnavailable = code === 'idaho' && extra.threshold === undefined ? 'Enter the 2026 Idaho threshold.'
+    : code === 'new-york' && ny?.residence === 'nonresident' ? 'New York nonresident or part-year income allocation is required.'
+      : code === 'new-york' && agi > 107650 ? 'A New York supplemental tax worksheet is required above $107,650 of New York adjusted gross income.'
+        : undefined;
+  const stateBeforeRefund = moneyCents(Math.max(0, grossTax + surtax - appliedNonrefundable));
+  const stateTax = stateTaxUnavailable ? null : stateBeforeRefund - moneyCents(refundable);
   const localBase = code === 'iowa' ? Math.max(0,(stateTax ?? 0)/100)
     : code === 'indiana' || code === 'maryland' ? stateTaxable : federal.gross / 100;
-  const localTax = moneyCents(extra.localTax ?? ((extra.localTaxable ?? localBase)*extra.localRate/100));
+  let localTax: number | null = moneyCents(extra.localTax ?? ((extra.localTaxable ?? localBase) * extra.localRate / 100));
+  let localTaxUnavailable: string | undefined;
+  let newYorkCityTax = 0;
+  let yonkersTax: number | null = 0;
+  if (code === 'new-york') {
+    if (ny?.residence === 'nyc') {
+      const cityThresholds = { single: [12000, 25000, 50000], separate: [12000, 25000, 50000],
+        joint: [21600, 45000, 90000], head: [14400, 30000, 60000] }[status];
+      newYorkCityTax = moneyCents(stateBracketTax(stateTaxable, cityThresholds, [.03078, .03762, .03819, .03876]));
+    } else if (ny?.residence === 'yonkers') {
+      const base = ny.yonkersStateTaxBase ?? (stateTax === null ? undefined : stateBeforeRefund / 100);
+      yonkersTax = base !== undefined ? moneyCents(base * .1675) : null;
+      if (yonkersTax === null) localTaxUnavailable = 'Enter your adjusted state tax from the Yonkers worksheet.';
+    }
+    if (ny?.work === 'yonkers' && ny.residence !== 'yonkers') {
+      if (ny.yonkersEarnings === undefined) {
+        yonkersTax = null;
+        localTaxUnavailable = 'Enter Yonkers taxable earnings after applicable exemptions and exclusions.';
+      } else {
+        yonkersTax = moneyCents(ny.yonkersEarnings * .005);
+      }
+    }
+    localTax = yonkersTax === null ? null : Math.max(0, newYorkCityTax + yonkersTax - moneyCents(ny?.localCredit ?? 0));
+  }
   const modeledPayroll = rule.payroll ? workers.reduce((sum,worker) => {
     const share = Math.min(rule.payroll!.cap ?? Infinity,worker.wages)*(extra.payrollRate === undefined ? rule.payroll!.rate : extra.payrollRate / 100);
     return sum + (code === 'hawaii' ? Math.min(390,share) : share);
   },0) : 0;
-  const statePayrollDetails = code === 'new-jersey' && extra.payroll === undefined
+  let statePayrollDetails = code === 'new-jersey' && extra.payroll === undefined
     ? newJerseyInsurancePrograms.map(({ label, rate, cap }, index) => ({
       label,
       cents: workers.reduce((sum, worker, workerIndex) => {
@@ -273,12 +321,24 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
         return sum + moneyCents(Math.min(covered, cap) * employeeRate);
       }, 0),
     })) : [];
+  if (code === 'new-york') {
+    const paidFamilyLeave = workers.reduce((sum, worker) =>
+      sum + moneyCents(calculateNyPfl2026(worker.wages, 0, ny?.work !== 'outside')), 0);
+    const disability = workers.reduce((sum, worker, index) => {
+      const weeks = (index === 0 ? ny?.disabilityWeeks : ny?.spouseDisabilityWeeks) ?? 52;
+      return sum + (ny?.work === 'outside' ? 0 : moneyCents(Math.min(worker.wages * .005, weeks * .6)));
+    }, 0);
+    statePayrollDetails = [
+      { label: 'New York Paid Family Leave', cents: ny?.paidFamilyLeave === undefined ? paidFamilyLeave : moneyCents(ny.paidFamilyLeave) },
+      { label: 'New York disability insurance', cents: ny?.disability === undefined ? disability : moneyCents(ny.disability) },
+    ];
+  }
   const statePayroll = extra.payroll === undefined && statePayrollDetails.length
     ? statePayrollDetails.reduce((sum, program) => sum + program.cents, 0) : moneyCents(extra.payroll ?? modeledPayroll);
-  const totalTax = stateTax === null ? null : federal.totalTax + stateTax + localTax + statePayroll;
+  const totalTax = stateTax === null || localTax === null ? null : federal.totalTax + stateTax + localTax + statePayroll;
   const afterTax = totalTax === null ? null : federal.gross - totalTax;
   const deductions = federal.deductions + moneyCents(extra.voluntaryPremiums ?? 0);
   const cash = afterTax === null ? null : afterTax - deductions;
-  return { ...federal, stateTaxable, stateTax, localTax, statePayroll, totalTax, afterTax, cash, deduction, exemptions,
+  return { ...federal, stateAgi: agi, stateTaxable, stateTax, localTax, newYorkCityTax, yonkersTax, stateTaxUnavailable, localTaxUnavailable, statePayroll, totalTax, afterTax, cash, deduction, exemptions,
     deductions, statePayrollDetails, marginalRate, appliedNonrefundable, refundable, dependentDeduction, includedIncome: federal.gross, periodicCash: cash === null ? null : Math.round(cash/input.periods) };
 }

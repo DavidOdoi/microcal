@@ -1,0 +1,452 @@
+{
+  "description": "Estimate 2026 federal, New York State, NYC and Yonkers income taxes, employee payroll contributions, and annual or monthly take-home pay.",
+  "intro": [
+    "How much of your salary will you actually keep when working in New York? The answer depends not only on your income and filing status but also on whether you live in New York City or Yonkers.",
+    "Our free New York income tax calculator estimates federal income tax, New York State income tax, applicable local income taxes, Social Security, Medicare and employee insurance contributions.",
+    "Whether you are negotiating a job offer in Manhattan, working in Buffalo or relocating to Albany, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in New York?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-new-york",
+      "blocks": [
+        {
+          "markdown": "New York State applies progressive individual income tax rates, with additional local income taxes for qualifying New York City and Yonkers taxpayers."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "New York State income tax, 2026",
+              "3.9%–10.9%"
+            ],
+            [
+              "New York City resident income tax",
+              "3.078%–3.876%"
+            ],
+            [
+              "Yonkers resident income tax surcharge",
+              "16.75% of applicable state tax"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2%"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Employee Paid Family Leave, 2026",
+              "0.432%, subject to annual cap"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in New York?"
+        },
+        {
+          "markdown": "Two employees earning identical salaries can have substantially different take-home income depending on where they live."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status, pay frequency, and where you live and work. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, state adjustments and confirmed local credits. Enter taxable Yonkers earnings when prompted, using the amount after applicable exclusions and exemptions.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "New York State income tax brackets for 2026",
+      "id": "new-york-state-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "The following tables show the ordinary marginal tax schedules used in our planning model.\n\n### Single taxpayers"
+        },
+        {
+          "rows": [
+            [
+              "New York taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $8,500",
+              "3.9%"
+            ],
+            [
+              "$8,500–$11,700",
+              "4.4%"
+            ],
+            [
+              "$11,700–$13,900",
+              "5.15%"
+            ],
+            [
+              "$13,900–$80,650",
+              "5.4%"
+            ],
+            [
+              "$80,650–$215,400",
+              "5.9%"
+            ],
+            [
+              "$215,400–$1,077,550",
+              "6.85%"
+            ],
+            [
+              "$1,077,550–$5 million",
+              "9.65%"
+            ],
+            [
+              "$5 million–$25 million",
+              "10.3%"
+            ],
+            [
+              "Above $25 million",
+              "10.9%"
+            ]
+          ],
+          "caption": "New York State income tax brackets for 2026"
+        },
+        {
+          "markdown": "### Married taxpayers filing jointly"
+        },
+        {
+          "rows": [
+            [
+              "New York taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $17,150",
+              "3.9%"
+            ],
+            [
+              "$17,150–$23,600",
+              "4.4%"
+            ],
+            [
+              "$23,600–$27,900",
+              "5.15%"
+            ],
+            [
+              "$27,900–$161,550",
+              "5.4%"
+            ],
+            [
+              "$161,550–$323,200",
+              "5.9%"
+            ],
+            [
+              "$323,200–$2,155,350",
+              "6.85%"
+            ],
+            [
+              "$2,155,350–$5 million",
+              "9.65%"
+            ],
+            [
+              "$5 million–$25 million",
+              "10.3%"
+            ],
+            [
+              "Above $25 million",
+              "10.9%"
+            ]
+          ],
+          "caption": "New York State income tax brackets for 2026"
+        },
+        {
+          "markdown": "Higher-income taxpayers may also be subject to supplemental tax calculations that reduce the benefit of lower marginal brackets.\n\nConsult the [New York State Department of Taxation and Finance](https://www.tax.ny.gov/pit/) for the applicable annual tax schedules."
+        }
+      ]
+    },
+    {
+      "heading": "New York standard deductions",
+      "id": "new-york-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "New York maintains standard deductions that differ from federal standard deductions."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "New York deduction"
+            ],
+            [
+              "Single",
+              "$8,000"
+            ],
+            [
+              "Married filing jointly",
+              "$16,050"
+            ],
+            [
+              "Married filing separately",
+              "$8,000"
+            ],
+            [
+              "Head of household",
+              "$11,200"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$16,050"
+            ],
+            [
+              "Single taxpayer claimable as a dependent",
+              "$3,100"
+            ]
+          ],
+          "caption": "New York standard deductions"
+        },
+        {
+          "markdown": "New York also provides a $1,000 exemption for each qualifying dependent.\n\nThe state does not provide the same ordinary personal exemption for the taxpayer or spouse.\n\nEligible taxpayers may choose New York itemized deductions even when claiming the federal standard deduction, subject to applicable state requirements.\n\nSee [New York standard deductions and dependent exemptions](https://www.tax.ny.gov/pit/file/standard_deductions.htm)."
+        }
+      ]
+    },
+    {
+      "heading": "New York City income tax brackets",
+      "id": "new-york-city-income-tax-brackets",
+      "blocks": [
+        {
+          "markdown": "New York City imposes an additional personal income tax on residents."
+        },
+        {
+          "rows": [
+            [
+              "Marginal rate",
+              "Single or MFS",
+              "Married jointly",
+              "Head of household"
+            ],
+            [
+              "3.078%",
+              "First $12,000",
+              "First $21,600",
+              "First $14,400"
+            ],
+            [
+              "3.762%",
+              "Up to $25,000",
+              "Up to $45,000",
+              "Up to $30,000"
+            ],
+            [
+              "3.819%",
+              "Up to $50,000",
+              "Up to $90,000",
+              "Up to $60,000"
+            ],
+            [
+              "3.876%",
+              "Above $50,000",
+              "Above $90,000",
+              "Above $60,000"
+            ]
+          ],
+          "caption": "New York City income tax brackets"
+        },
+        {
+          "markdown": "New York City income tax generally applies to residents of Manhattan, Brooklyn, Queens, the Bronx and Staten Island.\n\nNonresidents who commute into New York City for ordinary employment generally do not owe NYC resident income tax.\n\nSpecial employment arrangements may have different requirements.\n\nSee the [New York City personal income tax guidance](https://www.nyc.gov/site/finance/pay-now/personal-income-tax-and-non-resident-employees.page)."
+        }
+      ]
+    },
+    {
+      "heading": "New York City salary after taxes",
+      "id": "new-york-city-salary-after-taxes",
+      "blocks": [
+        {
+          "markdown": "Consider the same single employee earning $75,000 who lives in New York City.\n\nNew York taxable income: $67,000."
+        },
+        {
+          "rows": [
+            [
+              "NYC taxable income portion",
+              "Rate",
+              "Tax"
+            ],
+            [
+              "First $12,000",
+              "3.078%",
+              "$369.36"
+            ],
+            [
+              "Next $13,000",
+              "3.762%",
+              "$489.06"
+            ],
+            [
+              "Next $25,000",
+              "3.819%",
+              "$954.75"
+            ],
+            [
+              "Remaining $17,000",
+              "3.876%",
+              "$658.92"
+            ],
+            [
+              "NYC income tax before credits",
+              "<br>",
+              "$2,472.09"
+            ]
+          ],
+          "caption": "New York City salary after taxes"
+        },
+        {
+          "markdown": "Before applicable NYC credits, the employee's estimated annual income after taxes and statutory contributions becomes $55,312.21, or approximately $4,609.35 per month.\n\nEligible NYC school tax credits and other local credits may reduce the final tax obligation."
+        }
+      ]
+    },
+    {
+      "heading": "Yonkers income taxes",
+      "id": "yonkers-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Yonkers uses a different local income tax system from New York City.\n\nResidents generally pay a surcharge equal to 16.75% of applicable New York State income tax after specified adjustments and credits.\n\nNonresidents earning qualifying compensation within Yonkers may be subject to a 0.5% nonresident earnings tax.\n\nThe nonresident tax calculation includes applicable exclusions and exemptions.\n\nFor illustration, a Yonkers resident with an applicable state tax base of $3,453 would have a local surcharge of approximately $578.38.\n\nThe exact surcharge depends on the applicable annual return calculation."
+        }
+      ]
+    },
+    {
+      "heading": "New York Paid Family Leave contributions",
+      "id": "new-york-paid-family-leave-contributions",
+      "blocks": [
+        {
+          "markdown": "New York employees covered by the statutory Paid Family Leave program may contribute toward the cost of coverage."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Employee contribution rate",
+              "Annual maximum"
+            ],
+            [
+              "2026",
+              "0.432%",
+              "$411.91"
+            ]
+          ],
+          "caption": "New York Paid Family Leave contributions"
+        },
+        {
+          "markdown": "For example, an employee earning $75,000 during 2026 contributes $324 under the ordinary employee-funded model.\n\nEmployers may cover part or all of the contribution.\n\nApproved insurance arrangements and eligibility conditions can affect actual employee deductions.\n\nSee the [New York Paid Family Leave contribution guidance](https://paidfamilyleave.ny.gov/cost)."
+        }
+      ]
+    },
+    {
+      "heading": "New York disability insurance contributions",
+      "id": "new-york-disability-insurance-contributions",
+      "blocks": [
+        {
+          "markdown": "New York employers may collect employee contributions toward statutory disability benefits coverage.\n\nThe ordinary statutory contribution is generally limited to 0.5% of covered wages, up to $0.60 per week.\n\nAn employee contributing the maximum amount for 52 weeks would pay $31.20 annually.\n\nActual deductions depend on coverage arrangements, pay frequency and applicable employment conditions.\n\nSee the [New York Workers' Compensation Board disability benefits guidance](https://www.wcb.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp)."
+        }
+      ]
+    },
+    {
+      "heading": "New York supplemental income tax calculations",
+      "id": "new-york-supplemental-income-tax-calculations",
+      "blocks": [
+        {
+          "markdown": "Higher-income New York taxpayers may be subject to tax benefit recapture provisions.\n\nThese provisions can gradually eliminate the benefit of lower marginal income tax brackets.\n\nAs a result, calculating income tax using only the ordinary marginal rate table may underestimate liability for some higher-income taxpayers.\n\nOur calculator must apply the appropriate annual supplemental tax worksheets when supported. Where these worksheets are unavailable, the result should clearly indicate that the calculation is incomplete."
+        },
+        {
+          "markdown": "The calculator shows federal taxes and employee insurance estimates when New York adjusted gross income exceeds $107,650. State tax and take-home pay require the annual supplemental tax worksheet. See the [New York resident return instructions](https://www.tax.ny.gov/forms/current-forms/it/it201i.htm)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect New York taxes",
+      "id": "how-retirement-contributions-affect-new-york-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal and New York income-taxable wages.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nEligible retirement contributions may also reduce NYC taxable income for residents.\n\nThe calculator distinguishes income remaining after taxes from cash take-home after employee retirement contributions.\n\nA contribution to a retirement account may reduce tax liability, but the contributed amount is no longer immediately available for everyday spending."
+        }
+      ]
+    },
+    {
+      "heading": "Living outside New York and working in New York",
+      "id": "living-outside-new-york-and-working-in-new-york",
+      "blocks": [
+        {
+          "markdown": "Employees who live in New Jersey, Connecticut or another state but work in New York may owe New York nonresident income tax on qualifying New York-source income.\n\nNew York's convenience-of-the-employer rules may also affect remote workers employed by New York-based businesses.\n\nWorking from home outside New York does not automatically eliminate New York income tax obligations.\n\nThe default calculator assumes full-year New York residency. Multistate employees should account for applicable income allocation and resident tax credits separately."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our New York income tax calculator uses separate federal income tax, state income tax, local income tax and employee payroll contribution calculations.\n\nNew York taxable income is determined using federal adjusted gross income, applicable state modifications, eligible deductions and dependent exemptions.\n\nThe calculator applies the appropriate annual state income tax schedule and supported supplemental tax worksheets.\n\nNew York City and Yonkers taxes are calculated separately based on the applicable residency and income sourcing rules.\n\nThe default model assumes ordinary W-2 employment and excludes complex investment income, alternative minimum tax and specialized tax credits unless explicitly supported.\n\nResults represent financial planning estimates rather than completed tax returns or exact paycheck withholding."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in New York?",
+      "answer": "Under our 2026 planning model, a single employee earning $75,000 outside NYC and Yonkers could retain approximately $57,784.30 annually after federal taxes, state income tax and employee insurance contributions. A NYC resident could retain approximately $55,312.21 before applicable local tax credits."
+    },
+    {
+      "question": "Do you pay New York City income tax if you work there but live elsewhere?",
+      "answer": "Ordinary nonresident employees generally do not pay New York City resident income tax. However, they may still owe New York State nonresident income tax on qualifying New York-source compensation."
+    },
+    {
+      "question": "What is New York's highest income tax rate?",
+      "answer": "New York State's highest ordinary marginal income tax rate is 10.9%, applying to taxable income exceeding $25 million. New York City residents may also owe local income tax at rates reaching 3.876%."
+    }
+  ],
+  "sources": [
+    {
+      "label": "New York State Department of Taxation and Finance",
+      "url": "https://www.tax.ny.gov/pit/"
+    },
+    {
+      "label": "New York standard deductions and dependent exemptions",
+      "url": "https://www.tax.ny.gov/pit/file/standard_deductions.htm"
+    },
+    {
+      "label": "New York City personal income tax guidance",
+      "url": "https://www.nyc.gov/site/finance/pay-now/personal-income-tax-and-non-resident-employees.page"
+    },
+    {
+      "label": "New York Paid Family Leave contribution guidance",
+      "url": "https://paidfamilyleave.ny.gov/cost"
+    },
+    {
+      "label": "New York Workers' Compensation Board disability benefits guidance",
+      "url": "https://www.wcb.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp"
+    },
+    {
+      "label": "2026 New York estimated income tax schedules",
+      "url": "https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf"
+    },
+    {
+      "label": "New York annual resident return instructions and supplemental tax worksheets",
+      "url": "https://www.tax.ny.gov/forms/current-forms/it/it201i.htm"
+    },
+    {
+      "label": "New York withholding changes",
+      "url": "https://www.tax.ny.gov/bus/wt/rate.htm"
+    },
+    {
+      "label": "Federal 2026 tax parameters",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+      "label": "Social Security wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ]
+}
