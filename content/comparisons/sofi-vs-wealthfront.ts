@@ -166,5 +166,8 @@ export const sofiVsWealthfront: FinancialComparison = {
     cite('For savings, put your expected balance and qualifying rate into the calculator. For investing, compare the full cost and the minimum you can comfortably fund. Verify the current provider terms before moving money.', 'sofi-rates', 'sofi-advisory', 'wf-cash', 'wf-pricing'),
   ],
   tools: ['savings-calculator', 'compound-interest-calculator', 'retirement-calculator'],
-  related: [{ label: 'Best Banks for Checking Accounts', href: '/best-banks-for-checking-accounts/' }],
+  related: [
+    { label: 'Best Banks for Checking Accounts', href: '/best-banks-for-checking-accounts/' },
+    { label: 'Best Robo-Advisors', href: '/best-robo-advisors/' },
+  ],
 };
