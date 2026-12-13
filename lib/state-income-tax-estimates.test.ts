@@ -184,3 +184,77 @@ test('New York preserves separate state deductions and blocks unsupported state 
   assert.equal(nonresident.stateTax, null);
   assert.equal(nonresident.localTax, 0);
 });
+
+test('North Dakota 2026 salary examples apply the federal deduction once and preserve federal payroll taxes', () => {
+  for (const [wages, stateTax, payroll, cash] of [
+    [30000, 0, 229500, 2628500],
+    [50000, 0, 382500, 4235500],
+    [75000, 18184, 573750, 6141066],
+    [100000, 66934, 765000, 7851066],
+    [150000, 164434, 1147500, 11214666],
+    [200000, 261934, 1433900, 14630766],
+  ]) {
+    const result = estimate('north-dakota', {}, { employee: worker(wages) });
+    assert.equal(result.stateTaxable, result.federal.taxableIncome);
+    assert.equal(result.stateTax, stateTax);
+    assert.equal(result.socialSecurity + result.medicare + result.additionalMedicare, payroll);
+    assert.equal(result.statePayroll, 0);
+    assert.equal(result.cash, cash);
+  }
+
+  const joint = estimate('north-dakota', {}, { status: 'joint', spouse: worker(75000) });
+  assert.equal(joint.stateTax, 68250);
+  assert.equal(joint.cash, 12250250);
+  assert.equal(estimate('north-dakota', {}, { status: 'head' }).stateTax, 0);
+  assert.equal(estimate('north-dakota', {}, { status: 'separate' }).stateTax, 34125);
+
+  const surviving = estimate('north-dakota', {}, {
+    status: 'joint', qualifyingSurvivingSpouse: true, employee: worker(220000),
+  });
+  assert.equal(surviving.federal.deduction, 32200);
+  assert.equal(surviving.zeroRateLimit, 82800);
+  assert.equal(surviving.additionalMedicare, 18000);
+  assert.throws(() => estimate('north-dakota', {}, { year: 2027 }), /2026 tax year/);
+  assert.equal(estimate('north-dakota', {}, { employee: worker(0) }).cash, 0);
+});
+
+test('North Dakota applies the 0% threshold and the published upper-bracket base tax for each filing status', () => {
+  for (const [status, zeroLimit, topStart, baseCents] of [
+    ['single', 49575, 250400, 391609],
+    ['joint', 82800, 304850, 432998],
+    ['separate', 41400, 152425, 216499],
+    ['head', 66400, 277600, 411840],
+  ] as const) {
+    assert.equal(estimate('north-dakota', { taxableOverride: zeroLimit }, { status }).stateTax, 0);
+    assert.equal(estimate('north-dakota', { taxableOverride: zeroLimit + 1 }, { status }).stateTax, 2);
+    assert.equal(estimate('north-dakota', { taxableOverride: topStart }, { status }).stateTax, baseCents);
+    assert.equal(estimate('north-dakota', { taxableOverride: topStart + 1 }, { status }).stateTax, baseCents + 3);
+  }
+  assert.equal(estimate('north-dakota', { taxableOverride: 300000 }).stateTax, 515609);
+});
+
+test('North Dakota handles state adjustments, itemizing, retirement deductions and credits independently', () => {
+  const adjusted = estimate('north-dakota', { addbacks: 1000, adjustments: 500 });
+  assert.equal(adjusted.stateTaxable, 59400);
+  assert.equal(adjusted.stateTax, 19159);
+  assert.equal(estimate('north-dakota', {}, { deduction: 'itemized', itemized: 20000 }).stateTaxable, 55000);
+  const retirement = estimate('north-dakota', {}, { employee: { ...worker(75000), traditional: 5000 } });
+  assert.equal(retirement.stateTaxable, 53900);
+  assert.equal(retirement.stateTax, 8434);
+  assert.equal(retirement.cash, 5760816);
+  assert.equal(estimate('north-dakota', { credits: 500, refundable: 30 }).stateTax, -3000);
+});
+
+test('North Dakota reciprocity excludes confirmed wages and withholds an incomplete combined take-home estimate', () => {
+  const reciprocal = estimate('north-dakota', { northDakotaEmployment: 'reciprocal-wages' });
+  assert.equal(reciprocal.stateTax, 0);
+  assert.equal(reciprocal.federalTax, 767000);
+  assert.equal(reciprocal.cash, null);
+  assert.match(reciprocal.takeHomeUnavailable ?? '', /Minnesota or Montana taxes/);
+  const interstate = estimate('north-dakota', { northDakotaEmployment: 'resident-interstate' });
+  assert.equal(interstate.stateTax, 18184);
+  assert.equal(interstate.cash, null);
+  const nonresident = estimate('north-dakota', { northDakotaEmployment: 'other-nonresident' });
+  assert.equal(nonresident.stateTax, null);
+  assert.match(nonresident.stateTaxUnavailable ?? '', /allocation/);
+});

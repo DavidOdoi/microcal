@@ -105,6 +105,10 @@ export const stateIncomeTaxRules = {
       [12800, 17650, 20900, 107650, 269300, 1616450, 5000000, 25000000]),
     deduction: same(8000, 16050, 11200), dependent: 1000,
     notes: 'The 2026 planning estimate uses ordinary W-2 wages and an independent New York deduction. Local credits are entered manually. Taxes or credits due to another state are outside the estimate.' },
+  'north-dakota': { rates: [0, .0195, .025],
+    ceilings: ceilings([49575, 250400], [82800, 304850], [66400, 277600], [41400, 152425]),
+    deduction: 'federal',
+    notes: 'North Dakota starts with federal taxable income. Enter applicable state additions, subtractions and credits. The calculator uses the 2026 state schedule and keeps federal payroll taxes separate.' },
 } satisfies Record<string, Rule>;
 
 export type StateIncomeTaxCode = keyof typeof stateIncomeTaxRules;
@@ -131,6 +135,7 @@ export type StateAdjustments = {
   recapture: number; dividend: number; taxableOverride?: number; payrollRate?: number;
   claimedAsDependent?: boolean;
   voluntaryPremiums?: number;
+  northDakotaEmployment?: 'resident' | 'resident-interstate' | 'reciprocal-wages' | 'other-nonresident';
   newYork?: {
     residence: 'other' | 'nyc' | 'yonkers' | 'nonresident';
     work: 'other' | 'nyc' | 'yonkers' | 'outside';
@@ -167,6 +172,8 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   const workers = [input.employee, ...(status === 'joint' && input.spouse ? [input.spouse] : [])];
   const eligibles = status === 'joint' ? 2 : 1;
   const nj = extra.newJersey;
+  const ndEmployment = code === 'north-dakota' ? extra.northDakotaEmployment ?? 'resident' : undefined;
+  const ndReciprocalWages = ndEmployment === 'reciprocal-wages';
   const ny = code === 'new-york' ? extra.newYork : undefined;
   const agi = code === 'new-jersey'
     ? (nj?.grossIncome ?? federal.federalWages + (nj?.federalOnlyRetirement ?? 0)) + extra.addbacks
@@ -231,7 +238,9 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     return sum + Math.min(2000, .062 * Math.min(184500,wages) + .0145*wages);
   },0);
   deduction = extra.deduction ?? deduction;
-  const stateTaxable = extra.taxableOverride ?? Math.max(0, agi - deduction - exemptions - adjustment);
+  const stateTaxable = ndReciprocalWages ? 0 : extra.taxableOverride ?? (code === 'north-dakota'
+    ? Math.max(0, federal.federal.taxableIncome + extra.addbacks - adjustment)
+    : Math.max(0, agi - deduction - exemptions - adjustment));
   const taxable = code === 'arkansas' && stateTaxable <= 94700 ? Math.floor(stateTaxable / 100) * 100 + 50
     : code === 'delaware' && stateTaxable <= 60000 && stateTaxable > 2000 ? Math.floor(stateTaxable/50)*50+25 : stateTaxable;
   const njJointSchedule = code === 'new-jersey' && (status === 'joint' || status === 'head');
@@ -263,6 +272,19 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     const index = bracket < 0 ? cutoffs.length : bracket;
     grossTax = [0,0,27,61,101,148,202,263][index] + Math.max(0, taxable - (cutoffs[index - 1] ?? 0)) * rule.rates[index];
   }
+  let ndTaxCents: number | undefined;
+  if (code === 'north-dakota') {
+    const [zeroRateLimit, topRateStart] = thresholds;
+    const taxableCents = moneyCents(taxable);
+    const lowerSlice = Math.max(0, taxableCents - zeroRateLimit * 100);
+    const upperSlice = taxableCents - topRateStart * 100;
+    // The upper schedule uses the published, cent-rounded base tax in Form ND-1ES.
+    const topBaseCents = { single: 391609, joint: 432998, separate: 216499, head: 411840 }[status];
+    ndTaxCents = upperSlice > 0
+      ? topBaseCents + Math.round(upperSlice * 25 / 1000)
+      : Math.round(lowerSlice * 195 / 10000);
+    grossTax = ndTaxCents / 100;
+  }
   if (code === 'idaho') grossTax = Math.max(0,stateTaxable-(extra.threshold ?? 0))*.053;
   if (code === 'california') {
     surtax += Math.max(0, stateTaxable - 1e6) * .01;
@@ -271,15 +293,18 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   if (code === 'massachusetts') surtax += Math.max(0, stateTaxable - 1107750) * .04;
   if (code === 'maine') surtax += Math.max(0, stateTaxable - (status === 'single' || status === 'separate' ? 750000 : 1000000)) * .02;
 
-  const refundable = extra.refundable + (code === 'new-jersey' && nj?.claimPropertyCredit ? 50 : 0);
+  const refundable = (ndReciprocalWages ? 0 : extra.refundable) + (code === 'new-jersey' && nj?.claimPropertyCredit ? 50 : 0);
   const appliedNonrefundable = Math.min(Math.max(0, grossTax + surtax), extra.credits ?? credit);
   const bracketIndex = thresholds.findIndex(limit => taxable < limit);
-  const marginalRate = belowNjMinimum ? 0 : rates[bracketIndex < 0 ? rates.length - 1 : bracketIndex] * 100;
-  const stateTaxUnavailable = code === 'idaho' && extra.threshold === undefined ? 'Enter the 2026 Idaho threshold.'
+  const marginalRate = belowNjMinimum || ndReciprocalWages ? 0 : rates[bracketIndex < 0 ? rates.length - 1 : bracketIndex] * 100;
+  const stateTaxUnavailable = ndEmployment === 'other-nonresident' ? 'North Dakota nonresident income allocation is required.'
+    : code === 'idaho' && extra.threshold === undefined ? 'Enter the 2026 Idaho threshold.'
     : code === 'new-york' && ny?.residence === 'nonresident' ? 'New York nonresident or part-year income allocation is required.'
       : code === 'new-york' && agi > 107650 ? 'A New York supplemental tax worksheet is required above $107,650 of New York adjusted gross income.'
         : undefined;
-  const stateBeforeRefund = moneyCents(Math.max(0, grossTax + surtax - appliedNonrefundable));
+  const stateBeforeRefund = ndTaxCents === undefined
+    ? moneyCents(Math.max(0, grossTax + surtax - appliedNonrefundable))
+    : Math.max(0, ndTaxCents - moneyCents(appliedNonrefundable));
   const stateTax = stateTaxUnavailable ? null : stateBeforeRefund - moneyCents(refundable);
   const localBase = code === 'iowa' ? Math.max(0,(stateTax ?? 0)/100)
     : code === 'indiana' || code === 'maryland' ? stateTaxable : federal.gross / 100;
@@ -335,10 +360,15 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   }
   const statePayroll = extra.payroll === undefined && statePayrollDetails.length
     ? statePayrollDetails.reduce((sum, program) => sum + program.cents, 0) : moneyCents(extra.payroll ?? modeledPayroll);
-  const totalTax = stateTax === null || localTax === null ? null : federal.totalTax + stateTax + localTax + statePayroll;
+  const takeHomeUnavailable = ndReciprocalWages
+    ? 'Qualifying wages are exempt from North Dakota income tax. Minnesota or Montana taxes may apply, so combined take-home is unavailable.'
+    : ndEmployment === 'resident-interstate'
+      ? 'This estimate shows North Dakota tax with any credits you entered. Tax owed to another state is excluded from the model, so combined take-home is unavailable.'
+      : undefined;
+  const totalTax = stateTax === null || localTax === null || takeHomeUnavailable ? null : federal.totalTax + stateTax + localTax + statePayroll;
   const afterTax = totalTax === null ? null : federal.gross - totalTax;
   const deductions = federal.deductions + moneyCents(extra.voluntaryPremiums ?? 0);
   const cash = afterTax === null ? null : afterTax - deductions;
-  return { ...federal, stateAgi: agi, stateTaxable, stateTax, localTax, newYorkCityTax, yonkersTax, stateTaxUnavailable, localTaxUnavailable, statePayroll, totalTax, afterTax, cash, deduction, exemptions,
+  return { ...federal, stateAgi: agi, stateTaxable, stateTax, localTax, takeHomeUnavailable, zeroRateLimit: code === 'north-dakota' ? thresholds[0] : undefined, newYorkCityTax, yonkersTax, stateTaxUnavailable, localTaxUnavailable, statePayroll, totalTax, afterTax, cash, deduction, exemptions,
     deductions, statePayrollDetails, marginalRate, appliedNonrefundable, refundable, dependentDeduction, includedIncome: federal.gross, periodicCash: cash === null ? null : Math.round(cash/input.periods) };
 }
