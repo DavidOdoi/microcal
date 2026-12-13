@@ -97,7 +97,6 @@ export type RetirementGuide = GuideEditorial & {
   methodology: { factors: { label: string; weight: number }[]; paragraphs: string[] };
   faqs: [Faq, Faq, Faq];
   tools: string[];
-  showSourcesSection?: boolean;
   sources: GuideSource[];
 };
 

@@ -52,6 +52,7 @@ function GuideSection({ section }: { section: GuideSection }) {
   const id = section.id.includes('methodology') ? 'calculation-methodology' : section.id;
   return <section className="finance-article-section" id={id}>
     <h2>{section.heading}</h2>
+    {id === 'calculation-methodology' && <p>The federal estimate uses the <a href="https://www.irs.gov/irb/2025-45_IRB">IRS’s 2026 tax brackets and deductions</a>.</p>}
     {section.blocks.map((block, index) => 'rows' in block ? (
       <div className="finance-table-wrap" key={index} role="region" tabIndex={0} aria-label={block.caption}>
         <table><caption>{block.caption}</caption>
@@ -131,11 +132,6 @@ export function getStateIncomeTaxPage(slug: string) {
             const tool = getCalculator(relatedSlug);
             return tool?.status === 'live' ? [<li key={relatedSlug}><Link href={calculatorPath(tool)}>{tool.name}</Link></li>] : [];
           })}
-        </ul></section>
-        <section className="finance-article-section" id="sources"><h2>Official research sources</h2><ul>
-          {guide.sources.map(({ label, url }) => <li key={url}><a href={url}>{label}</a></li>)}
-          {guide.sources.every(source => source.url !== 'https://www.irs.gov/irb/2025-45_IRB') &&
-            <li><a href="https://www.irs.gov/irb/2025-45_IRB">IRS 2026 federal income tax adjustments</a></li>}
         </ul></section>
       </>} />,
   };

@@ -199,7 +199,7 @@ export function FinancialComparisonTemplate({ guide }: { guide: FinancialCompari
       ...(commercial.commercial.evidence?.some(image => !image.sectionId) ? [{ id: 'evidence', title: 'Product screenshots' }] : []),
       ...(commercial.commercial.selector ? [{ id: 'recommendation', title: 'Find your fit' }] : []),
     ] : []),
-    ...(methodSection ? [{ id: methodSection.id, title: 'Methodology and sources' }] : []),
+    ...(methodSection ? [{ id: methodSection.id, title: 'Methodology' }] : []),
     { id: 'faq', title: 'FAQs' },
     { id: 'verdict', title: 'Final verdict' },
   ];

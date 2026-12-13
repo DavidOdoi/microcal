@@ -92,7 +92,7 @@ export const accountingComparisons = (Object.keys(drafts) as AccountingOpponent[
     return { entry: toPlan(first), automation: second ? toPlan(second) : undefined, advanced: third ? toPlan(third) : undefined };
   };
   return adaptCommercialComparison(article, {
-    accountingCalculator: id, expandableSources: true,
+    accountingCalculator: id,
     pricingHeading: 'Standard subscription pricing',
     pricingNote: 'The supplied December 12, 2026 US research uses regular subscription rates. Confirm current prices and plan restrictions before subscribing.',
     overview: overview.map(([label, ...values], position) => ({ id: `accounting-${position}`, label, cells: values.map((value, index) => ({ value, source: index === 0 ? 'freshbooks' : id })) })),

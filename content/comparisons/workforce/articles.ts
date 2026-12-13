@@ -126,7 +126,7 @@ export const workforceComparisons = (Object.keys(drafts) as WorkforceOpponent[])
     quickAnswer: [], useCases: [], sections: draft.sections, faqs: [faq1, faq2, faq3], verdict: draft.verdict, tools: [], related,
   };
   return adaptCommercialComparison(article, {
-    workforceCalculator: id, expandableSources: true,
+    workforceCalculator: id,
     pricingNote: 'The supplied research snapshot expresses applicable amounts in USD. Confirm current prices, local availability, contract duration and additional charges.',
     overview: rows.map(([label, ...values], index) => ({
       id: `workforce-${index}`, label, cells: values.map((value, position) => ({ value, source: evidence(id, label)[position] })),

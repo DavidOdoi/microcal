@@ -177,7 +177,7 @@ export const payrollComparisons = (Object.keys(drafts) as PayrollProvider[]).map
 
   const gustoPlans = gustoPayroll.map(({ name, base, perEmployee }) => ({ name, monthlyCents: base, perEmployeeCents: perEmployee, source: 'gusto-pricing' }));
   return adaptCommercialComparison(article, {
-    payrollCalculator: id, expandableSources: true,
+    payrollCalculator: id,
     pricingNote: 'Figures use the supplied U.S. research. Confirm current prices, package availability and renewal terms with each provider.',
     overview: copy.overview.filter(([label]) => label !== 'Best for').map(([label, ...values], index) => ({
       id: `payroll-${index}`, label,

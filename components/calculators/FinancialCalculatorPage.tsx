@@ -8,18 +8,6 @@ import { DtiSupportingArticle } from './FinancialSupportingContent';
 import { EmergencyFundSupportingContent } from './EmergencyFundSupportingContent';
 import { CdInterestSupportingContent } from './CdInterestSupportingContent';
 
-const sources: Record<FinancialPageSlug, { label: string; href: string }[]> = {
-  'debt-to-income-ratio-calculator': [{ label: 'Consumer Financial Protection Bureau: What is a debt-to-income ratio?', href: 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/' }],
-  'emergency-fund-calculator': [
-    { label: 'CFPB: An essential guide to building an emergency fund', href: 'https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/' },
-    { label: 'CFPB: Determine your down payment', href: 'https://www.consumerfinance.gov/owning-a-home/prepare/determine-your-down-payment/' },
-  ],
-  'cd-interest-calculator': [
-    { label: 'FDIC: Truth in Savings and APY disclosures', href: 'https://www.fdic.gov/consumer-compliance-examination-manual/vi-3-truth-savings' },
-    { label: 'FDIC: Deposit insurance information for CDs', href: 'https://www.fdic.gov/resources/deposit-insurance' },
-  ],
-};
-
 const calculatorComponent = {
   dti: DtiCalculator,
   emergency: EmergencyFundCalculator,
@@ -58,7 +46,7 @@ export function FinancialCalculatorPage({ slug }: { slug: FinancialPageSlug }) {
         {slug === 'emergency-fund-calculator' && <EmergencyFundSupportingContent />}
         {slug === 'cd-interest-calculator' && <CdInterestSupportingContent />}
         {slug === 'debt-to-income-ratio-calculator' && <><section className="finance-article-section"><h2>Frequently Asked Questions</h2><div className="finance-faqs">{page.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
-        <section className="finance-sources"><h2>Sources and methodology</h2><p>We use the formulas shown above and the information from these authoritative sources. Calculator results are estimates for education and planning, not financial advice, an offer, or a loan decision. Learn more about our <Link href="/about/">editorial approach</Link>.</p><ul>{sources[slug].map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label}</a></li>)}</ul></section></>}
+        <p>Read how the <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/">CFPB defines debt-to-income ratio</a> before comparing a lender’s requirements.</p></>}
       </article>
       <nav className="finance-related" aria-label="Related calculators"><h2>Related calculators</h2>{related.map(([name, href]) => <Link key={href} href={href}>{name}<span aria-hidden="true">→</span></Link>)}</nav>
     </main>

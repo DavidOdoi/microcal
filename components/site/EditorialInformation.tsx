@@ -35,20 +35,3 @@ export function InlineCitation({ citation }: { citation: SourceCitation }) {
     {' '}<a href={citation.url}>{citation.title}</a>
   </span>;
 }
-
-export function EditorialSources({ sources }: { sources: readonly SourceCitation[] }) {
-  if (!sources.length) return null;
-  return <ul className="editorial-sources">
-    {sources.map((source, index) => <li key={`${source.url}-${index}`}>
-      <strong>{source.organization}</strong> · <a href={source.url}>{source.title}</a>
-      {source.claim && <p>{source.claim}</p>}
-      {source.conditions && <p>{source.conditions}</p>}
-      {(source.accessedOn || source.researchDate || source.effectiveOn || source.verifiedOn) && <p>
-        {source.accessedOn && <>Accessed <EditorialDate date={source.accessedOn} />. </>}
-        {source.researchDate && <>Research dated <EditorialDate date={source.researchDate} />. </>}
-        {source.effectiveOn && <>Effective <EditorialDate date={source.effectiveOn} />. </>}
-        {source.verifiedOn && <>Verified <EditorialDate date={source.verifiedOn} />. </>}
-      </p>}
-    </li>)}
-  </ul>;
-}

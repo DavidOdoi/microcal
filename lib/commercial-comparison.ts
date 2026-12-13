@@ -97,7 +97,6 @@ const commercialSchema = z.object({
   workforceCalculator: z.enum(['remote', 'oyster', 'multiplier']).optional(),
   payrollCalculator: z.enum(['adp', 'paychex', 'onpay', 'rippling', 'deel']).optional(),
   overview: z.array(z.object({ id: z.string(), label: z.string(), cells: z.array(cell) })).optional(),
-  expandableSources: z.boolean().optional(),
   pricingNotes: z.array(z.string()).optional(),
   research: z.object({
     evaluation: z.string(),

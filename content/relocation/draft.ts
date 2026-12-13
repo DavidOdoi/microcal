@@ -23,12 +23,12 @@ export function reference(id: string, title: string, url: string): GuideSource {
   return { id, organization: title, title, url, notes: '' };
 }
 
-export function createRelocationDraft(data: Omit<Extract<RelocationGuide, { status: 'draft' }>, 'status' | 'kind' | 'selection' | 'showDestinationComparison' | 'showSourcesSection' | 'figures' | 'tools'>) {
+export function createRelocationDraft(data: Omit<Extract<RelocationGuide, { status: 'draft' }>, 'status' | 'kind' | 'selection' | 'showDestinationComparison' | 'figures' | 'tools'>) {
   const stateSlug = data.state.toLowerCase();
   return {
     ...data,
     status: 'draft', kind: 'relocation', selection: 'shortlist',
-    showDestinationComparison: false, showSourcesSection: false, figures: [],
+    showDestinationComparison: false, figures: [],
     tools: [
       `${stateSlug}-paycheck-calculator`, `${stateSlug}-mortgage-calculator`, 'home-affordability-calculator',
       'budget-calculator', 'emergency-fund-calculator', 'rent-vs-buy-calculator', 'debt-to-income-ratio-calculator',

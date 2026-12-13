@@ -63,11 +63,8 @@ export function PersonalLoanSupportingContent() {
       <p>The Personal Loan Calculator is most useful when you treat the answer as a starting point for informed decisions. Enter realistic figures, review the result, and test at least one different scenario. Then compare the estimate with actual offers, statements or guidance before taking action.</p>
     </section>
     <section className="finance-article-section">
-      <h2>Authoritative Sources</h2>
-      <ul>
-        <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/">CFPB — Interest rate versus APR</a></li>
-        <li><a href="https://www.consumerfinance.gov/owning-a-home/prepare/assess-your-spending/">CFPB — Assess your spending</a></li>
-      </ul>
+      <h2>Calculation assumptions</h2>
+      <p>The CFPB explains <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/">how interest rates and APR differ</a> when you compare loan offers. Use your budget to decide <a href="https://www.consumerfinance.gov/owning-a-home/prepare/assess-your-spending/">how much room you have for a payment</a>.</p>
       <p><strong>Methodology:</strong> Unless explicitly noted otherwise, examples use simplified conventional calculations and do not replace product-specific statements. Tax and benefit illustrations must use current jurisdiction-specific rules.</p>
     </section>
   </>;

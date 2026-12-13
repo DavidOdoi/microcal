@@ -1,4 +1,3 @@
-import { InlineCitation } from '@/components/site/EditorialInformation';
 import { CommercialMethodology, type CommercialMethod } from './CommercialMethodology';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
@@ -81,7 +80,7 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
     { id: 'compare-products', label: 'Compare side by side' },
     { id: 'detailed-reviews', label: 'Detailed reviews' },
     ...article.buyingGuide.slice(0, 1).map(({ id }) => ({ id, label: 'Buying guide' })),
-    { id: 'methodology', label: 'Methodology and sources' },
+    { id: 'methodology', label: 'Methodology' },
     ...(article.faq ? [{ id: article.faq.id, label: 'FAQs' }] : []),
     { id: article.verdict.id, label: 'Final verdict' },
   ];
@@ -96,6 +95,11 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
           rows={picks.map(pick => ({
             name: pick.shortName,
             href: `#${pick.id}`,
+            links: Object.fromEntries(summary.flatMap(({ id, label }) => {
+              const fact = pick.facts[id];
+              const href = fact?.citation?.url ?? fact?.source;
+              return href ? [[label, href]] : [];
+            })),
             values: [pick.distinction, ...summary.map(({ id }) => {
               const fact = pick.facts[id];
               return fact?.conditions ? `${fact.value} (${fact.conditions})` : fact?.value ?? '';
@@ -115,8 +119,9 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
           {(!!pick.additionalFacts?.length || comparison.attributes.some(({ id }) => pick.facts[id]?.value.trim())) && <dl className={reviewStyles.reviewFacts}>
             {comparison.attributes.flatMap(({ id, label }) => {
               const fact = pick.facts[id];
+              const href = fact?.citation?.url ?? fact?.source;
               return fact?.value.trim() ? <div key={id}>
-                <dt>{label}</dt><dd>{fact.value}{fact.conditions && ` (${fact.conditions})`}{fact.citation && <InlineCitation citation={fact.citation} />}</dd>
+                <dt>{label}</dt><dd>{href ? <a href={href}>{fact.value}</a> : fact.value}{fact.conditions && ` (${fact.conditions})`}</dd>
               </div> : [];
             })}
             {pick.additionalFacts?.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -125,8 +130,6 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
           {pick.why && <><h3>Why we picked it</h3><Markdown skipHtml>{pick.why}</Markdown></>}
           {pick.audience && <><h3>Who it’s for</h3><Markdown skipHtml>{pick.audience}</Markdown></>}
           {(pick.pros.length > 0 || pick.cons.length > 0) && <><h3>Pros and cons</h3><ReviewTradeoffs pros={pick.pros} cons={pick.cons} /></>}
-          <h3>Official sources</h3>
-          <ul>{pick.sources.map(source => <li key={source.href}><a href={source.href}>{source.label}</a></li>)}</ul>
           <footer className={reviewStyles.actions}>
             <a className={styles.productLink} href={pick.affiliateUrl ?? pick.product} rel={pick.affiliateUrl ? 'sponsored' : undefined}>Explore {pick.shortName}</a>
           </footer>
@@ -138,13 +141,11 @@ export function RoundupArticle({ article, tool }: { article: RoundupArticleConte
       </section>}
       {article.buyingGuide.map(section => <ArticleSection key={section.id} section={section} />)}
       <section aria-labelledby="methodology">
-        <h2 id="methodology">Research methodology and sources</h2>
+        <h2 id="methodology">Research methodology</h2>
         <Markdown skipHtml>{article.methodology}</Markdown>
         {article.research && <CommercialMethodology method={{
           ...article.research, products: picks.map(pick => pick.name), affiliate: picks.some(pick => pick.affiliateUrl),
-          sources: [...article.research.sources ?? [], ...picks.flatMap(pick => Object.values(pick.facts).flatMap(fact => fact?.citation ?? []))],
         }} />}
-        <ul>{picks.map(pick => <li key={pick.id}><a href={pick.product}>{pick.name} official site</a></li>)}</ul>
       </section>
       {article.faq && <ArticleSection section={article.faq} />}
       <ArticleSection section={article.verdict} />

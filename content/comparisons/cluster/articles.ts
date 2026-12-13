@@ -115,7 +115,7 @@ export const clusterComparisons = (Object.keys(entries) as Variant[]).map(varian
   };
   const rate = (cents: number | null, from = false) => `${from ? 'From ' : ''}$${(cents ?? 0) / 100}`;
   return adaptCommercialComparison(article, {
-    clusterCalculator: variant, expandableSources: true,
+    clusterCalculator: variant,
     pricingNote: 'Figures use the supplied U.S. research snapshot. Confirm current eligibility, billing commitments, optional services and quoted charges.',
     overview: variant === 'review' ? draft.overview.slice(1).map(([label, value], index) => ({ id: `review-${index}`, label,
       cells: [{ value, source: /US payroll|global payroll/i.test(label) ? 'deel-payroll' : label.startsWith('Overall') ? undefined : 'deel' }],

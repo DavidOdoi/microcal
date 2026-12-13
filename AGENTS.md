@@ -11,10 +11,10 @@
 ## “Best” keyword articles
 
 - Use [Best Credit Unions in California](https://www.microfinancepost.com/best-credit-unions-in-california/) as the reference. Render new “Best” articles with the shared `RoundupArticle` template in `components/articles/RoundupArticle.tsx` and its existing 18 px body styling.
-- Follow the roundup order for the byline and introduction, top picks, comparison table, interactive comparison, detailed reviews, buying guide, methodology and sources, three FAQs, and final verdict. Add a calculator where it helps the reader compare.
+- Follow the roundup order for the byline and introduction, top picks, comparison table, interactive comparison, detailed reviews, buying guide, methodology, three FAQs, and final verdict. Add a calculator where it helps the reader compare.
 - Target about 1,800 words of editorial copy. Include search-focused metadata, clear attribution, and official source links for the claims the draft relies on. Preserve the conditions and dates attached to supplied figures. State the scope of the research accurately.
 - Publish each draft for review before proceeding to the next one, unless the user asks to publish the batch together.
 
 ## Article source links
 
-- Place external links on descriptive text in the article. In comparison tables, link the plan name, fee amount, promotion, or feature value directly to its source. Store source URLs in the article data so the shared components can render the links.
+- Place external links on descriptive text in the article. In comparison tables, link the plan name, fee amount, promotion, or feature value directly to its source. Store source URLs in the article data so the shared components can render the links. Keep citations next to the claims they support and leave standalone source lists out of the page.

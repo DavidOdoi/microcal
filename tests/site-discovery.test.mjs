@@ -149,7 +149,8 @@ test('the new roundup batch renders its comparisons, editorial metadata, FAQs an
     assert.ok(faqMarkup, path);
     assert.equal([...faqMarkup.matchAll(/<h3>/g)].length, 3, path);
     assert.equal([...faq.body.matchAll(/^### /gm)].length, 3, path);
-    assert.match(html, /<h2 id="methodology">Research methodology and sources<\/h2>/, path);
+    assert.match(html, /<h2 id="methodology">Research methodology<\/h2>/, path);
+    assert.doesNotMatch(html, /<h[2-5][^>]*>(?:Official(?: research)? sources|Sources)<\/h[2-5]>/i, path);
     assert.match(html, /<h2 id="compare-products">Compare side by side<\/h2>/, path);
     for (const pick of picks) {
       assert.ok(html.includes(`id="${pick.id}"`) && html.includes(`href="${pick.product.replaceAll('&', '&amp;')}"`), `${path} ${pick.name}`);
@@ -158,6 +159,29 @@ test('the new roundup batch renders its comparisons, editorial metadata, FAQs an
     const alias = await fetch(new URL(`/${category.slug}${path}`, baseUrl), { redirect: 'manual' });
     assert.equal(alias.status, 308, path);
     assert.equal(alias.headers.get('location'), path);
+  }
+});
+
+test('editorial pages keep contextual citations without standalone reference lists', async () => {
+  const cases = [
+    ['/best-payroll-software-for-small-businesses/', 'https://gusto.com/product/pricing'],
+    ['/gusto-vs-quickbooks-payroll/', 'https://gusto.com/product/pricing'],
+    ['/mortgage-apr-vs-interest-rate/', 'https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/'],
+    ['/calculators/texas-income-tax-calculator/', 'https://www.ssa.gov/oact/COLA/cbb.html'],
+    ['/calculators/new-york-income-tax-calculator/', 'https://paidfamilyleave.ny.gov/cost'],
+  ];
+  for (const [path, citation] of cases) {
+    const response = await fetch(new URL(path, baseUrl));
+    assert.equal(response.status, 200, path);
+    const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    assert.doesNotMatch(html, /(?:id="sources"|href="#sources"|editorial-sources|retirement-source-list|researchSources)/, path);
+    assert.doesNotMatch(html, /<(?:h[2-5]|summary)\b[^>]*>\s*(?:Official(?: research)? sources|Sources|Data and references|Authoritative sources|Sources for payroll pricing and features)\s*</i, path);
+    assert.ok(html.includes(`href="${citation}"`), path);
+    if (path.startsWith('/best-payroll')) {
+      const table = html.match(/<section[^>]*aria-labelledby="compare"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+      assert.match(table ?? '', /<a href="https:\/\/gusto\.com\/product\/pricing"[^>]*>[^<]*\$49/);
+      assert.ok(html.includes('href="/affiliate-disclosure/"'));
+    }
   }
 });
 

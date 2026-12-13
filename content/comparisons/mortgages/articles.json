@@ -63,6 +63,9 @@
         "blocks": [
           {
             "markdown": "A mortgage interest rate is the percentage used to calculate interest on the amount you owe your lender.\n\nIf you borrow $300,000 through a conventional fixed-rate mortgage at 6%, the initial monthly interest charge under a standard monthly amortization model is $1,500.\n\nThe calculation is:\n\n$300,000 × 6% ÷ 12 = $1,500.\n\nHowever, your mortgage payment also includes repayment of principal.\n\nFor a 30-year mortgage under these assumptions, the monthly principal and interest payment would be approximately $1,798.65.\n\nDuring the first month, approximately $298.65 reduces your outstanding balance.\n\nAs the loan balance decreases, a greater share of the scheduled payment generally goes toward principal.\n\nThe interest rate remains unchanged throughout a typical fixed-rate mortgage, although the total payment may change if taxes, insurance or other escrow expenses change."
+          },
+          {
+            "markdown": "Compare the APR alongside the [estimated monthly mortgage payment](https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/)."
           }
         ]
       },
@@ -325,14 +328,11 @@
       {
         "id": "calculation-methodology",
         "title": "How we evaluated these mortgage scenarios",
-        "navigationLabel": "Methodology and sources",
+        "navigationLabel": "Methodology",
         "paragraphs": [],
         "blocks": [
           {
             "markdown": "Our comparison uses official CFPB explanations, Regulation Z and standard fixed-rate mortgage amortization calculations.\n\nAll financial examples use hypothetical rates and finance charges. Calculations retain full precision internally before rounding displayed results.\n\nWe have not collected personalized mortgage quotations, evaluated a particular borrower's eligibility or included all possible financing expenses.\n\nSee our [research methodology](https://microfinancepost.com/methodology/) and [editorial policy](https://microfinancepost.com/editorial-policy/)."
-          },
-          {
-            "markdown": "### Official sources\n\n- [CFPB mortgage APR explanation](https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/)\n- [CFPB Loan Estimate comparison](https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/)\n- [Regulation Z, Appendix J](https://www.consumerfinance.gov/rules-policy/regulations/1026/2026-04-08/j/)\n- [CFPB payment calculation guidance](https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/)"
           }
         ]
       }
@@ -566,6 +566,9 @@
           },
           {
             "markdown": "The 20-year mortgage requires approximately $350.64 more per month but saves approximately $131,684 in scheduled interest over the full repayment period.\n\nThese figures exclude property taxes, homeowners insurance, mortgage insurance, HOA fees and closing costs.\n\nThey assume no additional principal payments or refinancing."
+          },
+          {
+            "markdown": "Review [what makes up a monthly mortgage payment](https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/) when comparing affordability."
           }
         ]
       },
@@ -706,6 +709,9 @@
         "blocks": [
           {
             "markdown": "Shorter-term mortgages may be offered at lower interest rates, but this is not guaranteed.\n\nRates depend on several factors, including the lender, loan type, borrower credit profile, property characteristics and market conditions.\n\nA borrower should request actual Loan Estimates for both terms rather than assume the 20-year rate will always be lower.\n\nThe Consumer Financial Protection Bureau explains the general relationship between loan terms, borrowing costs and payment affordability in its [mortgage loan options guide](https://www.consumerfinance.gov/owning-a-home/explore/understand-the-different-kinds-of-loans-available/).\n\nIf the 20-year mortgage is available at a lower rate, the monthly payment difference may become smaller while the potential interest savings increase.\n\nHowever, compare the applicable APR and upfront finance charges as well.\n\nRead our [mortgage APR vs interest rate comparison](https://microfinancepost.com/mortgage-apr-vs-interest-rate/) for additional information."
+          },
+          {
+            "markdown": "Use the CFPB’s [mortgage rate resources](https://www.consumerfinance.gov/owning-a-home/explore-rates/) when comparing offers."
           }
         ]
       },
@@ -825,14 +831,11 @@
       {
         "id": "calculation-methodology",
         "title": "How we calculated these mortgage comparisons",
-        "navigationLabel": "Methodology and sources",
+        "navigationLabel": "Methodology",
         "paragraphs": [],
         "blocks": [
           {
             "markdown": "All examples use the standard fully amortizing fixed-rate mortgage payment formula.\n\nThe illustrative 6% rate is held constant where the purpose is to isolate differences between repayment terms.\n\nInterest and remaining balances are calculated using full-precision monthly payments before displaying rounded results.\n\nTaxes, insurance and other housing expenses are included only in specifically identified scenarios.\n\nThe examples do not represent current lender offers or personalized borrowing recommendations.\n\nSee our [editorial policy](https://microfinancepost.com/editorial-policy/) and [research methodology](https://microfinancepost.com/methodology/)."
-          },
-          {
-            "markdown": "### Official sources\n\n- [CFPB mortgage loan options](https://www.consumerfinance.gov/owning-a-home/explore/understand-the-different-kinds-of-loans-available/)\n- [CFPB mortgage payment guidance](https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/)\n- [CFPB interest rate resources](https://www.consumerfinance.gov/owning-a-home/explore-rates/)"
           }
         ]
       }
@@ -1174,6 +1177,9 @@
           },
           {
             "markdown": "Under these assumptions, refinancing provides a larger reduction in the required monthly payment and lower scheduled interest.\n\nHowever, the homeowner must pay substantially higher upfront transaction expenses.\n\nNeither the rates nor fees represent actual lender offers."
+          },
+          {
+            "markdown": "Compare the effects on [the components of a mortgage payment](https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/) before making a decision."
           }
         ]
       },
@@ -1333,6 +1339,9 @@
         "blocks": [
           {
             "markdown": "Some borrowers do not need to recast or refinance at all.\n\nA substantial principal payment can reduce outstanding debt while leaving the original required monthly payment unchanged.\n\nSuppose our homeowner reduces the balance from $300,000 to $250,000 but continues paying approximately $2,025.62 monthly at 6.5%.\n\nUnder the standard amortization model, the remaining mortgage could be repaid in approximately 205 scheduled payments, including a smaller final payment.\n\nThat is roughly 17 years and one month instead of the original 25 years remaining.\n\nBy contrast, recasting the mortgage and making only the new required payment would generally preserve the existing 25-year remaining repayment schedule.\n\nBoth strategies benefit from the principal reduction.\n\nThe distinction is that continuing the higher payment accelerates debt repayment, while recasting provides lower required monthly expenses.\n\nHomeowners who prioritize interest savings should evaluate the extra-payment-only option alongside recasting."
+          },
+          {
+            "markdown": "Fannie Mae’s servicing guide explains [how servicers apply additional principal payments](https://guide-servicing.fanniemae.com/svc/c-1.2-01/processing-additional-principal-payments)."
           }
         ]
       },
@@ -1380,14 +1389,11 @@
       {
         "id": "calculation-methodology",
         "title": "How we compared mortgage recasting and refinancing",
-        "navigationLabel": "Methodology and sources",
+        "navigationLabel": "Methodology",
         "paragraphs": [],
         "blocks": [
           {
             "markdown": "Our analysis uses Fannie Mae servicing documentation, Chase's published recast information and standard fixed-rate mortgage amortization formulas.\n\nThe examples use identical principal contributions when comparing recasting and refinancing.\n\nThe rates, transaction expenses and loan balances are hypothetical.\n\nWe have not obtained personalized lender quotations or confirmed any individual borrower's loan eligibility.\n\nThe modeled savings exclude taxes, insurance, potential investment returns, additional transaction expenses and other costs not expressly identified.\n\nSee our [editorial policy](https://microfinancepost.com/editorial-policy/) and [research methodology](https://microfinancepost.com/methodology/)."
-          },
-          {
-            "markdown": "### Official sources\n\n- [Fannie Mae recast mortgage guidance](https://singlefamily.fanniemae.com/job-aid/loan-delivery/topic/recast_mortgage.htm)\n- [Fannie Mae servicing guide](https://guide-servicing.fanniemae.com/svc/c-1.2-01/processing-additional-principal-payments)\n- [Chase mortgage recast information](https://www.chase.com/personal/mortgage/recast)\n- [CFPB payment guidance](https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/)"
           }
         ]
       }
@@ -1921,6 +1927,9 @@
         "blocks": [
           {
             "markdown": "First, review your mortgage agreement and latest statement.\n\nConfirm the outstanding balance, contractual interest rate and required monthly principal and interest payment.\n\nNext, contact your mortgage servicer and establish whether it accepts additional principal payments.\n\nAsk for clear instructions on how to designate the additional amount.\n\nIf you prefer monthly payments, divide your scheduled monthly principal and interest by 12. That provides an approximate additional monthly contribution equivalent to one extra payment per year.\n\nFor a $1,800 monthly payment, the additional contribution would be $150.\n\nReview your mortgage statement after the first additional payment to ensure the amount has been credited as intended.\n\nContinue meeting the required payment obligations unless your servicer formally changes them."
+          },
+          {
+            "markdown": "Check whether your loan has a [prepayment penalty](https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/) before paying ahead."
           }
         ]
       },
@@ -1947,14 +1956,11 @@
       {
         "id": "calculation-methodology",
         "title": "How we calculated these repayment scenarios",
-        "navigationLabel": "Methodology and sources",
+        "navigationLabel": "Methodology",
         "paragraphs": [],
         "blocks": [
           {
             "markdown": "The examples use standard monthly fixed-rate mortgage amortization.\n\nThe accelerated biweekly equivalent contributes one-twelfth of the regular monthly payment as additional principal every month.\n\nA separate annual-payment scenario applies one additional principal contribution at the end of every 12th month.\n\nAll calculations assume properly credited payments, constant contractual interest rates and no fees unless stated.\n\nThe final payment is reduced to the amount necessary to settle the remaining balance.\n\nThese are educational estimates rather than guarantees of an individual mortgage's payoff date.\n\nRead our editorial policy and calculation methodology for more information."
-          },
-          {
-            "markdown": "### Official sources\n\n- [CFPB mortgage glossary](https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/)\n- [CFPB mortgage servicing guidance](https://www.consumerfinance.gov/ask-cfpb/my-mortgage-servicer-refuses-to-accept-my-payment-what-can-i-do-en-221/)\n- [CFPB prepayment penalty guidance](https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/)\n- [CFPB principal and interest explanation](https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/)"
           }
         ]
       }
@@ -2135,6 +2141,9 @@
         "blocks": [
           {
             "markdown": "The calculator uses a consistent household budget.\n\n### Strategy A: Pay off the mortgage early\n\nYour extra monthly money is applied toward mortgage principal.\n\nOnce the mortgage is fully repaid, the amount previously allocated to mortgage principal and interest becomes available for investing.\n\nThe model then directs that freed amount, together with the original extra contribution, into the investment account.\n\n### Strategy B: Invest the extra money\n\nYou continue making the standard mortgage payment.\n\nYour available extra monthly money is invested instead of being applied toward principal.\n\nOnce the mortgage reaches its scheduled maturity, the freed payment is also directed into investments.\n\nBoth strategies use the same total monthly budget and comparison period.\n\nThis approach prevents one strategy from receiving a financial advantage simply because it has been allocated more money."
+          },
+          {
+            "markdown": "The CFPB explains [how mortgage payments reduce a loan balance over time](https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/)."
           }
         ]
       },
@@ -2413,14 +2422,11 @@
       {
         "id": "calculation-methodology",
         "title": "Calculation methodology",
-        "navigationLabel": "Methodology and sources",
+        "navigationLabel": "Methodology",
         "paragraphs": [],
         "blocks": [
           {
             "markdown": "The mortgage calculation uses the standard fixed-rate amortization formula.\n\nMonthly mortgage interest is calculated by multiplying the outstanding principal by the nominal annual mortgage rate divided by 12.\n\nFor investments, the effective annual return is converted into a monthly growth rate:\n\nMonthly investment return = (1 + annual effective return) raised to the power of 1/12, minus 1.\n\nInvestment contributions are assumed to occur at the end of each month.\n\nThe same combined monthly budget is used across both strategies.\n\nWhen a mortgage is fully repaid, the unused portion of that month's budget and subsequent available payments are allocated to investments.\n\nThe comparison excludes property appreciation because both strategies assume ownership of the same home.\n\nTaxes, fees and other costs are excluded unless specifically entered.\n\nThe model uses constant investment growth for educational purposes. It does not simulate market volatility or predict investment performance."
-          },
-          {
-            "markdown": "### Official sources\n\n- [SEC Investor.gov investing guidance](https://www.investor.gov/introduction-investing)\n- [CFPB mortgage repayment explanation](https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/)\n- [IRS Publication 936](https://www.irs.gov/publications/p936)\n- [Investor.gov debt repayment guidance](https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/pay-credit-cards-or-other-high-interest)"
           }
         ]
       }
@@ -2822,6 +2828,9 @@
         "blocks": [
           {
             "markdown": "Mortgage professionals may be subject to licensing or registration requirements.\n\nThe applicable requirements depend on their role, employer and jurisdiction.\n\nBorrowers can use [NMLS Consumer Access](https://www.nmlsconsumeraccess.org/) to search for mortgage professionals and companies.\n\nReview available information about authorization, employment relationships and relevant regulatory history.\n\nAlso confirm that the professional's contact information corresponds with their company.\n\nDo not send sensitive financial documents through an unfamiliar channel simply because someone claims to be a mortgage broker or loan officer.\n\nUse the institution's established application and document-submission process."
+          },
+          {
+            "markdown": "Review the CFPB’s [guidance for choosing lenders and applying for a loan](https://www.consumerfinance.gov/ask-cfpb/what-do-i-have-to-do-to-apply-for-a-mortgage-loan-en-144/)."
           }
         ]
       },
@@ -2869,14 +2878,11 @@
       {
         "id": "calculation-methodology",
         "title": "How we compared mortgage brokers and loan officers",
-        "navigationLabel": "Methodology and sources",
+        "navigationLabel": "Methodology",
         "paragraphs": [],
         "blocks": [
           {
             "markdown": "This comparison uses official Consumer Financial Protection Bureau guidance on mortgage professionals, compensation and Loan Estimates.\n\nThe financial scenarios are hypothetical fixed-rate mortgages with clearly identified financing charges.\n\nCalculations use standard monthly amortization and retain full precision internally before rounding displayed results.\n\nWe have not obtained real quotations from particular mortgage brokers or lenders, assessed their service quality or verified individual borrower eligibility.\n\nThe comparison is intended to help readers evaluate actual financing offers rather than establish one universally superior mortgage channel."
-          },
-          {
-            "markdown": "### Official sources\n\n- [CFPB broker and lender explanation](https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-lender-and-a-mortgage-broker-en-130/)\n- [CFPB compensation guidance](https://www.consumerfinance.gov/ask-cfpb/how-does-a-mortgage-loan-officer-or-broker-get-paid-en-132/)\n- [CFPB application guidance](https://www.consumerfinance.gov/ask-cfpb/what-do-i-have-to-do-to-apply-for-a-mortgage-loan-en-144/)\n- [CFPB Loan Estimate explainer](https://www.consumerfinance.gov/owning-a-home/loan-estimate/)\n- [CFPB loan comparison guide](https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/)"
           }
         ]
       }
@@ -3285,6 +3291,12 @@
         "blocks": [
           {
             "markdown": "Conventional private mortgage insurance\nPMI is commonly associated with conventional mortgages where the initial borrower equity is below the relevant lender requirement.\n\nPremiums can be structured in different ways, including monthly borrower-paid premiums and lender-paid arrangements.\n\nThe pricing and cancellation rules can differ.\n\nSee the CFPB's private mortgage insurance guide.\nFHA mortgage insurance\nFederal Housing Administration mortgages generally involve an upfront mortgage insurance premium and ongoing annual mortgage insurance collected through monthly installments.\n\nHUD publishes a standard upfront premium of 1.75% of the base loan amount for most FHA forward mortgage programs.\n\nFor a hypothetical $300,000 base FHA loan, that would represent $5,250 in upfront mortgage insurance.\n\nIf financed into the mortgage, it increases the loan principal and the associated borrowing expenses.\n\nAnnual mortgage insurance depends on the applicable loan characteristics and program rules.\n\nSee HUD's FHA mortgage insurance premium structure.\nVA home loan arrangements\nEligible VA-backed purchase loans do not require ordinary monthly PMI.\n\nHowever, an applicable VA funding fee may be required unless the borrower qualifies for an exemption.\n\nVA financing does not eliminate the need for appropriate homeowners insurance.\n\nSee the Department of Veterans Affairs home purchase loan guide.\nUSDA loan arrangements\nEligible USDA-guaranteed mortgages can involve guarantee fees and ongoing annual charges.\n\nBorrowers should confirm the specific program terms rather than treating USDA charges as conventional PMI."
+          },
+          {
+            "markdown": "HUD’s handbook describes [FHA mortgage insurance premiums and their duration](https://www.hud.gov/program_offices/housing/sfh/handbook_4000-1)."
+          },
+          {
+            "markdown": "Review the VA’s [purchase loan terms and mortgage insurance rules](https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/)."
           }
         ]
       },
@@ -3327,6 +3339,9 @@
           },
           {
             "markdown": "Reaching the 80% threshold does not automatically establish that the borrower satisfies every cancellation requirement.\n\nBorrowers should contact their servicer and review the original mortgage insurance disclosures.\n\nFHA mortgage insurance follows different rules.\n\nFor FHA loans with case numbers assigned on or after June 3, 2013, HUD generally applies an 11-year maximum premium period when the original loan-to-value ratio is 90% or below, subject to the loan term. Above 90%, annual premiums generally continue for the loan term or 30 years, whichever is shorter.\n\nSee HUD's FHA mortgage insurance duration guidance."
+          },
+          {
+            "markdown": "Check [when you can request PMI cancellation](https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/) and how automatic termination works."
           }
         ]
       },
@@ -3347,6 +3362,9 @@
         "blocks": [
           {
             "markdown": "Many mortgage lenders collect money for homeowners insurance and property taxes through an escrow account.\n\nInstead of paying the annual insurance premium directly, the homeowner contributes toward the expense through regular mortgage payments.\n\nThe servicer then pays the relevant insurance and tax bills when due.\n\nEscrow is a payment mechanism, not an additional insurance product.\n\nFor example, an annual homeowners insurance premium of $1,800 corresponds to $150 monthly in a simplified escrow estimate.\n\nIf the annual premium increases to $2,160, the equivalent monthly amount becomes $180.\n\nYour fixed mortgage principal and interest may remain unchanged while the total payment rises because of the insurance increase.\n\nActual escrow payments can also reflect shortages, adjustments and permitted reserves.\n\nSee the CFPB's escrow account explanation."
+          },
+          {
+            "markdown": "Check the [estimated monthly payment and escrow entries](https://www.consumerfinance.gov/owning-a-home/loan-estimate/) on your Loan Estimate."
           }
         ]
       },
@@ -3377,9 +3395,6 @@
         "blocks": [
           {
             "markdown": "The mortgage payment examples use standard fixed-rate monthly amortization.\n\nThe mortgage insurance examples use explicitly stated hypothetical premiums calculated from original loan principal.\n\nHomeowners insurance and property taxes are user-entered estimates rather than national averages.\n\nThe cancellation thresholds are based on official consumer guidance, with separate treatment for conventional and FHA financing.\n\nWe have not obtained personalized insurance quotations or assessed individual mortgage eligibility."
-          },
-          {
-            "markdown": "### Official sources\n\n- [CFPB mortgage insurance guide](https://www.consumerfinance.gov/ask-cfpb/what-is-mortgage-insurance-and-how-does-it-work-en-1953/)\n- [NAIC homeowners insurance guidance](https://content.naic.org/consumer/homeowners-insurance)\n- [CFPB cancellation requirements](https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/)\n- [HUD single-family housing policy handbook](https://www.hud.gov/program_offices/housing/sfh/handbook_4000-1)\n- [VA purchase loans](https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/)\n- [CFPB payment breakdown](https://www.consumerfinance.gov/owning-a-home/loan-estimate/)"
           }
         ]
       }
@@ -3566,6 +3581,9 @@
         "blocks": [
           {
             "markdown": "Consider a credit union mortgage if:\n- You qualify for membership.\n- The credit union provides competitive written financing terms.\n- You value its member services and communication arrangements.\n- It offers a suitable mortgage program for your circumstances.\n- Its closing timeline fits your home purchase requirements.\nConsider a bank mortgage if:\n- You want access to a particular bank's mortgage programs.\n- You qualify for documented relationship benefits.\n- The bank provides competitive rates and closing costs.\n- Its application and servicing arrangements suit your preferences.\n- It can accommodate your property type and borrowing requirements.\nYou do not need to restrict your mortgage search to one institution type."
+          },
+          {
+            "markdown": "The CFPB explains [how to choose which lenders to contact](https://www.consumerfinance.gov/owning-a-home/explore/choose-lenders/)."
           }
         ]
       },
@@ -3596,6 +3614,9 @@
         "blocks": [
           {
             "markdown": "A credit union mortgage is a home loan provided through a credit union.\n\nThe National Credit Union Administration describes credit unions as financial cooperatives owned and controlled by their members.\n\nTheir purpose is to provide financial services to members rather than generate profits for external shareholders.\n\nHowever, credit unions still need to earn sufficient revenue to cover operating expenses, manage lending risks and maintain financial stability.\n\nTheir organizational structure does not mean their mortgages are always inexpensive.\n\nA credit union must still evaluate whether a borrower qualifies for the proposed financing arrangement.\n\nSee the NCUA's explanation of credit union structure."
+          },
+          {
+            "markdown": "The NCUA explains [credit union ownership and membership](https://mycreditunion.gov/about-credit-unions)."
           }
         ]
       },
@@ -3742,6 +3763,9 @@
         "blocks": [
           {
             "markdown": "Both banks and credit unions can charge expenses associated with originating and completing a mortgage.\n\nThese may include origination charges, discount points, appraisal expenses and settlement-related services.\n\nNot every closing expense is controlled by the lender.\n\nProperty taxes, homeowners insurance, prepaid expenses and escrow deposits also affect the amount required at closing.\n\nWhen comparing lenders, focus on comparable costs and identify which expenses differ because of the financing offer.\n\nA lender quoting lower property taxes does not necessarily provide a better mortgage.\n\nThe taxes may simply have been estimated differently.\n\nSee the CFPB Loan Estimate comparison guide for details about reviewing comparable mortgage costs."
+          },
+          {
+            "markdown": "Compare [closing costs and lender credits](https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/) on written Loan Estimates."
           }
         ]
       },
@@ -3812,6 +3836,9 @@
         "blocks": [
           {
             "markdown": "Request written offers based on equivalent loan amounts, repayment periods, property information and financing objectives.\n\nIdeally, obtain the offers within a similar timeframe because mortgage rates can change.\n\nReview the following items carefully.\nInterest rate and APR\nThe contractual interest rate determines the scheduled principal and interest payment. APR incorporates applicable financing charges into an annualized borrowing-cost measure.\nMonthly payment\nReview principal, interest, mortgage insurance and applicable escrow expenses separately.\nOrigination charges and discount points\nDetermine whether a lower interest rate requires additional upfront spending.\nLender credits\nConfirm how the credit affects upfront expenses and whether it comes with a different interest rate.\nCash to close\nEstablish the total funds required to complete the transaction.\nExpected holding-period costs\nCompare borrowing expenses over the period you realistically expect to retain the mortgage.\n\nFor additional information, use the CFPB Loan Estimate explainer."
+          },
+          {
+            "markdown": "The CFPB explains [what each part of the Loan Estimate shows](https://www.consumerfinance.gov/owning-a-home/loan-estimate/)."
           }
         ]
       },
@@ -3832,9 +3859,6 @@
         "blocks": [
           {
             "markdown": "Our comparison uses official NCUA information about credit union structure and CFPB guidance on mortgage shopping and Loan Estimates.\n\nAll numerical scenarios use hypothetical fixed-rate mortgages and clearly identified financing expenses.\n\nCalculations use standard monthly amortization with full numerical precision before displaying rounded monetary amounts.\n\nWe have not obtained individual bank or credit union mortgage quotations, tested customer service or evaluated borrower-specific eligibility.\n\nThe examples demonstrate financial trade-offs rather than establish current market rates."
-          },
-          {
-            "markdown": "### Official sources\n\n- [NCUA credit union guidance](https://mycreditunion.gov/about-credit-unions)\n- [CFPB mortgage lender shopping guidance](https://www.consumerfinance.gov/owning-a-home/explore/choose-lenders/)\n- [CFPB Loan Estimate comparison](https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/)\n- [CFPB Loan Estimate explainer](https://www.consumerfinance.gov/owning-a-home/loan-estimate/)"
           }
         ]
       }
@@ -4034,6 +4058,9 @@
         "blocks": [
           {
             "markdown": "A home equity loan generally disburses the full amount at closing. An often fixed rate and scheduled installments can suit a project with a known budget. A HELOC lets you draw funds as expenses arise. Review the index, margin, rate caps and draw and repayment periods. Payments can increase when a variable rate rises or when principal repayment begins.\n\nA [cash-out refinance](/mortgages/refinance-calculator/) pays off the original mortgage with a larger new loan. Compare fees and the interest cost of refinancing the full existing balance, especially if your first mortgage has a favorable rate."
+          },
+          {
+            "markdown": "Review the CFPB’s explanation of [HELOC terms and borrowing risks](https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/)."
           }
         ]
       },
@@ -4049,11 +4076,11 @@
       },
       {
         "id": "calculation-methodology",
-        "title": "Calculation methodology and sources",
+        "title": "Calculation methodology",
         "paragraphs": [],
         "blocks": [
           {
-            "markdown": "The example divides the combined principal by the estimated property value to calculate combined loan-to-value. Monthly payments use standard fixed-rate amortization. The example assumes upfront fees are paid separately.\n\n- [CFPB home equity loan explanation](https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/)\n- [CFPB second mortgage guidance](https://www.consumerfinance.gov/ask-cfpb/what-is-a-second-mortgage-loan-or-junior-lien-en-105/)\n- [CFPB home equity line of credit guidance](https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/)"
+            "markdown": "The example divides the combined principal by the estimated property value to calculate combined loan-to-value. Monthly payments use standard fixed-rate amortization. The example assumes upfront fees are paid separately."
           }
         ]
       }

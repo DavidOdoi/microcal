@@ -29,7 +29,7 @@ function TexasIncomeTaxGuide() {
       <summary>On this page</summary>
       <nav aria-label="Table of contents">
         <ul>{content.sections.slice(1).map(({ id, heading }) => <li key={id}><a href={`#${id}`}>{heading}</a></li>)}
-          <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Official sources</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
         </ul>
       </nav>
     </details>
@@ -45,7 +45,7 @@ function TexasIncomeTaxGuide() {
           </table>
         </div>
       ) : <Markdown key={blockIndex} skipHtml>{block.markdown}</Markdown>)}
-      {id === 'methodology' && <p>We checked the 2026 calculation examples on December 12, 2026 against the site’s federal brackets and payroll formulas.</p>}
+      {id === 'methodology' && <p>We checked the 2026 calculation examples on December 12, 2026 against the <a href="https://www.irs.gov/irb/2025-45_IRB">federal brackets</a> and the <a href="https://www.ssa.gov/oact/COLA/cbb.html">Social Security wage limits</a>.</p>}
     </section>)}
     <section className="finance-article-section" id="faq"><h2>Frequently asked questions</h2>
       {content.faqs.map(({ question, answer }) => <details className="finance-advanced" key={question}>
@@ -57,13 +57,6 @@ function TexasIncomeTaxGuide() {
         const tool = getCalculator(slug);
         return tool?.status === 'live' ? [<li key={slug}><Link href={calculatorPath(tool)}>{tool.name}</Link></li>] : [];
       })}
-    </ul></section>
-    <section className="finance-article-section" id="sources"><h2>Official research sources</h2><ul>
-      <li><a href="https://www.irs.gov/irb/2025-45_IRB">IRS 2026 federal income tax adjustments</a></li>
-      <li><a href="https://www.ssa.gov/oact/COLA/cbb.html">SSA annual Social Security wage limits</a></li>
-      <li><a href="https://www.irs.gov/taxtopics/tc751">IRS Social Security and Medicare tax guidance</a></li>
-      <li><a href="https://www.irs.gov/taxtopics/tc424">IRS 401(k) tax treatment</a></li>
-      <li><a href="https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm">Texas Constitution, Article VIII</a></li>
     </ul></section>
   </>;
 }

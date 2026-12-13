@@ -1,4 +1,4 @@
-import { EditorialDate, EditorialInformation } from '@/components/site/EditorialInformation';
+import { EditorialInformation } from '@/components/site/EditorialInformation';
 import { publisherId, schemaAuthor, type EditorialDetails } from '@/lib/editorial';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -63,7 +63,6 @@ function sectionLinks(guide: Guide) {
     ['related-tools', 'Related calculators'],
     ...(relocation || guideTopic(guide).others.some(other => other.slug !== guide.slug) ? [['related-guides', 'Other state guides'] as const] : []),
     ['faq', 'Common questions'],
-    ...(guide.showSourcesSection !== false ? [['sources', 'Sources'] as const] : []),
   ] as const;
 }
 
@@ -321,6 +320,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
           {guide.methodology.factors.length > 0 && <dl className="retirement-methodology">{guide.methodology.factors.map(({ label, weight }) => <div key={label}>
             <dt>{label}</dt><dd>{weight}%</dd>
           </div>)}</dl>}
+          {!draft && <p className="retirement-caption">This guide and calculator are for education. Check costs, tax treatment and coverage for your situation before making {relocation ? 'moving' : 'retirement'} decisions.</p>}
         </Section>
         <Section id="related-tools" title="Related financial calculators">
           <ul className="retirement-tool-links">{guide.tools.map(slug => {
@@ -342,16 +342,7 @@ export function RetirementGuide({ guide }: { guide: Guide }) {
             <summary>{faq.question}</summary><p>{faq.answer}</p>{sourceLinks(faq.sources, guide)}
           </details>)}
         </Section>
-        {guide.showSourcesSection !== false && <Section id="sources" title="Sources and planning resources">
-          <ul className="retirement-source-list">{guide.sources.map(source => <li key={source.id} id={`source-${source.id}`}>
-            <strong>{source.organization}</strong><p><a href={source.url}>{source.title}</a></p>
-            {(source.period || source.verifiedOn) && <p className="retirement-caption">
-              {source.period}{source.period && source.verifiedOn && ' · '}{source.verifiedOn && <>Verified <EditorialDate date={source.verifiedOn} /></>}
-            </p>}
-            <p>{source.notes}</p>
-          </li>)}</ul>
-          <p className="retirement-caption">This guide and calculator are for education. Check costs, tax treatment and coverage for your situation before making {relocation ? 'moving' : 'retirement'} decisions.</p>
-        </Section>}
+
       </div>
     </div>
     </RetirementBudgetPresets>

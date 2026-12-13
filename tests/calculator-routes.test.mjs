@@ -206,7 +206,7 @@ test('personal loan sample renders its uploaded guide and fee-aware example', as
   for (const amount of ['$395.01', '$14,250.00', '$750.00']) assert.ok(html.includes(amount), amount);
   const article = html.match(/<article class="finance-article">([\s\S]*?)<\/article>/)?.[1];
   assert.ok(article, 'personal loan article');
-  for (const heading of ['Understanding the Personal Loan Calculator', 'Worked Example', 'Further Considerations', 'Common Mistakes to Avoid', 'Authoritative Sources']) {
+  for (const heading of ['Understanding the Personal Loan Calculator', 'Worked Example', 'Further Considerations', 'Common Mistakes to Avoid', 'Calculation assumptions']) {
     assert.ok(article.includes(heading), heading);
   }
   assert.match(article, /annual interest rate; term; origination fee; optional extra monthly principal/);

@@ -39,7 +39,7 @@
 .retirement-sidebar a[aria-current] { background: var(--guide-tint); font-weight: 700; }
 .retirement-toc-mobile { display: none; }
 .retirement-intro { max-width: 75ch; }
-.retirement-section, .retirement-destination, .retirement-source-list li { scroll-margin-top: 7rem; }
+.retirement-section, .retirement-destination { scroll-margin-top: 7rem; }
 .retirement-section { margin-top: clamp(2.75rem, 5vw, 4rem); padding-top: 1.35rem; border-top: 1px solid var(--guide-rule); }
 .retirement-section h2 + p, .retirement-subsection { margin-top: 1rem; }
 .retirement-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--guide-rule); margin-top: 1rem; background: var(--guide-tint); gap: 1px; }
@@ -83,9 +83,6 @@
 .retirement-faq { border-bottom: 1px solid var(--guide-rule); }
 .retirement-faq summary, .retirement-toc-mobile summary { cursor: pointer; font-weight: 700; padding: .8rem 0; }
 .retirement-faq > p { padding: 0 .9rem; }
-.retirement-source-list { padding-left: 0; list-style: none; }
-.retirement-source-list > li { padding: .7rem 0; border-bottom: 1px solid var(--guide-rule); }
-.retirement-source-list p { margin: .3rem 0; }
 
 @media (max-width: 820px) {
   .retirement-calculator.finance-calculator-grid { grid-template-columns: minmax(0, 1fr); }
@@ -311,7 +308,6 @@
 .retirement-state-links { padding-left: 1.25rem; }
 .retirement-faq { margin-top: .6rem; border: 1px solid var(--guide-rule); border-radius: .5rem; }
 .retirement-faq summary { min-height: 48px; padding: .8rem; }
-.retirement-source-list > li > p { font-size: var(--type-ui); }
 
 .retirement-guide-uniform-text {
   --type-small: var(--type-body);

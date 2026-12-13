@@ -90,10 +90,6 @@ export function ProductComparisonTable({ guide, products }: { guide: CommercialG
       {commercial.research.researchedOn && <>Research dated <EditorialDate date={commercial.research.researchedOn} />. </>}
       {commercial.pricingNote}
     </p>
-    {commercial.expandableSources && <details className={styles.researchSources}>
-      <summary>Sources for payroll pricing and features</summary>
-      <ul>{Object.entries(sources).map(([id, entry]) => <li key={id}><a className={styles.source} href={entry.url}>{entry.title}</a></li>)}</ul>
-    </details>}
   </section>;
 }
 
