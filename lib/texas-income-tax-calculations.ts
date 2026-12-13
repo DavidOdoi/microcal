@@ -8,7 +8,7 @@ export const additionalMedicareThresholds = { single: 200000, joint: 250000, sep
 
 type Employee = { wages: number; traditional: number; roth: number; cafeteria: number };
 export type TexasIncomeTaxInput = {
-  year: number; status: FilingStatus; periods: number; employee: Employee; spouse?: Employee;
+  year: number; status: FilingStatus; periods: number; employee: Employee; spouse?: Employee; qualifyingSurvivingSpouse?: boolean;
   deduction: 'standard' | 'itemized'; itemized: number; adjustments: number; credits: number; comparisonTax?: number;
 };
 
@@ -18,6 +18,7 @@ const valid = (amount: number) => Number.isFinite(amount) && amount >= 0 && amou
 export function validateTexasIncomeTax(input: TexasIncomeTaxInput, otherTaxableIncome = 0): string[] {
   if (input.year !== texasIncomeTaxYear) return ['Choose the available 2026 tax year.'];
   if (!Object.hasOwn(additionalMedicareThresholds, input.status)) return ['Choose a valid filing status.'];
+  if (input.qualifyingSurvivingSpouse && (input.status !== 'joint' || input.spouse)) return ['Enter the qualifying surviving spouse’s own wages.'];
   if (!texasPayPeriods.some(period => period === input.periods)) return ['Choose a valid pay frequency.'];
   if (!['standard', 'itemized'].includes(input.deduction)) return ['Choose standard or itemized deductions.'];
   const employees = [input.employee, ...(input.status === 'joint' && input.spouse ? [input.spouse] : [])];
@@ -50,7 +51,8 @@ export function calculateTexasIncomeTax(input: TexasIncomeTaxInput, otherTaxable
   const federalTax = cents(federal.tax);
   const socialSecurity = cents(payroll.reduce((total, item) => total + item.socialSecurity, 0));
   const medicare = cents(payroll.reduce((total, item) => total + item.medicare, 0));
-  const additionalMedicare = cents(Math.max(0, ficaWages - additionalMedicareThresholds[input.status]) * .009);
+  const medicareThreshold = input.qualifyingSurvivingSpouse ? additionalMedicareThresholds.single : additionalMedicareThresholds[input.status];
+  const additionalMedicare = cents(Math.max(0, ficaWages - medicareThreshold) * .009);
   const totalTax = federalTax + socialSecurity + medicare + additionalMedicare;
   const deductions = cents(bases.reduce((total, item) => total + item.benefitDeductions, 0));
   const afterTax = gross - totalTax;

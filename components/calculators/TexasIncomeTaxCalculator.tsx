@@ -35,8 +35,10 @@ function parse(values: ScenarioValues): TexasIncomeTaxInput {
     wages: Number(values[prefix + 'wages']), traditional: Number(values[prefix + 'traditional']) + Number(values[prefix + 'federal-only-retirement'] ?? 0),
     roth: Number(values[prefix + 'roth']), cafeteria: Number(values[prefix + 'cafeteria']),
   });
+  const qualifyingSurvivingSpouse = values.status === 'surviving-spouse';
   return {
-    year: Number(values.year), status: values.status as TexasIncomeTaxInput['status'], periods: Number(values.periods),
+    year: Number(values.year), status: qualifyingSurvivingSpouse ? 'joint' : values.status as TexasIncomeTaxInput['status'],
+    qualifyingSurvivingSpouse, periods: Number(values.periods),
     employee: employee(), spouse: joint(values) ? employee('spouse-') : undefined,
     deduction: values.deduction as TexasIncomeTaxInput['deduction'], itemized: values.deduction === 'itemized' ? Number(values.itemized) : 0,
     adjustments: Number(values.adjustments), credits: Number(values.credits),
@@ -132,10 +134,26 @@ function stateFields(code: StateIncomeTaxCode) {
     { key: 'ny-disability-weeks', label: 'Paid disability coverage weeks', value: '52', min: 0, max: 52, step: '1', advanced: true },
     { key: 'spouse-ny-disability-weeks', label: 'Spouse: Paid disability coverage weeks', value: '52', min: 0, max: 52, step: '1', advanced: true, visibleWhen: joint },
   ] : [];
+  const ndFields: ScenarioField[] = code === 'north-dakota' ? [
+    { key: 'nd-employment', label: 'Residency and employment', value: 'resident', options: [
+      ['resident', 'North Dakota resident working in North Dakota'],
+      ['resident-interstate', 'North Dakota resident with wages from another state'],
+      ['reciprocal-wages', 'Minnesota or Montana resident with confirmed reciprocal wages'],
+      ['other-nonresident', 'Other nonresident or part-year North Dakota resident'],
+    ] },
+    optionalDollars('state-addbacks', 'Required North Dakota additions'),
+    optionalDollars('state-adjustments', 'Eligible North Dakota subtractions'),
+    optionalDollars('state-credits', 'Eligible North Dakota nonrefundable credits'),
+    optionalDollars('state-refundable', 'Eligible North Dakota refundable credits'),
+  ] : [];
   return [
-    ...fields.filter(field => field.key !== 'comparison' && (code !== 'new-york' || field.key !== 'state-taxable')),
+    ...fields.filter(field => field.key !== 'comparison').map(field =>
+      code === 'north-dakota' && field.key === 'status'
+        ? { ...field, options: [...field.options!, ['surviving-spouse', 'Qualifying surviving spouse'] as [string, string]] }
+        : field),
     ...nyFields,
-    ...(hasIncomeTax ? [
+    ...ndFields,
+    ...(hasIncomeTax && code !== 'north-dakota' ? [
       { key: 'dependents', label: 'Qualifying state dependents', value: '0', max: 100, step: '1', advanced: true },
       optionalDollars('state-deduction', 'Eligible state deduction override'),
       optionalDollars('state-addbacks', 'Required state income additions'),
@@ -188,7 +206,7 @@ function stateFields(code: StateIncomeTaxCode) {
 export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode }) {
   const name = incomeTaxStateName(code);
   const settings = stateSettings[code];
-  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york'].includes(code);
+  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york', 'north-dakota'].includes(code);
   const display = (cents: number | null) => cents === null
     ? (code === 'idaho' ? 'Requires 2026 threshold' : 'Estimate incomplete') : usd(cents);
   return <ScenarioCalculator id={`${code}-income-tax`} title={`Your ${name} Income Tax Estimate`}
@@ -217,6 +235,7 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
         dividend: Number(values.dividend ?? 0),
         claimedAsDependent: values['claimed-as-dependent'] === 'yes',
         voluntaryPremiums: Number(values['voluntary-premiums'] ?? 0),
+        northDakotaEmployment: values['nd-employment'] as StateAdjustments['northDakotaEmployment'],
         newYork: code === 'new-york' ? {
           residence: values['ny-residence'] as NonNullable<StateAdjustments['newYork']>['residence'],
           work: values['ny-work'] as NonNullable<StateAdjustments['newYork']>['work'],
@@ -250,6 +269,7 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
           <div className="finance-income-tax-summary">
             <span>{summary.label}</span><strong>{summary.amount}</strong>
             <span>{display(result.periodicCash)} average per pay period · {effective} effective combined rate</span>
+            {result.zeroRateLimit !== undefined && <span>0% North Dakota tax on the first {money(result.zeroRateLimit)} of taxable income</span>}
           </div>
           {result.gross > 0 && result.cash >= 0 && result.stateTax !== null && result.localTax !== null && result.stateTax + result.localTax >= 0 &&
             <PaycheckDistribution period="Per year" gross={result.gross} net={result.cash} federal={result.federalTax}
@@ -269,18 +289,24 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
           ['Employee Social Security', usd(result.socialSecurity)],
           ['Regular Medicare', usd(result.medicare)],
           ['Additional Medicare tax', usd(result.additionalMedicare)],
-          ...(!hasStateIncomeTax(code) ? [] : [
+          ...(!hasStateIncomeTax(code) || code === 'north-dakota' ? [] : [
             ['State deduction used', money(result.deduction)] as [string, string],
             ['State exemptions', money(result.exemptions)] as [string, string],
             ['State taxable income before bracket-specific adjustments', money(result.stateTaxable)] as [string, string],
           ]),
+          ...(code === 'north-dakota' ? [
+            ['North Dakota net income adjustments', money(Number(values['state-addbacks'] ?? 0) - Number(values['state-adjustments'] ?? 0))] as [string, string],
+            ['North Dakota taxable income', result.stateTaxUnavailable ? display(null) : money(result.stateTaxable)] as [string, string],
+            ['North Dakota 0% bracket limit', money(result.zeroRateLimit ?? 0)] as [string, string],
+            ['Effective North Dakota income tax rate', result.stateTax === null ? display(null) : percent(result.gross ? result.stateTax / result.gross * 100 : 0)] as [string, string],
+          ] : []),
           ...(code === 'new-york' ? [
             ['New York adjusted gross income', result.stateTaxUnavailable?.includes('nonresident') ? display(null) : money(result.stateAgi)] as [string, string],
             ['NYC resident income tax before local credits', usd(result.newYorkCityTax)] as [string, string],
             ['Yonkers income tax before local credits', display(result.yonkersTax)] as [string, string],
           ] : []),
           ...(code === 'new-mexico' ? [['New Mexico special dependent deduction', money(result.dependentDeduction)] as [string, string]] : []),
-          ...(code === 'new-mexico' || code === 'new-jersey' || code === 'new-york' ? [
+          ...(code === 'new-mexico' || code === 'new-jersey' || code === 'new-york' || code === 'north-dakota' ? [
             [`${name} nonrefundable credits applied`, result.stateTax === null ? display(null) : money(result.appliedNonrefundable)] as [string, string],
             [`${name} refundable credits applied`, money(result.refundable)] as [string, string],
             [`${name} marginal income tax bracket`, result.stateTax === null ? display(null) : percent(result.marginalRate)] as [string, string],
@@ -303,7 +329,8 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
         notes: [
           'This 2026 planning estimate uses ordinary W-2 income and shows average pay-period take-home. Employer withholding and tax returns can differ.',
           ...(settings.notes ? [settings.notes] : []),
-          ...(code === 'new-york' && result.stateTaxUnavailable ? [result.stateTaxUnavailable] : []),
+          ...(code !== 'idaho' && result.stateTaxUnavailable ? [result.stateTaxUnavailable] : []),
+          ...(result.takeHomeUnavailable ? [result.takeHomeUnavailable] : []),
           ...(result.localTaxUnavailable ? [result.localTaxUnavailable] : []),
           ...(values['work-state'] === 'yes' ? [code === 'new-hampshire'
             ? 'Massachusetts and other states can tax wages earned there. This estimate does not calculate their nonresident taxes.'

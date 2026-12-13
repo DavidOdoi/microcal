@@ -1,0 +1,390 @@
+{
+  "description": "Estimate 2026 North Dakota income tax, federal income tax, Social Security, Medicare, and annual or monthly take-home pay with the 0% state tax bracket.",
+  "intro": [
+    "North Dakota has one of the lowest individual income tax rates among US states that tax employment income. Its generous 0% introductory tax bracket means many employees owe little or no state income tax.",
+    "Our free North Dakota income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Fargo, working in Bismarck or relocating to Grand Forks, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in North Dakota?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-north-dakota",
+      "blocks": [
+        {
+          "markdown": "North Dakota applies three marginal individual income tax rates: 0%, 1.95% and 2.5%."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "North Dakota income tax",
+              "0%–2.5%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in North Dakota?"
+        },
+        {
+          "markdown": "An eligible single taxpayer earning up to $65,675 in ordinary employment income during 2026 could owe no North Dakota income tax after claiming the ordinary federal standard deduction.\n\nFederal income and payroll taxes may still apply."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross W-2 wages, including taxable bonuses and commissions.\n\nChoose your filing status, pay frequency, and residency and work situation. If you file jointly, enter each spouse’s wages separately so payroll taxes can be applied per employee.\n\nOpen **Advanced settings** to enter eligible retirement contributions, benefit deductions, North Dakota income additions or subtractions, and eligible credits. If you live in Minnesota or Montana, select reciprocity only if you’ve confirmed all modeled wages qualify.\n\nSelect **Calculate Tax** to see estimated annual take-home income and an average amount per pay period. Select **Reset** to return to the default example."
+        }
+      ]
+    },
+    {
+      "heading": "North Dakota income tax brackets for 2026",
+      "id": "north-dakota-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "North Dakota uses a progressive income tax system with a substantial zero-rate introductory bracket."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "0% bracket",
+              "1.95% bracket",
+              "2.5% bracket"
+            ],
+            [
+              "Single",
+              "Up to $49,575",
+              "Up to $250,400",
+              "Above $250,400"
+            ],
+            [
+              "Married jointly",
+              "Up to $82,800",
+              "Up to $304,850",
+              "Above $304,850"
+            ],
+            [
+              "Married separately",
+              "Up to $41,400",
+              "Up to $152,425",
+              "Above $152,425"
+            ],
+            [
+              "Head of household",
+              "Up to $66,400",
+              "Up to $277,600",
+              "Above $277,600"
+            ]
+          ],
+          "caption": "North Dakota income tax brackets for 2026"
+        },
+        {
+          "markdown": "Each marginal rate applies only to the corresponding portion of North Dakota taxable income.\n\nFor example, a single taxpayer with $60,000 in North Dakota taxable income pays no tax on the first $49,575 and 1.95% on the remaining $10,425.\n\nThe estimated state income tax is $203.29.\n\nSee the [official 2026 North Dakota estimated income tax schedule](https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28709-form-nd-1es-2026.pdf)."
+        }
+      ]
+    },
+    {
+      "heading": "North Dakota standard deductions",
+      "id": "north-dakota-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "North Dakota generally begins its state income tax calculation with federal taxable income.\n\nConsequently, eligible federal standard deductions generally reduce the income used as the starting point for calculating North Dakota income tax."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026 federal deduction"
+            ],
+            [
+              "Single",
+              "$16,100"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100"
+            ],
+            [
+              "Head of household",
+              "$24,150"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$32,200"
+            ]
+          ],
+          "caption": "North Dakota standard deductions"
+        },
+        {
+          "markdown": "Eligible taxpayers aged 65 or older or those who qualify as legally blind may receive additional federal standard deductions.\n\nState-specific additions and subtractions may affect the final North Dakota taxable income.\n\nThe standard deduction should not be subtracted twice.\n\nSee the [North Dakota Office of State Tax Commissioner income tax overview](https://www.tax.nd.gov/income-tax)."
+        }
+      ]
+    },
+    {
+      "heading": "How much can you earn before paying North Dakota income tax?",
+      "id": "how-much-can-you-earn-before-paying-north-dakota-income-tax",
+      "blocks": [
+        {
+          "markdown": "The combination of the ordinary federal standard deduction and North Dakota's introductory zero-rate bracket can allow substantial employment income to remain free from state income tax."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026 standard deduction",
+              "Zero-rate taxable income limit",
+              "Potential gross income without ND income tax"
+            ],
+            [
+              "Single",
+              "$16,100",
+              "$49,575",
+              "$65,675"
+            ],
+            [
+              "Married jointly",
+              "$32,200",
+              "$82,800",
+              "$115,000"
+            ],
+            [
+              "Married separately",
+              "$16,100",
+              "$41,400",
+              "$57,500"
+            ],
+            [
+              "Head of household",
+              "$24,150",
+              "$66,400",
+              "$90,550"
+            ]
+          ],
+          "caption": "How much can you earn before paying North Dakota income tax?"
+        },
+        {
+          "markdown": "These figures assume ordinary employment income, full standard deduction eligibility and no additional state income adjustments.\n\nFederal taxes and payroll contributions may still apply."
+        }
+      ]
+    },
+    {
+      "heading": "North Dakota income tax for married couples",
+      "id": "north-dakota-income-tax-for-married-couples",
+      "blocks": [
+        {
+          "markdown": "Married couples filing jointly receive a larger introductory zero-rate bracket.\n\nConsider two employees earning $75,000 each during 2026."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Combined annual salary",
+              "$150,000"
+            ],
+            [
+              "Federal standard deduction",
+              "$32,200"
+            ],
+            [
+              "Federal taxable income",
+              "$117,800"
+            ],
+            [
+              "Federal income tax",
+              "$15,340"
+            ],
+            [
+              "North Dakota zero-rate bracket",
+              "$82,800"
+            ],
+            [
+              "North Dakota income tax",
+              "$682.50"
+            ],
+            [
+              "Combined Social Security and Medicare",
+              "$11,475"
+            ],
+            [
+              "Annual household income after taxes",
+              "$122,502.50"
+            ]
+          ],
+          "caption": "North Dakota income tax for married couples"
+        },
+        {
+          "markdown": "The example excludes additional tax credits and deductions.\n\nSeparate spouse wage inputs ensure Social Security contribution limits are applied correctly."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in North Dakota",
+      "id": "social-security-and-medicare-taxes-in-north-dakota",
+      "blocks": [
+        {
+          "markdown": "North Dakota employees generally contribute toward federal Social Security and Medicare.\n\nFor 2026, the employee Social Security rate is 6.2% on covered wages up to $184,500.\n\nThe maximum ordinary employee contribution is $11,439.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the applicable filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect North Dakota income taxes",
+      "id": "how-retirement-contributions-affect-north-dakota-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may consequently reduce North Dakota taxable income.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "North Dakota taxable income",
+              "$53,900"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "North Dakota income tax",
+              "$84.34"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$62,608.16"
+            ],
+            [
+              "Cash take-home after contribution",
+              "$57,608.16"
+            ]
+          ],
+          "caption": "How retirement contributions affect North Dakota income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal and North Dakota income taxes by $1,197.50.\n\nThe calculator distinguishes income remaining after taxes from cash available after employee retirement contributions."
+        }
+      ]
+    },
+    {
+      "heading": "North Dakota income tax reciprocity",
+      "id": "north-dakota-income-tax-reciprocity",
+      "blocks": [
+        {
+          "markdown": "North Dakota has reciprocal wage income tax agreements with Minnesota and Montana.\n\nResidents of Minnesota or Montana earning qualifying employee compensation in North Dakota generally pay state income tax to their resident state rather than North Dakota.\n\nSimilarly, eligible North Dakota residents working across these state borders may benefit from reciprocal arrangements, subject to their requirements.\n\nReciprocity does not automatically cover business income, rental income or other non-wage income categories.\n\nSee the [North Dakota nonresident tax guidance](https://www.tax.nd.gov/non-resident)."
+        }
+      ]
+    },
+    {
+      "heading": "North Dakota taxes on oil and gas income",
+      "id": "north-dakota-taxes-on-oil-and-gas-income",
+      "blocks": [
+        {
+          "markdown": "North Dakota's energy industry provides employment opportunities alongside investment and royalty income.\n\nEmployees working in the oil and gas industry generally calculate ordinary employment taxes under the same individual wage income tax rules as other workers.\n\nOil and gas royalties, business profits and mineral rights income may involve additional tax obligations and withholding arrangements.\n\nThese income categories are outside the default W-2 salary calculator scope."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes North Dakota residents should consider",
+      "id": "other-taxes-north-dakota-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "North Dakota residents may also encounter sales taxes, property taxes and other applicable charges.\n\nNorth Dakota generally does not impose separate municipal personal income taxes on ordinary employment wages.\n\nHomeowners can use our North Dakota mortgage calculator to estimate monthly housing expenses, including property taxes and homeowners insurance.\n\nWhen comparing job offers, consider housing, transportation, insurance and other living expenses alongside income tax savings."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our North Dakota income tax calculator uses separate federal, state and employee payroll tax calculations.\n\nNorth Dakota taxable income begins with federal taxable income, adjusted for applicable state additions and subtractions.\n\nThe appropriate state marginal tax schedule is then applied before eligible tax credits.\n\nThe default model assumes full-year North Dakota residency and ordinary W-2 employment.\n\nComplex investment income, farm income averaging, nonresident income allocations, alternative minimum tax and specialized tax credits are excluded unless explicitly supported.\n\nResults represent educational financial estimates rather than completed tax returns or exact employer paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in North Dakota?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $61,410.66 annually, or $5,117.56 monthly, after estimated federal income tax, North Dakota income tax, Social Security and Medicare."
+    },
+    {
+      "question": "How much can you earn before paying North Dakota income tax?",
+      "answer": "An eligible single taxpayer claiming the ordinary 2026 federal standard deduction could earn up to $65,675 in ordinary employment income before North Dakota income tax becomes payable, assuming no state-specific income adjustments. Federal and payroll taxes may still apply."
+    },
+    {
+      "question": "What is North Dakota's highest income tax rate?",
+      "answer": "North Dakota's highest individual income tax rate is 2.5%. In 2026, this rate applies to taxable income above $250,400 for single taxpayers and $304,850 for married couples filing jointly."
+    }
+  ],
+  "sources": [
+    {
+      "label": "official 2026 North Dakota estimated income tax schedule",
+      "url": "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28709-form-nd-1es-2026.pdf"
+    },
+    {
+      "label": "North Dakota Office of State Tax Commissioner income tax overview",
+      "url": "https://www.tax.nd.gov/income-tax"
+    },
+    {
+      "label": "Social Security Administration annual wage limits",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "North Dakota nonresident tax guidance",
+      "url": "https://www.tax.nd.gov/non-resident"
+    },
+    {
+      "label": "North Dakota individual income tax",
+      "url": "https://www.tax.nd.gov/individual-income-tax"
+    },
+    {
+      "label": "Federal 2026 tax parameters",
+      "url": "https://www.irs.gov/irb/2025-45_IRB"
+    }
+  ]
+}
