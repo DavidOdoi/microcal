@@ -117,6 +117,7 @@ const stateSettings: Record<StateIncomeTaxCode, StateSettings> = stateIncomeTaxR
 function stateFields(code: StateIncomeTaxCode) {
   const settings = stateSettings[code];
   const hasIncomeTax = hasStateIncomeTax(code);
+  const isRhodeIsland = code === 'rhode-island';
   const nyFields: ScenarioField[] = code === 'new-york' ? [
     { key: 'ny-residence', label: 'Where do you live?', value: 'other', options: [
       ['other', 'New York outside NYC and Yonkers'], ['nyc', 'New York City'], ['yonkers', 'Yonkers'], ['nonresident', 'Outside New York or part-year resident'],
@@ -148,28 +149,39 @@ function stateFields(code: StateIncomeTaxCode) {
     optionalDollars('state-refundable', 'Eligible North Dakota refundable credits'),
   ] : [];
   return [
-    ...fields.filter(field => field.key !== 'comparison').map(field =>
-      ['north-dakota', 'oklahoma', 'oregon', 'pennsylvania'].includes(code) && field.key === 'status'
-        ? { ...field, options: [...field.options!, ['surviving-spouse', 'Qualifying surviving spouse'] as [string, string]] }
-        : field),
+    ...fields.filter(field => field.key !== 'comparison').map(field => {
+      if (isRhodeIsland && field.key === 'year') {
+        return { ...field, options: [['2026', '2026'], ['2027', '2027 (state income tax only)']] as [string, string][] };
+      }
+      if (['north-dakota', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island'].includes(code) && field.key === 'status') {
+        return { ...field, options: [...field.options!, ['surviving-spouse', 'Qualifying surviving spouse'] as [string, string]] };
+      }
+      if (isRhodeIsland && ['periods', 'deduction', 'itemized', 'credits'].includes(field.key)) {
+        return { ...field, visibleWhen: (values: ScenarioValues) => values.year === '2026' && (field.visibleWhen?.(values) ?? true) };
+      }
+      return field;
+    }),
     ...nyFields,
     ...ndFields,
     ...regionalStateFields(code),
     ...(hasIncomeTax && code !== 'north-dakota' ? [
       { key: 'dependents', label: 'Qualifying state dependents', value: '0', max: 100, step: '1', advanced: true },
-      optionalDollars('state-deduction', 'Eligible state deduction override'),
+      ...(isRhodeIsland ? [] : [optionalDollars('state-deduction', 'Eligible state deduction override')]),
       optionalDollars('state-addbacks', 'Required state income additions'),
-      optionalDollars('state-adjustments', 'Other eligible state deductions or exemptions'),
+      optionalDollars('state-adjustments', isRhodeIsland ? 'Eligible Rhode Island income subtractions' : 'Other eligible state deductions or exemptions'),
       optionalDollars('state-taxable', 'State taxable income override', 'Enter the amount from your state worksheet to replace the modeled taxable income.'),
       optionalDollars('state-credits', 'Eligible state nonrefundable credits (total)', 'Replaces any automatic state credits.'),
-      optionalDollars('state-refundable', 'Eligible state refundable credits'),
+      optionalDollars('state-refundable', isRhodeIsland ? 'Other eligible Rhode Island refundable credits' : 'Eligible state refundable credits'),
     ] : []),
     ...(settings.manualLocal ? [
       { key: 'local-rate', label: code === 'iowa' ? 'School district surtax rate' : 'Local income tax rate', unit: '%', value: '0', max: 100, advanced: true },
       optionalDollars('local-taxable', code === 'iowa' ? 'School district surtax base override' : 'Local taxable income override'),
       optionalDollars('local-tax', 'Annual local income tax override'),
     ] : []),
-    ...(settings.payroll || code === 'maryland' || code === 'new-jersey' ? [optionalDollars('state-payroll', 'Annual employee state payroll contribution override')] : []),
+    ...(settings.payroll || code === 'maryland' || code === 'new-jersey' ? [{
+      ...optionalDollars('state-payroll', isRhodeIsland ? 'Actual annual household TDI contributions' : 'Annual employee state payroll contribution override'),
+      visibleWhen: isRhodeIsland ? (values: ScenarioValues) => values.year === '2026' : undefined,
+    }] : []),
     ...(code === 'minnesota' ? [{ key: 'state-payroll-rate', label: 'Minnesota employee Paid Leave rate', unit: '%', value: '', optional: true, max: 0.44, advanced: true }] : []),
     ...(code === 'alaska' ? [optionalDollars('dividend', 'Taxable Alaska Permanent Fund Dividend')] : []),
     ...(code === 'idaho' ? [optionalDollars('threshold', 'Official Idaho zero-rate threshold for 2026')] : []),
@@ -178,7 +190,7 @@ function stateFields(code: StateIncomeTaxCode) {
     ...(code === 'alabama' ? [{ ...optionalDollars('spouse-state-overtime', 'Spouse eligible overtime for the state deduction'), visibleWhen: joint }] : []),
     ...(code === 'georgia' ? [optionalDollars('state-tips', 'Eligible tips for the state deduction')] : []),
     ...(code === 'connecticut' ? [optionalDollars('state-recapture', 'Connecticut tax recapture from state worksheet')] : []),
-    ...(['new-mexico', 'new-york', 'ohio', 'oklahoma', 'oregon'].includes(code) ? [
+    ...(['new-mexico', 'new-york', 'ohio', 'oklahoma', 'oregon', 'rhode-island'].includes(code) ? [
       { key: 'claimed-as-dependent', label: 'Can someone else claim you as a dependent?', value: 'no', options: [['no', 'No'], ['yes', 'Yes']], advanced: true } satisfies ScenarioField,
     ] : []),
     ...(code === 'new-hampshire' || code === 'new-jersey' ? [
@@ -208,14 +220,15 @@ function stateFields(code: StateIncomeTaxCode) {
 export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode }) {
   const name = incomeTaxStateName(code);
   const settings = stateSettings[code];
-  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york', 'north-dakota', 'ohio', 'oklahoma', 'oregon', 'pennsylvania'].includes(code);
+  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york', 'north-dakota', 'ohio', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island'].includes(code);
   const display = (cents: number | null) => cents === null
     ? (code === 'idaho' ? 'Requires 2026 threshold' : 'Estimate incomplete') : usd(cents);
   return <ScenarioCalculator id={`${code}-income-tax`} title={`Your ${name} Income Tax Estimate`}
     action="Calculate Tax" fields={stateFields(code)} copyResults shareInputs copySuccessMessage={`${name} income tax results copied.`}
     validate={values => {
       const input = parse(values);
-      const errors = validateTexasIncomeTax(input, Number(values.dividend ?? 0));
+      const validationInput = code === 'rhode-island' && input.year === 2027 ? { ...input, year: 2026 } : input;
+      const errors = validateTexasIncomeTax(validationInput, Number(values.dividend ?? 0));
       const wagesAfterBenefits = [input.employee, ...(input.spouse ? [input.spouse] : [])]
         .reduce((total, worker) => total + worker.wages - worker.traditional - worker.roth - worker.cafeteria, 0);
       if (Number(values['voluntary-premiums'] ?? 0) > wagesAfterBenefits) {
@@ -264,6 +277,26 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
           spouseGovernmentCoverage: values['spouse-nj-coverage'] === 'government',
         } : undefined,
       });
+      const rhodeIslandMetrics: [string, string][] = code === 'rhode-island' ? [
+        ['Rhode Island adjusted gross income', money(result.stateAgi)],
+        ['Rhode Island deduction and exemptions retained', `${result.riAllowancePercent}%`],
+      ] : [];
+      if (code === 'rhode-island' && values.year === '2027') {
+        return {
+          summary: { label: 'Estimated Rhode Island income tax', amount: display(result.stateTax), period: '2027' },
+          metrics: [
+            ...rhodeIslandMetrics,
+            ['Standard deduction', money(result.deduction)],
+            ['Personal and dependent exemptions', money(result.exemptions)],
+            ['Rhode Island taxable income', money(result.stateTaxable)],
+            ['Ordinary Rhode Island income tax before credits', money(result.grossStateTax)],
+            ['High-income surtax', money(result.surtax)],
+            ['Eligible nonrefundable credits applied', money(result.appliedNonrefundable)],
+            ['Eligible refundable credits applied', money(result.refundable)],
+          ],
+          notes: [settings.notes!, result.takeHomeUnavailable!],
+        };
+      }
       const summary = { label: 'Estimated annual cash take-home', amount: display(result.cash), period: 'Per year' };
       const effective = result.totalTax === null ? 'Unavailable' : percent(result.gross ? result.totalTax / result.gross * 100 : 0);
       return {
@@ -310,6 +343,8 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
           ] : []),
           ...(code === 'new-mexico' ? [['New Mexico special dependent deduction', money(result.dependentDeduction)] as [string, string]] : []),
           ...(code === 'ohio' ? [['Ohio joint filing credit', money(result.ohioJointCredit)] as [string, string]] : []),
+          ...rhodeIslandMetrics,
+          ...(code === 'rhode-island' ? [['Rhode Island Earned Income Tax Credit', money(result.riEitc)] as [string, string]] : []),
           ...(code === 'oregon' ? [['Oregon federal income tax subtraction', result.stateTaxUnavailable ? display(null) : money(result.federalSubtraction)] as [string, string]] : []),
           ...(showAdditionalBreakdown && hasStateIncomeTax(code) ? [
             [`${name} nonrefundable credits applied`, result.stateTax === null ? display(null) : money(result.appliedNonrefundable)] as [string, string],
@@ -319,7 +354,7 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
           [`${name} individual income tax`, display(result.stateTax)],
           ...result.localTaxDetails.map(({ label, cents }): [string, string] => [label, result.localTax === null ? display(null) : usd(cents)]),
           ['Local personal income tax', display(result.localTax)],
-          ...result.statePayrollDetails.map(({ label, cents }): [string, string] => [label, usd(cents)]),
+          ...(code === 'rhode-island' ? [] : result.statePayrollDetails).map(({ label, cents }): [string, string] => [label, usd(cents)]),
           [settings.payroll?.label ?? 'Employee state payroll contributions', usd(result.statePayroll)],
           ['Total taxes and mandatory contributions', display(result.totalTax)],
           ['Annual income after taxes and mandatory contributions', display(result.afterTax)],

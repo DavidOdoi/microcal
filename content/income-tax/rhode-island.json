@@ -1,0 +1,518 @@
+{
+  "description": "Calculate Rhode Island income tax, federal taxes, Social Security, Medicare and disability insurance contributions. Estimate your salary after taxes.",
+  "intro": [
+    "Rhode Island employees pay federal income tax, state income tax and payroll contributions, including the state's Temporary Disability Insurance tax.",
+    "A single employee earning $75,000 annually could retain approximately $58,571.88 after these taxes and contributions in 2026.",
+    "Our free Rhode Island income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Providence, working in Warwick or relocating to Newport, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in Rhode Island?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-rhode-island",
+      "blocks": [
+        {
+          "markdown": "Rhode Island applies ordinary progressive individual income tax rates ranging from 3.75% to 5.99%. Beginning in 2027, an additional 1% surtax applies to taxable income exceeding $1 million."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "Rhode Island ordinary income tax",
+              "3.75%–5.99%"
+            ],
+            [
+              "High-income surtax from 2027",
+              "1%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2%"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Temporary Disability Insurance, 2026",
+              "1.1%, subject to wage ceiling"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in Rhode Island?"
+        },
+        {
+          "markdown": "Your actual take-home income depends on taxable income, eligible deductions, personal exemptions and tax credits."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross employment income before taxes and employee benefit deductions.\n\nInclude taxable bonuses, commissions and overtime compensation when estimating total annual earnings.\n\nSelect your tax year and filing status:\n\n- Single.\n- Married filing jointly.\n- Married filing separately.\n- Head of household.\n- Qualifying surviving spouse.\n\nMarried couples filing jointly should enter each spouse's wages independently because Social Security and Temporary Disability Insurance contribution ceilings apply separately to employees.\n\nChoose your preferred pay frequency, including weekly, biweekly, semimonthly, monthly or annually.\n\nUnder advanced settings, enter qualifying dependents, eligible retirement contributions, state-specific income adjustments and applicable tax credits.\n\nSelect **Calculate Tax** to see the estimate. Choose 2026 for annual and average pay-period take-home or 2027 for Rhode Island income tax, including the high-income surtax. Select **Reset** to restore the default inputs."
+        }
+      ]
+    },
+    {
+      "heading": "Rhode Island income tax brackets for 2026",
+      "id": "rhode-island-income-tax-brackets-for-2026",
+      "blocks": [
+        {
+          "markdown": "Rhode Island uses the same marginal income tax brackets for all filing statuses."
+        },
+        {
+          "rows": [
+            [
+              "Rhode Island taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $82,050",
+              "3.75%"
+            ],
+            [
+              "$82,050–$186,450",
+              "4.75%"
+            ],
+            [
+              "Above $186,450",
+              "5.99%"
+            ]
+          ],
+          "caption": "Rhode Island income tax brackets for 2026"
+        },
+        {
+          "markdown": "Each marginal rate applies only to the corresponding portion of taxable income.\n\nFor example, a taxpayer with $100,000 in Rhode Island taxable income would pay approximately $3,929.50 before applicable tax credits."
+        }
+      ]
+    },
+    {
+      "heading": "Rhode Island income tax brackets for 2027",
+      "id": "rhode-island-income-tax-brackets-for-2027",
+      "blocks": [
+        {
+          "markdown": "The Rhode Island Division of Taxation announced its inflation-adjusted tax brackets on November 25, 2026."
+        },
+        {
+          "rows": [
+            [
+              "Rhode Island taxable income",
+              "Marginal rate"
+            ],
+            [
+              "Up to $84,700",
+              "3.75%"
+            ],
+            [
+              "$84,700–$192,550",
+              "4.75%"
+            ],
+            [
+              "$192,550–$1 million",
+              "5.99%"
+            ],
+            [
+              "Above $1 million",
+              "6.99%, including surtax"
+            ]
+          ],
+          "caption": "Rhode Island income tax brackets for 2027"
+        },
+        {
+          "markdown": "The expanded lower tax brackets may reduce the amount owed by employees whose salaries remain unchanged.\n\nSee the [official Rhode Island inflation adjustment advisory](https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/ADV_2026_24_Inflation_Adjustments.pdf)."
+        }
+      ]
+    },
+    {
+      "heading": "Rhode Island high-income surtax",
+      "id": "rhode-island-high-income-surtax",
+      "blocks": [
+        {
+          "markdown": "Beginning January 1, 2027, Rhode Island introduces an additional 1% surtax on taxable income exceeding $1 million.\n\nFor example, an individual with $1.2 million in applicable Rhode Island taxable income would owe an additional $2,000 in surtax.\n\nThe surtax increases to 2% in 2028 and 3% in 2029 under enacted legislation. The applicable income threshold is subject to inflation adjustments.\n\nThe calculator applies the surtax separately from ordinary state income tax."
+        }
+      ]
+    },
+    {
+      "heading": "Rhode Island standard deductions",
+      "id": "rhode-island-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "Rhode Island provides its own standard deductions, which differ from federal standard deduction amounts."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026",
+              "2027"
+            ],
+            [
+              "Single",
+              "$11,200",
+              "$11,550"
+            ],
+            [
+              "Married filing jointly",
+              "$22,400",
+              "$23,150"
+            ],
+            [
+              "Married filing separately",
+              "$11,200",
+              "$11,575"
+            ],
+            [
+              "Head of household",
+              "$16,800",
+              "$17,350"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$22,400",
+              "$23,150"
+            ]
+          ],
+          "caption": "Rhode Island standard deductions"
+        },
+        {
+          "markdown": "The published 2027 standard deduction for married-separate taxpayers differs slightly from the single deduction.\n\nHigher-income taxpayers may receive reduced deductions or lose their deduction entirely.\n\nThe federal standard deduction must not be subtracted again when calculating Rhode Island taxable income."
+        }
+      ]
+    },
+    {
+      "heading": "Rhode Island personal and dependent exemptions",
+      "id": "rhode-island-personal-and-dependent-exemptions",
+      "blocks": [
+        {
+          "markdown": "Rhode Island provides an exemption for each eligible taxpayer, spouse and qualifying dependent."
+        },
+        {
+          "rows": [
+            [
+              "Eligible exemptions",
+              "2026 exemption",
+              "2027 exemption"
+            ],
+            [
+              "One",
+              "$5,250",
+              "$5,400"
+            ],
+            [
+              "Two",
+              "$10,500",
+              "$10,800"
+            ],
+            [
+              "Three",
+              "$15,750",
+              "$16,200"
+            ],
+            [
+              "Four",
+              "$21,000",
+              "$21,600"
+            ]
+          ],
+          "caption": "Rhode Island personal and dependent exemptions"
+        },
+        {
+          "markdown": "These exemptions reduce Rhode Island taxable income rather than directly reducing the final income tax bill.\n\nFor example, an eligible married couple with two qualifying dependents could receive $21,000 in exemptions during 2026 before applicable income-based limitations."
+        }
+      ]
+    },
+    {
+      "heading": "Rhode Island deduction and exemption phaseouts",
+      "id": "rhode-island-deduction-and-exemption-phaseouts",
+      "blocks": [
+        {
+          "markdown": "Higher-income taxpayers may lose part or all of their Rhode Island standard deduction and exemption allowances."
+        },
+        {
+          "rows": [
+            [
+              "Phaseout component",
+              "2026",
+              "2027"
+            ],
+            [
+              "Full deduction available through",
+              "$261,000",
+              "$269,550"
+            ],
+            [
+              "Phaseout increment",
+              "$7,450",
+              "$7,700"
+            ],
+            [
+              "Entire allowance lost above",
+              "$290,800",
+              "$300,350"
+            ]
+          ],
+          "caption": "Rhode Island deduction and exemption phaseouts"
+        },
+        {
+          "markdown": "For 2026, taxpayers retain 80%, 60%, 40% or 20% of their ordinary deduction and exemption allowances as they progress through the four phaseout bands.\n\nFor example, a single taxpayer with $265,000 in modified adjusted gross income retains 80% of the ordinary $11,200 standard deduction and $5,250 personal exemption.\n\nThis produces an allowable standard deduction of $8,960 and a personal exemption of $4,200.\n\nThese reductions must be accounted for before calculating state income tax.\n\n\nThe 2027 phaseout bands in this estimate are provisional until the final Rhode Island worksheet is confirmed. Enter your state taxable income from the worksheet if available."
+        }
+      ]
+    },
+    {
+      "heading": "How Rhode Island income tax is calculated",
+      "id": "how-rhode-island-income-tax-is-calculated",
+      "blocks": [
+        {
+          "markdown": "Consider a single employee earning $75,000 annually during 2026.\n\nAssume ordinary W-2 employment, eligibility for standard deductions, one Rhode Island personal exemption and no additional credits.\n\n### Step 1: Calculate federal taxable income\n\nGross annual salary: $75,000.\n\nFederal standard deduction: $16,100.\n\nFederal taxable income: $58,900.\n\n### Step 2: Calculate federal income tax"
+        },
+        {
+          "rows": [
+            [
+              "Taxable income portion",
+              "Rate",
+              "Tax"
+            ],
+            [
+              "First $12,400",
+              "10%",
+              "$1,240"
+            ],
+            [
+              "Next $38,000",
+              "12%",
+              "$4,560"
+            ],
+            [
+              "Remaining $8,500",
+              "22%",
+              "$1,870"
+            ],
+            [
+              "Total federal income tax",
+              "",
+              "$7,670"
+            ]
+          ],
+          "caption": "Federal marginal income tax in the $75,000 example"
+        },
+        {
+          "markdown": "### Step 3: Calculate Rhode Island taxable income"
+        },
+        {
+          "rows": [
+            [
+              "State calculation",
+              "Amount"
+            ],
+            [
+              "Modified adjusted gross income",
+              "$75,000"
+            ],
+            [
+              "Rhode Island standard deduction",
+              "-$11,200"
+            ],
+            [
+              "Personal exemption",
+              "-$5,250"
+            ],
+            [
+              "Rhode Island taxable income",
+              "$58,550"
+            ]
+          ],
+          "caption": "Federal marginal income tax in the $75,000 example"
+        },
+        {
+          "markdown": "### Step 4: Calculate Rhode Island income tax\n\nThe entire $58,550 falls within Rhode Island's first marginal tax bracket.\n\n$58,550 × 3.75% = $2,195.625.\n\n### Step 5: Calculate payroll taxes\n\nSocial Security:\n\n$75,000 × 6.2% = $4,650.\n\nMedicare:\n\n$75,000 × 1.45% = $1,087.50.\n\nTemporary Disability Insurance:\n\n$75,000 × 1.1% = $825.\n\n### Step 6: Calculate annual income after taxes"
+        },
+        {
+          "rows": [
+            [
+              "Income or tax component",
+              "Annual amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000.00"
+            ],
+            [
+              "Federal income tax",
+              "$7,670.00"
+            ],
+            [
+              "Rhode Island income tax",
+              "$2,195.63"
+            ],
+            [
+              "Social Security",
+              "$4,650.00"
+            ],
+            [
+              "Medicare",
+              "$1,087.50"
+            ],
+            [
+              "Temporary Disability Insurance",
+              "$825.00"
+            ],
+            [
+              "Annual income after taxes",
+              "$58,571.88"
+            ],
+            [
+              "Average monthly income",
+              "$4,880.99"
+            ]
+          ],
+          "caption": "Federal marginal income tax in the $75,000 example"
+        },
+        {
+          "markdown": "The employee retains approximately 78.10% of gross earnings before additional employee benefit deductions.\n\nCalculations retain full precision internally. Individually rounded components may differ by one cent when added together."
+        }
+      ]
+    },
+    {
+      "heading": "Rhode Island Temporary Disability Insurance",
+      "id": "rhode-island-temporary-disability-insurance",
+      "blocks": [
+        {
+          "markdown": "Rhode Island employees contribute toward Temporary Disability Insurance through payroll deductions.\n\nFor 2026, the employee contribution rate is 1.1% of covered wages up to $100,000."
+        },
+        {
+          "rows": [
+            [
+              "Covered annual wages",
+              "Employee TDI contribution"
+            ],
+            [
+              "$30,000",
+              "$330"
+            ],
+            [
+              "$50,000",
+              "$550"
+            ],
+            [
+              "$75,000",
+              "$825"
+            ],
+            [
+              "$100,000",
+              "$1,100"
+            ],
+            [
+              "$150,000",
+              "$1,100"
+            ]
+          ],
+          "caption": "Rhode Island Temporary Disability Insurance"
+        },
+        {
+          "markdown": "The maximum annual employee contribution is $1,100.\n\nTemporary Caregiver Insurance is funded through the same program. Employees should not be charged a second separate statutory caregiver insurance contribution.\n\nSee the [Rhode Island Department of Labor and Training](https://dlt.ri.gov/employers/employer-tax-unit)."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in Rhode Island",
+      "id": "social-security-and-medicare-taxes-in-rhode-island",
+      "blocks": [
+        {
+          "markdown": "Rhode Island employees generally contribute toward federal Social Security and Medicare."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling"
+            ],
+            [
+              "2026",
+              "$184,500"
+            ],
+            [
+              "2027",
+              "$192,300"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in Rhode Island"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the applicable annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the relevant filing-status threshold.\n\nThe annual threshold is $200,000 for single taxpayers and heads of household, $250,000 for married couples filing jointly and $125,000 for married taxpayers filing separately.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect Rhode Island income taxes",
+      "id": "how-retirement-contributions-affect-rhode-island-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages and may reduce Rhode Island adjusted gross income.\n\nAlthough these contributions generally remain subject to federal Social Security and Medicare, Rhode Island excludes eligible employee retirement plan contributions from its employment tax wage definition.\n\nConsequently, qualifying retirement contributions may also reduce Temporary Disability Insurance contributions.\n\nThe calculator maintains separate federal income-taxable, state income-taxable, federal payroll and TDI wage bases.\n\nIt also distinguishes income remaining after taxes from cash available after employee retirement contributions.\n\nSee the [Rhode Island employer tax guidance](https://dlt.ri.gov/employers/employer-tax-unit/frequently-asked-employer-tax-questions)."
+        }
+      ]
+    },
+    {
+      "heading": "Rhode Island Earned Income Tax Credit",
+      "id": "rhode-island-earned-income-tax-credit",
+      "blocks": [
+        {
+          "markdown": "Rhode Island provides a refundable Earned Income Tax Credit to eligible taxpayers.\n\nFor 2026, the ordinary state credit equals 16% of the qualifying federal Earned Income Tax Credit.\n\nFor example, an eligible federal credit of $2,000 could produce a Rhode Island credit of $320.\n\nThe basic salary examples exclude specialized refundable credits unless explicitly entered."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes Rhode Island residents should consider",
+      "id": "other-taxes-rhode-island-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "Rhode Island residents may encounter sales taxes, property taxes and other applicable charges.\n\nThese expenses are not automatically deducted from employment income because they depend on individual spending and property ownership.\n\nHomeowners can use our Rhode Island mortgage calculator to estimate mortgage payments, property taxes and homeowners insurance.\n\nWhen evaluating job offers in different states, consider overall living expenses alongside income tax obligations."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our Rhode Island income tax calculator uses separate federal, state and employee payroll tax calculations.\n\nRhode Island taxable income begins with federal adjusted gross income, adjusted for applicable state modifications, deductions and exemptions.\n\nThe appropriate progressive income tax schedule and any applicable high-income surtax are then applied.\n\nTemporary Disability Insurance contributions are calculated separately.\n\nThe default model assumes full-year Rhode Island residency and ordinary W-2 employment.\n\nComplex investment income, nonresident allocations, alternative minimum tax and specialized credits are excluded unless explicitly supported.\n\nResults represent financial planning estimates rather than completed tax returns or exact employer paycheck withholding.\n\n\nThe 2027 calculator shows estimated Rhode Island income tax. Full take-home estimates depend on federal tax inputs and the confirmed 2027 Temporary Disability Insurance parameters."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Rhode Island?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $58,571.88 annually, or $4,880.99 monthly, after estimated federal income tax, Rhode Island income tax, Social Security, Medicare and Temporary Disability Insurance."
+    },
+    {
+      "question": "What is Rhode Island's highest income tax rate in 2027?",
+      "answer": "Rhode Island's highest ordinary marginal rate remains 5.99%. Beginning in 2027, taxable income exceeding $1 million is also subject to a 1% surtax, producing a combined marginal rate of 6.99%."
+    },
+    {
+      "question": "How much is Rhode Island Temporary Disability Insurance tax?",
+      "answer": "For 2026, the employee contribution rate is 1.1% of covered wages up to $100,000. The maximum annual employee contribution is $1,100."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Rhode Island 2026 and 2027 tax parameters",
+      "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/ADV_2026_24_Inflation_Adjustments.pdf"
+    },
+    {
+      "label": "Rhode Island Division of Taxation personal income tax",
+      "url": "https://tax.ri.gov/tax-sections/personal-income-tax"
+    },
+    {
+      "label": "Rhode Island Department of Labor and Training employer taxes",
+      "url": "https://dlt.ri.gov/employers/employer-tax-unit"
+    }
+  ]
+}

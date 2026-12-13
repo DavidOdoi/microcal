@@ -58,8 +58,15 @@ const pennsylvaniaFields: ScenarioField[] = [
   dollars('pa-services-tax', 'Annual Local Services Tax'),
 ];
 
+const rhodeIslandFields: ScenarioField[] = [
+  dollars('ri-magi', 'Rhode Island modified AGI for phaseout purposes', 'Leave blank to use modeled Rhode Island adjusted gross income.'),
+  { ...dollars('ri-covered', 'Your annual TDI-covered wages', 'Leave blank to use wages after qualifying pretax contributions. Enter zero for uncovered wages.'), visibleWhen: v => v.year === '2026' },
+  { ...dollars('ri-spouse-covered', 'Spouse annual TDI-covered wages'), visibleWhen: v => v.year === '2026' && v.status === 'joint' },
+  { ...dollars('ri-eitc', 'Qualifying federal Earned Income Tax Credit', 'Enter the amount you already qualify for. The estimate applies the 16% Rhode Island credit.'), visibleWhen: v => v.year === '2026' },
+];
+
 const fieldsByCode: Partial<Record<StateIncomeTaxCode, ScenarioField[]>> = {
-  ohio: ohioFields, oklahoma: oklahomaFields, oregon: oregonFields, pennsylvania: pennsylvaniaFields,
+  ohio: ohioFields, oklahoma: oklahomaFields, oregon: oregonFields, pennsylvania: pennsylvaniaFields, 'rhode-island': rhodeIslandFields,
 };
 export function regionalStateFields(code: StateIncomeTaxCode) { return fieldsByCode[code] ?? []; }
 
@@ -87,6 +94,10 @@ export function regionalStateInputs(code: StateIncomeTaxCode, values: ScenarioVa
     case 'pennsylvania': return { pennsylvania: { kind: values['pa-local-kind'] === 'philadelphia' ? 'philadelphia' : 'eit',
       wages: optional('pa-local-wages'), servicesTax: n('pa-services-tax'), residentRate: n('pa-resident-rate'),
       workRate: values['pa-local-kind'] === 'philadelphia' ? n('pa-philadelphia-rate') : n('pa-work-rate'),
+    } };
+    case 'rhode-island': return { rhodeIsland: {
+      modifiedAgi: optional('ri-magi'), coveredWages: optional('ri-covered'),
+      spouseCoveredWages: optional('ri-spouse-covered'), federalEitc: optional('ri-eitc'),
     } };
     default: return {};
   }

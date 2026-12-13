@@ -343,3 +343,62 @@ test('Pennsylvania keeps state compensation separate and applies entered local t
   const philly = estimate('pennsylvania', { pennsylvania: { kind: 'philadelphia', workRate: 3.4, residentRate: 1, wages: 50000, servicesTax: 52 } });
   assert.equal(philly.localTax, 175200);
 });
+
+test('Rhode Island reproduces the six 2026 salary fixtures', () => {
+  const fixtures = [
+    [30000, 142000, 50813, 33000, 2544688],
+    [50000, 382000, 125813, 55000, 4054688],
+    [75000, 767000, 219563, 82500, 5857188],
+    [100000, 1317000, 314813, 110000, 7493188],
+    [150000, 2473400, 552313, 110000, 10716788],
+    [200000, 3673400, 789813, 110000, 13992888],
+  ];
+  for (const [salary, federal, state, tdi, cash] of fixtures) {
+    const result = estimate('rhode-island', {}, { employee: worker(salary) });
+    assert.deepEqual([result.federalTax, result.stateTax, result.statePayroll, result.cash], [federal, state, tdi, cash], String(salary));
+  }
+});
+
+test('Rhode Island applies disability insurance per worker and uses a separate retirement-adjusted wage base', () => {
+  const joint = estimate('rhode-island', {}, { status: 'joint', spouse: worker(75000) });
+  assert.equal(joint.stateTaxable, 117100);
+  assert.equal(joint.stateTax, 474175);
+  assert.equal(joint.statePayroll, 165000);
+  assert.equal(joint.cash, 11679325);
+  const retirement = estimate('rhode-island', {}, { employee: { ...worker(75000), traditional: 5000 } });
+  assert.equal(retirement.statePayroll, 77000);
+  assert.equal(retirement.afterTax, 5991438);
+  assert.equal(retirement.cash, 5491438);
+  const capped = estimate('rhode-island', {}, { employee: worker(150000), status: 'joint', spouse: worker(200000) });
+  assert.equal(capped.statePayroll, 220000);
+  const overrides = estimate('rhode-island', { payroll: 450, rhodeIsland: { coveredWages: 0 } });
+  assert.equal(overrides.statePayroll, 45000);
+});
+
+test('Rhode Island phaseouts step at both years’ published boundaries', () => {
+  for (const [year, start, step, deduction, exemption] of [[2026, 261000, 7450, 11200, 5250], [2027, 269550, 7700, 11550, 5400]]) {
+    for (const [agi, retained] of [[start, 100], [start + 1, 80], [start + step, 80], [start + step + 1, 60], [start + step * 4, 20], [start + step * 4 + 1, 0]]) {
+      const result = estimate('rhode-island', { rhodeIsland: { modifiedAgi: agi } }, { year, employee: worker(agi) });
+      assert.equal(result.riAllowancePercent, retained);
+      assert.equal(result.deduction, deduction * retained / 100);
+      assert.equal(result.exemptions, exemption * retained / 100);
+    }
+  }
+});
+
+test('Rhode Island estimates 2027 state tax and surtax while 2027 take-home is unavailable', () => {
+  const result = estimate('rhode-island', { taxableOverride: 1200000 }, { year: 2027, status: 'separate' });
+  assert.equal(result.deduction, 11575);
+  assert.equal(result.surtax, 2000);
+  assert.equal(result.stateTax, 7064538);
+  assert.equal(result.cash, null);
+  assert.equal(estimate('rhode-island', { taxableOverride: 1000000 }, { year: 2027 }).surtax, 0);
+  assert.equal(estimate('rhode-island', { taxableOverride: 1200000 }).surtax, 0);
+});
+
+test('Rhode Island calculates the 2026 credit only from a qualifying federal EITC amount', () => {
+  const withCredit = estimate('rhode-island', { rhodeIsland: { federalEitc: 2000 } }, { employee: worker(10000) });
+  assert.equal(withCredit.riEitc, 320);
+  assert.equal(withCredit.stateTax, -32000);
+  assert.equal(estimate('rhode-island', { rhodeIsland: { federalEitc: 2000 } }, { year: 2027 }).riEitc, 0);
+});
