@@ -4,7 +4,7 @@ export function validateFederalIncomeTax(v: FederalIncomeTaxInput): string[] {
   const errors: string[] = [];
   for (const key of ['income', 'adjustments', 'itemized', 'nonrefundableCredits', 'refundableCredits', 'withholding'] as const) if (!Number.isFinite(v[key]) || v[key] < 0 || v[key] > 1e9) errors.push(`${key} must be between zero and one billion.`);
   if (v.adjustments > v.income) errors.push('Income adjustments cannot exceed entered income in this simplified estimate.');
-  if (![2025, 2026].includes(v.year) || !['single', 'joint', 'separate', 'head'].includes(v.status)) errors.push('Choose a supported tax year and filing status.');
+  if (!Object.hasOwn(standardDeductions, v.year) || !['single', 'joint', 'separate', 'head'].includes(v.status)) errors.push('Choose a supported tax year and filing status.');
   if (!['standard', 'itemized'].includes(v.deductionMode)) errors.push('Choose standard or itemized deductions.');
   return errors;
 }

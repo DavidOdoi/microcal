@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { federalOrdinaryTax } from './federal-tax.ts';
 import { estimateStateIncomeTax, southCarolinaIncomeAdjustedDeduction, stateIncomeTaxRules, type StateAdjustments, type StateIncomeTaxCode } from './state-income-tax-estimates.ts';
 import type { TexasIncomeTaxInput } from './texas-income-tax-calculations.ts';
 
@@ -463,4 +464,93 @@ test('South Carolina keeps the $30,000 bracket continuous and shows the impact o
   const result = estimate('south-carolina');
   assert.equal(result.marginalRate, 5.21);
   assert.ok(result.scMarginalRate && Math.abs(result.scMarginalRate - 6.6167) < .000001);
+});
+
+test('South Dakota salary examples have zero state, local, and employee state payroll taxes', () => {
+  const salaries = [
+    [30000, 142000, 229500, 2628500], [50000, 382000, 382500, 4235500],
+    [75000, 767000, 573750, 6159250], [100000, 1317000, 765000, 7918000],
+    [150000, 2473400, 1147500, 11379100], [200000, 3673400, 1433900, 14892700],
+    [250000, 5130400, 1551400, 18318200], [0, 0, 0, 0],
+  ];
+  for (const [wages, federal, fica, cash] of salaries) {
+    const r = estimate('south-dakota', {}, { employee: worker(wages) });
+    assert.deepEqual([r.federalTax, r.socialSecurity + r.medicare + r.additionalMedicare, r.cash, r.stateTax, r.localTax, r.statePayroll],
+      [federal, fica, cash, 0, 0, 0], String(wages));
+  }
+});
+
+test('South Dakota supports the 2027 federal schedule and a separate Social Security ceiling per spouse', () => {
+  const single = estimate('south-dakota', {}, { year: 2027 });
+  assert.deepEqual([single.federal.deduction, single.federal.taxableIncome, single.federalTax, single.cash], [16600, 58400, 738950, 6187300]);
+  const high = estimate('south-dakota', {}, { year: 2027, employee: worker(250000) });
+  assert.deepEqual([high.federalTax, high.socialSecurity, high.medicare, high.additionalMedicare, high.cash],
+    [5038100, 1192260, 362500, 45000, 18362140]);
+  const joint = estimate('south-dakota', {}, { status: 'joint', spouse: worker(75000) });
+  assert.equal(joint.cash, 12318500);
+  const highJoint = estimate('south-dakota', {}, { status: 'joint', employee: worker(150000), spouse: worker(150000) });
+  assert.deepEqual([highJoint.socialSecurity, highJoint.medicare, highJoint.additionalMedicare, highJoint.cash], [1860000, 435000, 45000, 22713200]);
+  const cappedJoint = estimate('south-dakota', {}, { year: 2027, status: 'joint', employee: worker(200000), spouse: worker(200000) });
+  assert.equal(cappedJoint.socialSecurity, 2 * 1192260);
+  const traditional = estimate('south-dakota', {}, { employee: { ...worker(75000), traditional: 5000 } });
+  assert.deepEqual([traditional.federal.agi, traditional.federalTax, traditional.afterTax, traditional.cash], [70000, 657000, 6269250, 5769250]);
+});
+
+test('South Dakota applies filing-status Medicare thresholds in both years', () => {
+  const cases = [
+    ['single', 200000, false], ['head', 200000, false], ['joint', 250000, false],
+    ['separate', 125000, false], ['joint', 200000, true],
+  ] as const;
+  for (const year of [2026, 2027]) {
+    for (const [status, threshold, qualifyingSurvivingSpouse] of cases) {
+      const r = estimate('south-dakota', {}, { year, status, qualifyingSurvivingSpouse, employee: worker(threshold) });
+      assert.equal(r.additionalMedicare, 0);
+      assert.equal(estimate('south-dakota', {}, {
+        year, status, qualifyingSurvivingSpouse, employee: worker(threshold + 100),
+      }).additionalMedicare, 90);
+      const standardDeduction = year === 2026
+        ? { single: 16100, joint: 32200, separate: 16100, head: 24150 }
+        : { single: 16600, joint: 33200, separate: 16600, head: 24925 };
+      assert.equal(r.federal.deduction, standardDeduction[status]);
+    }
+    const cap = year === 2026 ? 184500 : 192300;
+    const tax = (wages: number) => estimate('south-dakota', {}, { year, employee: worker(wages) }).socialSecurity;
+    assert.equal(tax(cap) - tax(cap - 100), 620);
+    assert.equal(tax(cap + 100), tax(cap));
+  }
+});
+
+test('South Dakota keeps federal tax visible and omits combined take-home for cross-border work', () => {
+  const r = estimate('south-dakota', { southDakotaWorksOutOfState: true });
+  assert.equal(r.stateTax, 0);
+  assert.equal(r.federalTax, 767000);
+  assert.equal(r.totalTax, null);
+  assert.equal(r.cash, null);
+  assert.equal(r.periodicCash, null);
+  assert.match(r.takeHomeUnavailable ?? '', /work state/);
+});
+
+test('federal tax changes marginal rates continuously at the 2026 and 2027 bracket boundaries', () => {
+  const schedules = [
+    [2026, 'single', [12400, 50400, 105700, 201775, 256225, 640600]],
+    [2026, 'joint', [24800, 100800, 211400, 403550, 512450, 768700]],
+    [2026, 'separate', [12400, 50400, 105700, 201775, 256225, 384350]],
+    [2026, 'head', [17700, 67450, 105700, 201750, 256200, 640600]],
+    [2027, 'single', [12800, 52025, 109125, 208325, 264550, 661375]],
+    [2027, 'joint', [25600, 104050, 218250, 416650, 529100, 793650]],
+    [2027, 'separate', [12800, 52025, 109125, 208325, 264550, 396825]],
+    [2027, 'head', [18250, 69650, 109100, 208300, 264550, 661350]],
+  ] as const;
+  const rates = [.1, .12, .22, .24, .32, .35, .37];
+  for (const [year, status, limits] of schedules) {
+    limits.forEach((threshold, index) => {
+      const below = federalOrdinaryTax(threshold - 100, year, status);
+      const at = federalOrdinaryTax(threshold, year, status);
+      const above = federalOrdinaryTax(threshold + 100, year, status);
+      assert.equal(below.marginalRate, rates[index]);
+      assert.equal(at.marginalRate, rates[index + 1]);
+      assert.ok(Math.abs(at.tax - below.tax - 100 * rates[index]) < .000001);
+      assert.ok(Math.abs(above.tax - at.tax - 100 * rates[index + 1]) < .000001);
+    });
+  }
 });

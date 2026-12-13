@@ -32,5 +32,5 @@ test('brackets are continuous and marginal rate refers to the next dollar', () =
   assert.equal(federalOrdinaryTax(0, 2026, 'single').marginalRate, 0);
 });
 test('invalid tax assumptions are rejected', () => {
-  for (const change of [{ income: -1 }, { adjustments: 80000 }, { nonrefundableCredits: NaN }, { year: 2027 }]) assert.throws(() => calculateFederalIncomeTax({ ...example, ...change } as FederalIncomeTaxInput), RangeError);
+  for (const change of [{ income: -1 }, { adjustments: 80000 }, { nonrefundableCredits: NaN }, { year: 2028 }]) assert.throws(() => calculateFederalIncomeTax({ ...example, ...change } as FederalIncomeTaxInput), RangeError);
 });

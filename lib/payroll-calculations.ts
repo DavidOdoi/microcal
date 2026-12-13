@@ -1,5 +1,7 @@
 export type PayrollFrequency = 12 | 24 | 26 | 52;
-export type PayrollYear = 2025 | 2026;
+export type PayrollYear = 2025 | 2026 | 2027;
+
+const socialSecurityWageBases = { 2025: 176100, 2026: 184500, 2027: 192300 } satisfies Record<PayrollYear, number>;
 
 export function annualizePay(amount: number, unit: 'annual' | 'monthly' | 'weekly' | 'hourly', hoursPerWeek = 40, weeksPerYear = 52) {
   if (!Number.isFinite(amount) || amount < 0 || amount > 1e9 || !Number.isFinite(hoursPerWeek) || hoursPerWeek < 0 || hoursPerWeek > 168 || !Number.isFinite(weeksPerYear) || weeksPerYear < 0 || weeksPerYear > 52) throw new RangeError('Enter valid earnings, weekly hours, and working weeks.');
@@ -16,8 +18,8 @@ export function annualizePay(amount: number, unit: 'annual' | 'monthly' | 'weekl
 export function calculateFica(input: { currentWages: number; ytdSocialSecurityWages: number; ytdMedicareWages: number; year: PayrollYear }) {
   const { currentWages, ytdSocialSecurityWages, ytdMedicareWages, year } = input;
   for (const amount of [currentWages, ytdSocialSecurityWages, ytdMedicareWages]) if (!Number.isFinite(amount) || amount < 0 || amount > 1e10) throw new RangeError('FICA wages must be finite and nonnegative.');
-  if (![2025, 2026].includes(year)) throw new RangeError('Choose a supported payroll year.');
-  const wageBase = year === 2026 ? 184500 : 176100;
+  if (!Object.hasOwn(socialSecurityWageBases, year)) throw new RangeError('Choose a supported payroll year.');
+  const wageBase = socialSecurityWageBases[year];
   const socialSecurityWages = Math.min(currentWages, Math.max(0, wageBase - ytdSocialSecurityWages));
   const additionalMedicareWages = Math.max(0, ytdMedicareWages + currentWages - 200000) - Math.max(0, ytdMedicareWages - 200000);
   return { socialSecurity: socialSecurityWages * .062, medicare: currentWages * .0145, additionalMedicare: additionalMedicareWages * .009, wageBase };

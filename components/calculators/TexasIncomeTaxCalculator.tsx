@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { calculateTexasIncomeTax, texasIncomeTaxYear, validateTexasIncomeTax, type TexasIncomeTaxInput } from '@/lib/texas-income-tax-calculations';
 import { estimateStateIncomeTax, hasStateIncomeTax, incomeTaxStateName, stateIncomeTaxRules, type StateAdjustments, type StateIncomeTaxCode } from '@/lib/state-income-tax-estimates';
 import { regionalStateFields, regionalStateInputs } from './RegionalStateFields';
@@ -117,6 +119,7 @@ const stateSettings: Record<StateIncomeTaxCode, StateSettings> = stateIncomeTaxR
 function stateFields(code: StateIncomeTaxCode) {
   const settings = stateSettings[code];
   const hasIncomeTax = hasStateIncomeTax(code);
+  const isSouthDakota = code === 'south-dakota';
   const isSouthCarolina = code === 'south-carolina';
   const isRhodeIsland = code === 'rhode-island';
   const nyFields: ScenarioField[] = code === 'new-york' ? [
@@ -151,10 +154,13 @@ function stateFields(code: StateIncomeTaxCode) {
   ] : [];
   return [
     ...fields.filter(field => field.key !== 'comparison').map(field => {
+      if (isSouthDakota && field.key === 'year') {
+        return { ...field, options: [['2026', '2026'], ['2027', '2027']] as [string, string][] };
+      }
       if (isRhodeIsland && field.key === 'year') {
         return { ...field, options: [['2026', '2026'], ['2027', '2027 (state income tax only)']] as [string, string][] };
       }
-      if (['north-dakota', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island', 'south-carolina'].includes(code) && field.key === 'status') {
+      if (['north-dakota', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island', 'south-carolina', 'south-dakota'].includes(code) && field.key === 'status') {
         return { ...field, options: [...field.options!, ['surviving-spouse', 'Qualifying surviving spouse'] as [string, string]] };
       }
       if (isRhodeIsland && ['periods', 'deduction', 'itemized', 'credits'].includes(field.key)) {
@@ -162,6 +168,10 @@ function stateFields(code: StateIncomeTaxCode) {
       }
       return field;
     }),
+    ...(isSouthDakota ? [{
+      key: 'sd-work-state', label: 'Where do you or your spouse work?', value: 'south-dakota',
+      options: [['south-dakota', 'South Dakota only'], ['minnesota', 'Minnesota'], ['iowa', 'Iowa'], ['nebraska', 'Nebraska'], ['other', 'Another state or multiple states']],
+    } satisfies ScenarioField] : []),
     ...nyFields,
     ...ndFields,
     ...regionalStateFields(code),
@@ -220,8 +230,9 @@ function stateFields(code: StateIncomeTaxCode) {
 
 export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode }) {
   const name = incomeTaxStateName(code);
+  const isSouthDakota = code === 'south-dakota';
   const settings = stateSettings[code];
-  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york', 'north-dakota', 'ohio', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island', 'south-carolina'].includes(code);
+  const showAdditionalBreakdown = ['nevada', 'new-hampshire', 'new-jersey', 'new-mexico', 'new-york', 'north-dakota', 'ohio', 'oklahoma', 'oregon', 'pennsylvania', 'rhode-island', 'south-carolina', 'south-dakota'].includes(code);
   const display = (cents: number | null) => cents === null
     ? (code === 'idaho' ? 'Requires 2026 threshold' : 'Estimate incomplete') : usd(cents);
   return <ScenarioCalculator id={`${code}-income-tax`} title={`Your ${name} Income Tax Estimate`}
@@ -229,7 +240,7 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
     validate={values => {
       const input = parse(values);
       const validationInput = code === 'rhode-island' && input.year === 2027 ? { ...input, year: 2026 } : input;
-      const errors = validateTexasIncomeTax(validationInput, Number(values.dividend ?? 0));
+      const errors = validateTexasIncomeTax(validationInput, Number(values.dividend ?? 0), isSouthDakota);
       const wagesAfterBenefits = [input.employee, ...(input.spouse ? [input.spouse] : [])]
         .reduce((total, worker) => total + worker.wages - worker.traditional - worker.roth - worker.cafeteria, 0);
       if (Number(values['voluntary-premiums'] ?? 0) > wagesAfterBenefits) {
@@ -238,7 +249,10 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
       return errors;
     }}
     compute={values => {
-      const result = estimateStateIncomeTax(code, parse(values), {
+      const input = parse(values);
+      const sdWorkState = values['sd-work-state'] ?? 'south-dakota';
+      const sdCrossBorder = isSouthDakota && sdWorkState !== 'south-dakota';
+      const stateAdjustments: StateAdjustments = {
         ...regionalStateInputs(code, values),
         dependents: Number(values.dependents ?? 0), deduction: optionalNumber(values, 'state-deduction'),
         adjustments: Number(values['state-adjustments'] ?? 0), addbacks: Number(values['state-addbacks'] ?? 0),
@@ -252,6 +266,7 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
         dividend: Number(values.dividend ?? 0),
         claimedAsDependent: values['claimed-as-dependent'] === 'yes',
         voluntaryPremiums: Number(values['voluntary-premiums'] ?? 0),
+        southDakotaWorksOutOfState: sdCrossBorder,
         northDakotaEmployment: values['nd-employment'] as StateAdjustments['northDakotaEmployment'],
         newYork: code === 'new-york' ? {
           residence: values['ny-residence'] as NonNullable<StateAdjustments['newYork']>['residence'],
@@ -277,7 +292,12 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
           governmentCoverage: values['nj-coverage'] === 'government',
           spouseGovernmentCoverage: values['spouse-nj-coverage'] === 'government',
         } : undefined,
-      });
+      };
+      const result = estimateStateIncomeTax(code, input, stateAdjustments);
+      const comparisonYear = input.year === 2027 ? 2026 : 2027;
+      const otherYear = isSouthDakota && !sdCrossBorder
+        ? estimateStateIncomeTax(code, { ...input, year: comparisonYear }, stateAdjustments)
+        : undefined;
       const rhodeIslandMetrics: [string, string][] = code === 'rhode-island' ? [
         ['Rhode Island adjusted gross income', money(result.stateAgi)],
         ['Rhode Island deduction and exemptions retained', `${result.riAllowancePercent}%`],
@@ -303,10 +323,21 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
       const effective = result.totalTax === null ? 'Unavailable' : percent(result.gross ? result.totalTax / result.gross * 100 : 0);
       return {
         summary,
-        summaryVisual: result.cash === null ? undefined : <>
+        secondarySummary: otherYear && otherYear.cash !== null
+          ? { label: `${comparisonYear} cash take-home with the same inputs`, amount: usd(otherYear.cash), period: 'Per year' }
+          : undefined,
+        summaryVisual: sdCrossBorder ? <div className="finance-income-tax-summary">
+          <span>Combined take-home unavailable</span>
+          <p>{result.takeHomeUnavailable}</p>
+          {(sdWorkState === 'minnesota' || sdWorkState === 'iowa') && <p>
+            See the <Link href={`/calculators/${sdWorkState}-income-tax-calculator/`}>{sdWorkState === 'minnesota' ? 'Minnesota' : 'Iowa'} Income Tax Calculator</Link> for state tax information. Use the work state’s nonresident instructions to determine what you owe.
+          </p>}
+          {sdWorkState === 'nebraska' && <p>See the <a href="https://revenue.nebraska.gov/individuals">Nebraska Department of Revenue’s individual tax guidance</a> for nonresident rules.</p>}
+        </div> : result.cash === null ? undefined : <>
           <div className="finance-income-tax-summary">
             <span>{summary.label}</span><strong>{summary.amount}</strong>
             <span>{display(result.periodicCash)} average per pay period · {effective} effective combined rate</span>
+            {isSouthDakota && <span>South Dakota does not impose personal state income tax.</span>}
             {result.zeroRateLimit !== undefined && <span>0% North Dakota tax on the first {money(result.zeroRateLimit)} of taxable income</span>}
           </div>
           {result.sciad && <div className="finance-sciad-indicator">
@@ -385,10 +416,10 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
           ['Effective combined rate', effective],
         ],
         notes: [
-          'This 2026 planning estimate uses ordinary W-2 income and shows average pay-period take-home. Employer withholding and tax returns can differ.',
+          `This ${input.year} planning estimate uses ordinary W-2 income and shows average pay-period take-home when available. Employer withholding and tax returns can differ.`,
           ...(settings.notes ? [settings.notes] : []),
           ...(code !== 'idaho' && result.stateTaxUnavailable ? [result.stateTaxUnavailable] : []),
-          ...(result.takeHomeUnavailable ? [result.takeHomeUnavailable] : []),
+          ...(result.takeHomeUnavailable && !sdCrossBorder ? [result.takeHomeUnavailable] : []),
           ...(result.localTaxUnavailable ? [result.localTaxUnavailable] : []),
           ...(values['work-state'] === 'yes' ? [code === 'new-hampshire'
             ? 'Massachusetts and other states can tax wages earned there. This estimate does not calculate their nonresident taxes.'

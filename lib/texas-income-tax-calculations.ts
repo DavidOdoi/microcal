@@ -15,8 +15,10 @@ export type TexasIncomeTaxInput = {
 const cents = (amount: number) => Math.round(amount * 100);
 const valid = (amount: number) => Number.isFinite(amount) && amount >= 0 && amount <= 1e9;
 
-export function validateTexasIncomeTax(input: TexasIncomeTaxInput, otherTaxableIncome = 0): string[] {
-  if (input.year !== texasIncomeTaxYear) return ['Choose the available 2026 tax year.'];
+export function validateTexasIncomeTax(input: TexasIncomeTaxInput, otherTaxableIncome = 0, allow2027 = false): string[] {
+  if (input.year !== texasIncomeTaxYear && !(allow2027 && input.year === 2027)) {
+    return [allow2027 ? 'Choose the 2026 or 2027 tax year.' : 'Choose the available 2026 tax year.'];
+  }
   if (!Object.hasOwn(additionalMedicareThresholds, input.status)) return ['Choose a valid filing status.'];
   if (input.qualifyingSurvivingSpouse && (input.status !== 'joint' || input.spouse)) return ['Enter the qualifying surviving spouse’s own wages.'];
   if (!texasPayPeriods.some(period => period === input.periods)) return ['Choose a valid pay frequency.'];
@@ -32,21 +34,22 @@ export function validateTexasIncomeTax(input: TexasIncomeTaxInput, otherTaxableI
   return [];
 }
 
-export function calculateTexasIncomeTax(input: TexasIncomeTaxInput, otherTaxableIncome = 0) {
-  const errors = validateTexasIncomeTax(input, otherTaxableIncome);
+export function calculateTexasIncomeTax(input: TexasIncomeTaxInput, otherTaxableIncome = 0, allow2027 = false) {
+  const errors = validateTexasIncomeTax(input, otherTaxableIncome, allow2027);
   if (errors.length) throw new RangeError(errors.join(' '));
+  const year = input.year === 2027 ? 2027 : texasIncomeTaxYear;
   const employees = [input.employee, ...(input.status === 'joint' && input.spouse ? [input.spouse] : [])];
   const bases = employees.map(({ wages, traditional, roth, cafeteria }) => payrollWageBases(wages, cafeteria, traditional, roth));
   const gross = cents(employees.reduce((total, employee) => total + employee.wages, otherTaxableIncome));
   const federalWages = bases.reduce((total, item) => total + item.incomeTaxWages, 0);
   const ficaWages = bases.reduce((total, item) => total + item.ficaWages, 0);
   const federal = calculateFederalIncomeTax({
-    year: texasIncomeTaxYear, status: input.status, income: federalWages + otherTaxableIncome,
+    year, status: input.status, income: federalWages + otherTaxableIncome,
     adjustments: input.adjustments, deductionMode: input.deduction, itemized: input.itemized,
     nonrefundableCredits: input.credits, refundableCredits: 0, withholding: 0,
   });
   const payroll = bases.map(({ ficaWages: currentWages }) => calculateFica({
-    currentWages, year: texasIncomeTaxYear, ytdSocialSecurityWages: 0, ytdMedicareWages: 0,
+    currentWages, year, ytdSocialSecurityWages: 0, ytdMedicareWages: 0,
   }));
   const federalTax = cents(federal.tax);
   const socialSecurity = cents(payroll.reduce((total, item) => total + item.socialSecurity, 0));

@@ -1,10 +1,11 @@
-export type TaxYear = 2025 | 2026;
+export type TaxYear = 2025 | 2026 | 2027;
 export type FilingStatus = 'single' | 'joint' | 'separate' | 'head';
 export const standardDeductions: Record<TaxYear, Record<FilingStatus, number>> = {
   2025: { single: 15750, joint: 31500, separate: 15750, head: 23625 },
   2026: { single: 16100, joint: 32200, separate: 16100, head: 24150 },
+  2027: { single: 16600, joint: 33200, separate: 16600, head: 24925 },
 };
-// Ordinary-income brackets, IRS Rev. Proc. 2024-40 / 2025-32.
+// Ordinary-income brackets for tax years 2025 through 2027.
 // 2025 standard deductions reflect the subsequent statutory increase.
 const thresholds: Record<TaxYear, Record<FilingStatus, number[]>> = {
   2025: {
@@ -18,6 +19,12 @@ const thresholds: Record<TaxYear, Record<FilingStatus, number[]>> = {
     joint: [24800, 100800, 211400, 403550, 512450, 768700],
     separate: [12400, 50400, 105700, 201775, 256225, 384350],
     head: [17700, 67450, 105700, 201750, 256200, 640600],
+  },
+  2027: {
+    single: [12800, 52025, 109125, 208325, 264550, 661375],
+    joint: [25600, 104050, 218250, 416650, 529100, 793650],
+    separate: [12800, 52025, 109125, 208325, 264550, 396825],
+    head: [18250, 69650, 109100, 208300, 264550, 661350],
   },
 };
 export function federalOrdinaryTax(taxableIncome: number, year: TaxYear, status: FilingStatus) {

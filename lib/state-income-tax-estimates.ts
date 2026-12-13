@@ -143,6 +143,7 @@ export const stateIncomeTaxRules = {
     notes: 'This model assumes full-year Rhode Island residency. In 2027 it estimates state income tax only. The phaseout bands are provisional pending the final worksheet.' },
   'south-carolina': { rates: [.0199, .0521], ceilings: ceilings([30000]), dependent: 5040,
     notes: 'This estimate uses the 2026 South Carolina reform for full-year residents. Enter any required South Carolina conformity adjustments and credits you have already qualified for. The 2027 state parameters are pending.' },
+  'south-dakota': { rates: [0] },
 } satisfies Record<string, Rule>;
 
 export type StateIncomeTaxCode = keyof typeof stateIncomeTaxRules;
@@ -174,6 +175,7 @@ export type StateAdjustments = {
   oklahoma?: { seniors: number; blind: number };
   oregon?: { federalSubtraction?: number; transitWages?: number; paidLeave?: number; coveredHours: number; employerPaysWbf: boolean; local: OregonLocal };
   pennsylvania?: PennsylvaniaLocal;
+  southDakotaWorksOutOfState?: boolean;
   rhodeIsland?: { modifiedAgi?: number; coveredWages?: number; spouseCoveredWages?: number; federalEitc?: number };
   newYork?: {
     residence: 'other' | 'nyc' | 'yonkers' | 'nonresident';
@@ -208,7 +210,7 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   const rule: Rule = stateIncomeTaxRules[code];
   const ri = code === 'rhode-island' ? extra.rhodeIsland : undefined;
   const rhodeIslandStateOnly = code === 'rhode-island' && input.year === 2027;
-  const federal = calculateTexasIncomeTax(rhodeIslandStateOnly ? { ...input, year: 2026 } : input, extra.dividend);
+  const federal = calculateTexasIncomeTax(rhodeIslandStateOnly ? { ...input, year: 2026 } : input, extra.dividend, code === 'south-dakota');
   const status = input.status;
   const workers = [input.employee, ...(status === 'joint' && input.spouse ? [input.spouse] : [])];
   const eligibles = status === 'joint' ? 2 : 1;
@@ -496,6 +498,8 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     ? statePayrollDetails.reduce((sum, program) => sum + program.cents, 0) : moneyCents(extra.payroll ?? modeledPayroll);
   const takeHomeUnavailable = rhodeIslandStateOnly
     ? '2027 take-home is unavailable while federal tax inputs and Rhode Island TDI parameters are pending.'
+    : code === 'south-dakota' && extra.southDakotaWorksOutOfState
+    ? 'South Dakota income tax is $0. Your work state may tax those wages, so combined take-home is unavailable.'
     : ohioReciprocal
     ? 'Qualifying reciprocal wages are exempt from Ohio state income tax. Your home state may tax the wages, and Ohio municipal taxes can still apply.'
     : oh?.employment === 'resident-interstate' ? 'This estimate excludes income tax owed to another state. Combined take-home is unavailable.'

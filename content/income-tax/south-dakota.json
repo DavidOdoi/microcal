@@ -1,0 +1,578 @@
+{
+  "description": "Calculate your South Dakota salary after federal income tax, Social Security and Medicare. Estimate your annual and monthly take-home pay for free.",
+  "intro": [
+    "South Dakota's absence of personal state income tax allows employees to retain a larger portion of their salaries than they might in states with additional income taxes. However, federal income tax, Social Security and Medicare still apply.",
+    "A single employee earning $75,000 annually in South Dakota could retain approximately $61,592.50 after these taxes in 2026.",
+    "Our free South Dakota income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Sioux Falls, working in Rapid City or relocating to Pierre, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "heading": "Quick answer: How much income tax do you pay in South Dakota?",
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-south-dakota",
+      "blocks": [
+        {
+          "markdown": "South Dakota does not impose personal state income tax. Employees generally pay federal income tax and applicable federal payroll taxes."
+        },
+        {
+          "rows": [
+            [
+              "Tax component",
+              "Applicable rate"
+            ],
+            [
+              "South Dakota personal income tax",
+              "0%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Employee state unemployment tax",
+              "0%"
+            ]
+          ],
+          "caption": "Quick answer: How much income tax do you pay in South Dakota?"
+        },
+        {
+          "markdown": "Your actual take-home income depends on federal taxable income, filing status, eligible deductions, tax credits and employee benefit contributions."
+        }
+      ]
+    },
+    {
+      "heading": "How to use this calculator",
+      "id": "how-to-use",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross employment income before taxes and employee benefit deductions.\n\nInclude taxable bonuses, commissions and overtime compensation when estimating your annual earnings.\n\nSelect your tax year and filing status:\n\n- Single.\n- Married filing jointly.\n- Married filing separately.\n- Head of household.\n- Qualifying surviving spouse.\n\nMarried couples filing jointly should enter each spouse's earnings separately because Social Security contribution ceilings apply independently to employees.\n\nChoose your preferred pay frequency, including weekly, biweekly, semimonthly, monthly or annually.\n\nUnder advanced settings, enter eligible retirement contributions, federal deductions and applicable tax credits.\n\nChoose where you or your spouse work. If either of you works outside South Dakota, the calculator still shows federal taxes and South Dakota’s $0 income tax, but combined take-home requires the work state’s rules.\n\nSelect **Calculate Tax** to see the estimate and compare the same inputs for 2026 and 2027. Select **Reset** to restore the default inputs.\n\nThese results represent annual tax liability estimates rather than exact employer paycheck withholding."
+        }
+      ]
+    },
+    {
+      "heading": "South Dakota income tax rates for 2026 and 2027",
+      "id": "south-dakota-income-tax-rates-for-2026-and-2027",
+      "blocks": [
+        {
+          "markdown": "South Dakota does not maintain individual income tax brackets because it does not impose personal state income tax."
+        },
+        {
+          "rows": [
+            [
+              "Annual salary",
+              "2026 state income tax",
+              "2027 state income tax"
+            ],
+            [
+              "$30,000",
+              "$0",
+              "$0"
+            ],
+            [
+              "$50,000",
+              "$0",
+              "$0"
+            ],
+            [
+              "$75,000",
+              "$0",
+              "$0"
+            ],
+            [
+              "$100,000",
+              "$0",
+              "$0"
+            ],
+            [
+              "$150,000",
+              "$0",
+              "$0"
+            ],
+            [
+              "$250,000",
+              "$0",
+              "$0"
+            ],
+            [
+              "$1,000,000",
+              "$0",
+              "$0"
+            ]
+          ],
+          "caption": "South Dakota income tax rates for 2026 and 2027"
+        },
+        {
+          "markdown": "Unlike progressive state income tax systems, South Dakota does not require separate state standard deductions or personal exemptions to calculate ordinary employment income taxes.\n\nSee the [South Dakota Department of Revenue individual tax guidance](https://dor.sd.gov/individuals/taxes)."
+        }
+      ]
+    },
+    {
+      "heading": "Federal income tax brackets for South Dakota residents",
+      "id": "federal-income-tax-brackets-for-south-dakota-residents",
+      "blocks": [
+        {
+          "markdown": "South Dakota residents remain subject to federal progressive income taxes.\n\n### Federal income tax brackets for 2026"
+        },
+        {
+          "rows": [
+            [
+              "Marginal rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "First $12,400",
+              "First $24,800"
+            ],
+            [
+              "12%",
+              "Up to $50,400",
+              "Up to $100,800"
+            ],
+            [
+              "22%",
+              "Up to $105,700",
+              "Up to $211,400"
+            ],
+            [
+              "24%",
+              "Up to $201,775",
+              "Up to $403,550"
+            ],
+            [
+              "32%",
+              "Up to $256,225",
+              "Up to $512,450"
+            ],
+            [
+              "35%",
+              "Up to $640,600",
+              "Up to $768,700"
+            ],
+            [
+              "37%",
+              "Above $640,600",
+              "Above $768,700"
+            ]
+          ],
+          "caption": "2026 federal tax brackets"
+        },
+        {
+          "markdown": "### Federal income tax brackets for 2027"
+        },
+        {
+          "rows": [
+            [
+              "Marginal rate",
+              "Single taxable income",
+              "Married filing jointly"
+            ],
+            [
+              "10%",
+              "First $12,800",
+              "First $25,600"
+            ],
+            [
+              "12%",
+              "Up to $52,025",
+              "Up to $104,050"
+            ],
+            [
+              "22%",
+              "Up to $109,125",
+              "Up to $218,250"
+            ],
+            [
+              "24%",
+              "Up to $208,325",
+              "Up to $416,650"
+            ],
+            [
+              "32%",
+              "Up to $264,550",
+              "Up to $529,100"
+            ],
+            [
+              "35%",
+              "Up to $661,375",
+              "Up to $793,650"
+            ],
+            [
+              "37%",
+              "Above $661,375",
+              "Above $793,650"
+            ]
+          ],
+          "caption": "2027 federal tax brackets"
+        },
+        {
+          "markdown": "Each marginal rate applies only to the corresponding portion of federal taxable income.\n\nSee the [IRS 2026 estimated tax guidance](https://www.irs.gov/publications/p505) and [2027 federal inflation adjustments](https://www.irs.gov/irb/2026-48_irb)."
+        }
+      ]
+    },
+    {
+      "heading": "Federal standard deductions",
+      "id": "federal-standard-deductions",
+      "blocks": [
+        {
+          "markdown": "South Dakota residents may claim eligible federal standard or itemized deductions."
+        },
+        {
+          "rows": [
+            [
+              "Filing status",
+              "2026",
+              "2027"
+            ],
+            [
+              "Single",
+              "$16,100",
+              "$16,600"
+            ],
+            [
+              "Married filing jointly",
+              "$32,200",
+              "$33,200"
+            ],
+            [
+              "Married filing separately",
+              "$16,100",
+              "$16,600"
+            ],
+            [
+              "Head of household",
+              "$24,150",
+              "$24,925"
+            ],
+            [
+              "Qualifying surviving spouse",
+              "$32,200",
+              "$33,200"
+            ]
+          ],
+          "caption": "Federal standard deductions"
+        },
+        {
+          "markdown": "Additional federal deductions may apply to eligible older and legally blind taxpayers.\n\nThe standard deduction reduces federal taxable income rather than directly reducing the employee's salary.\n\nSouth Dakota does not require a separate state standard deduction."
+        }
+      ]
+    },
+    {
+      "heading": "How South Dakota income tax is calculated",
+      "id": "how-south-dakota-income-tax-is-calculated",
+      "blocks": [
+        {
+          "markdown": "Consider a single employee earning $75,000 annually during 2026.\n\nAssume ordinary W-2 employment, federal standard deduction eligibility, no additional tax credits and no out-of-state income tax obligations.\n\n### Step 1: Calculate federal taxable income\n\nGross annual salary: $75,000.\n\nFederal standard deduction: $16,100.\n\nFederal taxable income: $58,900.\n\n### Step 2: Calculate federal income tax"
+        },
+        {
+          "rows": [
+            [
+              "Taxable income portion",
+              "Rate",
+              "Tax"
+            ],
+            [
+              "First $12,400",
+              "10%",
+              "$1,240"
+            ],
+            [
+              "Next $38,000",
+              "12%",
+              "$4,560"
+            ],
+            [
+              "Remaining $8,500",
+              "22%",
+              "$1,870"
+            ],
+            [
+              "Total federal income tax",
+              "",
+              "$7,670"
+            ]
+          ],
+          "caption": "Federal marginal income tax in the $75,000 example"
+        },
+        {
+          "markdown": "### Step 3: Calculate South Dakota income tax\n\nSouth Dakota personal income tax: $0.\n\n### Step 4: Calculate federal payroll taxes\n\nSocial Security:\n\n$75,000 × 6.2% = $4,650.\n\nMedicare:\n\n$75,000 × 1.45% = $1,087.50.\n\n### Step 5: Calculate annual income after taxes"
+        },
+        {
+          "rows": [
+            [
+              "Income or tax component",
+              "Annual amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000.00"
+            ],
+            [
+              "Federal income tax",
+              "$7,670.00"
+            ],
+            [
+              "South Dakota income tax",
+              "$0.00"
+            ],
+            [
+              "Social Security",
+              "$4,650.00"
+            ],
+            [
+              "Medicare",
+              "$1,087.50"
+            ],
+            [
+              "Total estimated taxes",
+              "$13,407.50"
+            ],
+            [
+              "Annual income after taxes",
+              "$61,592.50"
+            ],
+            [
+              "Average monthly income",
+              "$5,132.71"
+            ]
+          ],
+          "caption": "Federal marginal income tax in the $75,000 example"
+        },
+        {
+          "markdown": "The employee retains approximately 82.12% of gross earnings before additional employee benefit deductions."
+        }
+      ]
+    },
+    {
+      "heading": "South Dakota income tax calculator: 2026 vs 2027",
+      "id": "south-dakota-income-tax-calculator-2026-vs-2027",
+      "blocks": [
+        {
+          "markdown": "Federal inflation adjustments may allow employees to retain more of their salaries in 2027.\n\nConsider a single employee earning $75,000 annually in both years."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "2026",
+              "2027"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000",
+              "$75,000"
+            ],
+            [
+              "Federal standard deduction",
+              "$16,100",
+              "$16,600"
+            ],
+            [
+              "Federal income tax",
+              "$7,670",
+              "$7,389.50"
+            ],
+            [
+              "South Dakota income tax",
+              "$0",
+              "$0"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50",
+              "$5,737.50"
+            ],
+            [
+              "Annual income after taxes",
+              "$61,592.50",
+              "$61,873"
+            ]
+          ],
+          "caption": "South Dakota income tax calculator: 2026 vs 2027"
+        },
+        {
+          "markdown": "Under these assumptions, the employee retains an additional $280.50 annually in 2027.\n\nThis improvement results from federal inflation adjustments rather than changes to South Dakota's income tax policy."
+        }
+      ]
+    },
+    {
+      "heading": "Social Security and Medicare taxes in South Dakota",
+      "id": "social-security-and-medicare-taxes-in-south-dakota",
+      "blocks": [
+        {
+          "markdown": "South Dakota employees generally contribute toward federal Social Security and Medicare."
+        },
+        {
+          "rows": [
+            [
+              "Tax year",
+              "Social Security wage ceiling",
+              "Maximum employee contribution"
+            ],
+            [
+              "2026",
+              "$184,500",
+              "$11,439"
+            ],
+            [
+              "2027",
+              "$192,300",
+              "$11,922.60"
+            ]
+          ],
+          "caption": "Social Security and Medicare taxes in South Dakota"
+        },
+        {
+          "markdown": "Social Security applies at 6.2% to covered wages up to the applicable annual ceiling.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the applicable filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n\nFor example, a single employee earning $250,000 in 2026 would owe $11,439 in Social Security, $3,625 in regular Medicare and $450 in Additional Medicare tax.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/oact/cola/cbb.html)."
+        }
+      ]
+    },
+    {
+      "heading": "South Dakota unemployment insurance contributions",
+      "id": "south-dakota-unemployment-insurance-contributions",
+      "blocks": [
+        {
+          "markdown": "South Dakota's Reemployment Assistance program provides temporary financial assistance to eligible unemployed workers.\n\nThe program is funded through employer-paid taxes rather than ordinary employee payroll deductions.\n\nTherefore, our calculator does not deduct South Dakota unemployment insurance contributions from employee salaries.\n\nSee the [South Dakota Department of Labor and Regulation](https://dlr.sd.gov/ra/individuals/default.aspx)."
+        }
+      ]
+    },
+    {
+      "heading": "How retirement contributions affect South Dakota income taxes",
+      "id": "how-retirement-contributions-affect-south-dakota-income-taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages.\n\nHowever, ordinary traditional retirement contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k)."
+        },
+        {
+          "rows": [
+            [
+              "Financial component",
+              "Amount"
+            ],
+            [
+              "Gross annual salary",
+              "$75,000"
+            ],
+            [
+              "Traditional 401(k) contribution",
+              "$5,000"
+            ],
+            [
+              "Federal adjusted gross income",
+              "$70,000"
+            ],
+            [
+              "Federal taxable income",
+              "$53,900"
+            ],
+            [
+              "Federal income tax",
+              "$6,570"
+            ],
+            [
+              "South Dakota income tax",
+              "$0"
+            ],
+            [
+              "Social Security and Medicare",
+              "$5,737.50"
+            ],
+            [
+              "Income after taxes",
+              "$62,692.50"
+            ],
+            [
+              "Cash take-home after contribution",
+              "$57,692.50"
+            ]
+          ],
+          "caption": "How retirement contributions affect South Dakota income taxes"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal income tax by $1,100.\n\nThere is no additional South Dakota income tax saving because personal state income tax is already zero."
+        }
+      ]
+    },
+    {
+      "heading": "Living in South Dakota and working in another state",
+      "id": "living-in-south-dakota-and-working-in-another-state",
+      "blocks": [
+        {
+          "markdown": "South Dakota residents may still owe income tax to another state when earning compensation subject to that state's income tax laws.\n\nFor example, a South Dakota resident commuting into Minnesota for employment may owe Minnesota nonresident income tax.\n\nRemote and hybrid employment arrangements can have different tax consequences depending on where the work is performed and applicable state sourcing rules.\n\nOur default calculator assumes employment income that is not taxable by another state.\n\nCross-border employees should calculate applicable nonresident income taxes separately.\n\n\nSee the [Minnesota Income Tax Calculator](/calculators/minnesota-income-tax-calculator/) and [Iowa Income Tax Calculator](/calculators/iowa-income-tax-calculator/) for their state tax rules. For Nebraska, see the [Nebraska Department of Revenue individual tax guidance](https://revenue.nebraska.gov/individuals)."
+        }
+      ]
+    },
+    {
+      "heading": "Does South Dakota tax retirement income?",
+      "id": "does-south-dakota-tax-retirement-income",
+      "blocks": [
+        {
+          "markdown": "South Dakota does not impose personal state income tax on ordinary pension income, retirement account withdrawals or Social Security benefits.\n\nHowever, these income sources may remain taxable under applicable federal rules.\n\nTraditional retirement distributions and qualifying Roth distributions can receive different federal tax treatment.\n\nRetirement income should not automatically be treated as employment income subject to Social Security and Medicare.\n\nThe default calculator focuses on ordinary W-2 employment."
+        }
+      ]
+    },
+    {
+      "heading": "Other taxes South Dakota residents should consider",
+      "id": "other-taxes-south-dakota-residents-should-consider",
+      "blocks": [
+        {
+          "markdown": "South Dakota's absence of personal income tax does not eliminate other household tax obligations.\n\nResidents may encounter state sales taxes, municipal sales taxes, property taxes and applicable fees.\n\nBeginning in 2027, counties may also impose authorized county sales and use taxes under applicable state legislation.\n\nProperty taxes are particularly important when evaluating the overall cost of homeownership.\n\nHomeowners can use our South Dakota mortgage calculator to estimate monthly mortgage payments, property taxes and homeowners insurance.\n\nSee the [South Dakota municipal and county tax guidance](https://dor.sd.gov/businesses/taxes/municipal-tax/)."
+        }
+      ]
+    },
+    {
+      "heading": "Calculation methodology",
+      "id": "calculation-methodology",
+      "blocks": [
+        {
+          "markdown": "Our South Dakota income tax calculator uses separate federal income tax and employee payroll tax calculations.\n\nSouth Dakota personal income tax is modeled at zero.\n\nFederal taxable income is determined using adjusted gross income and eligible deductions. Progressive marginal tax rates are then applied before supported tax credits.\n\nThe default model assumes full-year South Dakota residency and ordinary W-2 employment without out-of-state income tax obligations.\n\nComplex investment income, self-employment income, alternative minimum tax and nonresident allocations are excluded unless explicitly supported.\n\nResults are educational financial estimates rather than completed tax returns or exact employer paycheck withholding calculations."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in South Dakota?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $61,592.50 annually, or $5,132.71 monthly, after estimated federal income tax, Social Security and Medicare."
+    },
+    {
+      "question": "Does South Dakota have state income tax in 2027?",
+      "answer": "No. South Dakota does not impose personal state income tax under current law. Residents remain responsible for applicable federal taxes and any income taxes owed to other states."
+    },
+    {
+      "question": "Does South Dakota tax Social Security and retirement income?",
+      "answer": "South Dakota does not impose personal state income tax on Social Security benefits, pensions or retirement account withdrawals. However, these income sources may remain subject to applicable federal income tax."
+    }
+  ],
+  "sources": [
+    {
+      "label": "South Dakota Department of Revenue individual taxes",
+      "url": "https://dor.sd.gov/individuals/taxes"
+    },
+    {
+      "label": "South Dakota Reemployment Assistance",
+      "url": "https://dlr.sd.gov/ra/individuals/default.aspx"
+    },
+    {
+      "label": "IRS 2027 federal income tax adjustments",
+      "url": "https://www.irs.gov/irb/2026-48_irb"
+    },
+    {
+      "label": "Social Security annual wage ceilings",
+      "url": "https://www.ssa.gov/oact/cola/cbbdet.html"
+    }
+  ]
+}
