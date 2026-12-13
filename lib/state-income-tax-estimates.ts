@@ -21,8 +21,8 @@ const same = (single: number, joint: number, head = single) => ({ single, separa
 const ceilings = (single: number[], joint = single, head = single, separate = single) => ({ single, joint, head, separate });
 const rhodeIslandRates = [.0375, .0475, .0599];
 const rhodeIslandSchedules = {
-  2026: { brackets: [82050, 186450], deduction: same(11200, 22400, 16800), exemption: 5250, phaseStart: 261000, phaseStep: 7450 },
-  2027: { brackets: [84700, 192550], deduction: { single: 11550, joint: 23150, separate: 11575, head: 17350 }, exemption: 5400, phaseStart: 269550, phaseStep: 7700 },
+  2026: { brackets: [82050, 186450], bases: [0, 3076.88, 8035.88], deduction: same(11200, 22400, 16800), exemption: 5250, phaseStart: 261000, phaseStep: 7450 },
+  2027: { brackets: [84700, 192550], bases: [0, 3176.25, 8299.13], deduction: { single: 11550, joint: 23150, separate: 11575, head: 17350 }, exemption: 5400, phaseStart: 269550, phaseStep: 7700 },
 };
 
 export const stateIncomeTaxRules = {
@@ -377,7 +377,11 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
   const refundable = riEitc + (ndReciprocalWages || ohioReciprocal ? 0 : extra.refundable) + (code === 'new-jersey' && nj?.claimPropertyCredit ? 50 : 0);
   const appliedNonrefundable = Math.min(Math.max(0, grossTax + surtax), (extra.credits ?? credit) + ohioJointCredit);
   const bracketIndex = thresholds.findIndex(limit => taxable < limit);
-  const marginalRate = belowNjMinimum || ndReciprocalWages ? 0 : rates[bracketIndex < 0 ? rates.length - 1 : bracketIndex] * 100;
+  const rateIndex = bracketIndex < 0 ? rates.length - 1 : bracketIndex;
+  const marginalRate = belowNjMinimum || ndReciprocalWages ? 0 : rates[rateIndex] * 100;
+  const riReturnTax = riSchedule
+    ? riSchedule.bases[rateIndex] + (taxable - (thresholds[rateIndex - 1] ?? 0)) * rates[rateIndex]
+    : 0;
   const stateTaxUnavailable = oh?.employment === 'nonresident' ? 'Ohio nonresident income allocation is required.'
     : orSubtractionRequired ? 'Enter the eligible Oregon federal income tax subtraction from your worksheet to complete this estimate.'
     : ndEmployment === 'other-nonresident' ? 'North Dakota nonresident income allocation is required.'
@@ -484,6 +488,6 @@ export function estimateStateIncomeTax(code: StateIncomeTaxCode, input: TexasInc
     : federal.gross - totalTax;
   const deductions = federal.deductions + moneyCents(extra.voluntaryPremiums ?? 0);
   const cash = afterTax === null ? null : afterTax - deductions;
-  return { ...federal, stateAgi: riSchedule ? riAgi : agi, grossStateTax: grossTax, surtax, riAllowancePercent, riEitc, stateTaxable, stateTax, localTax, localTaxDetails, federalSubtraction, ohioJointCredit, takeHomeUnavailable, zeroRateLimit: code === 'north-dakota' ? thresholds[0] : undefined, newYorkCityTax, yonkersTax, stateTaxUnavailable, localTaxUnavailable, statePayroll, totalTax, afterTax, cash, deduction, exemptions,
+  return { ...federal, stateAgi: riSchedule ? riAgi : agi, grossStateTax: grossTax, surtax, riAllowancePercent, riEitc, riReturnTax, stateTaxable, stateTax, localTax, localTaxDetails, federalSubtraction, ohioJointCredit, takeHomeUnavailable, zeroRateLimit: code === 'north-dakota' ? thresholds[0] : undefined, newYorkCityTax, yonkersTax, stateTaxUnavailable, localTaxUnavailable, statePayroll, totalTax, afterTax, cash, deduction, exemptions,
     deductions, statePayrollDetails, marginalRate, appliedNonrefundable, refundable, dependentDeduction, includedIncome: federal.gross, periodicCash: cash === null ? null : Math.round(cash/input.periods) };
 }

@@ -391,6 +391,8 @@ test('Rhode Island estimates 2027 state tax and surtax while 2027 take-home is u
   assert.equal(result.deduction, 11575);
   assert.equal(result.surtax, 2000);
   assert.equal(result.stateTax, 7064538);
+  assert.equal(estimate('rhode-island', { taxableOverride: 186450 }).riReturnTax, 8035.88);
+  assert.equal(estimate('rhode-island', { taxableOverride: 192550 }, { year: 2027 }).riReturnTax, 8299.13);
   assert.equal(result.cash, null);
   assert.equal(estimate('rhode-island', { taxableOverride: 1000000 }, { year: 2027 }).surtax, 0);
   assert.equal(estimate('rhode-island', { taxableOverride: 1200000 }).surtax, 0);

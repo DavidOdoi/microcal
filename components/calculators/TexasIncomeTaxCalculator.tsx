@@ -280,6 +280,7 @@ export function StateIncomeTaxCalculator({ code }: { code: StateIncomeTaxCode })
       const rhodeIslandMetrics: [string, string][] = code === 'rhode-island' ? [
         ['Rhode Island adjusted gross income', money(result.stateAgi)],
         ['Rhode Island deduction and exemptions retained', `${result.riAllowancePercent}%`],
+        ['Ordinary Rhode Island tax using return schedule', money(result.riReturnTax)],
       ] : [];
       if (code === 'rhode-island' && values.year === '2027') {
         return {
