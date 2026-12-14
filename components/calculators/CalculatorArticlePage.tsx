@@ -21,15 +21,33 @@ function getStatePaycheckMap(slug: string) {
   };
 }
 
+function getStateIncomeTaxImage(slug: string) {
+  const suffix = '-income-tax-calculator';
+  if (!slug.endsWith(suffix)) return undefined;
+  const stateSlug = slug.slice(0, -suffix.length);
+  const paycheckSlug = `${stateSlug}-paycheck-calculator`;
+  if (!Object.hasOwn(stateMaps, paycheckSlug)) return undefined;
+  const state = stateMaps[paycheckSlug].state;
+  return {
+    src: `/images/income-tax/${stateSlug}.webp`,
+    alt: `Shaded relief map highlighting ${state === 'Washington' ? 'Washington state' : state}.`,
+    width: 1200,
+    height: 630,
+  };
+}
+
 export function calculatorArticleMetadata(slug: string, title: string, description: string): Metadata {
   const canonical = `https://microfinancepost.com/calculators/${slug}/`;
-  const map = getStatePaycheckMap(slug);
+  const featured = getStateIncomeTaxImage(slug);
+  const map = featured ?? getStatePaycheckMap(slug);
+  const images = map ? [{ url: `https://microfinancepost.com${map.src}`, width: map.width, height: map.height, alt: map.alt }] : undefined;
   return {
     title, description, alternates: { canonical },
     openGraph: {
       title, description, url: canonical, type: 'website',
-      ...(map ? { images: [{ url: `https://microfinancepost.com${map.src}`, width: map.width, height: map.height, alt: map.alt }] } : {}),
+      ...(images ? { images } : {}),
     },
+    ...(featured ? { twitter: { card: 'summary_large_image', title, description, images } } : {}),
   };
 }
 
@@ -38,6 +56,7 @@ export function CalculatorArticlePage({ slug, name, heading, category, categoryN
 }) {
   const canonical = `https://microfinancepost.com/calculators/${slug}/`;
   const map = getStatePaycheckMap(slug);
+  const featured = getStateIncomeTaxImage(slug);
   const schema = { '@context': 'https://schema.org', '@graph': [
     ...(pageDetails ? [{ '@type': 'WebPage', name, description, url: canonical, dateModified: pageDetails.dateModified, publisher: { '@id': publisherId, '@type': 'Organization', name: pageDetails.publisher } }] : []),
     { '@type': 'WebApplication', author: schemaAuthor(author), name, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', url: canonical, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
@@ -52,6 +71,13 @@ export function CalculatorArticlePage({ slug, name, heading, category, categoryN
     <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${category}/`}>{categoryName}</Link><span>›</span><span>{name}</span></nav><h1>{heading ?? name}</h1>{typeof intro === 'string' ? <p>{intro}</p> : intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}<CalculatorEditorialInformation author={author} updatedOn={pageDetails?.dateModified} /></div></header>
     <div className="finance-page container-site">
       {calculator}
+      {featured && <figure className="finance-state-map finance-state-featured">
+        <Image {...featured} sizes="(max-width: 900px) 100vw, 850px" />
+        <figcaption>
+          <a href="https://github.com/nvkelso/natural-earth-raster/tree/master/50m_rasters/NE2_50M_LC_SR_W">Natural Earth relief imagery</a>
+          {' · '}<a href="https://github.com/topojson/us-atlas">U.S. Census Bureau state boundaries</a>
+        </figcaption>
+      </figure>}
       <article className="finance-article">
         {map && <figure className="finance-state-map">
           <Image {...map} sizes="(max-width: 900px) 100vw, 850px" />
