@@ -9,6 +9,16 @@ import type { ReactNode } from 'react';
 
 const stateMaps: Readonly<Record<string, { state: string; cities: readonly string[] }>> = stateMapData;
 
+export type CalculatorFeaturedPhoto = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+  credit: string;
+  source: string;
+};
+
 function getStatePaycheckMap(slug: string) {
   const map = Object.hasOwn(stateMaps, slug) ? stateMaps[slug] : undefined;
   if (!map) return undefined;
@@ -21,20 +31,23 @@ function getStatePaycheckMap(slug: string) {
   };
 }
 
-export function calculatorArticleMetadata(slug: string, title: string, description: string): Metadata {
+export function calculatorArticleMetadata(slug: string, title: string, description: string, featuredPhoto?: CalculatorFeaturedPhoto): Metadata {
   const canonical = `https://microfinancepost.com/calculators/${slug}/`;
-  const map = getStatePaycheckMap(slug);
+  const image = featuredPhoto ?? getStatePaycheckMap(slug);
+  const images = image ? [{ url: `https://microfinancepost.com${image.src}`, width: image.width, height: image.height, alt: image.alt }] : undefined;
   return {
     title, description, alternates: { canonical },
     openGraph: {
       title, description, url: canonical, type: 'website',
-      ...(map ? { images: [{ url: `https://microfinancepost.com${map.src}`, width: map.width, height: map.height, alt: map.alt }] } : {}),
+      ...(images ? { images } : {}),
     },
+    ...(featuredPhoto ? { twitter: { card: 'summary', title, description, images } } : {}),
   };
 }
 
-export function CalculatorArticlePage({ slug, name, heading, category, categoryName, intro, description, calculator, article, pageDetails, author }: {
+export function CalculatorArticlePage({ slug, name, heading, category, categoryName, intro, description, calculator, article, pageDetails, author, featuredPhoto }: {
   slug: string; name: string; heading?: string; category: string; categoryName: string; intro: string | readonly string[]; description: string; calculator: ReactNode; article: ReactNode; author?: EditorialAuthor; pageDetails?: { dateModified: string; publisher: string };
+  featuredPhoto?: CalculatorFeaturedPhoto;
 }) {
   const canonical = `https://microfinancepost.com/calculators/${slug}/`;
   const map = getStatePaycheckMap(slug);
@@ -49,7 +62,21 @@ export function CalculatorArticlePage({ slug, name, heading, category, categoryN
   ] };
   return <>
     <JsonLd data={schema} />
-    <header className="finance-page-heading"><div className="container-site"><nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${category}/`}>{categoryName}</Link><span>›</span><span>{name}</span></nav><h1>{heading ?? name}</h1>{typeof intro === 'string' ? <p>{intro}</p> : intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}<CalculatorEditorialInformation author={author} updatedOn={pageDetails?.dateModified} /></div></header>
+    <header className="finance-page-heading"><div className="container-site">
+      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${category}/`}>{categoryName}</Link><span>›</span><span>{name}</span></nav>
+      <div className={featuredPhoto ? 'finance-heading-with-photo' : undefined}>
+        <div>
+          <h1>{heading ?? name}</h1>
+          {typeof intro === 'string' ? <p>{intro}</p> : intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          <CalculatorEditorialInformation author={author} updatedOn={pageDetails?.dateModified} />
+        </div>
+        {featuredPhoto && <figure className="finance-state-map finance-featured-photo">
+          <Image src={featuredPhoto.src} alt={featuredPhoto.alt} width={featuredPhoto.width} height={featuredPhoto.height}
+            sizes="(max-width: 720px) min(92vw, 320px), 320px" fetchPriority="high" loading="eager" />
+          <figcaption>{featuredPhoto.caption} · <a href={featuredPhoto.source}>{featuredPhoto.credit}</a></figcaption>
+        </figure>}
+      </div>
+    </div></header>
     <div className="finance-page container-site">
       {calculator}
       <article className="finance-article">

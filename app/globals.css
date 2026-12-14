@@ -1648,6 +1648,17 @@ body > main :is(p, li, h1, h2, h3, h4, dt, dd, label, legend, small, summary, ca
 .finance-state-map { margin: 0 0 1.75rem; }
 .finance-state-map img { display: block; width: 100%; height: auto; border-radius: 1rem; }
 .finance-state-map figcaption { margin-top: .5rem; font-size: var(--type-small); }
+.finance-heading-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 20rem);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.finance-featured-photo { width: min(100%, 20rem); margin: 0; color: #475569; }
+.finance-featured-photo a { color: #0e6478; text-decoration: underline; }
+@media (max-width: 720px) {
+  .finance-heading-with-photo { grid-template-columns: minmax(0, 1fr); }
+}
 
 .editorial-information { margin-block: .8rem .65rem; font-size: var(--type-small); line-height: 1.45; }
 .editorial-byline, .editorial-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: .9rem; row-gap: .35rem; }

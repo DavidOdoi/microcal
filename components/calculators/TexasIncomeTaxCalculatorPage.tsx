@@ -4,12 +4,21 @@ import content from '@/content/income-tax/texas.json';
 import { davidOdoi } from '@/lib/editorial';
 import { calculatorPath } from '@/lib/calculator-path';
 import { getCalculator } from '@/lib/site-data';
-import { CalculatorArticlePage, calculatorArticleMetadata } from './CalculatorArticlePage';
+import { CalculatorArticlePage, calculatorArticleMetadata, type CalculatorFeaturedPhoto } from './CalculatorArticlePage';
 import { TexasIncomeTaxCalculator } from './TexasIncomeTaxCalculator';
 
 const slug = 'texas-income-tax-calculator';
 const description = 'Calculate your Texas income taxes, federal income tax, Social Security, Medicare and estimated take-home income with our free Texas tax calculator.';
-export const texasIncomeTaxMetadata = calculatorArticleMetadata(slug, 'Texas Income Tax Calculator 2026', description);
+const featuredPhoto: CalculatorFeaturedPhoto = {
+  src: '/images/income-tax/texas-santa-elena-canyon.webp',
+  alt: 'Rafters in orange life jackets land beside boulders in Santa Elena Canyon on the Rio Grande.',
+  width: 600,
+  height: 592,
+  caption: 'Santa Elena Canyon, Big Bend National Park',
+  credit: 'National Park Service',
+  source: 'https://www.gutenberg.org/files/51817/51817-h/51817-h.htm#fig123',
+};
+export const texasIncomeTaxMetadata = calculatorArticleMetadata(slug, 'Texas Income Tax Calculator 2026', description, featuredPhoto);
 
 const related = ['texas-paycheck-calculator', 'texas-mortgage-calculator', 'income-tax-calculator', 'salary-to-hourly-calculator', '1099-tax-calculator', 'compound-interest-calculator'];
 
@@ -63,6 +72,6 @@ function TexasIncomeTaxGuide() {
 
 export function TexasIncomeTaxCalculatorPage() {
   return <CalculatorArticlePage slug={slug} name="Texas Income Tax Calculator" category="taxes" categoryName="Tax Calculators"
-    description={description} intro={content.intro} author={davidOdoi}
+    description={description} intro={content.intro} author={davidOdoi} featuredPhoto={featuredPhoto}
     calculator={<TexasIncomeTaxCalculator />} article={<TexasIncomeTaxGuide />} />;
 }
