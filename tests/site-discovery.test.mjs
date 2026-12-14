@@ -510,3 +510,40 @@ test('the state income tax draft batch has canonical pages with instructions dir
     assert.equal(alias.headers.get('location'), path);
   }
 });
+
+test('Tennessee income tax is rendered at one canonical URL and links to live calculators', async () => {
+  const path = '/calculators/tennessee-income-tax-calculator/';
+  const response = await fetch(new URL(path, baseUrl), { redirect: 'manual' });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.ok(html.includes('rel="canonical" href="' + origin + path + '"'));
+  assert.match(html, /Tennessee Income Tax Calculator 2026–2027/);
+  assert.match(html, /David Odoi/);
+  assert.match(html, /"@type":"WebApplication"/);
+  assert.match(html, /"@type":"BreadcrumbList"/);
+  assert.match(html, /Tennessee does not impose personal state income tax\./);
+  assert.match(html, /\$61,592\.50/);
+  assert.match(html, /\$183,621\.40/);
+  assert.match(html, /href="https:\/\/www\.irs\.gov\/irb\/2026-48_irb"/);
+  const faqs = html.match(/<section[^>]*id="faq">([\s\S]*?)<\/section>/)?.[1] ?? '';
+  assert.equal((faqs.match(/<summary>/g) ?? []).length, 3);
+
+  const alias = await fetch(new URL('/taxes/tennessee-income-tax-calculator/', baseUrl), { redirect: 'manual' });
+  assert.equal(alias.status, 308);
+  assert.equal(alias.headers.get('location'), path);
+  const sitemap = await (await fetch(new URL('/sitemap.xml', baseUrl))).text();
+  assert.equal(sitemap.split('<loc>' + origin + path + '</loc>').length, 2);
+  for (const listing of ['/taxes/', '/calculators/', '/calculators/tennessee-paycheck-calculator/']) {
+    const listingHtml = await (await fetch(new URL(listing, baseUrl))).text();
+    assert.ok(listingHtml.includes('href="' + path + '"'), listing);
+  }
+  const related = [
+    'tennessee-paycheck-calculator', 'tennessee-mortgage-calculator', 'south-dakota-income-tax-calculator',
+    'kentucky-income-tax-calculator', 'georgia-income-tax-calculator', 'income-tax-calculator', '1099-tax-calculator',
+  ];
+  await Promise.all(related.map(async slug => {
+    const path = '/calculators/' + slug + '/';
+    assert.ok(html.includes('href="' + path + '"'), path);
+    assert.equal((await fetch(new URL(path, baseUrl), { redirect: 'manual' })).status, 200, path);
+  }));
+});

@@ -1,0 +1,286 @@
+{
+  "intro": [
+    "Tennessee's absence of personal state income tax means employees can retain more of their earnings than they might in states with additional income taxes. However, federal income tax, Social Security and Medicare still apply.",
+    "A single employee earning $75,000 annually in Tennessee could retain approximately $61,592.50 after these taxes in 2026.",
+    "Our free Tennessee income tax calculator estimates your annual tax obligations using your salary, filing status, tax year and eligible deductions.",
+    "Whether you are negotiating a job offer in Nashville, working in Memphis or relocating to Knoxville, this calculator helps you establish a realistic household budget."
+  ],
+  "sections": [
+    {
+      "id": "quick-answer-how-much-income-tax-do-you-pay-in-tennessee",
+      "heading": "Quick answer: How much income tax do you pay in Tennessee?",
+      "blocks": [
+        {
+          "markdown": "Tennessee does not impose [personal state income tax on employment wages](https://revenue.support.tn.gov/hc/en-us/articles/360057595051-GEN-34-Income-Tax-Withholding). Its former Hall Income Tax on interest and dividends was also repealed beginning January 1, 2021."
+        },
+        {
+          "caption": "Tennessee and federal tax rates",
+          "columns": [
+            "Tax component",
+            "Applicable rate"
+          ],
+          "rows": [
+            [
+              "Tennessee personal income tax",
+              "0%"
+            ],
+            [
+              "Federal income tax",
+              "10%–37%"
+            ],
+            [
+              "Employee Social Security",
+              "6.2% up to the annual wage ceiling"
+            ],
+            [
+              "Employee Medicare",
+              "1.45%"
+            ],
+            [
+              "Additional Medicare tax",
+              "0.9% above applicable thresholds"
+            ],
+            [
+              "Ordinary municipal wage income tax",
+              "0%"
+            ]
+          ]
+        },
+        {
+          "markdown": "Your actual take-home income depends on federal taxable income, filing status, eligible deductions, tax credits and employee benefit contributions."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use-the-tennessee-income-tax-calculator",
+      "heading": "How to use the Tennessee income tax calculator",
+      "blocks": [
+        {
+          "markdown": "Enter your annual gross employment income before taxes and employee benefit deductions.\n\nInclude taxable bonuses, commissions and overtime compensation when estimating annual earnings.\n\nSelect your tax year and filing status:\n\n- Single.\n- Married filing jointly.\n- Married filing separately.\n- Head of household.\n- Qualifying surviving spouse.\n\nMarried couples filing jointly should enter each spouse's earnings independently because Social Security contribution ceilings apply separately to employees.\n\nChoose your preferred pay frequency, including weekly, biweekly, semimonthly, monthly or annually.\n\nUnder advanced settings, enter eligible retirement contributions, federal deductions and applicable tax credits.\n\nThe calculator displays estimated annual taxes, effective tax rates and average periodic income remaining after taxes."
+        }
+      ]
+    },
+    {
+      "id": "tennessee-income-tax-rates-for-2026-and-2027",
+      "heading": "Tennessee income tax rates for 2026 and 2027",
+      "blocks": [
+        {
+          "markdown": "Tennessee does not maintain ordinary individual income tax brackets because it does not impose personal state income tax."
+        },
+        {
+          "table": "state"
+        },
+        {
+          "markdown": "Employees do not need to calculate separate Tennessee standard deductions or personal exemptions.\n\nSee the [Tennessee Department of Revenue](https://www.tn.gov/revenue.html) for state tax information."
+        }
+      ]
+    },
+    {
+      "id": "what-happened-to-tennessee-s-hall-income-tax",
+      "heading": "What happened to Tennessee's Hall Income Tax?",
+      "blocks": [
+        {
+          "markdown": "Tennessee previously imposed the Hall Income Tax on certain interest and dividend income.\n\nThe tax was gradually reduced before being fully repealed for tax periods beginning on or after January 1, 2021.\n\nConsequently, Tennessee residents are no longer subject to this former individual investment income tax.\n\nInterest, dividends and capital gains may still be taxable at the federal level.\n\nSee the [Tennessee Hall Income Tax guidance](https://www.tn.gov/revenue/taxes/hall-income-tax/due-date-and-tax-rates.html)."
+        }
+      ]
+    },
+    {
+      "id": "federal-income-tax-brackets-for-tennessee-residents",
+      "heading": "Federal income tax brackets for Tennessee residents",
+      "blocks": [
+        {
+          "markdown": "Although Tennessee does not impose personal income tax, residents remain subject to federal progressive income taxes.\n\n### Federal income tax brackets for 2026"
+        },
+        {
+          "table": "brackets"
+        },
+        {
+          "markdown": "Each marginal rate applies only to the corresponding portion of taxable income.\n\nFor example, entering the 22% federal tax bracket does not mean that your entire salary is taxed at 22%.\n\nSee the [IRS 2026 inflation adjustments](https://www.irs.gov/irb/2025-45_IRB)."
+        }
+      ]
+    },
+    {
+      "id": "federal-standard-deductions",
+      "heading": "Federal standard deductions",
+      "blocks": [
+        {
+          "markdown": "Tennessee residents may claim eligible federal standard or itemized deductions."
+        },
+        {
+          "table": "deductions"
+        },
+        {
+          "markdown": "Additional deductions may apply to eligible older or legally blind taxpayers.\n\nThe standard deduction reduces federal taxable income. It is not an amount deducted directly from your paycheck.\n\nTennessee does not require a separate state standard deduction."
+        }
+      ]
+    },
+    {
+      "id": "how-tennessee-income-tax-is-calculated",
+      "heading": "How Tennessee income tax is calculated",
+      "blocks": [
+        {
+          "markdown": "Consider a single employee earning $75,000 annually during 2026.\n\nAssume ordinary W-2 employment, federal standard deduction eligibility, no additional credits and no out-of-state income tax obligations.\n\n### Step 1: Calculate federal taxable income\n\nGross annual salary: $75,000.\n\nFederal standard deduction: $16,100.\n\nFederal taxable income: $58,900.\n\n### Step 2: Calculate federal income tax"
+        },
+        {
+          "table": "example-brackets"
+        },
+        {
+          "markdown": "### Step 3: Calculate Tennessee income tax\n\nTennessee personal income tax: $0.\n\n### Step 4: Calculate federal payroll taxes\n\nSocial Security:\n\n$75,000 × 6.2% = $4,650.\n\nMedicare:\n\n$75,000 × 1.45% = $1,087.50.\n\n### Step 5: Calculate annual income after taxes"
+        },
+        {
+          "table": "example-totals"
+        },
+        {
+          "markdown": "The employee retains approximately 82.12% of gross earnings before additional employee benefit deductions."
+        }
+      ]
+    },
+    {
+      "id": "tennessee-salary-after-tax-by-income-level",
+      "heading": "Tennessee salary after tax by income level",
+      "blocks": [
+        {
+          "markdown": "The following examples use 2026 tax rules, single filing status, ordinary federal standard deductions and no additional credits."
+        },
+        {
+          "table": "salaries"
+        },
+        {
+          "markdown": "Tennessee personal income tax is zero in every example.\n\nActual take-home income depends on retirement contributions, insurance premiums, federal credits and other applicable deductions."
+        }
+      ]
+    },
+    {
+      "id": "tennessee-monthly-salary-after-taxes",
+      "heading": "Tennessee monthly salary after taxes",
+      "blocks": [
+        {
+          "markdown": "Understanding monthly income can help employees establish realistic spending and savings targets.\n\nFor a single taxpayer earning $75,000 annually in 2026:"
+        },
+        {
+          "table": "frequency"
+        },
+        {
+          "markdown": "These figures divide estimated annual net income by the applicable number of pay periods. Actual employer paycheck withholding may differ. Use the [Tennessee Paycheck Calculator](/calculators/tennessee-paycheck-calculator/) to estimate paycheck withholding."
+        }
+      ]
+    },
+    {
+      "id": "tennessee-income-tax-for-married-couples",
+      "heading": "Tennessee income tax for married couples",
+      "blocks": [
+        {
+          "markdown": "Married couples filing jointly can benefit from larger federal standard deductions and wider federal income tax brackets.\n\nConsider two employees earning $75,000 each during 2026."
+        },
+        {
+          "table": "joint"
+        },
+        {
+          "markdown": "The example excludes additional deductions and tax credits.\n\nOur calculator maintains separate spouse earnings to ensure Social Security wage ceilings are applied correctly."
+        }
+      ]
+    },
+    {
+      "id": "social-security-and-medicare-taxes-in-tennessee",
+      "heading": "Social Security and Medicare taxes in Tennessee",
+      "blocks": [
+        {
+          "markdown": "Tennessee employees generally contribute toward federal Social Security and Medicare.\n\nFor 2026, the Social Security employee contribution rate is 6.2% on covered wages up to $184,500.\n\nThe maximum ordinary employee contribution is $11,439.\n\nRegular Medicare applies at 1.45% without an ordinary wage ceiling.\n\nAdditional Medicare tax of 0.9% applies above the relevant filing-status threshold:\n\n- Single and head of household: $200,000.\n- Married filing jointly: $250,000.\n- Married filing separately: $125,000.\n- Qualifying surviving spouse: $200,000.\n\nSee the [Social Security Administration annual wage limits](https://www.ssa.gov/OACT/COLA/cbbdet.html) and [IRS employment tax guidance](https://www.irs.gov/taxtopics/tc751)."
+        }
+      ]
+    },
+    {
+      "id": "tennessee-unemployment-insurance-contributions",
+      "heading": "Tennessee unemployment insurance contributions",
+      "blocks": [
+        {
+          "markdown": "Tennessee's unemployment insurance program is generally funded by employers.\n\nOrdinary employee salaries are not subject to a separate Tennessee unemployment insurance contribution.\n\nThe calculator excludes employer-funded unemployment insurance and the employer's share of Social Security and Medicare.\n\nThese employer obligations should not be deducted from an employee's gross salary."
+        }
+      ]
+    },
+    {
+      "id": "how-retirement-contributions-affect-tennessee-income-taxes",
+      "heading": "How retirement contributions affect Tennessee income taxes",
+      "blocks": [
+        {
+          "markdown": "Traditional pretax 401(k) contributions generally reduce federal income-taxable wages.\n\nHowever, these contributions generally remain subject to Social Security and Medicare.\n\nConsider a single employee earning $75,000 who contributes $5,000 to an eligible traditional 401(k)."
+        },
+        {
+          "table": "retirement"
+        },
+        {
+          "markdown": "The contribution reduces modeled federal income tax by $1,100.\n\nThere is no additional Tennessee income tax saving because the state does not impose personal income tax."
+        }
+      ]
+    },
+    {
+      "id": "tennessee-income-tax-calculator-2026-vs-2027",
+      "heading": "Tennessee income tax calculator: 2026 vs 2027",
+      "blocks": [
+        {
+          "markdown": "Tennessee's personal income tax remains zero under current law.\n\nChanges in federal tax brackets, standard deductions and Social Security contribution ceilings can affect annual take-home income between tax years.\n\nSelect the appropriate year in the calculator to apply the corresponding federal parameters. See the [IRS 2027 inflation adjustments](https://www.irs.gov/irb/2026-48_irb) and [Social Security Administration wage limits](https://www.ssa.gov/OACT/COLA/cbbdet.html).\n\nFederal inflation adjustments can reduce income tax liability for some employees whose salaries remain unchanged."
+        },
+        {
+          "table": "comparison"
+        },
+        {
+          "table": "2027-brackets"
+        },
+        {
+          "table": "social-security"
+        }
+      ]
+    },
+    {
+      "id": "living-in-tennessee-and-working-in-another-state",
+      "heading": "Living in Tennessee and working in another state",
+      "blocks": [
+        {
+          "markdown": "Tennessee residents may owe income tax to another state when working outside Tennessee.\n\nFor example, a Tennessee resident commuting into [Georgia](/calculators/georgia-income-tax-calculator/) or [Kentucky](/calculators/kentucky-income-tax-calculator/) may have nonresident income tax obligations.\n\nRemote employment can also involve different income-sourcing rules depending on the applicable state laws.\n\nThe default calculator assumes ordinary employment income without out-of-state tax obligations.\n\nCross-border employees should calculate applicable nonresident income taxes separately."
+        }
+      ]
+    },
+    {
+      "id": "does-tennessee-tax-retirement-income",
+      "heading": "Does Tennessee tax retirement income?",
+      "blocks": [
+        {
+          "markdown": "Tennessee does not impose ordinary personal income tax on Social Security benefits, pensions or retirement account withdrawals.\n\nHowever, these income sources may remain subject to applicable federal income taxes.\n\nTraditional retirement account distributions and qualifying Roth distributions can receive different federal tax treatment.\n\nRetirement income should not automatically be treated as employment income subject to Social Security and Medicare contributions."
+        }
+      ]
+    },
+    {
+      "id": "other-taxes-tennessee-residents-should-consider",
+      "heading": "Other taxes Tennessee residents should consider",
+      "blocks": [
+        {
+          "markdown": "Tennessee's absence of personal income tax does not eliminate other household tax obligations.\n\nResidents may encounter state and local sales taxes, property taxes and applicable fees.\n\nBusiness owners and certain professionals may also face separate franchise, excise, business or professional privilege taxes.\n\nThese obligations are outside the scope of an ordinary employee salary calculator.\n\nHomeowners can use our [Tennessee mortgage calculator](/calculators/tennessee-mortgage-calculator/) to estimate monthly mortgage payments, property taxes and homeowners insurance.\n\nWhen comparing salaries in Nashville, Memphis, Chattanooga and Knoxville, consider housing, transportation and everyday living expenses alongside income taxes."
+        }
+      ]
+    },
+    {
+      "id": "calculation-methodology",
+      "heading": "Calculation methodology",
+      "blocks": [
+        {
+          "markdown": "Our Tennessee income tax calculator uses separate federal income tax and employee payroll tax calculations.\n\nTennessee personal income tax is modeled at zero.\n\nFederal taxable income is calculated using adjusted gross income and eligible deductions. Progressive marginal tax rates are applied before supported credits.\n\nThe default model assumes full-year Tennessee residency and ordinary W-2 employment without additional out-of-state income tax obligations.\n\nComplex investment income, self-employment income, alternative minimum tax and nonresident allocations are excluded unless explicitly supported.\n\nResults represent financial planning estimates rather than completed tax returns or exact employer paycheck withholding."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much is $75,000 after taxes in Tennessee?",
+      "answer": "A single employee earning $75,000 during 2026 could retain approximately $61,592.50 annually, or $5,132.71 monthly, after estimated federal income tax, Social Security and Medicare.\n"
+    },
+    {
+      "question": "Does Tennessee have state income tax in 2027?",
+      "answer": "No. Tennessee does not impose personal state income tax under current law. Residents remain responsible for federal taxes and applicable income taxes owed to other states.\n"
+    },
+    {
+      "question": "Does Tennessee tax Social Security and retirement income?",
+      "answer": "Tennessee does not impose personal state income tax on Social Security benefits, pensions or retirement account withdrawals. These income sources may still be subject to applicable federal income tax."
+    }
+  ],
+  "closing": "Use our Tennessee income tax calculator to compare salaries, estimate annual taxes and establish a realistic household budget."
+}

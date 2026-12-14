@@ -57,6 +57,7 @@ export function StatePaystubGuideArticle({ content, guide }: { content: GuideCon
       </li>)}</ul>
     </nav>}
     {guide?.slug === 'texas-paycheck-calculator' && <p>Use the <Link href="/calculators/texas-income-tax-calculator/">Texas Income Tax Calculator</Link> to estimate annual liability from wages, filing status and deductions.</p>}
+    {guide?.slug === 'tennessee-paycheck-calculator' && <p>Use the <Link href="/calculators/tennessee-income-tax-calculator/">Tennessee Income Tax Calculator</Link> to estimate annual federal income tax and payroll tax liability.</p>}
     <p><Link href="/calculators/paycheck-calculator/">US Paycheck Calculator and state directory</Link></p>
   </>;
 }

@@ -1673,3 +1673,4 @@ body > main :is(p, li, h1, h2, h3, h4, dt, dd, label, legend, small, summary, ca
 }
 .finance-income-tax-summary strong { font-size: var(--type-result); line-height: 1.1; overflow-wrap: anywhere; }
 .finance-income-tax-summary span { color: #edf7ef; font-size: var(--type-ui); }
+.finance-income-tax-summary .finance-income-tax-link { color: inherit; text-decoration: underline; }

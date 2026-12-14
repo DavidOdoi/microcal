@@ -62,6 +62,7 @@ import { IdahoPaycheckCalculatorPage, idahoPaycheckMetadata } from './IdahoPaych
 import { SalaryToHourlyCalculatorPage, salaryToHourlyMetadata } from './SalaryToHourlyCalculatorPage';
 import { NewYorkPaycheckCalculatorPage, newYorkPaycheckMetadata } from './NewYorkPaycheckCalculatorPage';
 import { TexasIncomeTaxCalculatorPage, texasIncomeTaxMetadata } from './TexasIncomeTaxCalculatorPage';
+import { TennesseeIncomeTaxCalculatorPage, tennesseeIncomeTaxMetadata } from './TennesseeIncomeTaxCalculatorPage';
 import { FederalIncomeTaxCalculatorPage, FederalIncomeTaxAliasPage, federalIncomeTaxMetadata } from './FederalIncomeTaxCalculatorPage';
 import { EarlyWithdrawalCalculatorPage, earlyWithdrawalMetadata } from './EarlyWithdrawalCalculatorPage';
 import { SocialSecurityBenefitsCalculatorPage, socialSecurityBenefitsMetadata } from './SocialSecurityBenefitsCalculatorPage';
@@ -95,6 +96,8 @@ const pages = {
   'new-york-paycheck-calculator': { category: 'taxes', metadata: newYorkPaycheckMetadata, Component: NewYorkPaycheckCalculatorPage },
   'texas-income-tax-calculator': { category: 'taxes', metadata: texasIncomeTaxMetadata, Component: TexasIncomeTaxCalculatorPage,
     categoryRedirect: '/calculators/texas-income-tax-calculator/' },
+  'tennessee-income-tax-calculator': { category: 'taxes', metadata: tennesseeIncomeTaxMetadata, Component: TennesseeIncomeTaxCalculatorPage,
+    categoryRedirect: '/calculators/tennessee-income-tax-calculator/' },
   'income-tax-calculator': { category: 'taxes', metadata: federalIncomeTaxMetadata, Component: FederalIncomeTaxCalculatorPage,
     categoryRedirect: '/calculators/income-tax-calculator/' },
   'federal-income-tax-calculator': { category: 'taxes', metadata: federalIncomeTaxMetadata, Component: FederalIncomeTaxAliasPage },

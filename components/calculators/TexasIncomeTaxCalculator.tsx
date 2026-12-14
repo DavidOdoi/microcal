@@ -45,56 +45,130 @@ function parse(values: ScenarioValues): TexasIncomeTaxInput {
     employee: employee(), spouse: joint(values) ? employee('spouse-') : undefined,
     deduction: values.deduction as TexasIncomeTaxInput['deduction'], itemized: values.deduction === 'itemized' ? Number(values.itemized) : 0,
     adjustments: Number(values.adjustments), credits: Number(values.credits),
+    ageBlindnessConditions: values.deduction === 'standard'
+      ? Number(values[joint(values) ? 'joint-age-blindness' : 'age-blindness'] ?? 0) : 0,
+    enhancedSeniorDeduction: values.status === 'separate' ? 0 : Number(values['senior-deduction'] ?? 0),
+    refundableCredits: Number(values['refundable-credits'] ?? 0),
     comparisonTax: values.comparison?.trim() ? Number(values.comparison) : undefined,
   };
 }
 
 export function TexasIncomeTaxCalculator() {
-  return <ScenarioCalculator id="texas-income-tax" title="Your Texas Income Tax Estimate" action="Calculate Tax" fields={fields} copyResults shareInputs
-    copySuccessMessage="Texas income tax results copied."
-    validate={values => validateTexasIncomeTax(parse(values))}
+  return <NoStateIncomeTaxCalculator />;
+}
+
+const tennesseeWorkStates: [string, string][] = [
+  ['tennessee', 'Tennessee only'], ['alabama', 'Alabama'], ['arkansas', 'Arkansas'],
+  ['georgia', 'Georgia'], ['kentucky', 'Kentucky'], ['mississippi', 'Mississippi'],
+  ['missouri', 'Missouri'], ['north-carolina', 'North Carolina'], ['virginia', 'Virginia'],
+  ['other', 'Another state or multiple states'],
+];
+const workStateTaxGuidance: Record<string, string> = {
+  'north-carolina': 'https://www.ncdor.gov/taxes-forms/individual-income-tax',
+  virginia: 'https://www.tax.virginia.gov/nonresidents',
+};
+const tennesseeFields: ScenarioField[] = [
+  ...fields.filter(field => field.key !== 'comparison').map(field => {
+    if (field.key === 'year') return { ...field, options: [['2026', '2026'], ['2027', '2027']] as [string, string][] };
+    if (field.key === 'status') return { ...field, options: [...field.options!, ['surviving-spouse', 'Qualifying surviving spouse'] as [string, string]] };
+    if (field.key === 'deduction') return { ...field, options: [['standard', 'Standard deduction'], ['itemized', 'Entered itemized deduction']] as [string, string][] };
+    return field;
+  }),
+  { key: 'tn-work-state', label: 'Where do you or your spouse work?', value: 'tennessee', options: tennesseeWorkStates },
+  { key: 'refundable-credits', label: 'Eligible federal refundable credits', prefix: '$', value: '0', advanced: true,
+    help: 'Enter the refundable amount you qualify to claim. Exclude paycheck withholding.' },
+  ...[false, true].map((jointReturn): ScenarioField => ({
+    key: jointReturn ? 'joint-age-blindness' : 'age-blindness', label: 'Eligible age 65 or blindness conditions',
+    value: '0', options: Array.from({ length: jointReturn ? 5 : 3 }, (_, count) => [String(count), String(count)]),
+    advanced: true, visibleWhen: values => values.deduction === 'standard' && joint(values) === jointReturn,
+    help: 'Count one for each eligible age or blindness condition. A person who meets both conditions counts twice.',
+  })),
+  { key: 'senior-deduction', label: 'Eligible enhanced senior deduction', prefix: '$', value: '0', advanced: true, max: 12000,
+    visibleWhen: ({ status }) => status !== 'separate',
+    help: 'Enter the eligible amount from Schedule 1-A after any income phaseout. This deduction is available with either deduction choice.' },
+];
+
+export function TennesseeIncomeTaxCalculator() {
+  return <NoStateIncomeTaxCalculator tennessee />;
+}
+
+function NoStateIncomeTaxCalculator({ tennessee = false }: { tennessee?: boolean }) {
+  const name = tennessee ? 'Tennessee' : 'Texas';
+  return <ScenarioCalculator id={tennessee ? 'tennessee-income-tax' : 'texas-income-tax'}
+    title={`Your ${name} Income Tax Estimate`} action="Calculate Tax" fields={tennessee ? tennesseeFields : fields}
+    copyResults shareInputs copySuccessMessage={`${name} income tax results copied.`}
+    validate={values => validateTexasIncomeTax(parse(values), 0, tennessee)}
     compute={values => {
-      const result = calculateTexasIncomeTax(parse(values));
-      const summary = { label: 'Estimated annual cash take-home', amount: usd(result.cash), period: 'Per year' };
+      const input = parse(values);
+      const result = calculateTexasIncomeTax(input, 0, tennessee);
+      const workState = values['tn-work-state'];
+      const interstate = tennessee && workState !== 'tennessee';
+      const workStateName = tennesseeWorkStates.find(([code]) => code === workState)?.[1];
+      const interstateWarning = workState === 'other'
+        ? 'You may owe nonresident income tax in the states where you work. The estimates below exclude those taxes.'
+        : `You may owe ${workStateName} nonresident income tax. The estimates below exclude ${workStateName} income tax.`;
+      const comparisonYear = input.year === 2026 ? 2027 : 2026;
+      const otherYear = tennessee && !interstate ? calculateTexasIncomeTax({ ...input, year: comparisonYear }, 0, true) : undefined;
+      const summary = { label: interstate ? 'Combined take-home unavailable' : 'Estimated annual cash take-home',
+        amount: interstate ? 'Out-of-state tax excluded' : usd(result.cash), period: 'Per year' };
+      const cashLabel = interstate ? 'Annual cash take-home before out-of-state tax' : 'Annual cash take-home after employee deductions';
+      const periodLabel = interstate ? 'Average cash per pay period before out-of-state tax' : 'Average cash take-home per selected pay period';
       return {
         summary,
+        secondarySummary: otherYear && { label: `${comparisonYear} cash take-home with the same inputs`, amount: usd(otherYear.cash), period: 'Per year' },
         summaryVisual: <>
           <div className="finance-income-tax-summary">
             <span>{summary.label}</span>
             <strong>{summary.amount}</strong>
-            <span>{usd(result.periodicCash)} average per pay period · {percent(result.effectiveRate)} effective combined tax rate</span>
+            {interstate ? <>
+              <span>{interstateWarning}</span>
+              {workStateTaxGuidance[workState] ? <a className="finance-income-tax-link" href={workStateTaxGuidance[workState]}>{workStateName} individual income tax guidance</a>
+                : workState !== 'other' && <Link className="finance-income-tax-link" href={`/calculators/${workState}-income-tax-calculator/`}>{workStateName} Income Tax Calculator</Link>}
+            </> : <span>{usd(result.periodicCash)} average per pay period · {percent(result.effectiveRate)} effective combined tax rate</span>}
+            {tennessee && <span>Tennessee does not impose personal state income tax.</span>}
           </div>
-          {result.gross > 0 && result.cash >= 0 && <PaycheckDistribution period="Per year" gross={result.gross}
-            net={result.cash} federal={result.federalTax} stateAndLocal={result.stateTax + result.localTax}
+          {!interstate && result.gross > 0 && result.cash >= 0 && result.federalTax >= result.refundableCredits && <PaycheckDistribution period="Per year" gross={result.gross}
+            net={result.cash} federal={result.federalTax - result.refundableCredits} stateAndLocal={result.stateTax + result.localTax}
             fica={result.socialSecurity + result.medicare + result.additionalMedicare} other={result.deductions} />}
         </>,
         metrics: [
           ['Gross annual W-2 income', usd(result.gross)],
           ['Federal income-taxable wages', money(result.federalWages)],
+          ...(tennessee ? [['Federal adjusted gross income', money(result.federal.agi)] as [string, string]] : []),
           ['Federal taxable income', money(result.federal.taxableIncome)],
           [values.deduction === 'itemized' ? 'Federal itemized deduction used' : 'Federal standard deduction used', money(result.federal.deduction)],
           ['Federal income tax', usd(result.federalTax)],
+          ...(tennessee ? [
+            ['Federal nonrefundable credits applied', money(result.federal.nonrefundableApplied)] as [string, string],
+            ['Federal refundable credits applied', usd(result.refundableCredits)] as [string, string],
+            ['Enhanced senior deduction applied', money(input.enhancedSeniorDeduction ?? 0)] as [string, string],
+          ] : []),
           ['Employee Social Security', usd(result.socialSecurity)],
           ['Regular Medicare', usd(result.medicare)],
           ['Additional Medicare tax', usd(result.additionalMedicare)],
-          ['Texas individual income tax', usd(result.stateTax)],
+          [tennessee ? 'Tennessee income tax' : 'Texas individual income tax', usd(result.stateTax)],
           ['Local personal income tax', usd(result.localTax)],
-          ['Total estimated annual taxes', usd(result.totalTax)],
-          ['Annual income after taxes', usd(result.afterTax)],
+          ...(tennessee ? [['Tennessee employee unemployment insurance', usd(0)] as [string, string]] : []),
+          [result.refundableCredits ? 'Total estimated taxes net of refundable credits'
+            : interstate ? 'Total estimated federal taxes' : 'Total estimated annual taxes', usd(result.totalTax)],
+          [interstate ? 'Annual income after federal taxes' : 'Annual income after taxes', usd(result.afterTax)],
+          ...(tennessee ? [[interstate ? 'Average income after federal taxes per pay period' : 'Average income after taxes per pay period', usd(result.periodicAfterTax)] as [string, string]] : []),
           ['Employee retirement and benefit deductions', usd(result.deductions)],
-          ['Annual cash take-home after employee deductions', usd(result.cash)],
-          ['Average cash take-home per selected pay period', usd(result.periodicCash)],
+          [cashLabel, usd(result.cash)],
+          [periodLabel, usd(result.periodicCash)],
           ['Marginal federal income tax rate', percent(result.federal.marginalRate)],
           ['Effective federal income tax rate', percent(result.federalRate)],
-          ['Effective combined tax rate', percent(result.effectiveRate)],
-          ['Gross income retained after taxes', percent(result.percentRetained)],
+          [interstate ? 'Effective federal income and payroll tax rate' : 'Effective combined tax rate', percent(result.effectiveRate)],
+          [interstate ? 'Gross income retained after federal taxes' : 'Gross income retained after taxes', percent(result.percentRetained)],
           ...(result.otherStateCash === undefined ? [] : [
             ['Estimated annual cash take-home with the entered comparison tax', usd(result.otherStateCash)] as [string, string],
             ['Difference in annual cash take-home', usd(result.cash - result.otherStateCash)] as [string, string],
           ]),
         ],
         notes: [
+          ...(interstate ? [interstateWarning] : []),
           'This bracket-based model estimates annual liability and average pay-period income for ordinary W-2 wages. Employer withholding and tax-return calculations can differ.',
+          ...(tennessee ? ['Additional Medicare tax uses the filing-status threshold for annual liability. Employers begin withholding it when wages they pay an employee exceed $200,000.'] : []),
           'Enter only amounts you already qualify to deduct or claim. This estimate excludes self-employment tax, special federal deductions and credits unless entered, investment taxes, and sales and property taxes.',
         ],
         schedule: {
